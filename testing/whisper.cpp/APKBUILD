@@ -1,0 +1,59 @@
+# Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
+pkgname=whisper.cpp
+pkgver=1.8.2_git20251231
+_commit=e9898ddfb908ffaa7026c66852a023889a5a7202
+pkgrel=0
+pkgdesc="Port of OpenAI's Whisper model in C/C++"
+url="https://github.com/ggerganov/whisper.cpp"
+# riscv64: limited by libggml
+arch="all !riscv64"
+license="MIT"
+makedepends="
+	chrpath
+	cmake
+	samurai
+	libggml-dev
+	"
+source="
+	whisper-cpp-$pkgver-$_commit.tar.gz::https://github.com/ggml-org/whisper.cpp/archive/$_commit.tar.gz
+	"
+subpackages="
+	$pkgname-dev
+	$pkgname-libs
+	$pkgname-server:_server
+	"
+builddir="$srcdir/$pkgname-$_commit"
+
+build() {
+	cmake \
+		-G Ninja \
+		-B build \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DWHISPER_USE_SYSTEM_GGML=1 \
+		.
+
+	cmake --build build
+}
+
+check() {
+	# test-vad-full: needs to download model to pass
+	# test-whisper-cli-large: - fails to load on 32 bit (too large)
+	#                         - too slow on 64 bit systems
+	ctest --test-dir build -E 'test-vad-full|test-whisper-cli-large'
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+_server() {
+	pkgdesc="whisper.cpp server"
+	depends="$pkgname"
+	amove usr/bin/whisper-server
+}
+
+sha512sums="
+f20a3aff0ac39e6651586e90503e6d30b8067ce5ede8b601d32fe1bc5c01dfaf8c73f1a5c853281c5348682eee197fd1dafb2c5d07e38f33b23b43e48c98a363  whisper-cpp-1.8.2_git20251231-e9898ddfb908ffaa7026c66852a023889a5a7202.tar.gz
+"
