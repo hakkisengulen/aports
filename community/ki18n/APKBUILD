@@ -43,8 +43,7 @@ build() {
 }
 
 check() {
-	# kcatalogtest and ktimezonetest are broken
-	wlheadless-run -- ctest --test-dir build -E "(kcatalog|ktimezone)test"
+	wlheadless-run -- ctest --test-dir build
 }
 
 package() {
