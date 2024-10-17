@@ -1,7 +1,7 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=nimble
-pkgver=0.14.2
+pkgver=0.20.1
 pkgrel=0
 pkgdesc="Package manager for the Nim programming language"
 url="https://github.com/nim-lang/nimble"
@@ -9,12 +9,26 @@ arch="all !s390x" # blocked by nim
 license="BSD-3-Clause"
 depends="nim libssl3"
 subpackages="$pkgname-bash-completion $pkgname-zsh-completion"
-source="https://github.com/nim-lang/nimble/archive/v$pkgver/nimble-$pkgver.tar.gz"
+_nimbleReleaseCommit="9207e8b2bbdf66b5a4d1020214cff44d2d30df92"
+# _checksumsStableCommit="3fa15df7d27ecef624ed932d60f63d6a8949618d"
+_checksumsStableCommit="f8f6bd34bfa3fe12c64b919059ad856a96efcba0"
+_satStableCommit="faf1617f44d7632ee9601ebc13887644925dcc01"
+_zippyStableCommit="a99f6a7d8a8e3e0213b3cad0daf0ea974bf58e3f"
+source="https://github.com/nim-lang/nimble/archive/v$pkgver/nimble-$pkgver.tar.gz
+	https://github.com/nim-lang/checksums/archive/$_checksumsStableCommit.tar.gz
+	https://github.com/nim-lang/sat/archive/$_satStableCommit.tar.gz
+	https://github.com/guzba/zippy/archive/$_zippyStableCommit.tar.gz
+"
+
 # TODO: Fix tests
 options="!check"
 
 prepare() {
 	default_prepare
+
+	cp -r ../sat-$_satStableCommit/* vendor/sat
+	cp -r ../checksums-$_checksumsStableCommit/* vendor/checksums
+	cp -r ../zippy-$_zippyStableCommit/* vendor/zippy
 
 	# XXX: This is a workaround for missing option in unittest to skip/exclude
 	# particular suite(s).
@@ -30,7 +44,7 @@ prepare() {
 }
 
 build() {
-	nim compile -d:release src/nimble
+	nim compile -d:git_revision_override="$_nimbleReleaseCommit" -d:release src/nimble
 }
 
 check() {
@@ -48,7 +62,9 @@ package() {
 	install -D -m 644 nimble.bash-completion \
 		"$pkgdir"/usr/share/bash-completion/completions/nimble
 }
-
 sha512sums="
-cbfb0274fb8644f4b1e453275c3544718958370c7cde0d0a60d3bd1ce5e3a3ec980f9a330c9755d02833134be5898da964dfe71e9a3f8aea9a88230391187a63  nimble-0.14.2.tar.gz
+9465c69d2efdcb35faec84dbbf37c7d1792372f551382fe23af5ac69a8d194e6ed45c4ac9307b1bf1e19ac52417bccb4b33fbe1c004cf89a2e752e38d734194a  nimble-0.20.1.tar.gz
+a65161833276140f084288ec872b96bab0b2778b7f5cd0616d7761e50547ba602f8105db4127318ac1234e500ed48ff7871ca487dd095d065eb9d71e6122cdeb  f8f6bd34bfa3fe12c64b919059ad856a96efcba0.tar.gz
+1450f01fd4952aab2365aa28333c283d68e878416dd8f807d1d00b855fd6473a475517eaa36dc7d2b616b247168ef31eb7ba3c6ee6e035e86f63a5399e91a0a0  faf1617f44d7632ee9601ebc13887644925dcc01.tar.gz
+1233364573bcbc5932be8516d9e04cdf72dfa7af9f82d8aab57c57624507c048bdfd579362824005c25323ec939c8ab6baf9918e457e0095a7e4bd1d11022402  a99f6a7d8a8e3e0213b3cad0daf0ea974bf58e3f.tar.gz
 "
