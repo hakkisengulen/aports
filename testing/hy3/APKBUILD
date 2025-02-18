@@ -1,0 +1,51 @@
+maintainer="Zach DeCook <zachdecook@librem.one>"
+pkgname=hy3
+pkgver=0.51.0
+_ver_suffix=
+pkgrel=0
+pkgdesc="Hyprland plugin for an i3 / sway like manual tiling layout"
+url="https://github.com/outfoxxed/hy3"
+arch="all"
+license="GPL-3.0-only"
+source="https://github.com/outfoxxed/hy3/archive/hl$pkgver$_ver_suffix/hy3-hl$pkgver$_ver_suffix.tar.gz"
+makedepends="
+	aquamarine-dev
+	cmake
+	samurai
+	hyprgraphics-dev
+	hyprlang-dev
+	hyprland-dev
+	hyprutils-dev
+	libdrm-dev
+	libinput-dev
+	libxkbcommon-dev
+	mesa-dev
+	pango-dev
+	pixman-dev
+	wayland-dev
+	"
+subpackages="$pkgname-doc"
+builddir="$srcdir/hy3-hl$pkgver$_ver_suffix"
+
+build() {
+	cmake -B build -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DCMAKE_BUILD_TYPE=None \
+		-DHY3_NO_VERSION_CHECK=TRUE
+	cmake --build build
+}
+
+check() {
+	cd build
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	install -Dm644 "$builddir"/README.md "$pkgdir"/usr/share/doc/hy3/README.md
+}
+
+sha512sums="
+2c4976d770a91bb8b8427238352eae05e019a6ad3b5eaa65ba929f026fb766cb596980b04547ed32bf72e81eba41270da6de5c3e5721c8469d17903fa1fda204  hy3-hl0.51.0.tar.gz
+"
