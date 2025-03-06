@@ -1,7 +1,7 @@
 # Contributor: Gavin Henry <ghenry@sentrypeer.org>
 # Maintainer: Gavin Henry <ghenry@sentrypeer.org>
 pkgname=opendht
-pkgver=3.1.11
+pkgver=3.5.1
 pkgrel=0
 pkgdesc="C++17 Distributed Hash Table implementation"
 url="https://github.com/savoirfairelinux/opendht"
@@ -14,8 +14,8 @@ makedepends="
 	cython
 	fmt-dev
 	gnutls-dev
-	http-parser-dev
 	jsoncpp-dev
+	llhttp-dev
 	msgpack-cxx-dev
 	nettle-dev
 	openssl-dev
@@ -71,5 +71,5 @@ _py3() {
 }
 
 sha512sums="
-266a974047886a06cffacb685ca880bb4c6e4d53ff416c257c14de2cdd02a40b235b7a01e66b0bfef1dd691712d045d6bc44d724f60d897ac70b9c1101294420  opendht-3.1.11.tar.gz
+0999c0a2610eac63227aee8d34c5ac888976997b3287e7703d1046ef3fea83caa988120c046051c7882b2f574a15e10a45dcc379bfe17eb105e74c4402b1e92a  opendht-3.5.1.tar.gz
 "
