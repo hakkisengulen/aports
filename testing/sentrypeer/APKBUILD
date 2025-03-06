@@ -5,8 +5,7 @@ pkgver=4.0.4
 pkgrel=0
 pkgdesc="Honeypot for a distributed p2p list of bad actor IP addresses and phone numbers"
 url="https://sentrypeer.org/"
-# ppc64le: fails tests
-arch="all !ppc64le !x86 !armhf !armv7"
+arch="all"
 license="GPL-2.0-only OR GPL-3.0-only"
 makedepends="
 	autoconf
