@@ -1,0 +1,77 @@
+# Contributor: Jae Arr <alpine.unbent366@passinbox.com>
+# Maintainer: Jae Arr <alpine.unbent366@passinbox.com>
+pkgname=pacemaker
+pkgver=3.0.1
+pkgrel=0
+pkgdesc="Pacemaker cluster resource manager"
+url="https://clusterlabs.org/projects/pacemaker/"
+arch="all"
+license="GPL-2.0-or-later"
+makedepends="
+	autoconf
+	automake
+	template-glib-dev
+	libxslt-dev
+	dbus-dev
+	gnutls-dev
+	intltool
+	libtool
+	bash
+	libqb-dev
+	corosync-dev
+	patchutils"
+checkdepends="cmocka-dev"
+install="$pkgname.pre-install"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-openrc $pkgname-pyc $pkgname-cts $pkgname-common"
+source="https://github.com/ClusterLabs/pacemaker/archive/refs/tags/Pacemaker-$pkgver.tar.gz
+	$pkgname.pre-install
+	pacemaker.initd
+	pacemaker_remote.initd
+	test-headers.patch
+	strftime.patch"
+builddir="$srcdir/$pkgname-Pacemaker-$pkgver/"
+
+build() {
+	./autogen.sh
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var \
+		--datarootdir=/usr/share \
+		--with-configdir=/etc/conf.d
+	make
+}
+
+check() {
+	make check
+}
+
+cts() {
+	pkgdesc="Pacemaker test files"
+	amove usr/share/pacemaker/tests
+	amove usr/lib/python3.*/site-packages/pacemaker
+}
+
+common() {
+	pkgdesc="Pacemaker common files"
+	amove usr/share/pacemaker
+	amove etc/logrotate.d
+}
+
+package() {
+	make install DESTDIR="$pkgdir"
+	install -Dm755 "$srcdir"/pacemaker.initd "$pkgdir"/etc/init.d/pacemaker
+	install -Dm755 "$srcdir"/pacemaker_remote.initd "$pkgdir"/etc/init.d/pacemaker_remote
+}
+
+sha512sums="
+64e7c428cd791ef1442a27beca4d88d81da0796722ac18e0b0a51409c387fc3383322824523cc2e37a6d07690e29bb9d3190654f21d5b560d6d769f884da51d3  Pacemaker-3.0.1.tar.gz
+f5ba743c2c3d30f043bc723d74496564ba91d0e86ad46a81f888749c5b2fb0b4d7ce176b8422b63b91d63bb3f953053ea705613a6ea0082ed90eeb532e4f3318  pacemaker.pre-install
+9a81a8cc8fc3007f8e316c759ab307c081c4ee98112d9dd68bc95e1329901c3bbf997add6b8fc796b158738bbd2e4bdb96f7ce866e82d3442cf7086a31a8efa9  pacemaker.initd
+76a6369e34e7f10ccd2338fe119003b2ef2650fd9d614350860dfcac0c1b744849092fb31c5887c982cdb5b90da683b7efebd850358ebd0e3ef059b20e5b8278  pacemaker_remote.initd
+6097c799c2ea7260745191c310eb7670884851df0e2744cd0bb09b23ed9d6d06c538b29bd5ef247124916520184d571ae49c5d0fc94ec0828f7c8c2905ba5b27  test-headers.patch
+e1f379f30d905123a4c358111e937f1dd478c3511dd238eaca514fb865d49a2cbec1737bc2b04e97e4a7aec6b702ec069cac103183de68a13a77fa3e00439eeb  strftime.patch
+"

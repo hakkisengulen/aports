@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+
+name="pacemaker"
+description="Pacemaker cluster resource manager"
+pidfile="/run/$RC_SVCNAME.pid"
+start_stop_daemon_args="--make-pidfile"
+command="/usr/sbin/pacemakerd"
+command_background="yes"
+
+depend() {
+    need net
+    after corosync
+}
