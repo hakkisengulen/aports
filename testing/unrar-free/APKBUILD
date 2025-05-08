@@ -1,0 +1,39 @@
+# Maintainer: Luis Henriques <henrix@camandro.org>
+pkgname=unrar-free
+pkgver=0.3.3
+pkgrel=0
+pkgdesc="Free software version of the non-free unrar utility"
+url="https://gitlab.com/bgermann/unrar-free"
+arch="all"
+license="GPL-2.0-or-later"
+depends="libarchive"
+makedepends="autoconf libtool automake libarchive-dev argp-standalone"
+subpackages="$pkgname-doc"
+source="https://gitlab.com/bgermann/unrar-free/-/archive/$pkgver/unrar-free-$pkgver.tar.gz"
+provides="unrar"
+
+prepare() {
+	default_prepare
+	autoreconf -vif
+}
+
+build() {
+	LIBS=-largp \
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	ln -s unrar-free "$pkgdir/usr/bin/unrar"
+}
+
+sha512sums="
+753ef87f7ddfd08920c28b9d815bbcaf8a06d2a984b5918e2e08deb7ed605fe72ed4fd973009511880f3fde36a234f5e6d561d211dfa941ed9992fc9534f6c50  unrar-free-0.3.3.tar.gz
+"
