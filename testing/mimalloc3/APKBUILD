@@ -1,0 +1,118 @@
+# Contributor: Jakub Jirutka <jakub@jirutka.cz>
+# Maintainer: Jakub Jirutka <jakub@jirutka.cz>
+pkgname=mimalloc3
+_projname=mimalloc
+pkgver=3.0.10
+_pkgver=${pkgver%_*}
+pkgrel=0
+_pkgdesc="A compact general purpose allocator with excellent performance"
+pkgdesc="$_pkgdesc (in secure mode)"
+url="https://github.com/microsoft/mimalloc"
+arch="all"
+license="MIT"
+makedepends="cmake samurai"
+# TODO: Uncomment after mimalloc3 is marked as stable.
+#provides="mimalloc=$pkgver-r$pkgrel"
+subpackages="
+	$pkgname-dev
+	$pkgname-insecure
+	$pkgname-debug
+	"
+source="https://github.com/microsoft/mimalloc/archive/v$_pkgver/$_projname-$_pkgver.tar.gz
+	cmake-add-insecure-suffix.patch
+	format.patch
+	"
+builddir="$srcdir/$_projname-$_pkgver"
+
+#case "$CARCH" in
+#	# test-stress segfaults
+#	# see https://github.com/microsoft/mimalloc/issues/1086
+#	x86) options="!check";;
+#esac
+
+_buildtypes='debug insecure secure'
+
+build() {
+	# https://github.com/microsoft/mimalloc/issues/597
+	export CFLAGS="$CFLAGS -D__USE_ISOC11"
+	_build out/debug -DCMAKE_BUILD_TYPE=Debug -DMI_DEBUG_FULL=ON
+
+	# This is called "release" build by upstream.
+	_build out/insecure -DCMAKE_BUILD_TYPE=Release -DMI_SECURE=OFF
+
+	_build out/secure -DCMAKE_BUILD_TYPE=Release -DMI_SECURE=ON
+}
+
+_build() {
+	local outdir="$1"; shift
+
+	local crossopts=
+	[ "$CBUILD" = "$CHOST" ] \
+		|| crossopts='-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux'
+
+	CFLAGS=${CFLAGS/-Os/} cmake -B "$outdir" -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_VERBOSE_MAKEFILE=ON \
+		-DMI_INSTALL_TOPLEVEL=ON \
+		$crossopts \
+		"$@" .
+	cmake --build "$outdir"
+}
+
+check() {
+	local btype; for btype in $_buildtypes; do
+		msg "Testing $btype build"
+
+		cd "$builddir"/out/$btype
+		ctest --timeout 300
+	done
+}
+
+package() {
+	local btype; for btype in $_buildtypes; do
+		DESTDIR="$pkgdir" cmake --install out/$btype
+	done
+
+	cd "$pkgdir"
+	ln -s libmimalloc-secure.so usr/lib/libmimalloc.so
+	ln -s libmimalloc-secure.so.${pkgver%%.*} usr/lib/libmimalloc.so.${pkgver%%.*}
+	ln -s libmimalloc-secure.so.${pkgver%.*} usr/lib/libmimalloc.so.${pkgver%.*}
+	ln -s libmimalloc-secure.a usr/lib/libmimalloc.a
+
+	sed 's/-secure/-insecure/g' usr/lib/cmake/mimalloc/mimalloc-release.cmake \
+		> usr/lib/cmake/mimalloc/mimalloc-insecure.cmake
+	mv usr/lib/cmake/mimalloc/mimalloc-release.cmake usr/lib/cmake/mimalloc/mimalloc-secure.cmake
+	ln -s mimalloc-secure.cmake usr/lib/cmake/mimalloc/mimalloc-release.cmake
+
+	rm -f usr/lib/*.o
+}
+
+dev() {
+	# TODO: Uncomment after mimalloc3 is marked as stable.
+	#provides="mimalloc-dev=$pkgver-r$pkgrel"
+
+	default_dev
+}
+
+insecure() {
+	pkgdesc="$_pkgdesc (in insecure mode)"
+	# TODO: Uncomment after mimalloc3 is marked as stable.
+	#provides="mimalloc-insecure=$pkgver-r$pkgrel"
+
+	amove usr/lib/libmimalloc-insecure.*
+}
+
+debug() {
+	pkgdesc="$_pkgdesc (debug build)"
+	# TODO: Uncomment after mimalloc3 is marked as stable.
+	#provides="mimalloc-debug=$pkgver-r$pkgrel"
+	options="!strip"
+
+	amove usr/lib/libmimalloc-debug.*
+}
+
+sha512sums="
+4dc79a8cf14c485c436c8392ba53b46bf603af5037f323e26c3272026d9132d48980633a91d07be632e9dc263605c1ceddd4f6010ac1db47e2644dd61d14ddad  mimalloc-3.0.10.tar.gz
+ec59a071ca0ee8f9d8c81b7c106ba121b6162416606e05cf32724b6647ef7be9daefd88f15cc99f12a7a526b54f72cc2623dd0b083be57368198b9c19ca5ff90  cmake-add-insecure-suffix.patch
+3297b4fc36849be85caec740f61054ba25de994116b92a5a50c4ff25da21f8e20b1dcd7a80a36de6c45a9a4277be551ebf3765b7a313b451dda8df63a61572d4  format.patch
+"
