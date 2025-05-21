@@ -1,0 +1,38 @@
+# Contributor: Stefan Reiff <kroko87@hotmail.com>
+# Contributor: Nicolas Lorin <androw95220@gmail.com>
+# Maintainer: Nicolas Lorin <androw95220@gmail.com>
+pkgname=amneziawg-go
+pkgver=0.2.16
+pkgrel=0
+pkgdesc="Contemporary version of the WG protocol offering protection against detection by DPI systems: userspace implementation in go"
+url="https://github.com/amnezia-vpn/amneziawg-go"
+license="MIT"
+arch="all !s390x"
+makedepends="go"
+subpackages="$pkgname-doc"
+options="net"
+source="$pkgname-$pkgver.tar.gz::https://github.com/amnezia-vpn/amneziawg-go/archive/refs/tags/v$pkgver.tar.gz"
+
+prepare() {
+	default_prepare
+	printf 'package main\n\nconst Version = "%s"\n' "$pkgver" > version.go
+}
+
+
+build() {
+	make GOFLAGS="$GOFLAGS -ldflags=-checklinkname=0"
+}
+
+check() {
+	go test ./...
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	install -Dm644 README.md "$pkgdir"/usr/share/doc/$pkgname/README.md
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+40f438307bbdc760c58a0a692c08a64bdbdbd4468ccaf67f687a08f6ef3a3b102b8fe2103da61475074a472758db68c2d6e73786206c6deb355da0ee6dce6409  amneziawg-go-0.2.16.tar.gz
+"
