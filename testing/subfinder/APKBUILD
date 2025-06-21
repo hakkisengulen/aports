@@ -1,0 +1,36 @@
+# Contributor: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
+# Maintainer: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
+pkgname=subfinder
+pkgver=2.10.1
+pkgrel=0
+pkgdesc="Fast passive subdomain enumeration tool."
+url="https://docs.projectdiscovery.io/tools/subfinder"
+arch="all"
+license="MIT"
+makedepends="go"
+subpackages="$pkgname-doc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/projectdiscovery/subfinder/archive/refs/tags/v$pkgver.tar.gz
+	10-disable-failing-tests.patch
+	20-set-GOFLAGS.patch
+	"
+options="net"
+
+build() {
+	make build
+}
+
+check() {
+	make test
+}
+
+package() {
+	install -Dm755 "$builddir/subfinder" -t "$pkgdir/usr/bin/"
+	install -Dm644 LICENSE.md "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+bee5baa12eb44405aace1eb4013df535934b8f498d65b68a2ed52428c34a7baa6bcb268f6e79a4742ad76d12ae0560ad50abd58a57529db58773ea3dde49711b  subfinder-2.10.1.tar.gz
+3c6064118f74cb5a1e5711436d1d20265f8b40b47e7f9c7e021b3e47566629aab2b2ac7e6eecdb5be5e57d68a6dc9c363dc24afef0854681db9780000629ad08  10-disable-failing-tests.patch
+131db3140c201a5c92ffa607e1e43e078653680345e23ec986ad416315ec2b253933333e8ae7722ed6b2ec26c81a7f1d18c2e71456d64fd65eaa532917af0a47  20-set-GOFLAGS.patch
+"
