@@ -1,0 +1,9 @@
+#!/bin/sh
+
+cat >&2 <<-EOF
+*
+* To finish installing glpi, you can use command setup-glpi.
+*
+EOF
+
+exit 0

@@ -1,0 +1,135 @@
+# Maintainer: Damien ABOS <damien.abos@gmail.com>
+pkgname=glpi
+pkgver=10.0.22
+pkgrel=0
+pkgdesc="GLPI (Free IT Asset Management in french) is a web application for IT asset management and helpdesk."
+url="https://glpi-project.org/"
+arch="noarch"
+options="!check net" # no test suite provided
+license="GPL-3.0-or-later"
+_php="php84"
+depends="
+	$_php
+	$_php-bz2
+	$_php-common
+	$_php-ctype
+	$_php-curl
+	$_php-dom
+	$_php-exif
+	$_php-fileinfo
+	$_php-gd
+	$_php-iconv
+	$_php-intl
+	$_php-ldap
+	$_php-mbstring
+	$_php-mysqli
+	$_php-mysqlnd
+	$_php-opcache
+	$_php-openssl
+	$_php-phar
+	$_php-session
+	$_php-simplexml
+	$_php-sodium
+	$_php-xml
+	$_php-xmlreader
+	$_php-xmlwriter
+	$_php-zip"
+install="$pkgname.pre-install $pkgname.post-install"
+subpackages="$pkgname-doc
+	$pkgname-apache2:_apache2:noarch
+	$pkgname-nginx:_nginx:noarch
+	$pkgname-fpm:_fpm:noarch"
+pkgusers=$pkgname
+pkggroups=$pkgname
+source="$pkgname.tar.gz::https://github.com/glpi-project/glpi/releases/download/$pkgver/glpi-$pkgver.tgz
+	$pkgname-console
+	setup-$pkgname
+	$pkgname.8
+	$pkgname-console.1
+	$pkgname.env
+	setup-$pkgname.1
+	$pkgname-fpm.ini
+	$pkgname-fpm.conf
+	$pkgname-nginx.conf
+	$pkgname-apache2.conf"
+
+builddir="$srcdir"/$pkgname
+
+package() {
+	mkdir -p \
+		"$pkgdir"/etc/$pkgname \
+		"$pkgdir"/usr/bin \
+		"$pkgdir"/var/lib/glpi/config \
+		"$pkgdir"/var/lib/glpi/files/_cache \
+		"$pkgdir"/var/lib/glpi/files/_cron \
+		"$pkgdir"/var/lib/glpi/files/_dumps \
+		"$pkgdir"/var/lib/glpi/files/_graphs \
+		"$pkgdir"/var/lib/glpi/files/_inventories \
+		"$pkgdir"/var/lib/glpi/files/_locales \
+		"$pkgdir"/var/lib/glpi/files/_lock \
+		"$pkgdir"/var/lib/glpi/files/_log \
+		"$pkgdir"/var/lib/glpi/files/_pictures \
+		"$pkgdir"/var/lib/glpi/files/_plugins \
+		"$pkgdir"/var/lib/glpi/files/_rss \
+		"$pkgdir"/var/lib/glpi/files/_sessions \
+		"$pkgdir"/var/lib/glpi/files/_themes \
+		"$pkgdir"/var/lib/glpi/files/_tmp \
+		"$pkgdir"/var/lib/glpi/files/_uploads \
+		"$pkgdir"/var/lib/glpi/logs \
+		"$pkgdir"/var/lib/glpi/marketplace \
+		"$pkgdir"/var/run/glpi \
+		"$pkgdir"/var/www/glpi/logs
+	
+	install -Dm644 "$srcdir"/$pkgname.env -t "$pkgdir"/etc/$pkgname/
+	install -Dm755 "$srcdir"/$pkgname-console -t "$pkgdir"/usr/bin/
+	install -Dm755 "$srcdir"/setup-$pkgname -t "$pkgdir"/usr/sbin/
+	install -Dm644 "$srcdir"/$pkgname.8 -t "$pkgdir"/usr/share/man/man8/
+	install -Dm644 "$srcdir"/$pkgname-console.1 -t "$pkgdir"/usr/share/man/man1/
+	install -Dm644 "$srcdir"/setup-$pkgname.1 -t "$pkgdir"/usr/share/man/man1/
+	cp -r "$builddir/"* "$pkgdir"/var/www/glpi/
+	chown -R $pkgusers:$pkggroups "$pkgdir"/var/lib/glpi "$pkgdir"/var/www/glpi "$pkgdir"/var/run/glpi
+	chmod -R 775 "$pkgdir"/var/lib/glpi "$pkgdir"/var/www/glpi/logs "$pkgdir"/var/www/glpi/marketplace "$pkgdir"/var/www/glpi/plugins
+	
+}
+
+_apache2() {
+	description="$description (Apache2 configuration)"
+	depends="apache2 apache-mod-fcgid $pkgname-fpm"
+
+	mkdir -p "$subpkgdir"/etc/apache2/conf.d
+	cp "$srcdir"/$pkgname-apache2.conf "$subpkgdir"/etc/apache2/conf.d/
+}
+
+_nginx() {
+	description="$description (Nginx configuration)"
+	depends="nginx $pkgname-fpm"
+	install_if="nginx $pkgname=$pkgver-r$pkgrel"
+	install="$pkgname-nginx.post-install"
+
+	mkdir -p "$subpkgdir"/etc/nginx/http.d
+	cp "$srcdir"/$pkgname-nginx.conf "$subpkgdir"/etc/nginx/http.d/
+}
+
+_fpm() {
+	description="$description (PHP-FPM configuration)"
+	depends="$pkgname $_php-fpm"
+
+	mkdir -p "$subpkgdir"/etc/$_php/conf.d
+	mkdir -p "$subpkgdir"/etc/$_php/php-fpm.d
+	cp "$srcdir"/$pkgname-fpm.ini "$subpkgdir"/etc/$_php/conf.d/99_$pkgname.ini
+	cp "$srcdir"/$pkgname-fpm.conf "$subpkgdir"/etc/$_php/php-fpm.d/$pkgname.conf
+}
+
+sha512sums="
+165c7d69d82b73bc6326817f823ceec95fe208724a45f88201541473cef147174b19728f504bcdde63e84c14ae4f6152e64dd6247374bd6578e138421ec5e843  glpi.tar.gz
+a138569a7bf49facb7060c93658866f6839213cad0e0ff5a9e8ad90ba2ba7f2ea77a8e1163ea15730f3b8cb530cb290f402bbd75a701014db7658c8f36bb89c4  glpi-console
+83ddf09bbc1c7d5489cfe5f8277892ec38bc787fbf98a35230a372aa052077a699b355b6cb4bd1e4e72e4280a5a08c7d60cb57bff02beed907580a1dacf97b63  setup-glpi
+b2e02820df141f6e965ab3c608377dbabb5acd327c6700bc8ef1735e049096b00331021185835dacf05c929f551e3ae357a5013fb95c04ad3cc84248245b17ae  glpi.8
+26265c87e46004fd761f01b26cef16675119128e66c319934b95ad0ff531b120835626b533e453ba97f91fc5e75e2112eed60d1ea7234d3d35a919a2e28f963d  glpi-console.1
+4fd9305e37e3a45e2b09187dc66217bcf9d8f19fa4bde4561c70140a2fcb6d01d1d9c28a32966fd0b2bd02d54fe1d302186f99dc3fc348afb816629cdf995f52  glpi.env
+c1f11f63af8b3da230a9982ab2166319e03261896e1e260008ee96989fb3d372fb2ab3604031063471221cf2d218edaad549cb7e8376bd71daab969363569e35  setup-glpi.1
+0c2b67b3e4f7fefca90d1e840a219b0e602bf68244fadbdf601a85aac8b14fda06b630833195438a2b02d207941501a6cb129a3566a95d1db8d7568eb71f643d  glpi-fpm.ini
+52b75bc816a01a7de932f315727c9eb41f045394e7b5375acacce7c92810c49b4a1a99b17deed6faba17f66822be0b3861094494f0f04d2c252b7fea2008f297  glpi-fpm.conf
+0974dfb469cd30d20f537b2490985c7a8078c47d151ed529ddf7994573af15aefc8cd2b743fcfa915d30c883e67bed1c97b9c2c6cddb80e4f61d8988b402dd18  glpi-nginx.conf
+b8568397ea2956e15de8f835b689061eb2f1872c1026c1d82779aa40ca994459e7892b6a4e25f0650ae65b091e32caac57e67f92ac9e9e0126b37d262220ca58  glpi-apache2.conf
+"
