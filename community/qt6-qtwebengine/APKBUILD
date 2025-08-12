@@ -3,10 +3,10 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtwebengine
 pkgver=6.9.2
-pkgrel=0
+pkgrel=1
 # latest commit of 130-based branch of qtwebengine-chromium
 _chromium_commit="fa9034cfa2075917323163fc3821150e0098fefb"
-pkgdesc="Provides support for web applications using the Chromium browser project"
+pkgdesc="Support for web applications using the Chromium browser project"
 url="https://qt.io/"
 # riscv64, s390x unknown current CPU
 # ppc64le not supported by chromium

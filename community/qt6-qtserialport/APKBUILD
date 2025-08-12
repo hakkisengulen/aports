@@ -3,8 +3,8 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtserialport
 pkgver=6.9.2
-pkgrel=0
-pkgdesc="Provides access to hardware and virtual serial ports"
+pkgrel=1
+pkgdesc="Access to hardware and virtual serial ports"
 url="https://qt.io/"
 arch="all"
 license="LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0"
