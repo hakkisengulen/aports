@@ -293,17 +293,12 @@ egl() {
 	# https://gitlab.alpinelinux.org/alpine/aports/-/issues/15510#note_531887
 	depends="mesa=$pkgver-r$pkgrel mesa-gles=$pkgver-r$pkgrel"
 
-	provider_priority=100
-
 	amove usr/lib/libEGL_mesa.so*
 }
 
 gl() {
 	pkgdesc="Mesa libGL runtime libraries"
-	depends="
-		mesa=$pkgver-r$pkgrel
-		"
-	provider_priority=100
+	depends="mesa=$pkgver-r$pkgrel"
 
 	amove usr/lib/libGLX_mesa.so*
 }
