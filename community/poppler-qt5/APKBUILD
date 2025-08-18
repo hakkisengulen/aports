@@ -43,21 +43,6 @@ builddir="$srcdir/$_pkgname-$pkgver"
 #   25.01.0-r0:
 #     - CVE-2024-6239
 
-prepare() {
-	default_prepare
-
-	local _linked_pkg=poppler
-	local _linked_apkbuild="$startdir"/../../main/$_linked_pkg/APKBUILD
-	mkdir -p "$builddir"
-	if  [ -f "$_linked_apkbuild" ]; then
-		local _linked_ver=$( . "$_linked_apkbuild"; echo "$pkgver")
-		if [ "$_linked_ver" != "$pkgver" ]; then
-			error "pkgver needs to be identical with $_linked_pkg ($_linked_ver)"
-			return 1
-		fi
-	fi
-}
-
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"

@@ -21,7 +21,7 @@ makedepends="
 	linux-headers
 	ncurses-dev
 	openssl-dev>3
-	python3
+	python3~$pkgver
 	readline-dev
 	sqlite-dev
 	tcl-dev
@@ -45,14 +45,6 @@ builddir="$srcdir/Python-$pkgver"
 #     - CVE-2019-5010
 
 prepare() {
-	local _pyapkbuild="$startdir"/../../main/python3/APKBUILD
-	if [ -e "$_pyapkbuild" ]; then
-		_pver=$(. "$_pyapkbuild" ; echo $pkgver)
-		if [ "$_pver" != "$pkgver" ]; then
-			error "python version mismatch ($_pver). Set pkgver=$_pver"
-			return 1
-		fi
-	fi
 	default_prepare
 	# force system libs
 	rm -r Modules/expat

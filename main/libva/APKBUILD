@@ -13,17 +13,6 @@ makedepends="$depends_dev meson wayland-dev"
 subpackages="$pkgname-dev"
 source="$pkgname-$pkgver.tar.gz::https://github.com/intel/libva/archive/$pkgver.tar.gz"
 
-prepare() {
-	( if [ -f "$startdir"/../libva-glx/APKBUILD ]; then
-		_v=$pkgver
-		. "$startdir"/../libva-glx/APKBUILD
-		if [ "$_v" != "$pkgver" ]; then
-			die "libva and libva-glx needs to be same version"
-		fi
-	fi )
-	default_prepare
-}
-
 build() {
 	abuild-meson \
 		-Db_lto=true \
