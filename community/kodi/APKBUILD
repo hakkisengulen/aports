@@ -1,9 +1,10 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=kodi
-pkgver=21.2
-_realname=Omega
-pkgrel=13
+pkgver=22.0_alpha2
+_pkgver=${pkgver/_alpha/a}
+_realname=Piers
+pkgrel=0
 _libdvdcss="1.4.3-Next-Nexus-Alpha2-2"
 _libdvdnav="6.1.1-Next-Nexus-Alpha2-2"
 _libdvdread="6.1.3-Next-Nexus-Alpha2-2"
@@ -27,7 +28,8 @@ depends="
 # Required dependencies
 depends_dev="
 	curl-dev
-	ffmpeg6-dev
+	exiv2-dev
+	ffmpeg-dev
 	flatbuffers-dev
 	fmt-dev
 	freetype-dev
@@ -89,6 +91,7 @@ depends_dev="
 	libxslt-dev
 	libxslt-dev
 	mariadb-connector-c-dev
+	nlohmann-json
 	pipewire-dev
 	pulseaudio-dev
 	python3-dev
@@ -127,26 +130,21 @@ subpackages="
 # 	py3-$pkgname:py3
 replaces="xbmc"
 options="ldpath-recursive !check" # No testsuite
-source="https://github.com/xbmc/xbmc/archive/$pkgver-$_realname.tar.gz
+source="https://github.com/xbmc/xbmc/archive/$_pkgver-$_realname.tar.gz
 	crossguid-$_crossguid.tar.gz::https://mirrors.kodi.tv/build-deps/sources/crossguid-$_crossguid.tar.gz
 	libdvdcss-$_libdvdcss.tar.gz::https://github.com/xbmc/libdvdcss/archive/$_libdvdcss.tar.gz
 	libdvdnav-$_libdvdnav.tar.gz::https://github.com/xbmc/libdvdnav/archive/$_libdvdnav.tar.gz
 	libdvdread-$_libdvdread.tar.gz::https://github.com/xbmc/libdvdread/archive/$_libdvdread.tar.gz
-	fix-musl-incompability.patch
-	gcc13.patch
-	lfs64.patch
-	sse-build.patch
-	other-archs.patch
-	dyn-pagesize.patch
-	ppc-no-native-endian-swap.patch
-	pipewire-1.4.patch
-	pipewire-thread-loop-unlock-error.patch
-	gcc15-musl.patch
-	curl-8.16.0.patch
+
 	kodi.initd
 	60-kodi.rules
+
+	lfs64.patch
+	musl.patch
+	ppc-no-native-endian-swap.patch
+	sse-build.patch
 	"
-builddir="$srcdir/xbmc-$pkgver-$_realname"
+builddir="$srcdir/xbmc-$_pkgver-$_realname"
 
 # openjdk8 doesnt support riscv64, and openjdk21 doesnt support 32-bit
 # so use openjdk21 otherwise openjdk8
@@ -171,7 +169,6 @@ _build() {
 		-DENABLE_EVENTCLIENTS=ON \
 		-DENABLE_INTERNAL_CROSSGUID=ON \
 		-DENABLE_INTERNAL_FLATBUFFERS=OFF \
-		-DENABLE_INTERNAL_RapidJSON=OFF \
 		-DENABLE_GOLD=OFF \
 		-DENABLE_VAAPI=ON \
 		-DENABLE_TESTING=OFF \
@@ -181,8 +178,6 @@ _build() {
 		-Dlibdvdread_URL="$srcdir"/libdvdread-$_libdvdread.tar.gz \
 		-DCORE_COMPILE_OPTIONS="" \
 		"$@"
-	# build output doesn't track libcrossguid.a, so ninja fails if we don't build this first
-	cmake --build "$outdir" --target crossguid
 	cmake --build "$outdir"
 }
 
@@ -297,22 +292,15 @@ polkit() {
 }
 
 sha512sums="
-d49d74240b9c0aded3437dd81bc3324c03bea36834bca3920d5d26b4780275e3fea46efe1f3b33bb3e910d1ffe211ee17928bd8a441326a49713ac1120f083ea  21.2-Omega.tar.gz
+db958362f7f8cea584f7c243017ec8061456ed1c70fdfe51596d1fb60bfbceb3c2c69e2e01a588073832403338809c45ce1b3eaa32efa864ea62860d0cef8fad  22.0a2-Piers.tar.gz
 f0a80d8e99b10473bcfdfde3d1c5fd7b766959819f0d1c0595ac84ce46db9007a5fbfde9a55aca60530c46cb7f8ef4c7e472c6191559ded92f868589c141ccaf  crossguid-ca1bf4b810e2d188d04cb6286f957008ee1b7681.tar.gz
 d3be3bfc13c5ea56d8db745c2aab090c99760684fe4c8f62a13d266feb319e9180ceeecf8116bfd2ed90d9accba2c11dbbf93b61ad00f69a40812ebf4eabcdda  libdvdcss-1.4.3-Next-Nexus-Alpha2-2.tar.gz
 51e6fc033121241354a5f0b3fc9a430577ae3ff6bb7f31445aa548ef4893037fb80eea3b2c6774c81e9ebaf9c45e9b490c98c2c65eb38f9f7daba84b236f7e1d  libdvdnav-6.1.1-Next-Nexus-Alpha2-2.tar.gz
 629a41157d07b8ec0ea1fe89ae5ec48f63047472a862782b805c531ae31a0376fc4dc15175f8280c3ef91d7fa977bacebb1b51232640034a34bab2293210fc5e  libdvdread-6.1.3-Next-Nexus-Alpha2-2.tar.gz
-a8394d27eb1f5edabad255ee2afa0a3fb727e7e067a11205395010566d3748e595f4c8237eea7c9e6d7330949c3bff4d9b2cd66c00c94438b11ec9d1dd5d57a7  fix-musl-incompability.patch
-f2cd6ec55e44f3a413e2eebeba8b1d591d9ee64b9099578466d19033b620deba8012134aab9017ccb23912518219f725f33b682abf681994c34e160ea07cfa6c  gcc13.patch
-2aa75f17ecf65e59770746e436a807f2697ba43278158e5123761c543cba40c2b596c5f5c51cc7ca3a7c79bab81213f81017afa6c1228e51546fe14a8cff13de  lfs64.patch
-82c73147c4f4cd369b413eb503e22b5ac0e4c6dc4c5558efb0b093bf9338da74510bf45141cf7a7b2b30c817eaaa0c7dab7d44960de58bfdcdff51b6e1e7652d  sse-build.patch
-263b6a2c1ba8c461636e50f982c533c39aa06a9aada944f9baf96dfcaeedf264495d7567d0f8b5dcad9e510c567246aa32391e255f2c6b2068c5911f344483b2  other-archs.patch
-349e8a78508e2f3c2b6928067227540e68f41a0ce665a4f1593e98fa44ab21d235b105cd2f41bfb5678727b0083cb2b7c4572694b1c7b8ab6581f059302d0fc9  dyn-pagesize.patch
-80e2f7b271a9d9b0c72e21c799d02bb267d2851d9fc22f4526e6668f8c7466407f2524f0152409116450736b2b7cb2f5e3a13b331276e805429e232e795b82b1  ppc-no-native-endian-swap.patch
-b05ed2fd18406d8c7a9fe05f201aff8fda526144c6d3af9a210f4ef0abd3acaeb095f0b2a99678507e52d8e2b39f76595abbc193e971f4d74ebc254e4a933b08  pipewire-1.4.patch
-e637944379445da3c4f4bb6a130ecb833c2390fa45949681733d3f18285ee337268e95d5b9e58e90fbf0c5f194318846b6ec222dc61747a60ef51427e1ea32c7  pipewire-thread-loop-unlock-error.patch
-f51dc104717fefb75e442fda7c8f8bb12a87b6f280ad87d77256ce11b19dc2b6caf1512c8563306780d181e0c9442d1c764ceb7a9bfcd12faea8d1ffa51d8dd7  gcc15-musl.patch
-9f2cfcb54163d9135c6a0d889b859cb6621f0456090f107bdffba26a8042e79c7bc3187b594441b9ddcb2d37cbe9628b48890ead9b95318130ca0bc576e9363b  curl-8.16.0.patch
 c47e90b6bb011092c033705195c8f1e4fcb56be412f12133514f46f5cb52acda7075c8350d78c98b86e0808f3d373ac3735f0fae10e907610b5405ba623cebac  kodi.initd
 465a2079d598bf909a458d8e9d0ddd2b2a41dff83ba736542cffec7811c044295d5af092928f20aaa6cd3bc8b13bb03ede5c7ded1783680f890464e103392787  60-kodi.rules
+2aa75f17ecf65e59770746e436a807f2697ba43278158e5123761c543cba40c2b596c5f5c51cc7ca3a7c79bab81213f81017afa6c1228e51546fe14a8cff13de  lfs64.patch
+1e680645f23300dff76de74d9bbf984c373065c52b16a2197b1c47306fe8c73cb52703c503507168863e3ce37d90afc81c6d85a77fec9e48cdf51a83f429f23e  musl.patch
+80e2f7b271a9d9b0c72e21c799d02bb267d2851d9fc22f4526e6668f8c7466407f2524f0152409116450736b2b7cb2f5e3a13b331276e805429e232e795b82b1  ppc-no-native-endian-swap.patch
+0460112cd6e35ad4030d38396574f688302ccebaaf3d4408c7aaa669428bfda8bb3112f021cec3a9fdf0cebdd63971485778af6aa2aa1276869ee80d384f5286  sse-build.patch
 "
