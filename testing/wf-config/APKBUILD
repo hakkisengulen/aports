@@ -26,9 +26,6 @@ build() {
 package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
 	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/"$pkgname"/LICENSE
-
-	# owned by wayfire-dev
-	rm -r "$pkgdir"/usr/include/wayfire/nonstd/safe-list.hpp
 }
 
 sha512sums="
