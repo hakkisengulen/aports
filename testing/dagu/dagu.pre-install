@@ -1,0 +1,6 @@
+#!/bin/sh
+
+addgroup -S dagu 2>/dev/null
+adduser -S -D -h /var/lib/dagu -s /sbin/nologin -G dagu -g dagu dagu 2>/dev/null
+
+exit 0
