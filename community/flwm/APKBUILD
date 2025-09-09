@@ -1,7 +1,7 @@
 # Maintainer: Antoni Aloy <aaloytorrens@gmail.com>
 pkgname=flwm
 pkgver=1.16
-pkgrel=2
+pkgrel=3
 pkgdesc="Fast Light Window Manager"
 options="!check" # No testsuite
 url="https://flwm.sourceforge.net/"
