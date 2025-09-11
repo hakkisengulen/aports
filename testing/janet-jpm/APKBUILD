@@ -1,0 +1,31 @@
+# Contributor: Jason Lenz <code@engenforge.com>
+# Maintainer: Jason Lenz <code@engenforge.com>
+pkgname=janet-jpm
+pkgver=1.1.0
+pkgrel=0
+pkgdesc="JPM is the Janet Project Manager tool"
+url="https://github.com/janet-lang/jpm"
+arch="noarch"
+license="MIT"
+makedepends="janet janet-dev janet-static"
+subpackages="$pkgname-doc"
+source="$pkgname-$pkgver.tar.gz::https://github.com/janet-lang/jpm/archive/refs/tags/v$pkgver.tar.gz
+	0001-install-to-usr.patch"
+builddir="$srcdir/jpm-$pkgver"
+
+check() {
+	PREFIX="/usr" janet test/installtest.janet
+}
+
+package() {
+	mkdir -p "$pkgdir/usr/lib/janet/.manifests"
+	mkdir -p "$pkgdir/usr/share/man/man1"
+	DESTDIR="$pkgdir" janet bootstrap.janet configs/linux_config.janet
+	mkdir -p "$pkgdir/usr/share/licenses/$pkgname"
+	cp LICENSE "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+sha512sums="
+e5979649a088b4ea3dba88e09ad4bd951c5933fa4e9779c7338c17dee0b86e93eb082865261d4e6a1b7aa2c33c755c1b79019ae1131a47ae45b936b3fce85cc8  janet-jpm-1.1.0.tar.gz
+3e4269eb79a04a5a28838649ca697dfc77f6eedd1a86e42484e4575c3ec6fbc95cce7e349a44da8efce4d84fd2b65ed7e0fae3b8c3db09d93ebf4bc6b475162e  0001-install-to-usr.patch
+"
