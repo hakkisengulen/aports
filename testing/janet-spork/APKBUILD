@@ -1,0 +1,42 @@
+# Contributor: Jason Lenz <code@engenforge.com>
+# Maintainer: Jason Lenz <code@engenforge.com>
+pkgname=janet-spork
+pkgver=1.1.1
+pkgrel=0
+pkgdesc="Various Janet utility modules"
+url="https://github.com/janet-lang/spork"
+arch="all"
+license="MIT"
+makedepends="janet janet-dev janet-static"
+subpackages="$pkgname-dev $pkgname-doc"
+source="spork-$pkgver.tar.gz::https://github.com/janet-lang/spork/archive/refs/tags/v$pkgver.tar.gz"
+builddir="$srcdir/spork-$pkgver"
+
+build() {
+	janet -l ./bundle -e '(build)'
+}
+
+check() {
+	# Spork needs to be installed to a temporary path to run tests
+	_modpath="$(janet -e '(print (dyn :syspath))')"
+	_tmpinstall="$builddir/$_modpath"
+	mkdir -p "$_tmpinstall"
+	JANET_PATH="$_tmpinstall" janet --install .
+	JANET_PATH="$_tmpinstall" janet -l ./bundle -e '(check)'
+
+}
+
+package() {
+	_modpath="$(janet -e '(print (dyn :syspath))')"
+	mkdir -p "$pkgdir/$_modpath"
+	JANET_PATH="$pkgdir/$_modpath" janet --install .
+	mv "$pkgdir/$_modpath/bin" "$pkgdir/usr"
+	mkdir "$pkgdir/usr/share"
+	mv "$pkgdir/$_modpath/man" "$pkgdir/usr/share"
+	mkdir -p "$pkgdir/usr/share/licenses/$pkgname"
+	cp LICENSE "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+sha512sums="
+9704312d62c244cae66f78115b3389f507002ce031e80403651c61837ffc5ad4e6d8e8f1b039fdd1826f51581a51ae81fcdcb6327ed10cc764aec4ad061d6d3d  spork-1.1.1.tar.gz
+"
