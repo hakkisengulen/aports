@@ -14,7 +14,7 @@ license="GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT"
 depends_dev="!musl-libintl xz"
 # FIXME: drop $_autoreconfdepends after d0e2097_fix-am-nls-autoreconf.patch is included in the tarball
 _autoreconfdepends="autoconf automake libtool"
-makedepends="perl ncurses-dev libxml2-dev~2.13 libunistring-dev $_autoreconfdepends"
+makedepends="perl ncurses-dev libxml2-dev libunistring-dev $_autoreconfdepends"
 checkdepends="coreutils"
 subpackages="
 	$pkgname-dbg
