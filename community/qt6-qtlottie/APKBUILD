@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtlottie
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="A family of player software for a certain json-based file format for describing 2d vector graphics animations"
 url="https://qt.io/"
@@ -11,12 +11,13 @@ arch="all !armhf"
 license="LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0"
 depends_dev="
 	qt6-qtbase-dev
-	qt6-qtbase-private-dev
 	qt6-qtdeclarative-dev
 	"
 makedepends="$depends_dev
 	cmake
 	perl
+	qt6-qtbase-private-dev
+	qt6-qtdeclarative-private-dev
 	samurai
 	"
 subpackages="$pkgname-dev"
@@ -49,5 +50,5 @@ dev() {
 }
 
 sha512sums="
-c663b830210359bd738a3ab2ae84d956646c249e199acac194c1ec725b3eb1acb2392eef0a9b252e8ece0adad104932d4f7207903e49ec041287618d3a6f9894  qtlottie-everywhere-src-6.8.3.tar.xz
+efb584f842cf93927b9eee61c35743e127b79c3249d0ded95e97b220f6a3585f2d541eca89250e959a91c9dca29cca194922f2866ed47d47d726341249c58fdc  qtlottie-everywhere-src-6.9.2.tar.xz
 "

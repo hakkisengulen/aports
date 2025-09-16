@@ -1,14 +1,18 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=libcerf
-pkgver=2.4
+pkgver=3.2
 pkgrel=0
 pkgdesc="Self-contained complex error function library"
 url="https://jugit.fz-juelich.de/mlz/libcerf/"
 arch="all"
 license="MIT"
 makedepends="cmake perl samurai"
-subpackages="$pkgname-dev $pkgname-doc"
+subpackages="
+	$pkgname-dev
+	$pkgname-doc
+	libcerfcpp
+	"
 source="https://jugit.fz-juelich.de/mlz/libcerf/-/archive/v$pkgver/libcerf-v$pkgver.tar.gz"
 builddir="$srcdir/$pkgname-v$pkgver"
 
@@ -31,6 +35,12 @@ package() {
 	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
 
+libcerfcpp() {
+	pkgdesc="$pkgdesc (C++ interface)"
+
+	amove usr/lib/libcerfcpp.so.*
+}
+
 sha512sums="
-0e78a18c498705d5efa26e504932192c4d49485cc3f971235c86c4dc6ca7498063f33e188a55f4c939e25d0d2a2f215b22ef11d3776d80a4a7486ea62fad1d73  libcerf-v2.4.tar.gz
+eb00cdd90d39d163855e220ae507c2ce6136a1f7991d564938f4910e2545f055251f43cb9d5648d3da5441e2b0088bef5fc3a73d0ff7c3f6416584db247ba271  libcerf-v3.2.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: James Chen-Smith <james@chen-smith.net>
 pkgname=lf
-pkgver=35
+pkgver=37
 pkgrel=1
 pkgdesc="Terminal filemanager written in Go with vim-style keybindings"
 options="chmod-clean net"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-67dd2c949a0d8e8eec0f6a01cb02d691781cbc946d7ad6209bc002c6d9239b479c85af0817ea1f007040b5051ee258871fddcaab93f101b058f992ca38f52e6d  lf-35.tar.gz
+a965f59e7684950005ad4af5ae1d8851cf55d487fa129483816ff050fedfd07306fd32c46876271d45d190a12c6b2c793dcce14963754a6bbff7f93c0011a4c7  lf-37.tar.gz
 "

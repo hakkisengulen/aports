@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=py3-typing-extensions
-pkgver=4.14.0
+pkgver=4.15.0
 pkgrel=0
 pkgdesc="Backported and Experimental Type Hints for Python 3.5+"
 url="https://github.com/python/typing_extensions"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-2edf1a9f2ef5835c76aa042bdd9bf03d88d043191d4f26384eb4647ae237dbd6bc391122ce19487c464caa15fe23707b1d83bdac00f641e2ba8f9bf4648be91d  typing_extensions-4.14.0.tar.gz
+f394a9a8b589f4b73185774fd66b3b418b2047e6e44b482b2e24c1ebe67300fb44822d41575c02bb2908002f58f8b200b9270a709c5c6ebc93477cc18db33fbe  typing_extensions-4.15.0.tar.gz
 "

@@ -1,6 +1,6 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=grype
-pkgver=0.95.0
+pkgver=0.99.1
 pkgrel=0
 pkgdesc="Vulnerability scanner for container images, filesystems, and SBOMs"
 url="https://github.com/anchore/grype"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-3ef1da155adec00ae2b12ee906829b69615d0aa460b162a1afa0bcd460bdf958dc9636a6a5a158043aae9be72ab927adf0ae0b6d2ff4854fec72cef752513edd  grype-0.95.0.tar.gz
+3fa8f116fafc8548f1e8de208f793a59ec86f9be06226fdc4067eeba32a16d073e8a38db0da978842372296893d032439edfe6fec5582a383d3f30adafb101df  grype-0.99.1.tar.gz
 "

@@ -2,12 +2,11 @@
 maintainer=""
 pkgname=apx
 pkgver=2.4.5
-pkgrel=0
+pkgrel=3
 pkgdesc="A package manager that can install packages from multiple sources without altering the root filesystem"
 url="https://github.com/Vanilla-OS/apx"
 license="GPL-3.0-only"
-# s390x, riscv64, armv7, armhf and x86 blocked by podman -> distrobox
-arch="x86_64 aarch64 ppc64le"
+arch="all"
 depends="distrobox"
 makedepends="go"
 subpackages="$pkgname-doc"

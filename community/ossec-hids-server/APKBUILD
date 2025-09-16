@@ -3,12 +3,12 @@
 pkgname=ossec-hids-server
 _target=${pkgname/ossec-hids-/}
 pkgver=3.8.0
-pkgrel=0
+pkgrel=2
 pkgdesc="Open Source Host-based Intrusion Detection System"
 url="https://www.ossec.net/"
-arch="all !aarch64 !armhf !armv7 !s390x"
+arch="all !aarch64 !armhf !armv7"
 license="GPL-2.0-only WITH openssl-exception"
-depends="inotify-tools procps ossec-hids-openrc"
+depends="inotify-tools procps ossec-hids-openrc ossec-hids-users"
 makedepends="linux-headers bsd-compat-headers openssl-dev>3 \
 libevent-dev inotify-tools-dev findutils file zlib-dev pcre2-dev \
 sqlite-dev lua5.3-dev geoip-dev czmq-dev"
@@ -23,9 +23,6 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/ossec/ossec-hids/archive/$pk
 	config"
 builddir="$srcdir"/ossec-hids-$pkgver
 
-case $CARCH in
-	loongarch64) _make_args="$_make_args USE_PCRE2_JIT=n"
-esac
 prepare() {
 	default_prepare
 	export V=1
@@ -48,12 +45,12 @@ prepare() {
 build() {
 	cd "$builddir"/src
 	make clean
-	make TARGET=$_target PREFIX=/var/ossec $_make_args
+	make TARGET=$_target PREFIX=/var/ossec
 }
 
 check() {
 	cd "$builddir"/src
-	make test PREFIX=/var/ossec $_make_args
+	make test PREFIX=/var/ossec
 }
 
 package() {
@@ -68,14 +65,8 @@ DATE="$(date)"
 TYPE="$_target"
 EOF
 
-	set -- $pkgusers
 	cd "$builddir"/src
-	find "$pkgdir" -user nobody -exec chown 524 '{}' ';'
-	find "$pkgdir" -user mail -exec chown 525 '{}' ';'
-	find "$pkgdir" -user daemon -exec chown 526 '{}' ';'
-	find "$pkgdir" -group nobody -exec chgrp 525 '{}' ';'
-
-	make install TARGET="$_target" PREFIX="$pkgdir"/var/ossec $_make_args
+	make install TARGET="$_target" PREFIX="$pkgdir"/var/ossec
 }
 
 doc() {

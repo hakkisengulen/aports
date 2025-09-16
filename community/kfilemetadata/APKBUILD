@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kfilemetadata
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="A library for extracting file metadata"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-b921fde12a389c041d7654c92da19a4d1e75cfe682ea8b070fde4957afe6c664f91d64aeedc1029eb0b41ea6228ffb43b391df1aa716e4b891aef5a1ce4bc15a  kfilemetadata-6.15.0.tar.xz
+013279f0f9da029f82b7a35b7b750717c2eacd330a1bf6bebf3b749a4398928d14ad3c6972e4526969ab9597f7ba744cdae4ffd215251f491a3af0c54862b17c  kfilemetadata-6.17.0.tar.xz
 "

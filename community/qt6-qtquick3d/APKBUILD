@@ -2,8 +2,8 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtquick3d
-pkgver=6.8.3
-pkgrel=1
+pkgver=6.9.2
+pkgrel=0
 pkgdesc="Qt module and API for defining 3D content in Qt Quick"
 url="https://qt.io/"
 # armhf blocked by qt6-qtdeclarative
@@ -54,5 +54,5 @@ dev() {
 }
 
 sha512sums="
-5a5c04dfd1581905fb0b40cb35ef9e7370ffaf451287d84a9d444c0871f495ecfe59c8ab15cacc8e7314af45c16598fad5e63cd9466384c5ba245ad0c28315f2  qtquick3d-everywhere-src-6.8.3.tar.xz
+83db833d7446a7f7bd4e4b6d2973ba2e85f4d9f05b2d8c4957ff12fb03920ff01a74d825f806feeb4c768db3bc46c50847ce68097f4952745c02b7dd690f0101  qtquick3d-everywhere-src-6.9.2.tar.xz
 "

@@ -1,7 +1,7 @@
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=odin
 _pkgname=Odin
-pkgver=0.2025.06
+pkgver=0.2025.09
 _realver=${pkgver/0./dev-}
 _realver=${_realver/./-}
 pkgrel=0
@@ -72,7 +72,7 @@ package() {
 	cp -r shared "$pkgdir"/usr/lib/odin/shared
 	mkdir "$pkgdir"/usr/lib/odin/vendor # has to exist for odin
 
-	ln -s /usr/lib/odin/odin "$pkgdir"/usr/bin/odin
+	ln -s ../lib/odin/odin "$pkgdir"/usr/bin/odin
 
 	install -Dm644 README.md "$pkgdir"/usr/share/doc/odin/README.md
 	install -Dm644 PROPOSAL-PROCESS.md "$pkgdir"/usr/share/doc/odin/PROPOSAL-PROCESS.md
@@ -87,5 +87,5 @@ vendor() {
 }
 
 sha512sums="
-2dc1d406dd62206829fc3c7f430974612494e0938c2bf88d9d797eb07c511cc6c2e30f7cccd1a2ea35db9ee1d5c04644acaf4cac1496f667f74394e33b33ee74  odin-0.2025.06.tar.gz
+bfe573c5429ecace58468ac1189f763565bc63ef57eebf4ad36287f3595aa7e02236809e55fe5d56033dc0c26a87d63190765485ccaec7ccc9eb8a92d8ae9810  odin-0.2025.09.tar.gz
 "

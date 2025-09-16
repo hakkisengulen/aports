@@ -1,11 +1,10 @@
-# Maintainer: Krassy Boykinov <kboykinov@teamcentrixx.com>
+maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=flowtime
 pkgver=6.5
 pkgrel=0
 pkgdesc="GTK4 / libadwaita assistant for the Flowtime working technique"
 url="https://github.com/Diego-Ivan/Flowtime"
-# s390x: blueprint-compiler missing
-arch="all !s390x"
+arch="all"
 license="GPL-3.0-or-later"
 makedepends="
 	blueprint-compiler

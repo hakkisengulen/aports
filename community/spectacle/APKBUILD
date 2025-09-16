@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=spectacle
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Application for capturing desktop screenshots"
 # armhf blocked by qt6-qtdeclarative
@@ -79,6 +79,6 @@ package() {
 	rm -r "$pkgdir"/usr/lib/systemd
 }
 sha512sums="
-ceb3d5578af57f837006aa3340b17ee6a235caf193fb54c8c488190ac311fae6f842b6510b6b86842d6f545fcbe51561bebfe2ce35e992d4a3429206c7c7c7ad  spectacle-6.4.2.tar.xz
+7714898d8182c7e059f93c22bf5107e8807f37c5960b35e0648b96656fdf0066454d3cec4c1c883422a04a0c6656c76d0bf0f8419694b3448e88fd6e95444484  spectacle-6.4.5.tar.xz
 7c563d811f30d26f83e01a465e803b95167c5b2b842315257216ab282e07c69e7582a14d7f429cd19678199179ad8f3f2854265092f5a4c9ce9b65c87ed3849d  spectacle.desktop
 "

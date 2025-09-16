@@ -1,11 +1,11 @@
 maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
 pkgname=transito
 pkgver=0.9.1
-pkgrel=6
+pkgrel=11
 pkgdesc="Public transportation planner"
 url="https://git.sr.ht/~mil/transito"
-arch="all !armv7 !armhf"
-license="GPLv3-or-later"
+arch="all"
+license="GPL-3.0-or-later"
 makedepends="
 	go
 	sqlite-dev
@@ -17,7 +17,7 @@ makedepends="
 	wayland-dev
 	mesa-dev
 	"
-depends="xdg-utils tzdata mesa-gles"
+depends="xdg-utils tzdata"
 subpackages="$pkgname-doc"
 source="transito-$pkgver.tar.gz::https://git.sr.ht/~mil/transito/archive/v$pkgver.tar.gz
 	use-gio-0.8.patch

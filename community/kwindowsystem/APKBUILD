@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwindowsystem
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Access to the windowing system"
 # armhf blocked by qt6-qtdeclarative
@@ -22,6 +22,7 @@ makedepends="$depends_dev
 	extra-cmake-modules
 	graphviz
 	kde-qdoc-common
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -83,5 +84,5 @@ package() {
 }
 
 sha512sums="
-e373ab598807bea14a2e6be6744ac85ae4e8f922f04a6c6cb6e4eb161f1a323531097e3f8ef51c61495afe2d6d4d6f9a7da22af74a079c6be32a3d7d781c91e0  kwindowsystem-6.15.0.tar.xz
+a79b5ec08a9c22910e1872c557616a52c676169cd6ad4518f95aa32b9ab5aa731935820f3953e6c98fd259acf4f627ba767de8c5ee8ce2f9f6179f19b9ebb2bd  kwindowsystem-6.17.0.tar.xz
 "

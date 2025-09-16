@@ -1,6 +1,6 @@
 # Maintainer: Luca Weiss <luca@lucaweiss.eu>
 pkgname=py3-ytmusicapi
-pkgver=1.10.3
+pkgver=1.11.1
 pkgrel=0
 pkgdesc="Unofficial API for YouTube Music"
 url="https://github.com/sigma67/ytmusicapi"
@@ -26,5 +26,5 @@ package() {
 }
 
 sha512sums="
-39d56db4e08af7c81925751a818de51432a5a49e6a52d2201cc3bb62c796f933aa0e15bf2cb7b02b1794b95868a6cb1363c465896c4a9fe69bf25318d9dfc993  ytmusicapi-1.10.3.tar.gz
+eefaba7204fc1346e03a5e7c08ec48e17c2edf23db7cd2270ad7f380d9d49927a77fe7796fb1e9e38fb2b89d21da8d89b78a895e870082770a76833878e2355b  ytmusicapi-1.11.1.tar.gz
 "

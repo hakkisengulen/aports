@@ -1,7 +1,7 @@
 # Contributor: Matthias Ahouansou <matthias@ahouansou.cz>
 maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
 pkgname=markdown-oxide
-pkgver=0.25.3
+pkgver=0.25.8
 pkgrel=0
 pkgdesc="PKM (Personal-Knowledge-Management System) for your favorite text-editor through the Language-Server-Protocol"
 url="https://oxide.md"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-7e69a52f12da7b3cb49a83ea55f43d8e9b9ad7f3c0e42c2f5e67d5022dee87b0b81c7344d4bcd25e7482d96e00e76a6677c6c80fc940bb422e472882cacc31c6  markdown-oxide-0.25.3.tar.gz
+837ee94658cda985864a02c40e3218d17190524dfbaba869dbcf9fb8e73d3e09387b96bd24c346f3bc83780d7f3ab2eb3db885c3d386576c4e1b356a5127e550  markdown-oxide-0.25.8.tar.gz
 "

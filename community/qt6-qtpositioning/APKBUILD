@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtpositioning
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Provides access to position, satellite and area monitoring classes"
 url="https://qt.io/"
@@ -66,5 +66,5 @@ dev() {
 }
 
 sha512sums="
-8899b4bf8096211fca37f7a7855ae2c6f79d770602105d76a98b580ad8e2f2f55096095bd7f935f6f9ac36e23135e7594cf3c2e5b760c979560a108d43d57784  qtpositioning-everywhere-src-6.8.3.tar.xz
+ab9fdb39e7e564b5b9c6a07ddfa024830b3721d5ad697da313ec48c743ec990d29d3e7e7d66e77e8c9589c653b222aefb7c639bf0547f94927083322daff5333  qtpositioning-everywhere-src-6.9.2.tar.xz
 "

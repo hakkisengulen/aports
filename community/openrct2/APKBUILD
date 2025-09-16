@@ -1,14 +1,14 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=openrct2
-pkgver=0.4.21
-_pkgver_objects=1.6.1
+pkgver=0.4.26
+_pkgver_objects=1.7.2
 _pkgver_title_sequences=0.4.14
-_pkgver_replays=0.0.86
-_pkgver_opensfx=1.0.5
-_pkgver_openmsx=1.6
-pkgrel=1
+_pkgver_replays=0.0.89
+_pkgver_opensfx=1.0.6
+_pkgver_openmsx=1.6.1
+pkgrel=0
 pkgdesc="Open-source re-implementation of Roller Coaster Tycoon 2"
-# s390x are not supported upstream
+# s390x is not supported upstream
 arch="all !s390x"
 url="https://openrct2.io"
 license="GPL-3.0-only"
@@ -32,7 +32,7 @@ makedepends="
 	speexdsp-dev
 	unzip
 	"
-install="$pkgname.post-install"
+install="$pkgname.post-install $pkgname-cli.post-install"
 subpackages="$pkgname-doc $pkgname-cli $pkgname-data::noarch"
 source="$pkgname-$pkgver.tar.gz::https://github.com/openrct2/openrct2/archive/refs/tags/v$pkgver.tar.gz
 	$pkgname-$_pkgver_title_sequences-title_sequences.zip::https://github.com/OpenRCT2/title-sequences/releases/download/v$_pkgver_title_sequences/title-sequences.zip
@@ -43,8 +43,7 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/openrct2/openrct2/archive/re
 	Werror.patch
 	0001-int32_t.patch
 	0002-gtest.patch
-	0003-disable-version-check.patch
-	0004-openrct2-Add-missing-ctime-include.patch
+	0003-openrct2-Add-missing-ctime-include.patch
 	"
 case "$CARCH" in
 	arm*) options="!check" ;; # https://github.com/OpenRCT2/OpenRCT2/issues/12727
@@ -73,6 +72,7 @@ build() {
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=ON \
 		-DWITH_TESTS=ON \
+		-DDISABLE_VERSION_CHECKER=ON \
 		-DDOWNLOAD_TITLE_SEQUENCES=OFF \
 		-DDOWNLOAD_OBJECTS=OFF \
 		-DDOWNLOAD_REPLAYS=OFF \
@@ -113,20 +113,18 @@ data() {
 
 cli() {
 	depends="openrct2-data"
-	install="$subpkgname.post-install"
 
 	amove usr/bin/openrct2-cli
 }
 sha512sums="
-e335522ab7e360236cf09f6c819c53d4459a8c7baa55d605655500c337c6fe1d4bb80795f911d0a0f0eb50c98b0dc9485642da05c93a0d47d4e9123036a9b3db  openrct2-0.4.21.tar.gz
+0c469b448e9d12510b0f30a607405e832615cdffdc45b178553bcffa2bcc686bc118f2d0e655d20190d92dd7cf0c63ad6b68531381e52faef1e213a8c031f712  openrct2-0.4.26.tar.gz
 27a1f5e87063ed9baf5faeca15a914e1a57584da6ab0d06d2b9e1f08e801c53f2ea9826381bf5e3dd8e220ff2da601a98841a08f9bcad1e0280b04746512bfb1  openrct2-0.4.14-title_sequences.zip
-220476a5ebc3863999abcf20b2070760d6b9f4e9a92b7a8b0c2a80ac8c60bbc6ff02c71d1ef7b84394a362cbe04a1e19c5a3d6ef56bf9b0da25e3dfd02b66e8b  openrct2-1.6.1-objects.zip
-69db24bf504f895c6b4ff55a4a7eeacf2a02c893b11bccd0495968b1fc3fc1a63b5e9484f6dcf3cc584d98f8e646f5cf66869b863402801e3e297284f1c083e7  openrct2-0.0.86-replays.zip
-fc46ffb3f6243b3d783a280481ce373a8ddc8cf1fd28bfeceecf6223b72b38f1d49d0c95eea3376308a61a77c50c7a06252b6d72248cfecc493b63b65bd6512a  openrct2-1.0.5-opensfx.zip
-88e3242da45f372e06de04e58d03fc3d256b1485467a25a3f8878c03eb2570eea2c787a9e0416c1b040c15886723ced1379d762f941a23e4bd2fce81416123b0  openrct2-1.6-openmsx.zip
+c358546c8e2ee26d8d6fbecb221698a98067366209054800730bb525f96320c133d059a3fc5f178a13fa074f332039c969de3a39c30f3cd943f0ad7ea7d021b6  openrct2-1.7.2-objects.zip
+e4446e7e2c49380c396d3e5014552b1e420e432ac3699d8e20df2355c0efb8388a6cc012d35eba9ade3980efed4a156fc75975c716d8100ee5672e4f945f4c2e  openrct2-0.0.89-replays.zip
+8ae2d31687c29cfcdc7630da5addc3bed4b94ed1712891bb1e22d2747f2f8435b7fda843b4490543dbd9d63d392c8b3e4863cd3e669df9ca34f9780c8d9e5485  openrct2-1.0.6-opensfx.zip
+bc524b20ab72696a5f38bd65d96a4a83f29a0e65884d9b847540631d31aae42f3bdc4a6db5fa5fe34869012e598543b9327ad92d34e8f4f0f274c7f04d4a2e7f  openrct2-1.6.1-openmsx.zip
 cd39a38a59b8544d38895255e8719a8c1ca404d56073649c2434db5c4aa121d4f86460cb90e04d16d5da61dff95826de9a634d433087c08dcc4f2222208507b1  Werror.patch
 c56151de6ec2f4b9ca279ef038e3c3be87f1a61d6d6ebb1abbddc0aabbd5913aaa88fa724663cd2e2cd3729868b61e727c3dcfd03af5685ed6ca583e16ee0cb3  0001-int32_t.patch
 92231018fdfa42bd62bc0318dbd886f01837f655906d14565a1f9af3a7a6d5cde8d09bbb8eeedd904791dfd56d2cc64187ce27bc1333c52bdc028191d696a0c9  0002-gtest.patch
-e734da4bc90a320199d21abe6fb65aa0a446312d2bd08f6840b1512775d4c57b1947b25f0f1de6b33cdcf2051db40573b8d3a456f93b6adddb0809e00550ebbe  0003-disable-version-check.patch
-d262cc9453635b121e3654aac417d3841849714d44363c5ba0bb0814682e673eb0cf061cbd39c9e24edce77c208f92b9a55611f415e31974ce5da8c2f04f0aba  0004-openrct2-Add-missing-ctime-include.patch
+d262cc9453635b121e3654aac417d3841849714d44363c5ba0bb0814682e673eb0cf061cbd39c9e24edce77c208f92b9a55611f415e31974ce5da8c2f04f0aba  0003-openrct2-Add-missing-ctime-include.patch
 "

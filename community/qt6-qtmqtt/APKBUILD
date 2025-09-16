@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtmqtt
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Qt module that Provides MQTT communication"
 url="https://qt.io/"
@@ -63,5 +63,5 @@ dev() {
 }
 
 sha512sums="
-1934405a8e6b7188ce710e89eaf7ae00f1e1516b803b773ec95b962368a8da3967bac29dfe2a4377a76d0f8b9bf47599f566d7130eff311f38af2041d0c40a88  qt6-qtmqtt-6.8.3.tar.gz
+cb35f5df8f4a3a7c6f66b52ebbdab34acd61dc7273b6b3999706ed186064250b2d6ff17502c577c7d682c928d1e8e136ea4d4e651379f8f37b811da7eb9828d1  qt6-qtmqtt-6.9.2.tar.gz
 "

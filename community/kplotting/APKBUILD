@@ -2,11 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kplotting
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Lightweight plotting framework"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-or-later"
 depends_dev="qt6-qtbase-dev"
@@ -18,9 +17,13 @@ makedepends="$depends_dev
 	samurai
 	"
 checkdepends="xwayland-run"
-subpackages="$pkgname-dev $pkgname-doc"
+subpackages="$pkgname-dev"
 _repo_url="https://invent.kde.org/frameworks/kplotting.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kplotting-$pkgver.tar.xz"
+case "$CARCH" in
+	armhf) ;;
+	*) subpackages="$subpackages $pkgname-doc" ;;
+esac
 
 build() {
 	export KDE_DOCS=/usr/share/kde/documentation
@@ -48,5 +51,5 @@ package() {
 }
 
 sha512sums="
-43d4f0e9ffcb3634cf984d679045dfdd822656f9a0075dc046b7a4fbc658ca0ef455d7f9137498133d20cf11daedb55320b3cc36ce8147c5dd0d1a437e5a886d  kplotting-6.15.0.tar.xz
+48ccad7877bf360efed84f31e2ba7a68098eeed8cab5d8ca4516d66cfd22e629cdccf305314746205623268cd0288e3aaf4b1759983f4a21491f697d759a24bd  kplotting-6.17.0.tar.xz
 "

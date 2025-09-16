@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=polkit-kde-agent-1
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Daemon providing a polkit authentication UI for KDE"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-b01baad3c696a21a5fbf7104ff181a4b4ce680f8b3487163205cc271e14a3f2ff9a3a6c14a897acc66584256f35e7cfb26def54f021c3b03912effa1b3f0444c  polkit-kde-agent-1-6.4.2.tar.xz
+0ce7865cd1f2de03bc8c47841c64cf29f012d88e07659ddfebee03d2fa5347af398d1a19fed53a665a4ec3d503fd67a73f51a98816cc5bdc0d84541e6ece09cb  polkit-kde-agent-1-6.4.5.tar.xz
 "

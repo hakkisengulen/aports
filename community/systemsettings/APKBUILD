@@ -2,12 +2,11 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=systemsettings
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Plasma system manager for hardware, software, and workspaces"
 # armhf blocked by qt6-qtdeclarative
-# s390x blocked by plasma-workspace
-arch="all !armhf !s390x"
+arch="all !armhf"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later"
 depends="kirigami"
@@ -63,5 +62,5 @@ package() {
 }
 
 sha512sums="
-6e1a96f72dcb7b07a04e3638377720488e14ee470af0d46355c4871afd115f281feac9a105b71b1b89c2df3a0acbb4ff042483eb0e5961f667be59fcb9fbf847  systemsettings-6.4.2.tar.xz
+90e5aca63ed0855f396df52d3fe65bdcff609dac384548f533dc9891b207664b6bfd80687f19f5d32e25c78a4ee281810c039cfa3629215913b9ad3749f4b307  systemsettings-6.4.5.tar.xz
 "

@@ -2,7 +2,7 @@
 # Contributor: Fabricio Silva <hi@fabricio.dev>
 # Maintainer: Nicolas Lorin <androw95220@gmail.com>
 pkgname=rio
-pkgver=0.2.20
+pkgver=0.2.26
 pkgrel=0
 pkgdesc="A hardware-accelerated GPU terminal emulator powered by WebGPU, focusing to run in desktops and browsers."
 url="https://raphamorim.io/rio"
@@ -54,5 +54,5 @@ terminfo() {
 }
 
 sha512sums="
-d4066083af5df346e8d942309d25167eb9229a11abfd9d75af19284be2ef3663995185abfa59b1be43c0663810e1312b2c0dac327d36004f56335704c351a507  rio-0.2.20.tar.gz
+bfab4c8dabee27124206264e72e31537bf9aed3d28c4c3c3065fc4409a46325143c15738fb14658bed931f398ab6efce5d81a277878e9baf4fb6c61a1838a8be  rio-0.2.26.tar.gz
 "

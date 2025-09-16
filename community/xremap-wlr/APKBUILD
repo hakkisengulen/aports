@@ -1,11 +1,11 @@
 # Contributor: Coco Liliace <coco@liliace.dev>
 # Maintainer: Coco Liliace <coco@liliace.dev>
 pkgname=xremap-wlr
-pkgver=0.10.12
+pkgver=0.13.0
 pkgrel=0
 pkgdesc="Key remapper for Wayland"
 url="https://github.com/k0kubun/xremap"
-# nix
+# s390x: nix crate fails to build
 # loongarch64: libc crate fails to build
 arch="all !s390x !loongarch64"
 license="MIT"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-cdc1b0e949795fa39247aedeb109dfa4115193266a0ffdda318da0b4b66e089aa8841ca42c8ffa84c3ed302554d21fc57957b49b3144ed6e4f58784e78813e0d  xremap-wlr-0.10.12.tar.gz
+125df29b61434755a3a7a79a8ff118808d2d922ab6f4f0797d9aafc6c36ead797e5ab54e23dc5298101bc11d2dd210c8368d2fb052abf0a3f97a0015645db344  xremap-wlr-0.13.0.tar.gz
 "

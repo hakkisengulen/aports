@@ -1,7 +1,7 @@
 # Contributor: Jake Buchholz Göktürk <tomalok@gmail.com>
 # Maintainer: Jake Buchholz Göktürk <tomalok@gmail.com>
 pkgname=docker-cli-compose
-pkgver=2.38.1
+pkgver=2.39.3
 pkgrel=0
 pkgdesc="Docker CLI plugin for extended build capabilities"
 url="https://docs.docker.com/compose/cli-command"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-1f933da90fd078caa3448570d52f7ec20dd6560620864687d8b0b5dd8eb8ca31f5da4e3237e804635bc5ed1d8c7d13814d9b838619a5561a3edf843cd01ee46c  docker-cli-compose-2.38.1.tar.gz
+c9d4c01411036b21c7773156e10d02fe67dd67dd261d0c7f31b8fe2853d8355a91167a6252b32f6588cd4108e297e79cae070cb5ae0ea377b9733f94170f1ad0  docker-cli-compose-2.39.3.tar.gz
 "

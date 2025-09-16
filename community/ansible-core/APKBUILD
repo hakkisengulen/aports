@@ -3,7 +3,7 @@
 # Maintainer: Sean McAvoy <seanmcavoy@gmail.com>
 pkgname=ansible-core
 _pkgname=${pkgname/-/_}
-pkgver=2.18.6
+pkgver=2.19.2
 pkgrel=0
 pkgdesc="core components of ansible: A configuration-management, deployment, task-execution, and multinode orchestration framework"
 url="https://ansible.com"
@@ -23,9 +23,7 @@ makedepends="py3-docutils py3-gpep517 py3-setuptools py3-wheel"
 checkdepends="py3-pytest"
 subpackages="$pkgname-doc $pkgname-pyc"
 # tarball is named "ansible_core" instead of "ansible-core" since 2.16.6
-source="$pkgname-$pkgver.tar.gz::https://pypi.python.org/packages/source/a/ansible-core/ansible_core-$pkgver.tar.gz
-	resolvelib.patch
-	"
+source="$pkgname-$pkgver.tar.gz::https://pypi.python.org/packages/source/a/ansible-core/ansible_core-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 replaces="ansible-base"
@@ -48,6 +46,5 @@ package() {
 	install -Dm644 man/ansible*1 -t "$pkgdir"/usr/share/man/man1/
 }
 sha512sums="
-55a54bfa5e0a2458672856cd5a074799f4e3cb25160daf12902118bd8f1473214b4e6daea78264c20729a82be3524ef3188235287e0c3050c9b0d42031831502  ansible-core-2.18.6.tar.gz
-d26b740a3fcfc0553424ef577cd55c22d037cd7c9c10d77a2695422b7cd29e610fc6ae2049578784685a2b35874697be42e7472cdb820141487c72fc7a1a04dc  resolvelib.patch
+f349e2ae8c226b82d1a92069cab681f356db6b985bf5d034c92c687fb611f52dacc54106b68bbdcb6bd5b155396eeea410b80a7e136b3962bbeb223af6486977  ansible-core-2.19.2.tar.gz
 "

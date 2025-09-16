@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-activities-stats
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-69f6d9ca35853cf2ffee15f600d5a3082cb2ec78c3f367524047a1b9935ae53a27007757513bb5359f6345003330f2a93f472a1810d8d1d2da81c877b504dbb9  plasma-activities-stats-6.4.2.tar.xz
+b392cd7ee6c06c265e3ca45359d4c901c8a76380dba894503b9bd602879310bc7ae55e4dd670036dee464a1377186585a7c597b510ff31dbbd0815e6dc016362  plasma-activities-stats-6.4.5.tar.xz
 "

@@ -1,6 +1,6 @@
 maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
 pkgname=ruff
-pkgver=0.11.1
+pkgver=0.12.7
 pkgrel=0
 pkgdesc="Extremely fast Python linter"
 url="https://github.com/astral-sh/ruff"
@@ -17,6 +17,7 @@ subpackages="
 source="https://github.com/astral-sh/ruff/archive/$pkgver/ruff-$pkgver.tar.gz"
 # net: cargo
 options="net"
+[ "$CARCH" = "riscv64" ] && options="$options !check" # No file descriptors available (os error 24) on build-edge-riscv64
 
 export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
 
@@ -50,7 +51,15 @@ build() {
 check() {
 	unset CI_PROJECT_DIR
 
-	cargo test --frozen --workspace --exclude ruff_benchmark
+	ulimit -n 4096
+
+	# See: https://github.com/astral-sh/ruff/pull/19652
+	case "$CARCH" in
+	x86|armv7|armhf) skip_tests="--skip test_multi_file_function_references" ;;
+	*) skip_tests="" ;;
+	esac
+
+	cargo test --frozen --workspace --exclude ruff_benchmark -- $skip_tests
 }
 
 package() {
@@ -70,5 +79,5 @@ _python() {
 }
 
 sha512sums="
-7ccb4535738fbe3e3f199783aaae6cbd6b2710a1eaeddcb7685648632fa89d3a2163055ab174e3855e566c31eb34834e44a7805053d108fffd0cbee3154132a2  ruff-0.11.1.tar.gz
+86ad98d27f3ccf39b2a66d01b4ac523806ead5e92c2701ca07cdfdf8c352c6d7216e6ace1480639385abf8bfc6d168f07a49a72e5c0b64d22dfe138974cc9e1f  ruff-0.12.7.tar.gz
 "

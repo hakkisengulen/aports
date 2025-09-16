@@ -4,8 +4,8 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=wireshark
 # check if these are stable first.
-pkgver=4.4.7
-pkgrel=1
+pkgver=4.4.9
+pkgrel=0
 pkgdesc="Network protocol analyzer"
 url="https://www.wireshark.org/"
 arch="all !armhf" # blocked by qt5-qtdeclarative
@@ -50,6 +50,7 @@ makedepends="
 checkdepends="py3-pytest py3-pytest-xdist"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-common tshark"
 options="setcap"
+install="$pkgname-common.pre-install $pkgname-common.pre-upgrade $pkgname-common.post-install"
 source="https://www.wireshark.org/download/src/all-versions/wireshark-$pkgver.tar.xz"
 
 # secfixes:
@@ -355,7 +356,6 @@ package() {
 
 common() {
 	pkgdesc="Network protoccol analyzer (Common files)"
-	install="$subpkgname.pre-install $subpkgname.pre-upgrade $subpkgname.post-install"
 
 	amove usr/share/wireshark
 	amove usr/lib*/*
@@ -382,5 +382,5 @@ tshark() {
 }
 
 sha512sums="
-5fdebdc25a59383b0c27632aac61c57fef9ba12ea0929a1af76c23e713b8b7e4162ba382301fbf2bb63940226ad235a2b5f7c1fe5a0a21ee722dd4c2348da0eb  wireshark-4.4.7.tar.xz
+a4f13bc0c8b1c08dfed8fe8e88997e5378c0ad1f9eeb972ea07cd85e7c7140b17f63ec9efce286b636abea7b99b9f54a640852a2ec4a36bfab96c6cf08e4772d  wireshark-4.4.9.tar.xz
 "

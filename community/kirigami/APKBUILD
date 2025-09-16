@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kirigami
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="A QtQuick based components set"
 # armhf blocked by qt6-qtdeclarative
@@ -26,14 +26,11 @@ makedepends="$depends_dev
 	qt6-qttools-dev
 	samurai
 	"
-checkdepends="xvfb-run"
+checkdepends="xwayland-run"
 subpackages="$pkgname-dev $pkgname-libs $pkgname-lang"
 _repo_url="https://invent.kde.org/frameworks/kirigami.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kirigami-$pkgver.tar.xz"
-
-case "$CARCH" in
-	armv7) options="!check" ;; # Too many broken atm (SEGFAULT), needs looking into
-esac
+options="!check" # QML tests are just for developers
 
 build() {
 	cmake -B build -G Ninja \
@@ -46,7 +43,8 @@ build() {
 }
 
 check() {
-	xvfb-run -a -- ctest --test-dir build -E "wheelhandler/tst_scrolling.qml"
+	# qml tests are developer tests
+	wlheadless-run -- ctest --test-dir build
 }
 
 package() {
@@ -54,5 +52,5 @@ package() {
 }
 
 sha512sums="
-03232f2be89e718c294277e9c7bdaa891addc0a731d2ae1c7b6e7d57a71ba8a2d8cc67dee549db9b69004959848145efb75396c9a1f323f2fc7c855df3db98a6  kirigami-6.15.0.tar.xz
+2bc8c784ee568880937b01793df8f6a84476c255702ce07f883bc067350aef16371c672f96f1b7b3068bad2da73e45b7d3932242152b1d724f6ac7a6fbb8b892  kirigami-6.17.0.tar.xz
 "

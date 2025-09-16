@@ -2,7 +2,7 @@
 # Contributor: Steven Guikal <apk-void@fluix.one>
 # Maintainer: Steven Guikal <apk-void@fluix.one>
 pkgname=py3-starlette
-pkgver=0.46.2
+pkgver=0.47.2
 pkgrel=0
 pkgdesc="Lightweight ASGI framework/toolkit, which is ideal for building async web services in Python"
 url="https://github.com/encode/starlette"
@@ -10,6 +10,7 @@ arch="noarch"
 license="MIT"
 depends="
 	py3-anyio
+	py3-typing-extensions
 	"
 makedepends="
 	py3-gpep517
@@ -24,7 +25,6 @@ checkdepends="
 	py3-pytest-xdist
 	py3-python-multipart
 	py3-trio
-	py3-typing-extensions
 	py3-yaml
 	"
 subpackages="$pkgname-pyc"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-51805e61c33b20d2c034d513c4795876a70f60f19798a91fad3594d77bb0fd638c6de73d56032b1806df9e9bff62dcb13aa23d0b7e5c83d0a0ef5166f0b141da  py3-starlette-0.46.2.tar.gz
+812ac9d3eadd41a729c1b0d3ac1d6b0f369122fed450962280de252c0e8fab73fc5944991a7453ef48f920171849bfcb797d15f64302ee3645a34ae49004ee73  py3-starlette-0.47.2.tar.gz
 "

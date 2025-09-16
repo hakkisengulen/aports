@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=syntax-highlighting
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Syntax highlighting engine for structured text and code"
 # armhf blocked by qt6-qtdeclarative
@@ -20,6 +20,7 @@ makedepends="$depends_dev
 	graphviz
 	kde-qdoc-common
 	perl
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -52,5 +53,5 @@ package() {
 }
 
 sha512sums="
-380df793eae38c6be692468f703e31873858008834f187810649dd23829b74d3920e0f31d4f13bc276bd98df110932c902e3aeab8d1fada9da6d117147c57ff7  syntax-highlighting-6.15.0.tar.xz
+0922ee36f1069722196f268d962a610d0e2e90068333143f9ce275a77bd0b86bfdcf553da97d6d020ae202df396a482e2c10681cea93cec14d221908acb3c972  syntax-highlighting-6.17.0.tar.xz
 "

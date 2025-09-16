@@ -1,8 +1,8 @@
 # Contributor: Galen Abell <galen@galenabell.com>
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=helm-ls
-pkgver=0.0.12
-pkgrel=9
+pkgver=0.5.0
+pkgrel=2
 pkgdesc="Language server for Helm"
 url="https://github.com/mrjosh/helm-ls"
 arch="all"
@@ -21,8 +21,7 @@ build() {
 }
 
 check() {
-	# Depends on yaml-ls
-	go test ./... -skip TestYamllsDiagnosticsIntegration
+	go test ./...
 }
 
 package() {
@@ -31,5 +30,5 @@ package() {
 }
 
 sha512sums="
-163d0619b86c3368e29a0c0aa7fcb4f9ea3d8eeba19d86c95d54d06a3b4ad5b0fa5b455d911863c17e16849394191777bbba698c85a721046ea53b100010ac12  helm-ls-0.0.12.tar.gz
+23cdf4ea8dff4e4ede9ae2b617c2d2f8b1d780bec4de498581128cc742c909cebc9ca5f3069c6c3530531e3ca75581a46cfaf237a4a53664939d14d49feac5d6  helm-ls-0.5.0.tar.gz
 "

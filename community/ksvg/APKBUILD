@@ -2,26 +2,30 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ksvg
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Configuration system"
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.1-or-later"
-makedepends="
+depends_dev="
+	karchive-dev
+	kcolorscheme-dev
+	kconfig-dev
+	kcoreaddons-dev
+	qt6-qtdeclarative-dev
+	qt6-qtsvg-dev
+	kguiaddons-dev
+	kirigami-dev
+	"
+makedepends="$depends_dev
 	doxygen
 	extra-cmake-modules
 	graphviz
-	qt6-qtdeclarative-dev
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
-	karchive-dev
-	kconfig-dev
-	kcolorscheme-dev
-	kcoreaddons-dev
 	kde-qdoc-common
-	kguiaddons-dev
-	kirigami-dev
 	samurai
 	"
 checkdepends="xwayland-run"
@@ -53,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --build build --target install_qch_docs
 }
 sha512sums="
-f3c20bda55def10ee78a05a158b412581c57faf4980025a4525817e3984bb8a171c57600a404c9ef80efb7d503a58162f2b877e6ae114c61af3b2a70c68bc8e8  ksvg-6.15.0.tar.xz
+56b83e186d15c8c0cd398daafb39466c3ce464ce3bbf1290bba56876999313993df919994175cea89f6c6bf8a5fac845dbf79439522dce83be800f6151b0b9a6  ksvg-6.17.0.tar.xz
 "

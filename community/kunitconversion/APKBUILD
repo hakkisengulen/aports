@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kunitconversion
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Support for unit conversion"
 # armhf blocked by qt6-qtdeclarative
@@ -64,5 +64,5 @@ _py3() {
 }
 
 sha512sums="
-92af2ad9855be5c7d7ad3c5fede65ee0e942f816a467c971ea6d56f1b1eaa36e4cc7e3d07dd72c16056a55261d1f70a979cd4c4a71b7a3b72d5f3dcf47027516  kunitconversion-6.15.0.tar.xz
+abf2cfd91cd0f0a9b300c5426c7220ae549f33adaf9345beb643db690c7349ff107b32d5297a8970116a3f62053edd00b88e2e49c1a695a0549f1ef6cd9230a3  kunitconversion-6.17.0.tar.xz
 "

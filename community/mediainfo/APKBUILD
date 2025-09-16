@@ -1,7 +1,7 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=mediainfo
-pkgver=25.03
+pkgver=25.07
 pkgrel=0
 pkgdesc="Supplies technical and tag information about media files"
 url="https://mediaarea.net/en/MediaInfo"
@@ -80,5 +80,5 @@ gui() {
 }
 
 sha512sums="
-403b40f60d064dff794c050a0c383af0b4be4783eb60e6f004f4960344feca14821c3ee93a2b1575203b43108dae09df7a1ca046b222381dfef299ac7db727a7  mediainfo_25.03.tar.xz
+cd5113e13b1faff8cc34e30cb62fb1eb349f75922174224a6df881ec8ec875903a5c02b666b8aaaebf514eb8af9a59879bf7e59170d7de3b69233c582bdf3375  mediainfo_25.07.tar.xz
 "

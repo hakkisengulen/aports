@@ -1,12 +1,11 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=raku-mime-base64
-pkgver=1.2.3
+pkgver=1.2.5
 pkgrel=0
 pkgdesc="Encode and decode Base64 ASCII strings"
 url="https://github.com/raku-community-modules/MIME-Base64"
-# s390x: fails tests for binary utf16 data
-arch="all !s390x"
+arch="all"
 license="Artistic-2.0"
 depends="rakudo"
 makedepends="moarvm-dev rakudo-dev"
@@ -35,5 +34,5 @@ package() {
 }
 
 sha512sums="
-2bff95ce17a71efa53a7f507fb15c41360f761f52626825300fdcb2b7faa517707350e71f77b71a256b8cd88fbf435ef796331bf9b3466f3d46ec3d2d0c3f8da  raku-mime-base64-1.2.3.tar.gz
+54a3372dd711b834a6db090cc34520d62744d8825a8cf60615a0d68242651e56fb48c6296d3061730e5e2fa9aa7480f8f23cbc57f80a8ef15f8917f065198659  raku-mime-base64-1.2.5.tar.gz
 "

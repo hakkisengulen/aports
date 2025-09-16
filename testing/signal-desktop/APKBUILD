@@ -2,8 +2,8 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=signal-desktop
-pkgver=7.56.1
-pkgrel=0
+pkgver=7.70.0
+pkgrel=1
 pkgdesc="A messaging app for simple private communication with friends"
 url="https://github.com/signalapp/Signal-Desktop/"
 # same as electron
@@ -37,7 +37,6 @@ makedepends="
 	glib-dev
 	gn
 	jsoncpp-dev
-	libavif-dev
 	libjpeg-turbo-dev
 	libepoxy-dev
 	libsecret-dev
@@ -67,10 +66,10 @@ makedepends="
 options="net !check"
 
 # use _check_depends to validate this
-_libsignalver=0.72.1
-_ringrtcver=2.52.0
-_webrtcver=6998c
-_sqlcipherver=2.0.3
+_libsignalver=0.78.3
+_ringrtcver=2.57.0
+_webrtcver=7204c
+_sqlcipherver=2.4.4
 
 source="
 	https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v$pkgver/Signal-Desktop-$pkgver.tar.gz
@@ -87,12 +86,14 @@ source="
 	signal-rollback-locale-changes.patch
 	signal-do-not-package-sqlcipher-deps.patch
 	ringrtc-webrtc-renamed.patch
+	ringrtc-use-sh.patch
 	webrtc-shared-libs.patch
 	webrtc-compiler.patch
 	webrtc-gcc13.patch
-	webrtc-rollback-red.patch
 	webrtc-rollback-3rdparty-build-gn.patch
-	webrtc-pipewire-1.4.patch
+	webrtc-add-cstdint-include-patch-event.patch
+	webrtc-use-only-payloadtypesuggester-for-pt-assignement.patch
+	webrtc-fix-declaration-that-change-meaning-inside-class.patch
 
 	signal-desktop.sh
 	"
@@ -111,6 +112,10 @@ export LD=g++
 export CFLAGS="${CFLAGS/-g/} -O2 -Wno-error -Wno-deprecated-builtins -Wno-unknown-warning-option -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
 export CXXFLAGS="${CXXFLAGS/-g/} -O2 -Wno-error -Wno-deprecated-builtins -Wno-unknown-warning-option -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
 export CPPFLAGS="$CPPFLAGS -D__DATE__=  -D__TIME__=  -D__TIMESTAMP__="
+
+# stdatomic from compiler-rt uses implicit function declaration
+export CFLAGS="$CFLAGS -Wno-implicit-function-declaration"
+export CXXFLAGS="$CXXFLAGS -Wno-implicit-function-declaration"
 
 export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
 export CARGO_PROFILE_RELEASE_STRIP="symbols"
@@ -136,7 +141,7 @@ _update_depends() {
 		-e "s|^_ringrtcver=.*|_ringrtcver=$_ringrtcver|" \
 		-e "s|^_webrtcver=.*|_webrtcver=$_webrtcver|" \
 		-e "s|^_sqlcipherver=.*|_sqlcipherver=$_sqlcipherver|" \
-		APKBUILD
+		$APKBUILD
 }
 
 # webrtc only, the other dependencies are fine with tarballs
@@ -223,7 +228,6 @@ prepare() {
 			icu
 			jsoncpp
 			libaom
-			libavif
 			libdrm
 			libjpeg
 			libpng
@@ -329,6 +333,9 @@ build() {
 			rtc_include_ilbc=false
 			rtc_libvpx_build_vp9=true
 			rtc_use_x11=false
+			rustc_version=\"yes\"
+			rust_bindgen_root=\"/usr\"
+			rust_sysroot_absolute=\"/usr\"
 
 			build_with_mozilla=false
 			chrome_pgo_phase=0
@@ -478,24 +485,26 @@ package() {
 }
 
 sha512sums="
-cb5a3471ba6269bb36b95183152ec8e74e77cf605970fd1310b2435ee87ef024eb7a51750a5993abd10c036198e30ccdfdc5b6195c0381035bf7b1e3735e0e34  Signal-Desktop-7.56.1.tar.gz
-e7e08e2909080f34a6c9e65065cfd107e922415727dcdaf9b61aa0e9fb91c7906326c233b3bb7e26eb665e6b4a1b771e2af13e58d8f6ea0f79c39306c9a071cf  libsignal-0.72.1.tar.gz
-37bf7c4d847117c4fcdf371ac84193b005e5f1ff37eec89e2a54ca8968e59945104587b3742b3de116aa0f6f825f3695baeb49b4b96f0268a4c9da0e324b5678  ringrtc-2.52.0.tar.gz
-ec503ba505ea84673773ce761f2108272a890c14fb33d194828045d8170023e8b450f15c3888af89e236cb59a812138216cd0dbd68a7ec62773318b71705c046  node-sqlcipher-2.0.3.tar.gz
-b43d6ba8d8a64de0715efdcf3c17f174eec359d3f4af123908d18d94c15d5d87339184aa4acd640b6a8c28b1a8ed4ca4e1a36e16bd66aa7914dc47d88be89002  webrtc-6998c.tar.zst
+16521e344a68fcb686c762ec097bad69746c6ba30c3a1c483bade5fc893774f2a0b29a052f4e51e22ec6b135482f7a68ecf67cf3902aeba8c7bf11b03732d152  Signal-Desktop-7.70.0.tar.gz
+fc2170bb029628efed5dbae795471026387e501bc2ca7075a5e210df6d81103608361c8163759c7d73f9e82b61e2a5e46d8bf32f40a0c5a19e5fc556a2ff1413  libsignal-0.78.3.tar.gz
+205da87c64a000cc439b2c7bfddb923eac5ab70a0611dab9858eb2e0c0a71227722e6d13eaba2a458807cf27ff93641b8f549580f5e1fc3781ab3c7fb29d9edb  ringrtc-2.57.0.tar.gz
+79dd21548329b4ee409fa73b013c18ed4e85038aeef7a4cfe196fd6b5113279da8ad287a259fa6a6b546b52a5a6dd6ae2cb1050007043d25f76d7917dbbbc02d  node-sqlcipher-2.4.4.tar.gz
+5dd61ebe525c592020a7246337dd837a8cd5de45b201afdc5b75cf3b25c5afcf6bbbae2bb677677807157697fdfb0be51681c0a8e68839e4f1eee30d3dbcad48  webrtc-7204c.tar.zst
 8d2d2d82c8546c2dd1fef161b61df79918f8c22235a56a46adb375a0beb4acef12c5fe53e67242a4be97f77adc522ff79b47949c352956c742a70d50f4179f7f  libsignal-auditable.patch
 7ee747c8aaa9d6e9149fe0a031e3d4cc9e9c08f22c42076bd05e2acb86952f8170032613d13a53716010edfa3f26ad97b530e82460318eb46a42e28cf5faeb9d  signal-use-system-sqlcipher.patch
-fc2af28645364cd85c106304a26811b036f6be048c52137fbbcc112870a84132a181f532563e0569b560fde3cf8c02480666a9b01d804b0008f97c728005b1c7  signal-disable-updates.patch
+ef3622da416a5bd2d4bea4f2a4fbb21a985f660d4acc17bbe66ce51ac1180ab92c0c843a5414ff56ea1deda87c2b0f611a299ca8ebe4d6a24df53626b36ceea8  signal-disable-updates.patch
 853de84d636f730694f17bcec63463fa7bfbdd0a7f7a64618a8fc6bc523ce1a9854b4c651753735af735c18101295d3efbe54f83ae0bccbed83c8c1fee3e7049  signal-update-links.patch
 882d6889b23a3ebc6449c8b6acec8c3853674a7e94f066d65b57bab674ba8c11d582ba2c760825cb67b9202716e6d8b7123001d1e9f9229e49a0b77e9d978265  signal-show-window-please.patch
 aca92e4de6cd005d660d7e8b99607de96ca2d7dc220e3465247d517e915e4d41a4b0eb519e85c5eca1c81cd8bac9821acd03ff57f1603918987829c6ea7757b4  signal-rollback-locale-changes.patch
 961568777b86f8fbcc73360252123686c9d1e16b2650f23d8afbc6d7580d53024f81b62e9e9cbdcd0031b5cf99854bd47c6dd4580197f2b27b8b4cbb51c6c9c9  signal-do-not-package-sqlcipher-deps.patch
 02a648bb8541a39c75fec2db39f024a27976afca41908eefa2fe1f2e30b05b5d59f980ccc930021c0b0c09ba8b0cbcae071e9f0dd530543c667adbc4272af552  ringrtc-webrtc-renamed.patch
+19d2e07bdc0b160ec542fcb0a3d94ae1e37dcb1b3455e57b278cf074f8aac625341b47f4f06a1f7eb5a197cb0f11754de8785ffd10876852972cbfafdc2615db  ringrtc-use-sh.patch
 98a7e4df27c3ed56c5968ebc3ae8e08bfb54362d0c910f9af1d414079a6d5fe0f18aa570ae3c38042f4691af6a130cb3ff689625e26a3987720dd319a5f587b1  webrtc-shared-libs.patch
 897174fa3b1eaa74a3b2d7d861863a9f60550ddb0d7be700cd590600efdc3bd962f52c21e371276eaf8d5657c98fe8ade9853b0197b61a68d5dce6fa03b5899b  webrtc-compiler.patch
 3f1095861a79862ab5a55c86d7e353d272974617afba39e4d4441024bede8d7b9b8e122da90d56a9c3c0965171803d6b9e29e91d78167a08c6bcc86b3eedab18  webrtc-gcc13.patch
-8f53dcf3264c5cec338f037e57a7770ec939ee06dfb0c5dfeab23967a3a64d3f861a6b5419766ac892676036b4522bce2f47279ca3658b5c0b6a31c82ac05053  webrtc-rollback-red.patch
 f8bd574a0de077a643ced26e8a0e3f162e014bbf91c957bbefd113883a70e2b63e483bf400b7e2da8d09edfe76d4f6a257f194a14124f344f1625c5632d12acb  webrtc-rollback-3rdparty-build-gn.patch
-7fa0344a144d5b8f05d0962799b8ce1dbe8f2d403a311d4fbf802a2d032e6586a1268387052b529e809c4740a79d6737a63d7e37ea8902ce926b74309dd44fc3  webrtc-pipewire-1.4.patch
+2a83171eae579a756edbf95c3ded80cbe0cd0fdb4f19b4c73612837f7ea6f573125dde013a17c8e7ce08f101568bb73bfb86a945dc2d10dd91ad45632c69a132  webrtc-add-cstdint-include-patch-event.patch
+1520ca0993cd9df44401de001d1f49da924b8c9bd818c8f7fb47863af710cc2796306e786ad8522c9729dec6a1191d1f2d9e0e2ba2b678b9b8ea534b7bddc762  webrtc-use-only-payloadtypesuggester-for-pt-assignement.patch
+ace87a2be03c6965012a87a10918c5923b10d5e74a7169c1e1384c15b34a367d0c47e806764c368cc30dad01a3dce54b50587abea9831130178db3806619abc8  webrtc-fix-declaration-that-change-meaning-inside-class.patch
 87534e7b5ad7365509eab75629e6bd1a9ed61ee92f7e358405a0abaf0df57de14623fb3894eb082f8785422e5c087e1c50f9e2e5cafbb2529591fd7bf447f7f5  signal-desktop.sh
 "

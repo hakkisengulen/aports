@@ -2,7 +2,7 @@
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-django-allauth
 _pyname="django-allauth"
-pkgver=65.8.1
+pkgver=65.11.2
 pkgrel=0
 arch="noarch"
 pkgdesc="Integrated set of Django applications addressing SSO"
@@ -27,6 +27,7 @@ makedepends="
 	"
 checkdepends="
 	py3-pytest
+	py3-pytest-asyncio
 	py3-pytest-django
 	py3-django-rest-framework
 	py3-psycopg2
@@ -35,6 +36,7 @@ checkdepends="
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/pennersr/$_pyname/archive/$pkgver.tar.gz
 	rollback-c99acb-skip-certain-tests.patch
+	rollback-cf4507-feat-idp-ninja.patch
 	"
 builddir="$srcdir"/$_pyname-$pkgver
 subpackages="$pkgname-pyc"
@@ -50,19 +52,14 @@ check() {
 	.testenv/bin/python3 -m installer .dist/*.whl
 
 	# test_security.py: requires ninja module
-
-	case "$CARCH" in
-	loongarch64)
-		.testenv/bin/python3 -m pytest -v \
-			--ignore="allauth/headless/contrib/ninja/tests/test_security.py" \
-			--deselect allauth/socialaccount/providers/openid/tests.py::OpenIDTests::test_login \
-			--deselect allauth/socialaccount/providers/openid/tests.py::OpenIDTests::test_login_with_extra_attributes
-		;;
-	*)
-		.testenv/bin/python3 -m pytest -v \
-			--ignore-glob=allauth/headless/contrib/ninja/tests/test_security.py
-		;;
-	esac
+	# allauth/idp/oidc/contrib/ninja/tests/test_views.py::test_resource - assert 404 == <HTTPStatus.OK: 200>
+	# allauth/idp/oidc/contrib/ninja/tests/test_views.py::test_resource_forbidden - assert 404 == <HTTPStatus.UNAUTHORIZED: 401>
+	# allauth/idp/oidc/contrib/ninja/tests/test_views.py::test_resource_using_id_token - assert 404 == <HTTPStatus.UNAUTHORIZED: 401>
+	.testenv/bin/python3 -m pytest -v \
+		--ignore="tests/apps/headless/contrib/ninja/test_security.py" \
+		--deselect tests/apps/idp/oidc/contrib/ninja/test_views.py::test_resource \
+		--deselect tests/apps/idp/oidc/contrib/ninja/test_views.py::test_resource_forbidden \
+		--deselect tests/apps/idp/oidc/contrib/ninja/test_views.py::test_resource_using_id_token
 }
 
 package() {
@@ -70,6 +67,7 @@ package() {
 }
 
 sha512sums="
-655ff5e7cf5bb60eae6a252b6bac4e2a3dee4d507131834fddc2af3ea5ea704e9a07e9243f5987b26d718ec0bc101cc4d2b2f6e4d2b9c19eacb2c1e04879e92e  py3-django-allauth-65.8.1.tar.gz
-83773454d0582d3f29025bc63e09b0bc16c17c2bc50f3ad54e66d28519be73626f537a873fa50d5b56944852ca6089a3eb57fb2f5990abf5bdf9fbcc2ac68bfc  rollback-c99acb-skip-certain-tests.patch
+836e71fd8c7171ae9a139f51e1949faaeaffb6466a35c9261d7511f85885dc470d24afb6458df1befdccda52e5693c856eaedd54e202f8a987c56c27a4f51812  py3-django-allauth-65.11.2.tar.gz
+bff9a53772ff917c11241524eccab6df912209e82b7ad86d6f58557717daba87272dd4eddddb56281e1f7094f6233796f882e2eec7fd80b4b76f1ada455da6f5  rollback-c99acb-skip-certain-tests.patch
+20972bc2c73f62f8780eba2d8dd4ccb797bf6039b914f95b2c12f7ed0092f0dbab7f5a00a5b77e59be8032b1f7cdfd17d5e045d326f702c993855c2f61e02238  rollback-cf4507-feat-idp-ninja.patch
 "

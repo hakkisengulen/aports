@@ -1,0 +1,39 @@
+# Contributor: Tuan Anh Tran <me@tuananh.org>
+# Maintainer: Tuan Anh Tran <me@tuananh.org>
+pkgname=rustical
+pkgver=0.9.4
+pkgrel=0
+pkgdesc="A calendar server aiming to be simple, fast and passwordless"
+url="https://github.com/lennart-k/rustical"
+arch="all"
+license="GPL-3.0-or-later"
+makedepends="
+	cargo
+	cargo-auditable
+	perl
+	openssl-dev
+"
+source="$pkgname-$pkgver.tar.gz::https://github.com/lennart-k/rustical/archive/refs/tags/v$pkgver.tar.gz"
+
+export OPENSSL_NO_VENDOR=true
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --release --frozen
+}
+
+package() {
+	install -Dm755 "$builddir"/target/release/"$pkgname" "$pkgdir"/usr/bin/"$pkgname"
+}
+
+sha512sums="
+86dec8ab2cdc79e3e995cd88cd96ee2e470c03906173e03050e03646bb3dc23ed2778b143cbbb2451458909898081e50b37b97d793615393fcdd9feba316b38b  rustical-0.9.4.tar.gz
+"

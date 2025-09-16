@@ -1,7 +1,7 @@
 # Contributor: Thiago Perrotta <tbperrotta@gmail.com>
 maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
 pkgname=typos
-pkgver=1.34.0
+pkgver=1.35.7
 pkgrel=0
 pkgdesc="Source code spell checker"
 url="https://github.com/crate-ci/typos"
@@ -32,5 +32,5 @@ package() {
 }
 
 sha512sums="
-425c730c0e49acbd8087befce38076fa3f6f691d4482f39631f3d113276200f284a54c85508585b401810e4732c9f61b68bc186ce874de5c49b6a7968fecd7dc  typos-1.34.0.tar.gz
+eaacc05227e0eb78c5b2542771dd1b9bf8ea3b29dcfa9cac61f6dfb34af94f8857e6956d5e69f4dc513211942b846f089cbaab3f9a06bb05c0f0671308527aa8  typos-1.35.7.tar.gz
 "

@@ -2,11 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=syndication
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="An RSS/Atom parser library"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-or-later AND BSD-3-Clause"
 depends_dev="
@@ -21,9 +20,13 @@ makedepends="$depends_dev
 	qt6-qttools-dev
 	samurai
 	"
-subpackages="$pkgname-dev $pkgname-doc"
+subpackages="$pkgname-dev"
 _repo_url="https://invent.kde.org/frameworks/syndication.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/syndication-$pkgver.tar.xz"
+case "$CARCH" in
+	armhf) ;;
+	*) subpackages="$subpackages $pkgname-doc" ;;
+esac
 
 build() {
 	export KDE_DOCS=/usr/share/kde/documentation
@@ -51,5 +54,5 @@ package() {
 }
 
 sha512sums="
-a612902e653bbaf54cf98b16f95b4203fb31668bdcc119438501e7f4c6d91eb45ff8e45f22353dbb557b9303ce28fb2277485f4125153d32f8798e7b26afa504  syndication-6.15.0.tar.xz
+562ab7853d5836613f1dcfa62317a7705c1c24a76ce0bd43ea6bd27df710c0893330a498d49ca987ed5a1cce678c07d71df8ab29dd47d2bf22d6a4560b6ed21a  syndication-6.17.0.tar.xz
 "

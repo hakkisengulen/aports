@@ -1,7 +1,7 @@
-# Maintainer: Valery Kartel <valery.kartel@gmail.com>
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-coverage
-pkgver=7.9.2
+pkgver=7.10.6
 pkgrel=0
 pkgdesc="Code coverage measurement for Python"
 options="!check" # Requires 'xdist'
@@ -32,5 +32,5 @@ package() {
 }
 
 sha512sums="
-33ace642aada4b0ff5a72c3df628fe60fcc8b5f586f4851bfecc2ffa237cf019cbd78413c133aa8454e168b8895bfbc1363b722cf072eaf90979935b1982662c  coverage-7.9.2.tar.gz
+9b53246be27e009ba8639da2fdb9c975d743da6782f1d20a9f0da3ab07f4ebf2747124f3bb75c2694685c5b7fcdd09377a4611c85819123b9cc4defcf05c1cc3  coverage-7.10.6.tar.gz
 "

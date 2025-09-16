@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qthttpserver
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Qt6 HTTP Server"
 url="https://qt.io/"
@@ -48,5 +48,5 @@ dev() {
 }
 
 sha512sums="
-4e99164e285ed4e8ae64a4af2c717fc22a7b5934ac5a78fe3adbb04e29109d1294e9917aa089b9cb9e5492bdf7fad4888c837374c2fef691ea7294bccbe7b01a  qthttpserver-everywhere-src-6.8.3.tar.xz
+958a424878f2d6fe8e950eb093c0f4d54fcfe2b08e48962c6b72b7546d524e0a266118357c609ebb687fef8c4f4c1ee32eac75218c13cb1442be6cc5f747327c  qthttpserver-everywhere-src-6.9.2.tar.xz
 "

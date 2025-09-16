@@ -1,29 +1,22 @@
 # Contributor: Paul Onyschuk <blink@bojary.koba.pl>
-# Maintainer: David Demelier <markand@malikania.fr>
+# Contributor: David Demelier <markand@malikania.fr>
+# Maintainer: Celeste <cielesti@protonmail.com>
+maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=fossil
-pkgver=2.24
+pkgver=2.26
 pkgrel=1
 pkgdesc="Simple, high-reliability, distributed software configuration management"
-url="https://www.fossil-scm.org"
+url="https://www.fossil-scm.org/"
 arch="all"
 license="BSD-2-Clause"
-makedepends="openssl-dev>3 tcl-dev zlib-dev"
-checkdepends="coreutils ed tcl-lib sqlite-tcl"
+makedepends_host="openssl-dev tcl-dev zlib-dev"
+checkdepends="ed tcl-lib sqlite-tcl"
 subpackages="$pkgname-bash-completion $pkgname-zsh-completion"
 source="https://www.fossil-scm.org/home/tarball/version-$pkgver/fossil-src-$pkgver.tar.gz
 	fix-tests.patch
 	"
 patch_args="-p0"
 builddir="$srcdir/$pkgname-src-$pkgver"
-
-prepare() {
-	default_prepare
-
-	# update autosetup-config.{sub/guess} to support loongarch64-alpine-linux-musl
-	local sharedir="${ABUILD_SHAREDIR:-/usr/share/abuild}"
-	cp -v "$sharedir"/config.sub autosetup/autosetup-config.sub
-	cp -v "$sharedir"/config.guess autosetup/autosetup-config.guess
-}
 
 build() {
 	./configure \
@@ -35,7 +28,11 @@ build() {
 		--with-th1-hooks \
 		--with-tcl=1 \
 		--with-tcl-private-stubs
-	make TCC="${CC:-gcc} $CFLAGS"
+
+	make \
+		BCC="${HOSTCC:-$CC}" \
+		BCCFLAGS="${HOSTCFLAGS:-$CFLAGS}" \
+		TCC="$CC $CFLAGS"
 }
 
 check() {
@@ -44,7 +41,7 @@ check() {
 }
 
 package() {
-	install -Dm 755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
+	install -Dm755 fossil -t "$pkgdir"/usr/bin/
 
 	# add shell completions
 	install -Dm644 tools/fossil-autocomplete.bash \
@@ -54,6 +51,6 @@ package() {
 }
 
 sha512sums="
-7fc7de7d947b0946866df38c6cb2215f6452d31903cae6470bb4a692816b2803eb66ea372280256e5cd00759e4d02a0ae459de2f56f39af10e873579d53d33ee  fossil-src-2.24.tar.gz
-2ce139acca006a754616409e2b713e814d7daf3633c3171e5ac2f98778fcb990638a4bb2037e2c02e7e3e9227fd1f7e0fad33e7ed8f98cc9a0fdc2f698629ccf  fix-tests.patch
+356a3b51adde40aedb094743eb978b78961c4216152000ecd800e22b69f1e3a11330259b627628fb6e9a594b1969f0351a73af717b500b4f12d109108fa82b61  fossil-src-2.26.tar.gz
+af3585d2d06b11d796427c32d1ec7191e84a061416c7b6341c7bf96cbfdc7c4b8516fcab8993f6fc63f0afe6e16e4a477621c6d5f730ec417727a45e7a3d4bf1  fix-tests.patch
 "

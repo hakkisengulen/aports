@@ -1,24 +1,35 @@
 # Contributor: Robin Candau <robincandau@protonmail.com>
 # Maintainer: Robin Candau <robincandau@protonmail.com>
 pkgname=hyfetch
-pkgver=1.99.0
-pkgrel=1
+pkgver=2.0.2
+pkgrel=0
 pkgdesc="Neofetch with LGBTQ+ pride flags!"
 url="https://github.com/hykilpikonna/hyfetch"
-arch="noarch"
+arch="all"
 license="MIT"
-depends="py3-setuptools"
-makedepends="py3-gpep517 py3-wheel"
-subpackages="$pkgname-pyc $pkgname-doc $pkgname-bash-completion $pkgname-zsh-completion"
+depends="bash"
+makedepends="cargo cargo-auditable"
+subpackages="$pkgname-doc $pkgname-bash-completion $pkgname-zsh-completion"
 source="$pkgname-$pkgver.tar.gz::https://github.com/hykilpikonna/hyfetch/archive/$pkgver.tar.gz"
-options="!check" # no test suite
+options="net" # cargo fetch
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
 
 build() {
-	gpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1 >&2
+	cargo auditable build --frozen --release
+}
+
+check() {
+	# there will be a "${c1}", it's normal.
+	target/release/hyfetch --test-print
 }
 
 package() {
-	gpep517 install-wheel --destdir "$pkgdir" .dist/*.whl
+	install -Dm 755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
 	install -Dm 644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 	install -Dm 644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
@@ -28,5 +39,5 @@ package() {
 }
 
 sha512sums="
-e6d662ab028cd159e69b09d2929fb7b28d7ce470d2d6c7a5ef9af688ee7ce973d893d4bb13e70be0846a5d0d5808560d92608014d877113166a5e8af11ed8275  hyfetch-1.99.0.tar.gz
+986aaa55955be1e0428a955c05d57b321ad8c2a2717d5d3a1841af0a0c8aacba22467a5ef78f2c82ccabe16ee21df16fdc3fca33ed0ae2f0bd216ceb38532905  hyfetch-2.0.2.tar.gz
 "

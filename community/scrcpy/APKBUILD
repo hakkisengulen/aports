@@ -1,7 +1,7 @@
 # Contributor: prspkt <prspkt@protonmail.com>
 # Maintainer: prspkt <prspkt@protonmail.com>
 pkgname=scrcpy
-pkgver=3.3
+pkgver=3.3.2
 pkgrel=0
 pkgdesc="Display and control your Android device"
 url="https://github.com/Genymobile/scrcpy"
@@ -31,6 +31,6 @@ package() {
 }
 
 sha512sums="
-24db3a8f971941dfd46f1aa2dfdbbb55ba8b6ff54ce1fc6efdfc3aa703ab2354b76977a7c1bdec09b1c65ad32d9f13a19ad7b4451e3e7f9133256164ad341445  scrcpy-3.3.tar.gz
-63b5415e74b13f23e9518a427b6f6cacc0dd78fa69d73f6d9d8184e89efcece7a26cd437f2ad6caf054e4d5ad96ed9fe8d9ecdd5dc4c8525d91b55b7f61121cc  scrcpy-server-v3.3
+798d7474b4a46c3d178ecd25709c52a31018722ce3d3fc3de418e8845bf43ca71ad1b080fcc3e35109da9f221d0e27696e59c738fcb2cff794784a5a2150868b  scrcpy-3.3.2.tar.gz
+f77535dd88268300d2ec566719dbd0899b598416b63e4db808f29e20362b4ed3a3057ebeadcff94966ed7adf857d52cf4a1087fd1a03b99ae1876dc92e27a5ae  scrcpy-server-v3.3.2
 "

@@ -2,11 +2,10 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-workspace-wallpapers
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Wallpapers for the Plasma Workspace"
-# armhf blocked by extra-cmake-modules
-arch="noarch !armhf"
+arch="noarch"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later"
 makedepends="
@@ -37,5 +36,5 @@ package() {
 }
 
 sha512sums="
-7e0ce73046d2b0f59e4e4ed503846ea67f345ac9f51eb2f7dbaa9456be3d57522a93ca10dd6f659c7e5e334c563b1db29a99aca8fd14393de8d6980de13cc828  plasma-workspace-wallpapers-6.4.2.tar.xz
+58da59ba47cb7dddbfd7e8e700100d173adf4e9ca7a2f7cba2e4dfed62aadb90b2d6aa97b6d473e9e8b8c0def66373b16653b15309417c04166b66141798012e  plasma-workspace-wallpapers-6.4.5.tar.xz
 "

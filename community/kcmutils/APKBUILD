@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcmutils
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Utilities for interacting with KCModules"
 # armhf blocked by qt6-qtdeclarative
@@ -64,5 +64,5 @@ package() {
 }
 
 sha512sums="
-9e76aeb1bb122d974aba90b3b658f38099c72ca363c5d2e0d53da14f45b413f1bf75cdf86833396edea70a9ddeb9a10685a0761d614f4bb66f0815cef0aa75ab  kcmutils-6.15.0.tar.xz
+3167a1e0ef28528531ffcb6de0d1919ac76f6fc9aa325955a1e630ad0bbd46e855ed99ee9e19efdc1e79f2f91f6bdc702b250c485caeb9485697a863155a16ee  kcmutils-6.17.0.tar.xz
 "

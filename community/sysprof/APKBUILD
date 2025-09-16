@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: team/gnome <achill@achill.org>
 pkgname=sysprof
-pkgver=48.0
+pkgver=49.0
 pkgrel=0
 pkgdesc="System-wide profiler for Linux"
 url="http://www.sysprof.com/"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-f687907d616a7d67f605b7874f903714092e32937565206129ce43107205ad27d0e30d82c527e04e232e1420c3b2ff3f60618ba286e303ddd74d959b056be9bc  sysprof-48.0.tar.xz
+ca94abd405e9765c36115a097ad2efcb388b04f1457d20c73b6ff058c46bc4db314dd0037951a43e18c7d218fbf036683e9cc076cfdecaede72c2f8fe2e2eb8d  sysprof-49.0.tar.xz
 "

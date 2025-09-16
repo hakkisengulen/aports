@@ -2,7 +2,7 @@
 # Maintainer: Guy Godfroy <guy.godfroy@gugod.fr>
 pkgname=py3-joserfc
 _pkgname=joserfc
-pkgver=1.1.0
+pkgver=1.3.2
 pkgrel=0
 pkgdesc="Implementations of JOSE RFCs in Python"
 url="https://jose.authlib.org"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-631199fb854059d869c8d2494932acd617067f0d85b9162073ee222e05a85a96894753e07a1313988bc571297c26b47dea356d5727474874c27a5e594f347cc8  joserfc-1.1.0.tar.gz
+4fe10877e4784ce5a8e537226b52ac050da8881d3a7d8ba5f7762315ba57bf9270968e9baef4bba23958c5157679ae378bb88864bf93de2adfaa4c57f26149d6  joserfc-1.3.2.tar.gz
 "

@@ -1,11 +1,11 @@
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=dodo
-pkgver=0_git20250313
-_commit=c108dd93aa637ef757fa8d86cf210d37093f03ec
-pkgrel=0
+pkgver=0_git20250806
+_commit=bcb0db840f6eb0223f99e9ddefe147d84f50dc98
+pkgrel=1
 pkgdesc="Graphical, hackable email client based on notmuch"
 url="https://github.com/akissinger/dodo"
-arch="noarch !riscv64 !s390x !ppc64le !armhf" # blocked by py3-pyqt6-webengine
+arch="noarch !riscv64 !s390x !ppc64le !armhf !armv7 !x86 !loongarch64" # blocked by py3-pyqt6-webengine
 license="GPL-3.0-or-later"
 depends="
 	hicolor-icon-theme
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-b28d03ec10a1977741ae108a584f70f9e82be49c51db790e16db43eed55c3353d017494ec9015c8f993ec86de68b3e2dcd0c714f3630a3be40f7a0bd7d698aba  dodo-c108dd93aa637ef757fa8d86cf210d37093f03ec.tar.gz
+5b3e54721e5c497929bebfc6167d08346a43f025d3cd125884a9bca6e25a914ca71cd40667022fc07a2732de15df3d71a0a7c798d386391cc65ccd814fdaa61a  dodo-bcb0db840f6eb0223f99e9ddefe147d84f50dc98.tar.gz
 "

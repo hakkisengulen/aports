@@ -1,8 +1,8 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=bionic_translation
-pkgver=0_git20250324
+pkgver=0_git20250829
 pkgrel=0
-_commit="556344096e6e9b9aa62d03964e252ae0563e6fb3"
+_commit="2165bcbaff028b83cb2517ff894dc22d0ffdf2d5"
 pkgdesc="A set of libraries for loading bionic-linked .so files on musl/glibc"
 url="https://gitlab.com/android_translation_layer/bionic_translation"
 arch="x86_64 aarch64 armv7 x86"
@@ -34,5 +34,5 @@ package() {
 }
 
 sha512sums="
-4105a6e0d1a6c9aa8de3248b903e4dc4b3ca13d845ccc9fe9f5338603682267efef43626379b890a555d055d640ded92fba92620507c65db746333b766556047  bionic_translation-556344096e6e9b9aa62d03964e252ae0563e6fb3.tar.gz
+ce4278a8a0f80a71b3e3800d12fdf1ab1ba0e3dadc820d4d7153b2b325e64bee6e94ef44b5b5d106cfce3d50c7c7a40d4600577cd14dd9aada0d8ac9d53081b3  bionic_translation-2165bcbaff028b83cb2517ff894dc22d0ffdf2d5.tar.gz
 "

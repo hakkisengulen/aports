@@ -1,8 +1,8 @@
 # Contributor: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
 # Maintainer: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
 pkgname=nuclei
-pkgver=3.4.7
-pkgrel=0
+pkgver=3.4.10
+pkgrel=1
 pkgdesc="Vulnerability scanner built on a simple YAML-based DSL"
 url="https://docs.projectdiscovery.io/tools/nuclei"
 # go test -race is not supported on armv7
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-687cab1a2135f99cdb34f56a40b82b01c6d577b437eab8c1ef85f5359e78a050e79fffc19a4eda21e8d65d82194bf4f76a1f0cb800935131024e33bdff2fd9b3  nuclei-3.4.7.tar.gz
+44635f1f5397c1bd9261c507a2f8f2e28854d8ae17bda512bcb34b8bf676efa55e5d26cf42e21c72f1b8c725b95c1292475149a57eb290059a0ad285411301ae  nuclei-3.4.10.tar.gz
 "

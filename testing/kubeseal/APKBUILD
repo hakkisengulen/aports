@@ -1,6 +1,6 @@
 # Maintainer: Thiago Perrotta <tbperrotta@gmail.com>
 pkgname=kubeseal
-pkgver=0.30.0
+pkgver=0.32.1
 pkgrel=0
 pkgdesc="A Kubernetes controller and tool for one-way encrypted Secrets"
 url="https://github.com/bitnami-labs/sealed-secrets"
@@ -28,5 +28,5 @@ package() {
 }
 
 sha512sums="
-04883efddd0d0d4a4fd6785b1eb997bdd3be79186224f5af9c00e6e79ed18f929e58ecdaba0ab6d144d031da27898ee12e126bad0887ab45d6925a302d7a3d68  kubeseal-0.30.0.tar.gz
+332eaa367ca5a3e46f841a2ff4c146ef38660c1038e3455f0fe3369e594bd5ac6c47e173df43b73d4b95e4b5d743b7fe0fc288f48a6146fde4fe1df852983dcd  kubeseal-0.32.1.tar.gz
 "

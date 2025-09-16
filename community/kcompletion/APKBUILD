@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcompletion
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Text completion helpers and widgets"
 # armhf blocked by qt6-qtdeclarative -> kconfig
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-5e785c0b3639e23bf3656201be379ad727a4158adcdca37f5545f267542a40b3304afcbb00c845152d20439599859d9bcd98d32f3a56391fe66c7f560697d5aa  kcompletion-6.15.0.tar.xz
+ca9755f4af467f3417592ada0ef90d7c4c57b67bb262fae4c3c0460cd9982666645f12bf53bf3596f2a58a4b33026bb2f48061795a439645b662725fe4667670  kcompletion-6.17.0.tar.xz
 "

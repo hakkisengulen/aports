@@ -1,13 +1,11 @@
-# Contributor: Bart Ribbers <bribbers@disroot.org>
-
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=akonadi-import-wizard
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
-# ppc64le, s390x, riscv64, armhf and armv7 blocked by qt6-qtwebengine -> libkgapi -> kmailtransport
-arch="all !armhf !ppc64le !s390x !riscv64 !armv7"
+# armhf, x86, ppc64le, s390x, riscv64 and armv7 blocked by qt6-qtwebengine -> kmailtransport
+arch="all !armhf !x86 !ppc64le !s390x !riscv64 !armv7"
 url="https://kontact.kde.org/"
 pkgdesc="Import data from other mail clients to KMail"
 license="GPL-2.0-or-later AND LGPL-2.0-or-later AND GFDL-1.2-only"
@@ -49,5 +47,5 @@ package() {
 }
 
 sha512sums="
-eb27fbfe2e9e3fa2496c23b56bcefd75062fa0ce69cd50b362fe97d0ab9add423955a0e80609dbfbb0979794284aa43e4e3466af53f0e12df0837258e935dc62  akonadi-import-wizard-25.04.2.tar.xz
+4c23d75519ce93c229b6010a68331da5ef958b7ec8d4dd61d1bdbe028bf8362b0dbb5e874990c4a7d2a2aeb1b22c31ba9352653101250b940711488ba8c5ea84  akonadi-import-wizard-25.08.0.tar.xz
 "

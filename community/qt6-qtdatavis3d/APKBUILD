@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtdatavis3d
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Qt6 Data Visualization module"
 url="https://qt.io/"
@@ -15,6 +15,7 @@ makedepends="$depends_dev
 	perl
 	qt6-qtbase-dev
 	qt6-qtbase-private-dev
+	qt6-qtdeclarative-private-dev
 	samurai
 	"
 subpackages="$pkgname-dev"
@@ -48,5 +49,5 @@ dev() {
 }
 
 sha512sums="
-a5d0cf5c223a5baa69dc7fc59b131eb3b971dc3701d20e81bf7e86ccb6e8f4d20a82079e514d1269091fa014896167d52912e3940210fd546a8a55439c75509a  qtdatavis3d-everywhere-src-6.8.3.tar.xz
+2d8042db3589d571d4851820791bb6dfd4f283baffd33f99ed322a471fdc319d64eeb3dac1e36bb2fdeb1957116edd23bbf6e3c51a8e041a00a9a1d13ca8a645  qtdatavis3d-everywhere-src-6.9.2.tar.xz
 "

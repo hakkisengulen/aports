@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer:
 pkgname=py3-loky
-pkgver=3.5.3
+pkgver=3.5.6
 pkgrel=0
 pkgdesc="Robust implementation of concurrent.futures.ProcessPoolExecutor"
 url="https://loky.readthedocs.io/en/stable/"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-72924a95cd781cd338f3d9c7fa89bc2e3c1441e64eb4f0199ef8663aa23916920bec5504c9724bec7d128804209cd9c5de58beb756056fbf756d3e5477ef790c  py3-loky-3.5.3.tar.gz
+8ad7e81c43cc2e15e0504709536995ba8b6c493cbf9a07530c93e63afb47af2a679ee7a82b79ad1e8e2f825d1502d21c1954beda4fe9e8d94b6607847a87bc52  py3-loky-3.5.6.tar.gz
 "

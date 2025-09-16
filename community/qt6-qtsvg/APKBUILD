@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtsvg
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Classes for displaying the contents of SVG files"
 url="https://qt.io/"
@@ -50,5 +50,5 @@ dev() {
 }
 
 sha512sums="
-213af7fdf92fb64c9b824dbe044f51d89e661ccc02c17cf109e65b962a7b1de84c71e1b1b58d6cad0cc9fccee80b97efe9ebcab3491b478fb9b64bcfd33986a4  qtsvg-everywhere-src-6.8.3.tar.xz
+f8439aff22976a1a76ebccba87478f7546c6b496efd4f4f2e20c868fa8073dad0360dc5a5056c433b40c1ad6d09fdc08bc6d8041593b5d821f6607c4dc8b9376  qtsvg-everywhere-src-6.9.2.tar.xz
 "

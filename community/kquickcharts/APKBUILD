@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kquickcharts
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="A QtQuick plugin providing high-performance charts"
 # armhf blocked by qt6-qtdeclarative
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-19e9dc9d99fa9816b0943353e1870530bd4c2cf4d97ebe1b9e98a9b83ec49efe3ddecd80297bdf63b8ad62b29806fe37d5fe570c0689c47bdd462f8e0d8df2d0  kquickcharts-6.15.0.tar.xz
+9101d450d8f98ad06bb44b95b12efc8a5154966ab871aa581e29ed5fb94b3abd7afc9126adc7ffb14680dbee7cac9ce72de48290edcfda5c2a67f11dd4f77fcd  kquickcharts-6.17.0.tar.xz
 "

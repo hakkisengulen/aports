@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwallet
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Secure and unified container for user passwords"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -81,5 +81,5 @@ bin() {
 }
 
 sha512sums="
-4d3e198c02ce885138f82de7bcde539a487c97bd56128b5efdc40cb5bcaddcd7227d6d88c57e808c31ad3e9edd51056fccd7b0e9fd1efd87dfc26d597ca4ca99  kwallet-6.15.0.tar.xz
+2bdf569c2423b3198e5db21c4c74d1a617e65a5f06c7126337bcd135e7b0137fb1dbd7526902339a7f6390c20c77b0e99ace2a5b8ed977b827491b3db16bf9da  kwallet-6.17.0.tar.xz
 "

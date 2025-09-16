@@ -1,8 +1,7 @@
-# Contributor: Michał Polański <michal@polanski.me>
-# Maintainer: Michał Polański <michal@polanski.me>
+maintainer="Michał Polański <michal@polanski.me>"
 pkgname=esbuild
-pkgver=0.25.4
-pkgrel=0
+pkgver=0.25.9
+pkgrel=1
 pkgdesc="Extremely fast JavaScript bundler and minifier"
 url="https://esbuild.github.io/"
 license="MIT"
@@ -50,5 +49,5 @@ package() {
 }
 
 sha512sums="
-931ec3b78c77ef95a4b1ce72e67beefb31688c50412aa5d39c5ff1c49f66d507ea4eac7953758a11d80d3da2d7528d1b9c1851153feec1c0a530123035d61340  esbuild-0.25.4.tar.gz
+9211a25a8fc141f9b3c810a7493e1bf83a8a7008a555023a7947d1e0c26ec823f2574f561f4bf53c328fba659d0a5565dd7a3498d089f2642714e02f9fb05a4b  esbuild-0.25.9.tar.gz
 "

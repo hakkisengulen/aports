@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtnetworkauth
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Network authentication module"
 url="https://qt.io/"
@@ -48,5 +48,5 @@ dev() {
 }
 
 sha512sums="
-8f9f25883534af6ce7029a6c96501de3e944c8c6c3021f185c3a932653b4e4c40b3a0f8bc210d3ee175b690721a99b3d42de2f6fa9d1dbd1b730abf22fc48455  qtnetworkauth-everywhere-src-6.8.3.tar.xz
+ee6c54314dc390ed453081afdce317eedaab097873bd6606b1f7452cbeba518c27111f99ac8ef61e1a0819f7aa3cd3100397409c3cc76cbbe7164d7a19b67ba9  qtnetworkauth-everywhere-src-6.9.2.tar.xz
 "

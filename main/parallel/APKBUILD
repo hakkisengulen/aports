@@ -2,7 +2,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=parallel
-pkgver=20250622
+pkgver=20250822
 pkgrel=0
 pkgdesc="Shell tool for executing jobs in parallel"
 arch="noarch"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-c78ca46c03f03643689a6389d7cb4c4cf3b1a8950d9fd48272b8e6b19c85a3b9c69f38bd4a523e45a37cd9b0ef409468c604cf1bd2925609147ecfeb6a732e56  parallel-20250622.tar.bz2
+d4d5cea46c16d113594d35b8d81f8592c5663dc185ffb7b8045df7357bfece37c211040b1d98542780e3f36991e4f656cb8300d65e5a3716ba3234af08925eb5  parallel-20250822.tar.bz2
 "

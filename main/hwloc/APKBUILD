@@ -1,7 +1,7 @@
-# Maintainer: Krassy Boykinov <kboykinov@teamcentrixx.com>
+maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=hwloc
-pkgver=2.12.0
-pkgrel=3
+pkgver=2.12.2
+pkgrel=0
 pkgdesc="Portable abstraction of hierarchical hardware architectures"
 url="https://www.open-mpi.org/"
 arch="all"
@@ -49,5 +49,5 @@ tools() {
 }
 
 sha512sums="
-0486eb8fc49ded213ae84eb78ca87429570230b46513f90b6015a2ebc61f02c2b4f1203074a36813515ada0a8be2509d823ed03dc7ca5a065fb957523462cf30  hwloc-2.12.0.tar.bz2
+949d6c9d7b858ee58e477b15e6c06f57812872142fa1c7f3ef20aae2e4ef954135f839e8604404bfd0637fde99729c7d00211c8aee860dfde9ac60bba0e78aef  hwloc-2.12.2.tar.bz2
 "

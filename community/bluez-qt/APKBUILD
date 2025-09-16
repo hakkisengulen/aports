@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=bluez-qt
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-fb28133ea1eb2ecdd5f2cc95cd5166a795e8bcd523166009214d4f29f45370fcd6256e7becbcaf0558bd60f1238e8bac63ce9d5a6cbbccaefa9d3dbb40a307e5  bluez-qt-6.15.0.tar.xz
+b3ec20e2656df82e44444faadacd579b40a2a06fa3bb6efaf86e550ae80a17b0d5db06aaff87401c049fd80610e1bc4bdec66f3673c7f97630e62f5593ce785d  bluez-qt-6.17.0.tar.xz
 "

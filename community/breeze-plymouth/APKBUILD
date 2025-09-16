@@ -2,10 +2,9 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=breeze-plymouth
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://kde.org/"
 pkgdesc="Breeze theme for Plymouth"
 license="GPL-2.0-or-later"
@@ -39,5 +38,5 @@ package() {
 }
 
 sha512sums="
-340f648289909a0e97ffb88cb09371c5251e49893e7b45c2a878be43b4cf013b1d556e34675c6fe517bd4904c2bda549cc82dd63b4878870b8b63c48648ffaea  breeze-plymouth-6.4.2.tar.xz
+38d0e986efb6898e8502f6469bd614dcb19df52f8d5aacac4d0c00d7c33a6869ae526b6245f2c7abf786151c62d7be565c53ffb2e9108f51955b2daf47bbd9dd  breeze-plymouth-6.4.5.tar.xz
 "

@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=py3-pontos
 _pkgname=pontos
-pkgver=25.1.0
+pkgver=25.8.0
 pkgrel=0
 pkgdesc="Common utilities and tools maintained by Greenbone Networks"
 url="https://github.com/greenbone/pontos/"
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-6cbf3f5394f3b2b1f33db6788d78f22e2b52e56b626b479130e85a6ef36400fad7d70590bf1fb6d870d20ad3b952a23e5e6788bcc3524dc9adabb5ab951c0c9c  py3-pontos-25.1.0.tar.gz
+8bdc54b641bcbdff0939873a72c972dfc661df097fdc0ad4ec884cc73ba79d335cec1f370856d6e0283fd9cdfaafeb0d2d313af615f0ace68efcf259271884a4  py3-pontos-25.8.0.tar.gz
 "

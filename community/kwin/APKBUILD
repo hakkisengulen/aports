@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwin
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="An easy to use, but flexible, composited Window Manager"
 # armhf blocked by qt6-qtdeclarative
@@ -129,5 +129,5 @@ package() {
 	rm -r "$pkgdir"/usr/lib/systemd
 }
 sha512sums="
-89f2b11674f97b955e512813c2b1790044d430894aec449d40212fd258e4fdda77933666173c4dea16adcf1ed159a4e91cc90fc09aafc6d25b977a4c1f80f8f9  kwin-6.4.2.tar.xz
+f753f94edd2c968b713320e40dd01ccd6bdac3d7e7481e0ba56e38b01d00e8ddc8f3c7f21de00ba4849f0c106595a246010dbaa8f67151557bca6475105eddcc  kwin-6.4.5.tar.xz
 "

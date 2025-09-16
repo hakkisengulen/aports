@@ -2,11 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcodecs
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Provide a collection of methods to manipulate strings using various encodings"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-only AND LGPL-2.1-or-later"
 makedepends="
@@ -19,9 +18,13 @@ makedepends="
 	samurai
 	"
 checkdepends="xwayland-run"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/frameworks/kcodecs.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kcodecs-$pkgver.tar.xz"
+case "$CARCH" in
+	armhf) ;;
+	*) subpackages="$subpackages $pkgname-doc" ;;
+esac
 
 build() {
 	export KDE_DOCS=/usr/share/kde/documentation
@@ -49,5 +52,5 @@ package() {
 }
 
 sha512sums="
-8e13aebabfdb7f7b8e777e18615d84c63ee6d48b9983a10c35d7340e4f8948015cc049d5e36f0f379cf889de86803eef61e67575c8b43ae46fd4da59c098edf6  kcodecs-6.15.0.tar.xz
+5a99a5696089c3b0721283c3976147b3d43177f57fb8aa626241a6810fbb73e958dcd76ca1c64a4494bfa9cce545732c982e1496fd09cc9a267504a4d1d6bc3b  kcodecs-6.17.0.tar.xz
 "

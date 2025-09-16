@@ -1,7 +1,7 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=libheif
-pkgver=1.19.8
+pkgver=1.20.2
 pkgrel=0
 pkgdesc="ISO/IEC 23008-12:2017 HEIF file format decoder and encoder"
 url="https://www.libde265.org/"
@@ -38,8 +38,8 @@ source="https://github.com/strukturag/libheif/releases/download/v$pkgver/libheif
 
 build() {
 	# This is en/decoder, so performance matters more than size.
-	export CPPFLAGS="${CFLAGS/-Os/-O2}"
-	export CXXFLAGS="${CFLAGS/-Os/-O2} -flto=auto"
+	export CFLAGS="${CFLAGS/-Os/-O2}"
+	export CXXFLAGS="${CXXFLAGS/-Os/-O2} -flto=auto"
 
 	cmake -B build -G Ninja \
 		-DCMAKE_INSTALL_PREFIX=/usr \
@@ -80,5 +80,5 @@ loader() {
 }
 
 sha512sums="
-ccb7359c2a7632fd598bb82d238482652fec58c8cebfecd3c2fef07d814d6e623d7916db18eeb47887f1c32bbdbb80680533643b7610880844e1dee3e128cade  libheif-1.19.8.tar.gz
+0ab8669d2ee1ed619c89cbe3fa3a7618c25d26a7e4c65801dd4db163d4a584fde13b32ed0996461e81bd42ed4def8f4eb7b296b15b7819e90c0a7d5a8c08b06b  libheif-1.20.2.tar.gz
 "

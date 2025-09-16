@@ -2,12 +2,11 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-mobile
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Modules providing phone functionality for Plasma"
 # armhf blocked by qt6-qtdeclarative
-# s390x blocked by plasma-workspace
-arch="all !armhf !s390x"
+arch="all !armhf"
 url="https://www.plasma-mobile.org/"
 license="GPL-2.0-or-later AND LGPL-2.1-or-later"
 depends="
@@ -96,6 +95,6 @@ package() {
 }
 
 sha512sums="
-0af51d70d93443aebcc6e4eafb3fd6f7b0ceb5d0f1e5bc2fec7e7415a042bff396049160aac241d7c375d92e3e6f765d563069d5b00793bc2021344c4b80d3bb  plasma-mobile-6.4.2.tar.xz
+02886196bfee65cd3003a017ad8a4d36440e4268f23fafe4c2fb19476993fce362dd4da0106b3f68952e3653157f30d178183b9b1d25e786dde3cbf819972b5b  plasma-mobile-6.4.5.tar.xz
 4badc25cbb7dc84d6af54cff5f3c09dcc37da86b7e930bdcab6d75f8dd90ef0dd9c8a3837ab696b1f4de9cad82d5e64ddd44904640a92e910a8f45524542be95  99-flashlight.rules
 "

@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
 pkgname=intel-gmmlib
-pkgver=22.8.0
+pkgver=22.8.2
 pkgrel=0
 pkgdesc="Intel Graphics Memory Management Library"
 options="!check" # tests can't run in check(), only on install
@@ -32,5 +32,5 @@ package() {
 }
 
 sha512sums="
-0b5b49cc4426d0797aa0751e0702fb60e4e762c9ad3693782e8a8b661464b23b5874c3757e7a7f6f87844dc366bd0bc924b2503172b2a39d4b9ad0488506c161  intel-gmmlib-22.8.0.tar.gz
+9ded1bff169e2e37f9d7418d6734b2b69de9470a6ecd7747d4bddbe75f16752aaf649e209cdd85a489b747cd7d03e1e6acc9a3021ca72e850c759947c50effda  intel-gmmlib-22.8.2.tar.gz
 "

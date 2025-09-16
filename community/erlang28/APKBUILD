@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 _pkgname=erlang
-pkgver=28.0.1
-pkgrel=1
+pkgver=28.0.4
+pkgrel=0
 _pkgver=${pkgver/_rc/-rc}
 _majorver=${pkgver%%.*}
 _prevmajorver=$((_majorver - 1))
@@ -162,5 +162,5 @@ _default_provide() {
 }
 
 sha512sums="
-77a0a40ea0f81a08fa00b018c55a34e632eb693c8ca4114066e9a98dbf997c1a017f986bc180c095616939f65a465bb776846c8a6a81f2773d6e8111d93ce527  otp_src_28.0.1.tar.gz
+b04c3b26b5a7ab6e41e9391699b000427f1c9b5c34b4178358ed9135911e18657ab4892e3c702ffca4f694877e995c9927825e12efe75ee571b12a182a590bac  otp_src_28.0.4.tar.gz
 "

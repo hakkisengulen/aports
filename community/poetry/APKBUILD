@@ -2,7 +2,7 @@
 # Contributor: Michał Polański <michal@polanski.me>
 # Maintainer: Michał Polański <michal@polanski.me>
 pkgname=poetry
-pkgver=2.0.1
+pkgver=2.1.4
 pkgrel=0
 pkgdesc="Python3 dependency management and packaging system"
 url="https://python-poetry.org/"
@@ -27,6 +27,8 @@ depends="
 	py3-tomlkit
 	py3-trove-classifiers
 	py3-virtualenv
+	py3-findpython
+	py3-pbs-installer
 	"
 makedepends="py3-gpep517 py3-installer"
 checkdepends="python3-dev py3-pytest py3-pytest-mock py3-pytest-xdist py3-deepdiff py3-httpretty"
@@ -59,5 +61,5 @@ package() {
 }
 
 sha512sums="
-604f60a13ae90b631b7b3c82e6cd73c650787c2d158aa424d85078782c3bfe17a126daf6d518d2114eca24a776f08a4541f00c41e41d2ab9da73bedc9269cd33  poetry-2.0.1.tar.gz
+c4f5d7ad077c47ce1487022fe37c4fcfdd4b1980d15ad3f8b9426d9574aac7efb3c1ea7919895da4323400b6a85712045f518a44e52375d02db40568b8982ed0  poetry-2.1.4.tar.gz
 "

@@ -1,8 +1,8 @@
 # Contributor: rubicon <rubicon@mailo.com>
 # Maintainer: rubicon <rubicon@mailo.com>
 pkgname=es-shell
-pkgver=0.9.2_git20250510
-_gitrev=cc6937f39133c1d8b5f6c31c3de939db147cd816
+pkgver=0.9.2_git20250813
+_gitrev=a23a7a0afc4b2e0c4bd418ce3b98a42e84429eb1
 pkgrel=0
 pkgdesc="Shell with higher-order functions"
 url="https://wryun.github.io/es-shell/"
@@ -10,7 +10,7 @@ arch="all"
 license="Public-Domain"
 makedepends="autoconf automake byacc libtool readline-dev"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/wryun/es-shell/archive/$_gitrev.tar.gz"
+source="$pkgname-$_gitrev.tar.gz::https://github.com/wryun/es-shell/archive/$_gitrev.tar.gz"
 builddir="$srcdir/$pkgname-$_gitrev"
 
 prepare() {
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-ed8b6202bf24e14b082ea3bcf124d6f04eba01bf41937692b73ec327c4d4b60b98c0ce622886a1063c5df6aefd0a8c1b64d7618c9aa6bd482d64671573624169  es-shell-0.9.2_git20250510.tar.gz
+32d68858e0009e635c3d54af75c2241da56304b72407d4adc5f646168a5de945d52c38b4c0577fc6177afa84363cbeb9ac439e15b5dd6bb8feed7beac8435034  es-shell-a23a7a0afc4b2e0c4bd418ce3b98a42e84429eb1.tar.gz
 "

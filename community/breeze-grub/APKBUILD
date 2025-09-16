@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=breeze-grub
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Breeze theme for GRUB"
 arch="noarch !s390x" # s390x blocked by grub
@@ -35,6 +35,6 @@ package() {
 	cp -r breeze "$pkgdir"/usr/share/grub/themes
 }
 sha512sums="
-fdc1f1cdda2c350a30fa8c32b82e2db09542bfaa4aa0ececfbb6fdb0b05b4574f3da79c99347a418001455964a0b9f9e5c52b1d29552a2b77170ce28f00381ad  breeze-grub-6.4.2.tar.xz
+ff23ad4688262f9cc6c4520f54b5d7589f26b930a48c2e40c007245246382d8f1dc5f1e24c28355a49775ce6bb97ede664790e360f5e9db751ec21c05a8acf65  breeze-grub-6.4.5.tar.xz
 3cc8ea5d676ad192b6831f5989a5113815d92bc2a413f73efc7fc91611b26712626eeec8048a3d6d31c4b0ead84a200fd708d9a125853a775c6a5748efcca13d  fontpath.patch
 "

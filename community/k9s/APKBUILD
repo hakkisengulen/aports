@@ -2,8 +2,8 @@
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=k9s
 _pkgname=github.com/derailed/k9s
-pkgver=0.50.6
-pkgrel=0
+pkgver=0.50.9
+pkgrel=3
 pkgdesc="Kubernetes TUI"
 url="https://k9scli.io"
 arch="all"
@@ -16,7 +16,7 @@ subpackages="
 	"
 options="net chmod-clean"
 source="
-	$pkgname-$pkgver.tar.gz::https://github.com/derailed/k9s/archive/v$pkgver.tar.gz
+	$pkgname-$pkgver-2.tar.gz::https://github.com/derailed/k9s/archive/v$pkgver.tar.gz
 	disable-version-check.patch
 	"
 
@@ -57,6 +57,6 @@ package() {
 }
 
 sha512sums="
-b0ade4541c17fd22643e268cb246a6390e253652685c174b53fb612a1b0162b35ab0ef2a2a0747297b499b529aab984d0cfc773c35c9e7a9da94763e1cee09f5  k9s-0.50.6.tar.gz
-b44e038f22f757c725d7f300cbe6fbc3ea8f3c4b23db9d75aeae218a95ac275e0b89c72e3c3d0742f2c22ea1fd618cca3f1536afd521e74170fd5eb353547be0  disable-version-check.patch
+a147f6c711cdbddb643f2af858f4c837498d7e425910195f73d3b2f86ba0582b8cbc88d6235dbaa448b630a90a878c3145c8e0d20a571d37209041e880dbdcae  k9s-0.50.9-2.tar.gz
+d5933985e9f312ae1f9a7a2ccec32c06ebbab77cace4061ba9bfd2173dad01db09096aad24c4d63947c29c958a01d6d98e6fa402bd52fc2b91972ca2ad73c023  disable-version-check.patch
 "

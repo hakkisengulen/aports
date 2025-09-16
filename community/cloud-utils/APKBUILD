@@ -1,12 +1,12 @@
 # Contributor: Vladimir Avinkin <mouzfun@gmail.com>
 # Contributor: Dermot Bradley <dermot_bradley@yahoo.com>
-# Maintainer:
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
 pkgname=cloud-utils
 pkgver=0.33
 pkgrel=1
 pkgdesc="Utilities for interacting with cloud VM images"
 url="https://launchpad.net/cloud-utils/"
-arch="noarch !s390x" # tests are broken on big-endian
+arch="noarch"
 license="GPL-3.0-or-later"
 depends="
 	bash

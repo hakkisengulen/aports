@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-sdk
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Applications useful for Plasma Development"
 # armhf blocked by qt6-qtdeclarative
@@ -65,5 +65,5 @@ package() {
 }
 
 sha512sums="
-cd3d5ec532206b56a4132d90cb124c00fac34437b0d071e3da0be0e242576ad122c08a8d9bc6c5b5b3746ed14c99b8131d2478818506a94e1f7bf6c5ad16ef97  plasma-sdk-6.4.2.tar.xz
+d5c1a6751a27f545efa50073579c562d8fc88595ebd9f35f70e07c9339f6e843f8d517a2497b1938543311b56f3cff7ebefaa90dea0e6df84586f334308129f4  plasma-sdk-6.4.5.tar.xz
 "

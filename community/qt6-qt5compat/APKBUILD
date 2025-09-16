@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qt5compat
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Module that contains unsupported Qt 5 APIs"
 url="https://qt.io/"
@@ -63,5 +63,5 @@ dev() {
 
 
 sha512sums="
-e049508efda201e5d12a2dc0e023fc096611b18810f695be213a26bfbf8cdda1ae04c353c2a8b9be0c30b014e3d4f9280921acd1e8ec3834cd309143de82f570  qt5compat-everywhere-src-6.8.3.tar.xz
+281e60fdc9559279fb249d80fd04ea52282db9db402cc81365acafea1d87e96923bfb5a9607163182736a9ca30618da5578cce7271083c08692e95396bbf307c  qt5compat-everywhere-src-6.9.2.tar.xz
 "

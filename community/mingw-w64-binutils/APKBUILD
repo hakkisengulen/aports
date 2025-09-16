@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=mingw-w64-binutils
-pkgver=2.43
+pkgver=2.45
 pkgrel=0
 pkgdesc="Cross binutils for the MinGW-w64 cross-compiler"
 url="https://www.gnu.org/software/binutils"
@@ -80,5 +80,5 @@ x32() {
 }
 
 sha512sums="
-93e063163e54d6a6ee2bd48dc754270bf757a3635b49a702ed6b310e929e94063958512d191e66beaf44275f7ea60865dbde138b624626739679fcc306b133bb  mingw-w64-binutils-2.43.tar.xz
+c7b10a7466d9fd398d7a0b3f2a43318432668d714f2ec70069a31bdc93c86d28e0fe83792195727167743707fbae45337c0873a0786416db53bbf22860c16ce7  mingw-w64-binutils-2.45.tar.xz
 "

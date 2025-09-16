@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qttranslations
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="A cross-platform application and UI framework (Translations)"
 url="https://qt.io/"
@@ -44,5 +44,5 @@ dev() {
 }
 
 sha512sums="
-d5df6136d3f66c93c0dd6d98c7a467c8b939d7bf5c90b5acff69262163c1e7cccc0c4f2f83b5ef06179601578b4a109f2f0c76c3897a31d3fb2567995fc55328  qttranslations-everywhere-src-6.8.3.tar.xz
+7d742bd63287d1ac45f022c5e377f264e37f868e1e51f878cc0fb97a7e3dd0c80b398c46762dd72f0d46721a172a4a92a6c55d0f87e0d38eacb221d7fe2792f5  qttranslations-everywhere-src-6.9.2.tar.xz
 "

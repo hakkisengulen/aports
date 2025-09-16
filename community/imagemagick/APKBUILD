@@ -3,8 +3,8 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=imagemagick
 _pkgname=ImageMagick
-pkgver=7.1.1.44
-pkgrel=2
+pkgver=7.1.2.2
+pkgrel=0
 _pkgver=${pkgver%.*}-${pkgver##*.}
 _abiver=7
 pkgdesc="Collection of tools and libraries for many image formats"
@@ -25,6 +25,7 @@ makedepends="
 	libjpeg-turbo-dev
 	libpng-dev
 	libraw-dev
+	libraqm-dev
 	librsvg-dev
 	libtool
 	libwebp-dev
@@ -32,6 +33,7 @@ makedepends="
 	libxext-dev
 	libxml2-dev
 	openexr-dev
+	openjpeg-dev
 	pango-dev
 	perl-dev
 	tiff-dev
@@ -49,6 +51,7 @@ subpackages="
 	$pkgname-heic
 	$pkgname-jpeg
 	$pkgname-openexr
+	$pkgname-jp2
 	$pkgname-pango
 	$pkgname-pdf
 	$pkgname-raw
@@ -192,9 +195,11 @@ build() {
 		--with-heic \
 		--with-modules \
 		--with-openexr \
+		--with-openjp2 \
 		--with-perl \
 		--with-perl-options="INSTALLDIRS=vendor INSTALLVENDORARCH=/usr/lib/perl5/vendor_perl NO_PACKLIST=1 NO_PERLLOCAL=1" \
 		--with-png \
+		--with-raqm \
 		--with-rsvg \
 		--with-threads \
 		--with-tiff \
@@ -249,6 +254,12 @@ openexr() {
 	pkgdesc="$pkgdesc (openexr support modules)"
 	install_if="$pkgname=$pkgver-r$pkgrel openexr-libopenexr"
 	amove usr/lib/ImageMagick-*/modules-*/coders/exr.*
+}
+
+jp2() {
+	pkgdesc="$pkgdesc (JPEG2000 support modules)"
+	install_if="$pkgname=$pkgver-r$pkgrel openjpeg"
+	amove usr/lib/ImageMagick-*/modules-*/coders/jp2.*
 }
 
 pango() {
@@ -313,5 +324,5 @@ _perlmagick_doc() {
 }
 
 sha512sums="
-8897c81477c768d2136ba2c8f06072d6d84924596a8693497dc1884b05a9c508a2c7de1cfd782d393134cee2e70a81b9869033978619d3506cddd81fc31e2df4  ImageMagick-7.1.1-44.tar.xz
+b589c46f665815c8e0797949c8fe7ac1a57c686076b86705c142829e0b542823f2642e3f7a59d208fddc68d5f819150637650490f195c0107dc5e2b8f1840d28  ImageMagick-7.1.2-2.tar.xz
 "

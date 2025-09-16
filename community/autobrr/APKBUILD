@@ -1,7 +1,7 @@
 # Contributor: Fabricio Silva <hi@fabricio.dev>
 maintainer="Fabricio Silva <hi@fabricio.dev>"
 pkgname=autobrr
-pkgver=1.63.1
+pkgver=1.66.1
 pkgrel=0
 pkgdesc="The modern download automation tool for torrents"
 url="https://autobrr.com/"
@@ -53,8 +53,8 @@ package() {
 }
 
 sha512sums="
-70db577f1036e36d480794dba255e2f69094c89f27a721fbdd924fa0aa97078918992bd1a3443252ee7323bc697b7f7e1a58cf8ae3836e4b3ed28f5777f4c224  autobrr-1.63.1.tar.gz
-1cbb694f8c44f8f464924b56145883366f67ff2f70760971faa60ce9c197c526363015cb9cfcbfd9b326e479be576a5047ed083889bacc7fab80a5e044c939ae  autobrr-web-dist-1.63.1.tar.gz
+c6d4de24bceeafb4efbf0e9bb2b4b1d235779909d3379c1779fc113384c20f36d2c8daeb584849ba212c37e242b8f1e516b8492df052419f2b2c0c6da1b2e1f1  autobrr-1.66.1.tar.gz
+55b6904c88a27e0fb311753ad7742918e7565c5a51334e9f05504b6bb95f6fcf98da6ab6073afd40ece2b2951c67b41c67bef64857a36cce29180606864ae609  autobrr-web-dist-1.66.1.tar.gz
 42ce693eca67ca8b4c863440ebfb3efb41c197302274ccecd1b080c3e1f01e03078ab46b2fae8ca6cf5add4153296adb10e324b02dbe89c939465305be49f760  autobrr.initd
 4072cabb7131a23283b1fecdd1370eb935ae156284972a5e503de36054a358f74112a40e200662386e85af51507213e3f25afdf343a2673e6ef372b7b5e04a80  autobrr.confd
 "

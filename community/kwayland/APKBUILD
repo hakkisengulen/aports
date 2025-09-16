@@ -2,11 +2,10 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwayland
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Qt-style Client and Server library wrapper for the Wayland libraries"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://www.kde.org"
 license="LGPL-2.1-only OR LGPL-3.0-only"
 depends_dev="
@@ -53,5 +52,5 @@ package() {
 }
 
 sha512sums="
-83c9fead7fee1c5475fac94b7f79b692be30bdace322b68b4008be4580bc0ceff79f1fad3ffade65b6473936bba102867be947652d129fd93d96efaf7a3391ce  kwayland-6.4.2.tar.xz
+2040240f36b15073dd36b05f7a180545c25ff1ff2293d6803404a89f85a3ee5ec07132bcbc7f4c9a5315f6f7d5f51ac8796739ed697dfc4ce5ddd17d0e99df75  kwayland-6.4.5.tar.xz
 "

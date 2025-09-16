@@ -2,10 +2,9 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdnssd
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 pkgdesc="Network service discovery using Zeroconf"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-or-later"
@@ -22,10 +21,14 @@ makedepends="$depends_dev
 	qt6-qttools-dev
 	samurai
 	"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/frameworks/kdnssd.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kdnssd-$pkgver.tar.xz"
 options="!check" # No tests
+case "$CARCH" in
+	armhf) ;;
+	*) subpackages="$subpackages $pkgname-doc" ;;
+esac
 
 build() {
 	export KDE_DOCS=/usr/share/kde/documentation
@@ -49,5 +52,5 @@ package() {
 }
 
 sha512sums="
-10bf9dd50ae69bec8a2b7528741dfbf347177d2cee6ccf1ec58d688d29df3a7bf86fe94e447c9c0cfa225cd3e028a22e66c7188bc49870e026fb21e8e36cdfd9  kdnssd-6.15.0.tar.xz
+b43906edf498f9b3fa9237592ccbf6668b3bf793bfa6be9afcc3192fcbdf6e046eecbeda69ba3dfc2bf1799afef813e9c9b79752945dbbc36eb189fc3168379c  kdnssd-6.17.0.tar.xz
 "

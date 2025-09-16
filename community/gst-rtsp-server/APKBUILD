@@ -1,7 +1,7 @@
 # Contributor: Andrew Panteleyev <insonifi@gmail.com>
 maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=gst-rtsp-server
-pkgver=1.26.3
+pkgver=1.26.6
 pkgrel=0
 pkgdesc="GStreamer RTSP server"
 url="https://gstreamer.freedesktop.org"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-6aa61a4884436b0927f99e972799f530849b2ae3bf060c448227d8a012d17941a4dd87b3eee5d3e6fbbd1622cec6353b9784db9d32eabb15de0319883ceab0d4  gst-rtsp-server-1.26.3.tar.xz
+3bddd27d578c30c21f6db0b616029cbb91d6dbec4f49afc572a498adc2c73162d14c39fddf51aac1b2d806642ac96c97ca15bc2a9a5e307e7b1e458e9f2d5cc2  gst-rtsp-server-1.26.6.tar.xz
 "

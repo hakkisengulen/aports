@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: team/gnome <newbyte@postmarketos.org>
 pkgname=gnome-builder
-pkgver=48.0
+pkgver=49.0
 pkgrel=0
 pkgdesc="Develop software for GNOME"
 url="https://apps.gnome.org/Builder"
@@ -45,6 +45,7 @@ makedepends="
 	vala
 	vte3-dev
 	webkit2gtk-6.0-dev
+	yaml-dev
 	"
 checkdepends="appstream-glib xvfb-run mesa-dri-gallium"
 subpackages="$pkgname-dev $pkgname-lang"
@@ -82,5 +83,5 @@ package() {
 }
 
 sha512sums="
-19df59fb73d38cd84f34a9c5bc35fff4e9a911bab933d6b7954432a14b4915140664f24d20df8fa241027226931eb6be7ef5f489bf3c3ffbf539ebe053241bff  gnome-builder-48.0.tar.xz
+e8c68603c4b467135b2c5c83db4990c63b04360ab56932b6a63f3c1b939e14e1c249c1a934c991c4cb42a0c6f17e39806398b96214d5eda2ad0f5ae9f1a6d110  gnome-builder-49.0.tar.xz
 "

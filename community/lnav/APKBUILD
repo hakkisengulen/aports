@@ -3,8 +3,9 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=lnav
-pkgver=0.12.4
+pkgver=0.13.1
 pkgrel=0
+_pkgver="${pkgver/_/-}"
 pkgdesc="Advanced log file navigator and viewer"
 url="https://lnav.org"
 arch="all"
@@ -29,9 +30,8 @@ checkdepends="
 	xz
 	"
 subpackages="$pkgname-doc"
-source="https://github.com/tstack/lnav/releases/download/v$pkgver/lnav-$pkgver.tar.gz
-	rapidyaml.patch
-	"
+source="https://github.com/tstack/lnav/releases/download/v$_pkgver/lnav-$_pkgver.tar.gz"
+builddir="$srcdir/$pkgname-${pkgver%_*}"
 options="!check" # failed on some tests
 
 build() {
@@ -51,6 +51,5 @@ package() {
 }
 
 sha512sums="
-4f0680e88818120142a08021e64fc231489ea49c8041ad299df1bdba0feea49b0278759aedaead61a59e616c98ec16b90690f6218f0550d8d235029d49c3c19c  lnav-0.12.4.tar.gz
-f31767c6425c48cedd9dded6112d37e61ecf316b37678286a09dc64808b0d369978823613076d216a34922d06267695d19fe7797e87eee2315bbb44b3b51ec2c  rapidyaml.patch
+6dc84e12a2394414706882518068f57306995d5461e254906d4d76b911caadadc55144f0a0ff6a7668c9c22dfb3a2b56cfe41c46cefef26a6808e6b0bee15299  lnav-0.13.1.tar.gz
 "

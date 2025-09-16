@@ -2,7 +2,7 @@
 # Contributor: Robert Sacks <robert@sacks.email>
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=streamlink
-pkgver=7.3.0
+pkgver=7.5.0
 pkgrel=0
 pkgdesc="CLI for extracting streams from various websites to a video player of your choosing"
 url="https://streamlink.github.io/"
@@ -68,5 +68,5 @@ package() {
 }
 
 sha512sums="
-08f09752a4987f2509bc83ac66220369fd1fd45e8a05cc1641fca56afe2e6fecff5a48a84486f2ab1144af606a26ab9d4b37e62ace0d86087acfe99d803396c1  streamlink-7.3.0.tar.gz
+00a2d801eb9afafa1fd9a1a79f87bfd0feb0fbeb70be28962dbe1e1212eabc8cdf60048cc994d686a5ee46a0658b34a5a583417da40e26e6eb41ae83a796b782  streamlink-7.5.0.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: macmpi <spam@ipik.org>
 # Maintainer: macmpi <spam@ipik.org>
 pkgname=x11-calc
-pkgver=0.14.0154
+pkgver=0.18.0187
 pkgrel=0
 pkgdesc="HP Calculator Simulator"
 url="https://github.com/mike632t/x11-calc"
@@ -29,5 +29,5 @@ prg() {
 }
 
 sha512sums="
-dc66e74729f28f066cce4e1657ccb2919b9279d99a48958d4e0f0bf67023ed25d14f0087576c1dc3823fb1661c3f2835a9c36e948a6cfd645b90614c6db15059  x11-calc-0.14.0154.tar.gz
+12c423e9f01ae5dfebd235fff3e4d7eede6d2608de0cd9ee1685aab7b518f4f6c6440654cfe7d7817629bc8997df8581e3561bc3dc92b698bae56772c7c73f08  x11-calc-0.18.0187.tar.gz
 "

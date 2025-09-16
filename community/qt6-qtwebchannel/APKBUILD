@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtwebchannel
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Provides access to QObject or QML objects from HTML clients"
 url="https://qt.io/"
@@ -19,7 +19,12 @@ makedepends="$depends_dev
 	"
 case "$CARCH" in
 	armhf) ;;
-	*) makedepends="$makedepends qt6-qtdeclarative-dev" ;;
+	*)
+		makedepends="$makedepends
+			qt6-qtdeclarative-dev
+			qt6-qtdeclarative-private-dev
+			"
+		;;
 esac
 subpackages="$pkgname-dev"
 
@@ -58,5 +63,5 @@ dev() {
 }
 
 sha512sums="
-156d3d1f7e1a0b0df8c103db010cd8e40717e6fcf27dd20c27ca22900ae377a8da8bc86a9ec1d65765defb68032469415c345a571e9a3dcbc3919603972d01d6  qtwebchannel-everywhere-src-6.8.3.tar.xz
+d5bb5c4848622318ca521a548a7bd5617d7ddb677b1e1b20ea1f94775c156cf99f148e4032dac70a388c35c65a073a0529927deeb78f200572c117c0a91c63a9  qtwebchannel-everywhere-src-6.9.2.tar.xz
 "

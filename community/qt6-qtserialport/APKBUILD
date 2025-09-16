@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtserialport
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Provides access to hardware and virtual serial ports"
 url="https://qt.io/"
@@ -54,5 +54,5 @@ dev() {
 }
 
 sha512sums="
-343537aedd9c84dd5d6889d45babff181d7ef05927fd9cfdbb9389066f8860e2522bc059ca2c5c9af4c88bca255e0fc40b5eea84b93c970123a94afc803a638d  qtserialport-everywhere-src-6.8.3.tar.xz
+40effe49c63c706408d87bc8d95912a12a4dce296779a0e8c49aaaa9bda5c37b34ba6b62f28f61e1b5865d9653301edfe9f3bf5b48977dcd117dfe3d72ea5226  qtserialport-everywhere-src-6.9.2.tar.xz
 "

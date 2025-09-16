@@ -1,7 +1,7 @@
 # Contributor: Roger Pau Monne <roger.pau@entel.upc.edu>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=acpica
-pkgver=20230628
+pkgver=20250807
 pkgrel=0
 pkgdesc="ACPI Component Architecture utilities"
 url="https://www.acpica.org"
@@ -10,9 +10,9 @@ license="GPL-2.0-only OR BSD-3-Clause OR Intel-ACPI"
 makedepends="flex bison"
 subpackages="iasl"
 options="!check"
-source="acpica-unix-$pkgver.tar.gz::https://downloadmirror.intel.com/783549/acpica-unix-$pkgver.tar.gz"
-
+source="acpica-unix-$pkgver.tar.gz::https://github.com/acpica/acpica/releases/download/$pkgver/acpica-unix-$pkgver.tar.gz"
 builddir="$srcdir"/acpica-unix-$pkgver
+
 build() {
 	# binutils 2.40 has a bug specifically on this code
 	# careful with the format here- in abuild.conf we append a new -Wl block for this
@@ -31,5 +31,5 @@ iasl() {
 }
 
 sha512sums="
-d726e69ebd8b8110690e3aff8d1919b43b0a2185efdeb9131ea8d89d321ca3a318a89c721ea740ae366f31ed3d1c11c2906f8807ee8a190e6f67fe5b2023cea4  acpica-unix-20230628.tar.gz
+408aa933cacbef50a728675001204530bae2ea31a8cde1c54a604b350ca9c7b59dd9cde8dccaf7c1a59e466baac59585466c2ccd80ddd038c8f6048edbc5f19c  acpica-unix-20250807.tar.gz
 "

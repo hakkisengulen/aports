@@ -3,12 +3,12 @@
 pkgname=ossec-hids-agent
 _target=${pkgname/ossec-hids-/}
 pkgver=3.8.0
-pkgrel=0
+pkgrel=2
 pkgdesc="Open Source Host-based Intrusion Detection System"
 url="https://www.ossec.net/"
-arch="all !aarch64 !armhf !armv7 !s390x"
+arch="all !aarch64 !armhf !armv7"
 license="GPL-2.0-only WITH openssl-exception"
-depends="inotify-tools procps ossec-hids-openrc"
+depends="inotify-tools procps ossec-hids-openrc ossec-hids-users"
 makedepends="linux-headers bsd-compat-headers openssl-dev>3 \
 libevent-dev inotify-tools-dev findutils file zlib-dev pcre2-dev \
 lua5.3-dev geoip-dev czmq-dev"
@@ -29,11 +29,6 @@ export CFLAGS="$CFLAGS -fcommon"
 export _make_args="V=1 USER_INSTALL_TYPE=$_target USER_NO_STOP=yes \
 	USER_DIR=/var/ossec USER_BINARYINSTALL=x USE_GEOIP=yes USE_ZEROMQ=yes \
 	LUA_ENABLE=yes USE_INOTIFY=yes PCRE2_SYSTEM=yes USE_SYSTEMD=no"
-
-# loonarch64 does not support pcre2-jit
-case $CARCH in
-        loongarch64) _make_args="$_make_args USE_PCRE2_JIT=n"
-esac
 
 build() {
 	cd "$builddir"/src
@@ -58,13 +53,7 @@ DATE="$(date)"
 TYPE="$_target"
 EOF
 
-	set -- $pkgusers
 	cd "$builddir"/src
-	find "$pkgdir" -user nobody -exec chown 524 '{}' ';'
-	find "$pkgdir" -user mail -exec chown 525 '{}' ';'
-	find "$pkgdir" -user daemon -exec chown 526 '{}' ';'
-	find "$pkgdir" -group nobody -exec chgrp 525 '{}' ';'
-
 	make install  TARGET="$_target" PREFIX="$pkgdir"/var/ossec $_make_args
 }
 

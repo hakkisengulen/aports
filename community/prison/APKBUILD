@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=prison
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="A barcode API to produce QRCode barcodes and DataMatrix barcodes"
 # armhf blocked by qt6-qtdeclarative
@@ -21,6 +21,7 @@ makedepends="$depends_dev
 	extra-cmake-modules
 	kde-qdoc-common
 	libqrencode-dev
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -57,5 +58,5 @@ package() {
 }
 
 sha512sums="
-97afccd501ca08f25cb9f1164271d8a2f39ad1ebd648fae736eefaa47d0a774522c4973811d8ecbf86fc6e7b9c0e99bbbf64a8d95b38e6672b5e5f74e605bd5b  prison-6.15.0.tar.xz
+97f0a647f7d458214d3f0f522b1b98a1d3e2e16dd170103ec26f16a88efa71cc740a58a88351330558cae2d5507ead49ad5c2a9a89937bed0f21bafe135133a3  prison-6.17.0.tar.xz
 "

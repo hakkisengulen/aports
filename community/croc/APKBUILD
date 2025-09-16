@@ -2,7 +2,7 @@
 # Maintainer: André Klitzing <aklitzing@gmail.com>
 pkgname=croc
 pkgver=10.2.2
-pkgrel=0
+pkgrel=3
 pkgdesc="Easily and securely send things from one computer to another"
 url="https://github.com/schollz/croc"
 license="MIT"
@@ -15,7 +15,7 @@ options="net" # fetch dependencies
 # secfixes:
 #   9.1.0-r0:
 #     - CVE-2021-31603
-#   10.0.11-0:
+#   10.0.11-r0:
 #     - CVE-2023-43617
 #     - CVE-2023-43616
 #     - CVE-2023-43618

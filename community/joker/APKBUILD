@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=joker
-pkgver=1.5.0
-pkgrel=0
+pkgver=1.5.6
+pkgrel=1
 pkgdesc="Small Clojure interpreter, linter and formatter written in Go"
 url="https://joker-lang.org/"
 # armhf, armv7, x86: tests fail
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-3c404ef65a618646cd6763b8d80e28786a42242c3454856e9d9d250890ac7333da0267bc3d592275350fde194a920b31c405e2f2d7dc4a179b331d2ee8748b57  joker-1.5.0.tar.gz
+53901f47a8498aa5d1549cf943a96f1643363c983aa309fd70ee76eab49d86dafd20392963d07fb5415d24b0127aeee04c6f7ccaa90e41fafe9467754489bbed  joker-1.5.6.tar.gz
 "

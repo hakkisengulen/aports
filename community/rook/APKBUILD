@@ -1,7 +1,7 @@
 # Contributor: Sean E. Russell <ser@ser1.net>
 # Maintainer: Sean E. Russell <ser@ser1.net>
 pkgname=rook
-pkgver=0.3.2
+pkgver=0.4.3
 pkgrel=0
 pkgdesc="Lightweight, stand-alone, headless secret service tool backed by a Keepass v2 database"
 url="https://sr.ht/~ser/rook"
@@ -50,5 +50,5 @@ getattr() {
 }
 
 sha512sums="
-e313cc97393bf325d5a56fe775546fb65b5d1c77ca2ed469be7552c3e6936b5db02998a61ee06331cd4cdaa7364d00050c73add2fe2da3c9abacd03e06d5884f  rook-0.3.2.tar.gz
+7f1e1c46e736a8228d8f02d9371060bf0947d6c3b24c4bafdda67c63d0f0bfbc3835d563ac3bd25e27472f0ddcff48931d717b38995591e3d5877fe420fcd7ec  rook-0.4.3.tar.gz
 "

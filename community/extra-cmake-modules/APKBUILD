@@ -2,12 +2,11 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=extra-cmake-modules
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Extra CMake modules"
 url="https://invent.kde.org/frameworks/extra-cmake-modules"
-# armhf has too many broken tests
-arch="noarch !armhf"
+arch="noarch"
 license="BSD-3-Clause"
 depends="cmake"
 makedepends="
@@ -66,5 +65,5 @@ package() {
 }
 
 sha512sums="
-e3d0be54f22de4768d891a0deec78127d5916c1f7d06bb65654288e805ee718a6111191b5da847a80630a55c875f50e96e5df9eea22d7e1e49281346452b8534  extra-cmake-modules-6.15.0.tar.xz
+78012d4e8f39b35f4d828ac6c91e3c9c70d0514934d744deb14ae115e10d4ab21ade7848045a069caa7573a9bbe5bc5ca253b5eb4fb335f1fee88933efbf9704  extra-cmake-modules-6.17.0.tar.xz
 "

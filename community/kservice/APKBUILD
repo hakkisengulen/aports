@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kservice
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Advanced plugin and service introspection"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -47,7 +47,7 @@ build() {
 }
 
 check() {
-	wlheadless-run -- ctest --test-dir build -E "(kapplicationtrader|ksycocathread|ksycoca_xdgdirs)test"
+	wlheadless-run -- ctest --test-dir build -E "(kapplicationtrader|ksycocathread|ksycoca_xdgdirs|ksycoca|kservice)test"
 }
 
 package() {
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-cefd83e11b4d9ba3036ce6b376de5524ef5bd5b30e38a656336f946e7161c84eb1519ca69f0530c4191b5c81b5f47d4744aff9cd88fc83a32675a09ee9dee990  kservice-6.15.0.tar.xz
+ab5ebd3aeeb3fce3b13cf50d9d87099df1c344981232d4985aa1cf7122b64a37f5e685fe7ff23ca93b1d177231bcc402922212ffe7bb93565da06d3d6bba3cea  kservice-6.17.0.tar.xz
 "

@@ -1,15 +1,18 @@
 # Contributor: Samuel Hierholzer <samuel@ton-kunst.ch>
 # Maintainer: James Chen-Smith <james@chen-smith.net>
 pkgname=oils-for-unix
-pkgver=0.31.0
-pkgrel=0
+pkgver=0.34.0
+pkgrel=1
 pkgdesc="Unix shell with JSON-compatible structured data"
 url="https://www.oils.pub/"
 arch="all"
 license="Apache-2.0"
 makedepends="readline-dev"
 subpackages="$pkgname-doc $pkgname-binsh::noarch $pkgname-bash::noarch"
-install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
+install="
+	$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall
+	$pkgname-bash.post-install $pkgname-bash.post-upgrade $pkgname-bash.pre-deinstall
+	"
 source="https://oils.pub/download/oils-for-unix-$pkgver.tar.gz"
 
 build() {
@@ -46,12 +49,11 @@ binsh() {
 bash() {
 	pkgdesc="oils-for-unix as /bin/bash"
 	provider_priority=10 # lowest (other provider is bash)
-	install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
 
 	mkdir -p "$subpkgdir"/bin
 	ln -s /usr/bin/oils-for-unix "$subpkgdir"/bin/bash
 }
 
 sha512sums="
-8d4b4a46a6a83a7035b77a8977be398d58be409b46dc4e183f4f3aaf308e284eda62e4cc841769defbfb68ddb3081c2511f75bb877cd67f169f29fb4a3df6f05  oils-for-unix-0.31.0.tar.gz
+5c5b211baff6b3eb322fd09ab719fd1034705438457834d9593fdaf457cef7dfb6b526f03b4a39b73455bb836baf8a3bf7e5dfb2484bfac31616e78c9ca94977  oils-for-unix-0.34.0.tar.gz
 "

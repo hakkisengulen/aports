@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcolorscheme
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Classes to read and interact with KColorScheme"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -51,5 +51,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --build build --target install_qch_docs
 }
 sha512sums="
-09b818934dfa03b899081f343db315db8c426134b60b9da666c4d795d54d5b4e804a088906348d2195c92655b61cdc873b3e104206128d9fc1eb75dca5fae87d  kcolorscheme-6.15.0.tar.xz
+673a4dece16a69889edce71197476ae1a83f048c269d89780141be7a9e03746c7e03f6f4616c468353648186eba60e827a3a5ca476edf39edd37534310d15db7  kcolorscheme-6.17.0.tar.xz
 "

@@ -2,11 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=karchive
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Qt addon providing access to numerous types of archives"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-or-later AND LGPL-2.1-or-later"
 depends_dev="
@@ -22,9 +21,13 @@ makedepends="$depends_dev
 	qt6-qttools-dev
 	samurai
 	"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/frameworks/karchive.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/karchive-$pkgver.tar.xz"
+case "$CARCH" in
+	armhf) ;;
+	*) subpackages="$subpackages $pkgname-doc" ;;
+esac
 
 build() {
 	export KDE_DOCS=/usr/share/kde/documentation
@@ -51,5 +54,5 @@ package() {
 }
 
 sha512sums="
-5dff174bcb5e0a9686d19b6a93b30cb2c2d364e68a33173e67a008e32167085ca0f8f530d00f28e358ed19f2cef223d549d468118ccea470a12aa028203499b9  karchive-6.15.0.tar.xz
+e82f8af694f49951b5eabfabfa22228ba6f704e02ed4c797a2c0d7fd5e3a043f45f93d1e9ee45dede650441e066b8f1f1f5c489b9c3d370ebef1bb5657b1b888  karchive-6.17.0.tar.xz
 "

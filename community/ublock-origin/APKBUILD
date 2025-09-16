@@ -1,8 +1,9 @@
 # Contributor: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
 maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
 pkgname=ublock-origin
-pkgver=1.63.2
+pkgver=1.66.4
 pkgrel=0
+# to update asset commits, run `abuild _update_assets`
 pkgdesc="Efficient blocker add-on for Firefox"
 url="https://github.com/gorhill/uBlock"
 arch="noarch"
@@ -11,14 +12,26 @@ makedepends="git python3 zip bash strip-nondeterminism"
 # Upstream's build script pulls latest master for uAssets.
 # Pin the versions we use so we don't need network at built-time and the package
 # sources are deterministic.
-_uassets_master=d91924b7ee09666d512d9f505ac017f47b6f397e
-_uassets_ghpages=4ec253e3339bf48167fd89bb9a2a611200d1d672
+_uassets_master=95b7ab4cb0673ea47c3ec58198aed2d5d2da9887
+_uassets_ghpages=7e79de47c4ad8347c61c0958cad21c27cd63e830
 source="ublock-origin-$pkgver.tar.gz::https://github.com/gorhill/uBlock/archive/refs/tags/$pkgver.tar.gz
 	uAssets-$_uassets_master.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/$_uassets_master.tar.gz
 	uAssets-$_uassets_ghpages.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/$_uassets_ghpages.tar.gz
 "
 builddir="$srcdir/uBlock-$pkgver"
 options="!check" # no tests
+
+_update_assets() {
+	msg "Updating assets for $APKBUILD..."
+
+	new_uassets=$(git ls-remote https://github.com/uBlockOrigin/uAssets master | cut -f0)
+	new_pages=$(git ls-remote https://github.com/uBlockOrigin/uAssets gh-pages | cut -f0)
+
+	sed -i \
+		-e "s|^_uassets_master=.*|_uassets_master=$new_uassets|" \
+		-e "s|^_uassets_ghpages=.*|_uassets_ghpages=$new_pages|" \
+		$APKBUILD
+}
 
 prepare() {
 	default_prepare
@@ -38,7 +51,7 @@ package() {
 }
 
 sha512sums="
-5687617aa33cced43bde19de857f298d928a328d16f21ae82903f41caa38a7794495626b2731201107fefc08c53c9dcc40d056760c6de051a81839b9645f0d30  ublock-origin-1.63.2.tar.gz
-25f831335e348c052cc4086ba1d036fd70077ed73cf153e8def1837f8f6011159dc0f96eb54a2c1a572d2a32660f3df40b0b0d62f1073fc5b14f9d6f2b8b295b  uAssets-d91924b7ee09666d512d9f505ac017f47b6f397e.tar.gz
-c1e405bb08ea0615e804979edcceb58d4a6fbbfc3549c12c103d37c0482de9ab06b962485ee62dfe547923d8f6cc52125481ff75215f7368c59ec30e11e4c266  uAssets-4ec253e3339bf48167fd89bb9a2a611200d1d672.tar.gz
+13d8ea19077e68d1a50c057303784259498295089b5db21b125df09c5e1c715b34067f580107655f13fa85427a49d0e2b5760adc6851e90ea8da4a3d30a0ad60  ublock-origin-1.66.4.tar.gz
+163d7276fed4352fb5086d636c43196aed370d2176d85c1e9f4a047cfac3a80c70c23d98fed388dc09819a599b5c8e3257e8b5eabbacb55fd717edd4056c3acd  uAssets-95b7ab4cb0673ea47c3ec58198aed2d5d2da9887.tar.gz
+7c5ab2ddece00ab81b2190a56431c70513b83411d5eacd07e9f3cb8f59346e3d68cddc21ba9fa369d65185e05f4f468695a9cb6ee8ebd9e8c5880b9fbdc1880d  uAssets-7e79de47c4ad8347c61c0958cad21c27cd63e830.tar.gz
 "

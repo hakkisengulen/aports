@@ -1,8 +1,8 @@
+# Contributor: Wen Heping <wenhepingalpine@sohu.com>
 # Contributor: Martell Malone <martellmalone@gmail.com>
-# Contributor: fossdd <fossdd@pwned.life>
-# Maintainer: fossdd <fossdd@pwned.life>
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-scipy
-pkgver=1.13.1
+pkgver=1.16.1
 pkgrel=1
 pkgdesc="Python library for scientific computing"
 url="https://www.scipy.org/"
@@ -64,5 +64,5 @@ tests() {
 }
 
 sha512sums="
-28aafdbcae7229a3d11f192683b703cb485d45e4d90413d6564df3d9005bc8fd4df8bd92caffe657666828cd7253e7e0363c0948c74a1b8f3f3b7d4f4cfd9b36  scipy-1.13.1.tar.gz
+979a74b9700de0e9731677c056830b1ad108a7376462e43a2a2523addc88bcd3580b84f73552b581d60a3d8774884545d42551f36111334a40268a41ab2513ba  scipy-1.16.1.tar.gz
 "

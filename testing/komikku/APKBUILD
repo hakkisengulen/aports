@@ -1,7 +1,7 @@
 # Contributor: Jakob Meier <comcloudway@ccw.icu>
 # Maintainer: Jakob Meier <comcloudway@ccw.icu>
 pkgname=komikku
-pkgver=1.80.0
+pkgver=1.85.0
 pkgrel=0
 pkgdesc="manga reader for GNOME"
 url="https://codeberg.org/valos/Komikku"
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-3eb4c253ccae887b7f26afd7cb7cb397a6663e3c576a8909c3502076b3128472d288f502c08e6a16c18b45c3a1622c0f15b45cd82b8776a0b67b76042ec31633  komikku-1.80.0.tar.gz
+a1299e8456de09415556c2c5144081df20bbc72d212133faac7b5911a89c1830a07a6ba4bced5faa015dd7b31daab8d8e56f1ec7ecc2ed369c81ff330977f5c5  komikku-1.85.0.tar.gz
 "

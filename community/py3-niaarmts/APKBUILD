@@ -1,16 +1,16 @@
 # Contributor: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-niaarmts
-pkgver=0.2.0
+pkgver=0.2.5
 pkgrel=0
 pkgdesc="Time series numerical association rule mining variants"
 url="https://github.com/firefly-cpp/NiaARMTS"
 arch="noarch"
 license="MIT"
-depends="python3 py3-niapy py3-pandas"
+depends="python3 py3-matplotlib py3-niapy py3-numpy py3-pandas"
 checkdepends="py3-pytest-xdist"
 makedepends="py3-gpep517 py3-poetry-core"
-subpackages="$pkgname-pyc"
+subpackages="$pkgname-doc $pkgname-pyc"
 source="https://github.com/firefly-cpp/NiaARMTS/archive/$pkgver/niaarmts-$pkgver.tar.gz"
 builddir="$srcdir/NiaARMTS-$pkgver"
 
@@ -30,8 +30,11 @@ package() {
 	python3 -m installer -d "$pkgdir" \
 		.dist/niaarmts-$pkgver-py3-none-any.whl
 
+	install -Dm644 CITATION.cff -t "$pkgdir"/usr/share/doc/$pkgname
+	install -Dm644 README.md -t "$pkgdir"/usr/share/doc/$pkgname
+
 }
 
 sha512sums="
-9f4245e2958acfeac8ba906d7eb9654d411aea5c2815456720368a83d3da5875e8be8e27293bf43d20d43c80f62e4a7e1aa335c4ae2feb140679e027b5cad96b  niaarmts-0.2.0.tar.gz
+2b282967bb32ebee749f991b74de915392411da1127b276c2d36333f0974b5b2e67473646a5aaa6e9d8421e84f03d28990ced3065dbc75fe71082e85c7a7bcd8  niaarmts-0.2.5.tar.gz
 "

@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtshadertools
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Experimental module providing APIs and a host tool to host tool to perform graphics and compute shader conditioning"
 url="https://qt.io/"
@@ -46,5 +46,5 @@ dev() {
 }
 
 sha512sums="
-5f326bb097e09f9f9259b550ccf5fb05634d748eebf8b8c416225e3cd328c2b532c764a41b98a4d47633be446edaeaa3d4e5da1f4951b31e3da6ddc4392a47fc  qtshadertools-everywhere-src-6.8.3.tar.xz
+3f35146868d7908ca5144858275250f27ba56910103ea1f86797d3a12e6dd71870dea34d1959ba6d1b3a523a09814abc5a113d4f495dd06f072858602aaae29a  qtshadertools-everywhere-src-6.9.2.tar.xz
 "

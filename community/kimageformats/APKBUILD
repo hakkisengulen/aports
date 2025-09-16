@@ -2,11 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kimageformats
-pkgver=6.15.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="Image format plugins for Qt"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-or-later"
 makedepends="
@@ -74,5 +73,5 @@ package() {
 }
 
 sha512sums="
-cac8e33ff7e18a6dbce0787c77c12560ae68c54e3713deffcb58a97af67aafc734ed47a6ec9eddb52e03f94d9f04916fceca3cd9b8ad7500e1ba644c2bf466a6  kimageformats-6.15.0.tar.xz
+9fdf924fc7fc27273735e8d24ce9a0fa35ab813fca0d2c2ea9c5220d15a7ed791d6660c2f61d5958fbab9028370948ba26112b599006f00cf6c5cecad6d19b8d  kimageformats-6.17.0.tar.xz
 "

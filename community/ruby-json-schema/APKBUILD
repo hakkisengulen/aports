@@ -2,8 +2,8 @@
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=ruby-json-schema
 _gemname=${pkgname#ruby-}
-pkgver=5.1.1
-pkgrel=1
+pkgver=6.0.0
+pkgrel=0
 pkgdesc="Ruby JSON Schema Validator"
 url="https://github.com/voxpupuli/json-schema"
 arch="noarch"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-4ffee1388c65f4730b39cb28384c1dc20e142a3d5fe66474447dd819934315e6b96431f539fdb006a4ab250c28ecd1faabf82a63e24881de0c967a83279a73a4  ruby-json-schema-5.1.1.tar.gz
+3799a75f98e64e58f1ce52d03af828f79a7ff248c302612f81784cee497caee440e63d73a6fbe5a837350bb241326069ab21466207a495adbd162d0b2d1e1328  ruby-json-schema-6.0.0.tar.gz
 "

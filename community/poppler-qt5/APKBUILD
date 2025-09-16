@@ -5,7 +5,7 @@
 
 pkgname=poppler-qt5
 _pkgname=poppler
-pkgver=25.06.0
+pkgver=25.09.1
 pkgrel=0
 pkgdesc="PDF rendering library based on xpdf 3.0"
 url="https://poppler.freedesktop.org/"
@@ -95,5 +95,5 @@ _qt6() {
 }
 
 sha512sums="
-8be9ed46bdc51cb6c31a1cf90d7d2e4af7906947b5d500b88cf91ee8f64526f830c8c2eff857d31954b5906aa853e9d1b1872de416775361dff7d73df410df85  poppler-25.06.0.tar.xz
+7c321b66234eb73fc09bb5386667307bb246a26037287869ac769b8489fb336ab098f032519759263d66dd752b17a35e5ab038dc97d3b5e014f4f2e11326d320  poppler-25.09.1.tar.xz
 "

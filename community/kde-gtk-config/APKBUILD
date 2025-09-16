@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kde-gtk-config
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="GTK2 and GTK3 Configurator for KDE"
 # armhf blocked by qt6-qtdeclarative
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-72fa003d622d43c718290d6d202ad292022e2eb3bdf2f7d87565bffb8db8157085a9fe71790985ff2ab5be317bbc58b4ea1a2babd9c65a6d6f6551f11740f221  kde-gtk-config-6.4.2.tar.xz
+47b9ca50dd6a04d86240d376ff3dd6ae1ee98ce9c69cce65e462fcbd96392a2ad773329c8e2465dfa0efe1da6de1c91b65b4b48c0b99f83dcf84eb6ea5c47ef9  kde-gtk-config-6.4.5.tar.xz
 "

@@ -1,8 +1,8 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=aws-c-http
-pkgver=0.10.2
-pkgrel=0
+pkgver=0.10.4
+pkgrel=1
 pkgdesc="AWS C99 implementation of the HTTP/1.1 and HTTP/2 specifications"
 url="https://github.com/awslabs/aws-c-http"
 # s390x: aws-c-common
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-c7467494319551e6fb2eed84f510f0ebe97b4c720f2254bfc865450bb90249b9fc55b371d6c02a1433eb3ee7759b3bad4502023590439dba87c6cfe5b618d14e  aws-c-http-0.10.2.tar.gz
+65d1c31075e5efc85e0bc059183a9330eaddc9f6851710635c7067e751e612b1527cb51a2ee09287831a69c17a8a65c9940f29996d11095f67f1aef791546aff  aws-c-http-0.10.4.tar.gz
 "

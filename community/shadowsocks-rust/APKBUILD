@@ -2,7 +2,7 @@
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=shadowsocks-rust
 pkgver=1.23.4
-pkgrel=0
+pkgrel=1
 pkgdesc="Rust port of shadowsocks"
 url="https://github.com/shadowsocks/shadowsocks-rust"
 arch="all"
@@ -26,17 +26,14 @@ options="net !check" # fail for some reason
 prepare() {
 	default_prepare
 
-	# Rust target triple.
-	local target=$(rustc -vV | sed -n 's/host: //p')
-
 	# Build against system-provided libs
 	mkdir -p .cargo
 	cat >> .cargo/config.toml <<-EOF
-		[target.$target]
+		[target.$CHOST]
 		mimalloc = { rustc-link-lib = ["mimalloc"] }
 	EOF
 
-	cargo fetch --target="$CTARGET" --locked
+	cargo fetch --target="$CHOST" --locked
 }
 
 build() {

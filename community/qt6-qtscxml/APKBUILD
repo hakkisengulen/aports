@@ -2,7 +2,7 @@
 # group=qt6
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtscxml
-pkgver=6.8.3
+pkgver=6.9.2
 pkgrel=0
 pkgdesc="Static and runtime integration of SCXML models into Qt6 code"
 url="https://qt.io/"
@@ -61,5 +61,5 @@ dev() {
 }
 
 sha512sums="
-c0138fc338b2d12fb4bcbba2c852b44e4257c56850f22af46d452871fb9bd9465bd824d86cd7e7772ef62b8ed48515790b496e1e873aa335deae8e25789cb4d0  qtscxml-everywhere-src-6.8.3.tar.xz
+3c21424f1941ea5e9e0a217149cb9bdd7b3ba729f40e506f2debde4aeaa314e214979436d38ac5c4b423e2a9fee5261a75df5fdc66731c911ae653a4d784e4ff  qtscxml-everywhere-src-6.9.2.tar.xz
 "

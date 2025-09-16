@@ -2,7 +2,7 @@
 # Maintainer: Henrik Riomar <henrik.riomar@gmail.com>
 pkgname=py3-nats
 _pkgname=nats.py
-pkgver=2.9.0
+pkgver=2.11.0
 pkgrel=0
 pkgdesc="Python3 client for NATS"
 url="https://github.com/nats-io/nats.py"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-1f9bbd357321a4c2e5f9297fa5dfdb7658c224216406a3a7c10f4451b383cda13b52689384b334db21860c6dfef6170bacc8c47b0cd10e6f645bec24ff452f84  nats.py-2.9.0.tar.gz
+1e23547067ffd64b4aa792374118964a0ff18cf215a4d2a3d6d726d7b03382f235adecb9f41cc2d9160a2f73da30510ddd0860d0273c5cdcbb08ae7130f197cb  nats.py-2.11.0.tar.gz
 "
