@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-firewall
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Control Panel for your system firewall"
 # armhf blocked by qt6-qtdeclarative
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-4c2b68e67fe912c0d0bbd8efe6295b19bac1284a3f7686267f23beb48131d0f4de4283e195b02597d02d0f075f6ee736deb1c98da36cbfebaeca2418a841227c  plasma-firewall-6.4.2.tar.xz
+4ccd74efe60df8bb1a53670a86bb377c105aa09398d6f82b7d45e0c762f08c1b9ce547bfa39746740a98165f4cd8deec4adcd7474577b8d3b01f9d7d0280fe23  plasma-firewall-6.4.5.tar.xz
 "

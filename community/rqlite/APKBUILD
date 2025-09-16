@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=rqlite
-pkgver=8.39.1
-pkgrel=1
+pkgver=9.0.2
+pkgrel=0
 pkgdesc="Lightweight, distributed relational database built on SQLite"
 url="https://github.com/rqlite/rqlite"
 arch="all"
@@ -57,5 +57,5 @@ client() {
 }
 
 sha512sums="
-af2c92083d0cf7f777af6fd5e137d40b5e0553b4fac860daae73a433a3a3d26b4be69652b013f948d1a351ee0b39bc33c2bed81580494229bf87eb4cf47aa8ba  rqlite-8.39.1.tar.gz
+5f92cd4f19046a44260a6a2484046a08614d010bfd958af3503fac93241914cec288f099b80657a67ff8adaed9d2b59760296d9f0ba7f59f350de7fb940bc86c  rqlite-9.0.2.tar.gz
 "

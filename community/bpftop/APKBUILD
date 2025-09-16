@@ -1,7 +1,6 @@
-# Contributor: fossdd <fossdd@pwned.life>
-# Maintainer: fossdd <fossdd@pwned.life>
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=bpftop
-pkgver=0.6.0
+pkgver=0.7.1
 pkgrel=0
 pkgdesc="Dynamic real-time view of running eBPF programs"
 url="https://github.com/Netflix/bpftop"
@@ -39,5 +38,5 @@ package() {
 }
 
 sha512sums="
-f915fc8e49e0a2508b36ff885b8d6f276d2ce8593ea6d1b8caaa0b4189e1bfc2d2c28e0cee6a0e818c4618c7054452d9cd131af8ac58f3a0eddcfc86d8347fdb  bpftop-0.6.0.tar.gz
+ccaf51db18904523d96ae6902d1444462db333dcbf22021a8c851022a8b9e1432c77995405742d4b8030bcc760507272e07ba598660d80a6a9c38ef88d81e836  bpftop-0.7.1.tar.gz
 "

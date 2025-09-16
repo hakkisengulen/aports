@@ -2,7 +2,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=spvm
-pkgver=0.990077
+pkgver=0.990089
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=SPVM
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-52f85a13fd8ff837c1d32e0c1c1da10b230d2525f8a5692a35ff055afdfdca7edcee13b9f79400e34566c18844aecbcb77299029b6b4d3747150df8cd92872dd  SPVM-0.990077.tar.gz
+554b93859866801fea88ada2e3aafde5916320ded3c692a6cba59c8ffbb446bc92afaef7b42b45a455133c97a3010c244187505af5cc819a3d54c8c473e3c7a7  SPVM-0.990089.tar.gz
 "

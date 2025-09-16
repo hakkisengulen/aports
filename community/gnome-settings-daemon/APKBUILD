@@ -2,7 +2,7 @@
 # Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-settings-daemon
 pkgver=48.1
-pkgrel=0
+pkgrel=1
 pkgdesc="GNOME settings daemon"
 url="https://gitlab.gnome.org/GNOME/gnome-settings-daemon"
 arch="all"

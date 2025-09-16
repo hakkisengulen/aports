@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-maps
-pkgver=48.5
+pkgver=49.0
 pkgrel=0
 pkgdesc="simple map client"
 url="https://apps.gnome.org/Maps"
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-833194167f81b6c8544cd4dbcd3ee8ba856eccb1401d547ecea8456d902637f502e4626c020fc2e2f79f6d7081d831e50b1fba4df65a6194eaea6f50bebd42c9  gnome-maps-48.5.tar.xz
+7f6a997148b34f7fbcc0f18500b93d6d51345052b6f50dd6bdeb39bcda4b0bff928f578d9a94c88dcec0d834c7c458820535daa50f552f3830125f5238fb0124  gnome-maps-49.0.tar.xz
 "

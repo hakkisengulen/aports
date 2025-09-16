@@ -1,0 +1,39 @@
+# Contributor: Meng Zhuo <mengzhuo@iscas.ac.cn>
+# Maintainer: Meng Zhuo <mengzhuo@iscas.ac.cn>
+pkgname=gost
+pkgver=3.2.4
+pkgrel=1
+pkgdesc="GO Simple Tunnel - a simple tunnel written in golang"
+url="https://github.com/go-gost/gost"
+arch="all"
+license="MIT"
+makedepends="go"
+options="net" # go build requires
+subpackages="$pkgname-doc"
+
+source="$pkgname-$pkgver.tar.gz::https://github.com/go-gost/gost/archive/refs/tags/v$pkgver.tar.gz"
+
+export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
+export GOMODCACHE="${GOMODCACHE:-"$srcdir/go-mod"}"
+export GOROOT="${GOROOT:-"/usr/lib/go"}"
+
+prepare() {
+	default_prepare
+}
+
+build() {
+	go build -o gost ./cmd/gost
+}
+
+check() {
+	./gost -h
+}
+
+package() {
+	install -Dm755 ./gost -t "$pkgdir"/usr/bin/
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+3b25077942b48c08833966520e3adfc5c508506c9abc5af334d388e7ddb6c90d251200b57c601adc6d585d2e6ddd11f8cd14dcf31311995871c7cfddbfdcd818  gost-3.2.4.tar.gz
+"

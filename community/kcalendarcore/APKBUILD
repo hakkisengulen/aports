@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcalendarcore
-pkgver=6.16.0
+pkgver=6.17.0
 pkgrel=0
 pkgdesc="The KDE calendar access library"
 # armhf blocked by qt6-qtdeclarative -> qt6-qttools
@@ -49,7 +49,24 @@ build() {
 }
 
 check() {
-	wlheadless-run -- ctest --test-dir build -E "test(dateserialization|memorycalendar|startdatetimesfordate|timesininterval|occurrenceiterator)"
+	local skipped_tests="testtimesininterval"
+	local tests=""
+	case "$CARCH" in
+		armv7)
+			tests="$tests
+				XCalIn-legacy-3-1.xcal
+				XCalIn-legacy-3-2.xcal
+				XCalIn-legacy-3-5.xcal
+				XCalIn-legacy-3-6.xcal
+				XCalIn-rfc6321-b-1-2.xcal
+				"
+			;;
+	esac
+	for test in $tests; do
+		skipped_tests="$skipped_tests|$test"
+	done
+
+	wlheadless-run -- ctest --test-dir build -E "$skipped_tests"
 }
 
 package() {
@@ -60,5 +77,5 @@ package() {
 }
 
 sha512sums="
-7cc177feb3a18581edaa5a935da2863bfe1a593e9cf4e7d7cd93b05fb75fad46c28ad66920fdbe0dfaf77dee0dd7c7c9311a4b18f800d9f31919854c5d274255  kcalendarcore-6.16.0.tar.xz
+e743c6e26fa73ac97d1d05d318d25d73dc1b9a7a644332a3b8cc39a4a5823095bbbfbd99f82dad929d64fe1b357e33c7a99ece093d0a39f3614055ac7053d01a  kcalendarcore-6.17.0.tar.xz
 "

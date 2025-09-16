@@ -2,9 +2,9 @@
 # Contributor: Milan P. Stanić <mps@arvanta.net>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=crystal
-pkgver=1.16.3
+pkgver=1.17.1
 pkgrel=0
-_bootver=1.15.1
+_bootver=1.16.3
 _llvmver=20
 pkgdesc="The Crystal Programming Language"
 url="https://crystal-lang.org/"
@@ -59,6 +59,7 @@ export LLVM_CONFIG="/usr/lib/llvm$_llvmver/bin/llvm-config"
 snapshot() {
 	local binary="$builddir/.build/crystal"
 	local tarname="$pkgname-$pkgver-$CTARGET"
+	export APKBUILD
 
 	if [ ! -f "$binary" ] || ! file "$binary" | grep -qw 'statically linked'; then
 		msg "Building statically linked crystal..."
@@ -75,7 +76,7 @@ snapshot() {
 	msg "Uploading $tarname.tar.gz to dev.alpinelinux.org"
 	scp "$tarname.tar.gz" dev.alpinelinux.org:/archive/$pkgname/
 
-	APKBUILD="../APKBUILD" abuild undeps
+	abuild undeps
 }
 
 prepare() {
@@ -126,7 +127,7 @@ package() {
 }
 
 sha512sums="
-4a4a409ad28629c088ddd824fa17a4a1eacf16cb71a644f8df7636208cca0101c0fb190dcad759f1a56e5471fe2094a37d00df47381e54b8259f93f78481f517  crystal-1.16.3.tar.gz
-618a7a7e5ef2ec2cdfb95f4877bdef8e123bc9f8a3f0f07c163fa086aebd39785362c0a6a717a3c626e786ca154124d166da921b71981ce68c7aa53345550753  crystal-1.15.1-x86_64-alpine-linux-musl.tar.gz
-e1d6d2e208ac0f8a5c3bb2b4cf7150ff97ab6b60b2a97e6f3339a74aadf994e1d1613ad42fc46bed54266a5cb6b2b9f744535e9fa2db1008d418a17344d097b6  crystal-1.15.1-aarch64-alpine-linux-musl.tar.gz
+72c11692747f71c1f926493152785c01d1efb919e7cbf9ef92a0012d1cda781603c90c4787bb6b2d057398b229c629250969110df7e4a2a219ffeae80701da2d  crystal-1.17.1.tar.gz
+64d527d5c47de0b8b6851628cb5f2ef117a5531e6d9cc9df97ab0a778d84621e6e0b8c0d3404fdb432c5977ede62d0ad264dcf413976f8c66cff006c71cae929  crystal-1.16.3-x86_64-alpine-linux-musl.tar.gz
+568fdb104905e0a58b074fab915eab7279f90e52021b20280cf6249b07aad0e80a3c71c20c7bf4f2aba9abd53507d17a395d60ddd7758d1dea20e416041c7c63  crystal-1.16.3-aarch64-alpine-linux-musl.tar.gz
 "

@@ -1,6 +1,6 @@
 maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=gst-plugins-bad
-pkgver=1.26.4
+pkgver=1.26.6
 pkgrel=0
 pkgdesc="GStreamer streaming media framework bad plug-ins"
 url="https://gstreamer.freedesktop.org/"
@@ -90,6 +90,14 @@ s390x)
 	;;
 esac
 
+case "$CARCH" in
+x86|armhf|armv7)
+	;;
+*)
+	makedepends="$makedepends svt-av1-dev"
+	;;
+esac
+
 # secfixes:
 #   1.26.3-r0:
 #     - CVE-2025-6663
@@ -136,6 +144,6 @@ package() {
 }
 
 sha512sums="
-71d4da7a30616618f1117659252fc0a61b09389e09f6a16af064e8937ea8f5fcf643858fd710d5fd620d84eea670c46bd00c462633a9b4856290c1ecc58a7702  gst-plugins-bad-1.26.4.tar.xz
+b5f4ca65b92426a814db7f7843c81c8dbe2306bb081aadf1851f43e3bbabc02353953a9c073a0043ce3d926c0ec040bc92105abdefbf93ad7cc146792fe33891  gst-plugins-bad-1.26.6.tar.xz
 0c79d4cf065656dc8d783c5aa11c44e4ee35ab9930cc9f2bfb0ac990a73818aaa0aa6788b3ae9a7182a79427027facb490ee26fefad4db3ec39437d67a54b2fb  0001-jifmux-Make-copies-of-parsed-image-buffer-parts.patch
 "

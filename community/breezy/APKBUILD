@@ -1,12 +1,19 @@
-# Maintainer: Pedro Filipe <xpecex@outlook.com>
+# Contributor: Pedro Filipe <xpecex@outlook.com>
+# Maintainer: Celeste <cielesti@protonmail.com>
+maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=breezy
-pkgver=3.3.9
-pkgrel=0
+pkgver=3.3.11
+pkgrel=1
 pkgdesc="Decentralized revision control system"
 url="https://www.breezy-vcs.org/"
 arch="all"
 license="GPL-2.0-or-later"
-depends="python3 py3-configobj py3-dulwich py3-patiencediff py3-yaml"
+depends="
+	py3-configobj
+	py3-dulwich
+	py3-patiencediff
+	py3-yaml
+	"
 makedepends="
 	cython
 	py3-gpep517
@@ -18,13 +25,13 @@ makedepends="
 	"
 checkdepends="py3-subunit py3-testtools"
 options="!check" # Requires unittest2
-subpackages="$pkgname-pyc"
+subpackages="$pkgname-lang $pkgname-pyc"
 source="https://launchpad.net/brz/${pkgver%.*}/$pkgver/+download/breezy-$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
 	# Requires launchpadlib
-	rm -rf breezy/plugins/launchpad/
+	rm -r breezy/plugins/launchpad/
 }
 
 build() {
@@ -40,14 +47,13 @@ check() {
 }
 
 package() {
-	python3 -m installer -d "$pkgdir" \
-		.dist/*.whl
+	python3 -m installer -d "$pkgdir" .dist/*.whl
 	ln -s brz "$pkgdir"/usr/bin/bzr # backwards compatibility
 
 	find "$pkgdir"/usr/lib/python3*/site-packages -type d -name tests \
-		-exec rm -rf {} +
+		-exec rm -r {} +
 }
 
 sha512sums="
-e5db988c73d6f7626ecb8f688874c39d9b345dfb52897431c2207e744dd060407057548107dec04b71c00f1421370e7c544b6411fded0308cf2dab9a8cf748d3  breezy-3.3.9.tar.gz
+f0c01cda3c7cea67e45b9c7c6615253460cb461bfbea18ac60fc10484dd259b40395b27e7a282ed90eb2ec861c0eb14500fbd80f9ea268fccab220d46eed46f0  breezy-3.3.11.tar.gz
 "

@@ -2,15 +2,15 @@
 # Contributor: Frank Oltmanns <alpine@oltmanns.dev>
 maintainer="Callum Andrew <contact@candrew.net>"
 pkgname=anki
-pkgver=25.07.2
+pkgver=25.07.5
 pkgrel=0
 # Remember to update the following lines when updating the pkgver
 # 1. checkout the release tag
 # 2. anki -> git rev-parse --short=8 $pkgver^{}
 # 3. ftl -> git submodule
-_tags_ftl_core="3d04bcbf7fefca0007bc9db307409d88210995d8"
-_tags_ftl_desktop="c65a9587b1f18931986bdf145872e8e4c44c5c82"
-_anki_commit="3adcf05c"
+_tags_ftl_core="939298f7c461407951988f362b1a08b451336a1e"
+_tags_ftl_desktop="bc2da83c77749d96f3df8144f00c87d68dd2187a"
+_anki_commit="7172b2d2"
 
 # This APKBUILD and the patches use the PKGBUILD for Anki 23.10 as
 # a basis.
@@ -160,9 +160,9 @@ package() {
 }
 
 sha512sums="
-061e872d41ccdd89a40dd08cb49fcaced80b3f3cf23c58e80d54fbc90ca6b5734acc0f946bc0b190f2ae288b089f6a6edfb31809366b634a5299d6fea0b703ca  anki-25.07.2.tar.gz
-dbfc9c93b70c39c52748c3a913a88dd08292238c0dcad42eb675671b07c1020858e95556cb64bfaf5e7c9610fcda580e99b5e07b65dbe433842919f1301c528e  anki-core-i18n-3d04bcbf7fefca0007bc9db307409d88210995d8.tar.gz
-06343bb975c5a6bfa39b437d4535667d4946e231285ed0f641d2c93c6b80a665f59609c3319207939e615de138a077ebf3c7d7b024df0dd0c55cf9effa09f1f4  anki-desktop-ftl-c65a9587b1f18931986bdf145872e8e4c44c5c82.tar.gz
+e7dbf85ee43fb412470e6d5909ab159dcd005c99b95e246704f03484d7351ab3f5c2a82500b373735f60fa728e9130b781a9c9fa541b7ffd51ec25004b7ea7ca  anki-25.07.5.tar.gz
+bdf9f2d9ddc9a364fb1e726f960853ef156aa22e8fcb65fdf185313648fd90d548b025917b76ceb2be0feb1c6c1c431fe61e90fda072eb1c043e56e3269f792c  anki-core-i18n-939298f7c461407951988f362b1a08b451336a1e.tar.gz
+760c117b7f086c28e169e1f352cfc486584a5ccf8334ac95593261b976fa382fbcd6aaa04aaa9f57dbe09bf1e91e31fd957366479c03d5b6b2e3a7ff65b8c879  anki-desktop-ftl-bc2da83c77749d96f3df8144f00c87d68dd2187a.tar.gz
 36c3bddb5de84f0f5eebe46b506b9723ecc80dd69281b3d2ffc9842fa2db181ececd8232ae0b3366bcfd5cb68a4d760abcadd3dada2a7ce2d2da26586a132e09  no-update.patch
 25d03a5d22a8e2aa59c1ec5aa863704b01f9598714c3795b8fe84a71291a651adf246b0e3b731ba72a7b8b77523e3946fe1ae2d9547477712e1031892a884c70  strip-formatter-deps.patch
 0341faba5f23023d4a1774704daa6e805af4932a79ddff256b436de9071d9a3460d114ef24d4ae0bc53e59a4e1e595eb4d8b9c0ce7e923f1b45797b6177da036  strip-python-pip-system-certs.patch

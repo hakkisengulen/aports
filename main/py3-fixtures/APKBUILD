@@ -1,7 +1,7 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=py3-fixtures
-pkgver=4.2.2
+pkgver=4.2.6
 pkgrel=0
 pkgdesc="Fixtures, reusable state for writing clean tests and more."
 url="https://pypi.org/project/fixtures/"
@@ -13,8 +13,8 @@ depends="
 	"
 makedepends="
 	py3-gpep517
-	py3-setuptools
-	py3-wheel
+	py3-hatchling
+	py3-hatch-vcs
 	"
 checkdepends="
 	py3-mock
@@ -29,6 +29,7 @@ replaces="py-fixtures" # Backwards compatibility
 provides="py-fixtures=$pkgver-r$pkgrel" # Backwards compatibility
 
 build() {
+	export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
 	gpep517 build-wheel \
 		--wheel-dir .dist \
 		--output-fd 3 3>&1 >&2
@@ -46,5 +47,5 @@ package() {
 }
 
 sha512sums="
-fabb1092bee985d446e7f6eccb7f61d7e89a50b6fb98455d3ea6a45670568a4200fd57409ab78edf288c4103c45f5bf0bd62fc9886a6f9101c1d626078b1fb38  fixtures-4.2.2.tar.gz
+58c0dec249071f7ff6dc8063ad52a54b43a518d01758b3979b62393f2d58ff39fc58e20b1324eb1f8518cb4b155859777c6d7570c09551ef2baee4167cd7ac6d  fixtures-4.2.6.tar.gz
 "

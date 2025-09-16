@@ -1,7 +1,7 @@
 # Contributor: Jakko <jahau@rocketmail.com>
-# Maintainer: Jakko <jahau@rocketmail.com>
+maintainer="Jakko <jahau@rocketmail.com>"
 pkgname=lightdm-settings
-pkgver=2.0.7
+pkgver=2.0.9
 pkgrel=0
 pkgdesc="LightDM configuration tool – supports slick-greeter only"
 url="https://github.com/linuxmint/lightdm-settings"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-61e57f826c98821d761819582942ea6026685e28f76759c12640f0d8d4ec04ff6adb0b19526ead653e4b501f806aa5e24a8e86364123af9d24dee8c945dfc580  lightdm-settings-2.0.7.tar.gz
+de6c62ac4b3499157a5375c679e728f547748f4067d01f5828e8ef2ba2760d418c859af1dad8ef36ee48d4e5439447eaf3edd5822dccafaa6d80c73870c82500  lightdm-settings-2.0.9.tar.gz
 "

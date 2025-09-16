@@ -1,7 +1,7 @@
 # Contributor: Adam Bruce <adam@adambruce.net>
 # Maintainer: Duncan Bellamy <dunk@denkimushi.com>
 pkgname=oci-cli
-pkgver=3.62.0
+pkgver=3.66.0
 pkgrel=0
 pkgdesc="Oracle Cloud Infrastructure CLI"
 url="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cliconcepts.htm"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-3bfc0eb550fb9da67ef45780f593749a39dbbe6703a5556b93c1f5bac28836f58d954f08f7550350d16c764d8cf44be94506611a50cfb9ae7471de06bcfb3ef7  oci-cli-3.62.0.tar.gz
+97df071ee8c1eca8aebb50049bd953d4216e24af9c421eafcde9e689d255dd149da16d36cf3de0f9305a7d8e62f815a5862284d833e88f74ee775036f8454d68  oci-cli-3.66.0.tar.gz
 "

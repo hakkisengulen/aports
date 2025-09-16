@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=mingw-w64-gcc-base
-pkgver=14.3.0
+pkgver=15.2.0
 pkgrel=0
 _islver=0.26
 pkgdesc="Cross GCC for the MinGW-w64 cross-compiler (bootstrap)"
@@ -21,7 +21,7 @@ makedepends="
 	mpfr-dev
 	zlib-dev
 	"
-source="$pkgname-$pkgver.tar.xz::https://ftp.gnu.org/gnu/gcc/gcc-$pkgver/gcc-$pkgver.tar.xz"
+source="$pkgname-$pkgver.tar.xz::https://gcc.gnu.org/pub/gcc/releases/gcc-$pkgver/gcc-$pkgver.tar.xz"
 builddir="$srcdir/gcc-$pkgver"
 
 case "$CARCH" in
@@ -81,5 +81,5 @@ package() {
 }
 
 sha512sums="
-cb4e3259640721bbd275c723fe4df53d12f9b1673afb3db274c22c6aa457865dccf2d6ea20b4fd4c591f6152e6d4b87516c402015900f06ce9d43af66d3b7a93  mingw-w64-gcc-base-14.3.0.tar.xz
+89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de  mingw-w64-gcc-base-15.2.0.tar.xz
 "

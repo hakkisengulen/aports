@@ -1,7 +1,7 @@
 # Maintainer: Peter van Dijk <peter.van.dijk@powerdns.com>
 pkgname=dnsdist
-pkgver=1.9.10
-pkgrel=0
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="dnsdist is a highly DNS-, DoS-, and abuse-aware loadbalancer."
 url="https://dnsdist.org/"
 arch="all"
@@ -10,6 +10,7 @@ depends="$pkgname-common"
 checkdepends="findutils"
 makedepends="
 	boost-dev
+	cargo
 	fstrm-dev
 	libedit-dev
 	libsodium-dev
@@ -18,14 +19,18 @@ makedepends="
 	net-snmp-dev
 	nghttp2-dev
 	openssl-dev
+	py3-yaml
 	re2-dev
 	wslay-dev
 	"
 pkgusers="dnsdist"
 pkggroups="dnsdist"
 install="$pkgname-common.pre-install"
-subpackages="$pkgname-common::noarch $pkgname-doc"
-source="https://downloads.powerdns.com/releases/dnsdist-${pkgver//_/-}.tar.bz2"
+subpackages="$pkgname-common::noarch $pkgname-doc $pkgname-common-openrc::noarch"
+source="
+	https://downloads.powerdns.com/releases/dnsdist-${pkgver//_/-}.tar.xz
+	$pkgname.initd
+	"
 builddir="$srcdir/$pkgname-${pkgver//_/-}"
 
 [ "$CARCH" = "ppc64le" ] && options="!check" # failing tests
@@ -81,7 +86,8 @@ _configure() {
 		--with-re2 \
 		--with-boost=/usr/include \
 		--with-net-snmp \
-		--with-lua=$lua
+		--with-lua=$lua \
+		--enable-yaml
 }
 
 build() {
@@ -122,6 +128,14 @@ common() {
 	mv "$pkgdir"/etc/* "$subpkgdir"/etc
 }
 
+# the subpkg is dnsdist-common-openrc here
+openrc() {
+	install_if="$pkgname-common"
+
+	install -m755 -D "$srcdir/$pkgname.initd" \
+		"$subpkgdir/etc/init.d/$pkgname"
+}
+
 luajit() {
 	pkgdesc="$pkgname with luajit bindings"
 	depends="$pkgname-common"
@@ -133,5 +147,6 @@ luajit() {
 }
 
 sha512sums="
-d7249861bb5454dce3d179701e1c686c5c5ed177ca39b07ca6b1f27d2ab7a014d0d255ee6b70153962dc5d9a84545ae4a4a55c53c8e75f308cda5406eed57e9b  dnsdist-1.9.10.tar.bz2
+dee84019ae317bc4e0b4d2f94e38a221bfa94460d3bb8d82ad152eed99bef1e2bd2631f5c1e6930fb9957a928ed9cf891ef8165137cd8ec1902fb734d5aab8fb  dnsdist-2.0.0.tar.xz
+9b72450a9887b4e6de9c964b3e5eb1d97ea2391209582d9bec9766739bbcc0ef309d91972144bb2c62d90099712d6a7b466729cd54389419a46e0fa962192c1a  dnsdist.initd
 "

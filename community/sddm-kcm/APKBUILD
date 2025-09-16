@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=sddm-kcm
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Config module for SDDM"
 # armhf blocked by qt6-qtdeclarative
@@ -55,5 +55,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-07fbb52a210f949640ec5233d46805df1b2225abce792b4fa28b98d350528b8c03529becf36fd28f1a4cb881dd9b0dade9415a80beac649726fc2e4398873a7b  sddm-kcm-6.4.2.tar.xz
+817bfe438ece7f37f7573f90ad86e0d112bb2c30367e78846bf3b09b669e948385d31f61785b621d063c7e8a6f8e00dc13883b8158b0796621dd5a7e82c26b0c  sddm-kcm-6.4.5.tar.xz
 "

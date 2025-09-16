@@ -3,8 +3,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=audit
-pkgver=4.1.0
-pkgrel=0
+pkgver=4.1.2
+pkgrel=2
 pkgdesc="User space tools for kernel auditing"
 url="https://people.redhat.com/sgrubb/audit/"
 arch="all"
@@ -14,9 +14,11 @@ makedepends="
 	$depends_dev
 	autoconf
 	automake
+	coreutils-fmt
+	libapparmor-dev
 	libcap-ng-dev
 	libtool
-	python3
+	python3-dev
 	swig
 	"
 install="$pkgname.pre-install"
@@ -26,11 +28,14 @@ subpackages="
 	$pkgname-doc
 	$pkgname-libs
 	$pkgname-openrc
+	$pkgname-bash-completion
+	py3-audit-pyc
+	py3-audit:py3
 	"
 source="https://github.com/linux-audit/audit-userspace/archive/v$pkgver/audit-$pkgver.tar.gz
 	0003-all-get-rid-of-strndupa.patch
-	fix-musl-build.patch
-	fix-tests.patch
+	fix-basename.patch
+	fix-bash-completion.patch
 	usr-paths.patch
 	auditd.initd
 	auditd.confd
@@ -51,10 +56,16 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
+		--runstatedir=/run \
 		--disable-zos-remote \
 		--enable-shared=audit \
 		--with-arm \
-		--with-aarch64
+		--with-aarch64 \
+		--with-apparmor=yes \
+		--with-io_uring=yes \
+		--with-libcap-ng=yes \
+		--with-python3=yes
+
 	make
 }
 
@@ -68,6 +79,9 @@ package() {
 	install -Dm755 "$srcdir"/auditd.initd "$pkgdir"/etc/init.d/auditd
 	install -Dm644 "$srcdir"/auditd.confd "$pkgdir"/etc/conf.d/auditd
 
+	# The directory is required by /usr/sbin/augenrules. The augenrules program expects rules to be located in /etc/audit/rules.d/
+	install -dm750 "$pkgdir"/etc/audit/rules.d/
+
 	cd "$pkgdir"
 	rm -r usr/lib/systemd/system \
 		usr/libexec/initscripts/legacy-actions/auditd
@@ -75,12 +89,19 @@ package() {
 		usr/libexec/initscripts/legacy-actions
 }
 
+py3() {
+	pkgdesc="Python audit module"
+	depends="python3"
+
+	amove usr/lib/python*
+}
+
 sha512sums="
-fe17a4a7ea44160b439ac39c311cce10341149e780136d95911db304b244d35b745e93c3834b9eb5c6123093ca96852dd72dc4fde2d6339443514bc9a96e46ca  audit-4.1.0.tar.gz
-4e69914dcb428599769c27cdecfaa3211d2bdc8138b32bcb1410105d4d00ed11479e1bfc9b9f544fe014cc555e87002db4d36f349eabce076217e55a3e8e484b  0003-all-get-rid-of-strndupa.patch
-d461fe5cc7afb80ea9c51eda93f13f8350f56a0b0f8ca566b4b60c3f550ca21d6349659fd63b64c9b6da1d688e6b5bdcedfb7d83633cf0b03fa029e39597c5c1  fix-musl-build.patch
-eb3a0e74d4653f468af935197999a7fd22bea575556a6e7e688d2567a1b8ddb9782c4165317fa0b5074a071c598d4111d878bdb83b57815ede5d61bf598c7c71  fix-tests.patch
-90c7d213a0b4ef27bf643e046dd2b3c5909706c62fba24ef34ecb32ff07b73fda13ed04c616a7cf8148115fc977aa1096b61e717abd5bd32f72f7bb4ac07999f  usr-paths.patch
-b3d7ceba02b6b4406222c3b142fcfdf2b612dc52eebc490cfd121d696e4ef7c6cc5e27813d67937c464ed4c3cd283de9ccfcb75e63405a447523fa4641e79da3  auditd.initd
+a47fec1041e11a76ad57b57bcf6e9b454188d95ec26cabf15e92e114d46c7c8f09ddb251d5aebef8bc7faacc6ccffe44c73543d8234af237548b4ad89a408fc3  audit-4.1.2.tar.gz
+20d1affb4af02caac512a100b1f7ccfa677b4c600c4e8a42082c8a9ac3fd6078a4891271a17349ee88ca39b2dbcd0c8512d3ea40f3acf3afb46984e3b876cdf2  0003-all-get-rid-of-strndupa.patch
+16cf90b003a901309749dd449efeba27dda3dacc9f1673fd3f9a96e868632260a089a1a80b612c292a530791f0c05a1a13426ad31961d6fea21731327859fadf  fix-basename.patch
+f5e9ff7e05424c0c0395eb058520d8e62a2856153990bc58c140d948ad9644ee9119a006ecb30cfce39ccb9a69ac3cb7864a0772e12779494d82e2e954e15c55  fix-bash-completion.patch
+9ac8d0dabe6b618097279638e3931d118c2bb4872645a806e6eabaf12f015a366cc15d0ae850d5f226c78b8ad08048f017f42f9df41d796d2e405a0a1cde8265  usr-paths.patch
+47b7185de04ec0fcc5af69d3c8db1e2166505da6605241fbcf0c62b4db0bb6c8bfe3c2625de681ae2d96eec16476e08cfcf1b9d9854ada1555a4244b30f1f9cb  auditd.initd
 69d8777772ded7a8c0db2bcf84961b121bb355fa0d4ba0e14e311f8a8bfe665cbd2b7ac632d73477f9dfa9a6eec357a7ed458fe9b3e7b5ede75b166f3f092ab7  auditd.confd
 "

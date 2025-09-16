@@ -1,7 +1,7 @@
 # Contributor: Grigory Kirillov <txgk@bk.ru>
 # Maintainer: ovf <ovf@mm.st>
 pkgname=fheroes2
-pkgver=1.1.8
+pkgver=1.1.10
 pkgrel=0
 pkgdesc="Recreation of Heroes of Might and Magic II game engine"
 url="https://github.com/ihhub/fheroes2"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-475fa3525fe2bf51014751dc27181b86220c73336f64fb3940b664701d0be5beadf5f42fd8b00749b8df44520e5c51709faaa08fd2ec98a11dcfa2c74b9872ae  fheroes2-1.1.8.tar.gz
+c52951a661294ed96a66754703432d4798a40f438a6afeff58b9ffdafa74cbd10db9f72dd9e07a616c9b0c57e02f96d221c7cc83aa366853fa8315846e4aee5b  fheroes2-1.1.10.tar.gz
 "

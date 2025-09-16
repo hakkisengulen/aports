@@ -1,16 +1,14 @@
-# Contributor: Bart Ribbers <bribbers@disroot.org>
-
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=merkuro
-pkgver=25.04.2
-pkgrel=0
+pkgver=25.08.0
+pkgrel=1
 pkgdesc="A calendar application using Akonadi to sync with external services (NextCloud, GMail, ...)"
 # armhf blocked by qt6-qtdeclarative
-# ppc64le, s390x, riscv64 and armv7 blocked by qt6-qtwebengine -> akonadi
-arch="all !armhf !ppc64le !s390x !riscv64 !armv7"
-url="https://invent.kde.org/pim/kalendar"
+# x86, ppc64le, s390x and riscv64 blocked by qt6-qtwebengine -> akonadi
+arch="all !armhf !x86 !ppc64le !s390x !riscv64"
+url="https://apps.kde.org/merkuro/"
 license="GPL-3.0-or-later AND BSD-2-Clause"
 depends="
 	kdepim-runtime
@@ -68,5 +66,5 @@ package() {
 }
 
 sha512sums="
-ac007d912f877b3aad7d8c0fb0455fa5adba38a31bbdcca2c5175b7b0c8a3e5d510dafa3b248fe6f05aa4eee070289155861d436da0123a51ebe4403a88c68c7  merkuro-25.04.2.tar.xz
+424dcf79590259201520f88d7b8211d1340deb67ac49afad629dbb1eb4961a5e4eb3f4550b8a60f5f2a5012d3a36c10eeabaf94845699c5a462db11d5854b05f  merkuro-25.08.0.tar.xz
 "

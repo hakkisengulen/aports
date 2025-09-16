@@ -1,7 +1,7 @@
 # Contributor: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
 # Maintainer: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
 pkgname=kew
-pkgver=3.3.3
+pkgver=3.4.1
 pkgrel=0
 pkgdesc="A terminal music player with album art & visualizer"
 url="https://github.com/ravachol/kew"
@@ -24,13 +24,13 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/ravachol/kew/archive/refs/ta
 options="!check" # No upstream testsuite defined
 
 build() {
-	make
+	make USE_DBUS=1
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" PREFIX=/usr install
 }
 
 sha512sums="
-0ce71c1032b259aa3a0dc320a5f43f301c518364317294b270806936f6bd4ef9ac9247e4cdedeb01b55bccaa7f284d3eceb78c70596f90add4d9cddc2b481d6f  kew-3.3.3.tar.gz
+ab07ba1d87bc131681660c9aea3c6af633537c6478000a46cdee828462fd79b0311636c5673b2fcc46ad43a4cadd4b2bf9f1d24ffcd534df2a7a2a71e52c7eec  kew-3.4.1.tar.gz
 "

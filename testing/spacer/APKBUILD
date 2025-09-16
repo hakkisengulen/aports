@@ -1,6 +1,6 @@
 maintainer="qaqland <qaq@qaq.land>"
 pkgname=spacer
-pkgver=0.3.9
+pkgver=0.5.0
 pkgrel=0
 pkgdesc="CLI tool to insert spacers when command output stops"
 url="https://github.com/samwho/spacer"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-80df0850add0e3a3e9201e250bfdcfce24d3d6a617686d2b6f976cb5cb3615a9e505a42b37c6c5e4e711f79cd330851a5a53f66bd2148d960a8e34e0365fefb1  spacer-0.3.9.tar.gz
+4231111b3c231068bf26930295a95479bb67c98610466bb1ceba3089b8ea13caad5fcbb10c6fce9fb4de0c631cb306188fee965854b03f1b1225c83d1d152bbb  spacer-0.5.0.tar.gz
 "

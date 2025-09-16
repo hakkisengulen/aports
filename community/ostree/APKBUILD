@@ -1,7 +1,7 @@
 # Contributor: André Klitzing <aklitzing@gmail.com>
 # Maintainer: André Klitzing <aklitzing@gmail.com>
 pkgname=ostree
-pkgver=2025.3
+pkgver=2025.6
 pkgrel=0
 pkgdesc="Operating system and container binary deployment and upgrades"
 url="https://github.com/ostreedev/ostree"
@@ -120,5 +120,5 @@ mkinitfs() {
 }
 
 sha512sums="
-6307a261adeb9eb1c2d8dc4ce94491e70b6cbcd0c8f0aac3d2f334b6cc9c2838606c5e3dd072508aec5f78cf9d8f5a94dc4942ea1b2b38ebdbd4b57244db9042  libostree-2025.3.tar.xz
+ca321175a9272cc7f6c3d7a3989d90d2cbb53def41ac2984ce6a60a05007b5760960a1bf4e9a5f13adc246c7061214424f21a5a284c201d8c4a4f5c619c6e02d  libostree-2025.6.tar.xz
 "

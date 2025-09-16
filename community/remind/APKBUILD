@@ -1,7 +1,7 @@
 # Contributor: Kaarle Ritvanen <kunkku@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=remind
-pkgver=05.04.01
+pkgver=06.00.01
 pkgrel=0
 pkgdesc="Sophisticated calendar and alarm program"
 url="https://dianne.skoll.ca/projects/remind/"
@@ -37,5 +37,5 @@ tkremind() {
 }
 
 sha512sums="
-b240a25b6d9c2d4addcbef3d1ba14395994125691b4e26847476a07fe9d730d599a84cfddc88d70747c04b93c143d56ede5edfb7c24a37c12e5bb7182c55ed19  remind-05.04.01.tar.gz
+1d35f3ed846e78add90ae23417775c6502b6c2cdfdeb62ba2c586c8551a34fb448308caa37c2813285c1f314ff7363cff7955e28723902e6cf5eff3f18549615  remind-06.00.01.tar.gz
 "

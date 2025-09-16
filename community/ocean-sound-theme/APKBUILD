@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=ocean-sound-theme
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Ocean Sound Theme for Plasma"
 arch="all"
@@ -35,5 +35,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-47f9da5fd3676b3fdb6f42dc7585dc97706988eca3404d8a73b58f6f3875182ae4084f3599f1cfd37696381b52f44dbf54eeb50ef3d658635636acddd6750320  ocean-sound-theme-6.4.2.tar.xz
+2f39aab08cffaadd3e9262ebab5e78fb3ade8153e2e6eb07d882fdb292127faa1d1f0b4c33e6dc16d4a3cc7465b815d9819870ca60ff181e059e093e775863e2  ocean-sound-theme-6.4.5.tar.xz
 "

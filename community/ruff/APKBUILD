@@ -1,6 +1,6 @@
 maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
 pkgname=ruff
-pkgver=0.12.2
+pkgver=0.12.7
 pkgrel=0
 pkgdesc="Extremely fast Python linter"
 url="https://github.com/astral-sh/ruff"
@@ -53,7 +53,13 @@ check() {
 
 	ulimit -n 4096
 
-	cargo test --frozen --workspace --exclude ruff_benchmark
+	# See: https://github.com/astral-sh/ruff/pull/19652
+	case "$CARCH" in
+	x86|armv7|armhf) skip_tests="--skip test_multi_file_function_references" ;;
+	*) skip_tests="" ;;
+	esac
+
+	cargo test --frozen --workspace --exclude ruff_benchmark -- $skip_tests
 }
 
 package() {
@@ -73,5 +79,5 @@ _python() {
 }
 
 sha512sums="
-5012c1403f3937d0a3aca600e843f8f9c422fdd1892c9997b5f2195ff7c061a6b76b7056aef736e443e7e8761f0a830edc45f78eab6df73028e812c84b5ab92e  ruff-0.12.2.tar.gz
+86ad98d27f3ccf39b2a66d01b4ac523806ead5e92c2701ca07cdfdf8c352c6d7216e6ace1480639385abf8bfc6d168f07a49a72e5c0b64d22dfe138974cc9e1f  ruff-0.12.7.tar.gz
 "

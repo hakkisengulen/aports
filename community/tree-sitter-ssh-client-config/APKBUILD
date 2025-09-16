@@ -1,7 +1,7 @@
 # Contributor: Matthias Ahouansou <matthias@ahouansou.cz>
 # Maintainer: Matthias Ahouansou <matthias@ahouansou.cz>
 pkgname=tree-sitter-ssh-client-config
-pkgver=2025.7.17
+pkgver=2025.9.11
 pkgrel=0
 pkgdesc="tree-sitter grammar for SSH client configuration files"
 url="https://github.com/metio/tree-sitter-ssh-client-config"
@@ -25,5 +25,5 @@ package() {
 }
 
 sha512sums="
-d354e037a6c606f7136f4963150241a910fbf45af9d651f448e6dcd09990fccdd40b80488e15d1793d60838977f6c6a9f5936ed21bb3d3908e1972f5a3a9332c  tree-sitter-ssh-client-config-2025.7.17.tar.gz
+b864ee942efdc351889476d8871427bb82167d8d7b85f73b138302b9ac4837a12256b2992085d75636ca872b0c32bbee786e7f51bd1d05446dfd4c6938315534  tree-sitter-ssh-client-config-2025.9.11.tar.gz
 "

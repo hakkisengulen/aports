@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kde-cli-tools
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Tools based on KDE Frameworks 5 to better interact with the system"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -56,5 +56,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-8b21129603029a46750e59e034c4a3aa6dbcea201bd861e6f65321e4ad89f9834dbdf07f19a578568f067a60f95257fc499b94b8b2e13d4da39d051f7fac5f4e  kde-cli-tools-6.4.2.tar.xz
+cfaec141851e9602e92cf9bc13f55b36b9b0b97ccf5450c2240f3d6aa84f65fb791eada8f1ef15b02acf1a2e78916accdd10ba00a80fbb56afc65aecf4386d35  kde-cli-tools-6.4.5.tar.xz
 "

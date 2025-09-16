@@ -1,7 +1,7 @@
 # Contributor: Tuan Anh Tran <me@tuananh.org>
 # Maintainer: Tuan Anh Tran <me@tuananh.org>
 pkgname=rustical
-pkgver=0.4.11
+pkgver=0.9.4
 pkgrel=0
 pkgdesc="A calendar server aiming to be simple, fast and passwordless"
 url="https://github.com/lennart-k/rustical"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-66ffd2a65711d93bd6b3bc74d9a21cff4adfec639f7391d701003fd3cbebeac3cc147e82897447763b531ad8d94c47d95b0878eb881c4e68abd77db31fa4ac5f  rustical-0.4.11.tar.gz
+86dec8ab2cdc79e3e995cd88cd96ee2e470c03906173e03050e03646bb3dc23ed2778b143cbbb2451458909898081e50b37b97d793615393fcdd9feba316b38b  rustical-0.9.4.tar.gz
 "

@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-nm
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Plasma applet written in QML for managing network connections"
 # armhf blocked by qt6-qtdeclarative
@@ -30,18 +30,26 @@ makedepends="
 	kwallet-dev
 	kwidgetsaddons-dev
 	kwindowsystem-dev
+	libplasma-dev
 	mobile-broadband-provider-info
 	modemmanager-qt-dev
 	networkmanager-qt-dev
-	libplasma-dev
 	prison-dev
 	qca-qt6-dev
 	qcoro-dev
 	qt6-qtbase-dev
 	qt6-qtdeclarative-dev
+	qt6-qtdeclarative-private-dev
 	samurai
 	solid-dev
 	"
+
+# openconnect VPN plugin
+case "$CARCH" in
+	s390x|riscv64|ppc64le|loongarch64) ;; # missing qt6-qtwebengine-dev
+	x86|armv7) ;; # missing Qt6WebEngineWidgetsConfig.cmake
+	*) makedepends="$makedepends qt6-qtwebengine-dev openconnect-dev";;
+esac
 
 case "$pkgver" in
 	*.*.9*) _rel=unstable;;
@@ -77,5 +85,5 @@ mobile() {
 }
 
 sha512sums="
-4068becc5078665c71d4578bf86f18bfd5a448f684ed4903bf0fe112bc35c8b2b384cd5b0cfb8f32984823bd6bdfd970c1b7a847d8e4ec833f24c3cfd3534c05  plasma-nm-6.4.2.tar.xz
+0835ad89efa712fa205bf221246104b1f43601fad86879dd05a54ec8611083f5d91c23941cf27ccd2be66eb1f86304b52429d6c7a44453e4556c44d78eb2b299  plasma-nm-6.4.5.tar.xz
 "

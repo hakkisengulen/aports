@@ -2,13 +2,14 @@
 # Maintainer: wener <wenermail@gmail.com>
 pkgname=thanos
 pkgver=0.31.0
-pkgrel=14
+pkgrel=16
 pkgdesc="Highly available Prometheus setup with long term storage capabilities. CNCF Sandbox project."
 url="https://github.com/thanos-io/thanos"
 license="Apache-2.0"
 # prometheus
 # 32-bit: doesn't build
-arch="all !x86 !armhf !armv7 !riscv64"
+# loongarch64 ppc64le s390x: limited by prometheus
+arch="all !x86 !armhf !armv7 !loongarch64 !ppc64le !riscv64 !s390x"
 install="thanos.pre-install"
 makedepends="go prometheus tzdata"
 subpackages="$pkgname-openrc"

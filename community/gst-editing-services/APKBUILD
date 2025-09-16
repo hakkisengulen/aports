@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=gst-editing-services
-pkgver=1.26.4
+pkgver=1.26.6
 pkgrel=0
 pkgdesc="GStreamer Editing Services Library"
 url="https://gstreamer.freedesktop.org"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-55d7eb926d0b369eecac636daa50fdfc8a56a19520d038d789dc247e06030460c216db054e58c6786ea41c7dd0a4d4c7cbeef62c3a9adc01024096e7d044e38c  gst-editing-services-1.26.4.tar.xz
+64c5e70fa08662b983dc1ca7d31e24bab10bf1fccdc525092d4a5ea3645bc70ac134b69c6a3eaa389393a1295d91ac017b1cc2cfdc6c46c8464f7c8776bddea6  gst-editing-services-1.26.6.tar.xz
 "

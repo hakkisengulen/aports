@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=wacomtablet
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="GUI for Wacom Linux drivers that supports different button/pen layout profiles"
 # armhf blocked by qt6-qtdeclarative
@@ -57,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-771a7e234291975acdf61ac2ea0c224fad96a299ce5186c0f397b44a555b8aa79fb713d85849af02a5f95008aa850505a0b8c2229a96337d3b37c727324b9d35  wacomtablet-6.4.2.tar.xz
+5094240cbf3fdec0c59feb21bb034c0e8dc0e12541fbf5c8366883db5b954f4036a3209a47a8471ca7eced5a6d7ffe0ba853b0bed5140101d28355fc009c37bd  wacomtablet-6.4.5.tar.xz
 "

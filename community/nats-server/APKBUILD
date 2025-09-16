@@ -1,7 +1,7 @@
 # Contributor: Henrik Riomar <henrik.riomar@gmail.com>
 # Maintainer: Henrik Riomar <henrik.riomar@gmail.com>
 pkgname=nats-server
-pkgver=2.11.6
+pkgver=2.11.9
 pkgrel=0
 pkgdesc="High-Performance server for NATS.io"
 url="https://github.com/nats-io/nats-server"
@@ -46,6 +46,6 @@ package() {
 }
 
 sha512sums="
-2a8256d37e860db9b2e0207d235fee11d275877503af12a4a358af37263d72e49767f87a457f07cfdefe5bd9ee1fe51325ea0577c13af92eb4b80fa2bcdb5101  nats-server-2.11.6.tar.gz
+8e4a576a35f06c9223ff422b1f4f244c17427af49a660c2f7df5cf6f2b73ea1818dd9019200369e3c91be6b486ba847317d3a9824520f4592500d4e4ce8d5bb3  nats-server-2.11.9.tar.gz
 45c5134c126eea0905ad30bbc3ed3369130a7b23addd3dfba66d5fed76b1a4d21ac001d01e78ad40610021146dc58940ff4de8e6a2c87f1c828a595547e76f15  make-tests-more-forgiving-on-timings.patch
 "

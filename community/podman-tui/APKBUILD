@@ -2,8 +2,8 @@
 # Maintainer: omni <omni+alpine@hack.org>
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=podman-tui
-pkgver=1.6.1
-pkgrel=1
+pkgver=1.8.0
+pkgrel=0
 pkgdesc="Terminal user interface for Podman v4 & v5"
 url="https://github.com/containers/podman-tui"
 license="Apache-2.0"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-dc7caf7e19440e0b72a19310ff80be979e103793ebbaf1060455632cffaefea3afb01d4c906b83bca13ce4e399680309c6a5142394b32cf76924af8c3c88ed14  podman-tui-1.6.1.tar.gz
+6d518a0b7ea63ea294e7e2160192e0279ec85f7e779ef2d139c455908b895bfc99c89fb1ee5617425de0430b81f50fa411fb5d6f6e8db4396a0b26efc3c3f5c2  podman-tui-1.8.0.tar.gz
 "

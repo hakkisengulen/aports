@@ -1,7 +1,7 @@
 # Contributor: Leon Marz <main@lmarz.org>
 # Maintainer: Leon Marz <main@lmarz.org>
 pkgname=openxr
-pkgver=1.1.49
+pkgver=1.1.51
 pkgrel=0
 pkgdesc="OpenXR loader library"
 url="https://khronos.org/openxr"
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-f93167b922b9faf208c039563e4051e8fd19ef77a95d23f1d29654a13cad917ce78675b965da076fff101da8da8d2722305dc2e153294feec2d6d155e10a08f7  openxr-1.1.49.tar.gz
+2a66040f1c426e383fcefb901d6357da8b4413f40d535bcd6104defc54d872dfae8c6101f361baffe06edb2940bf8867ad6286e99e8f405393c1bbb108a71a5f  openxr-1.1.51.tar.gz
 "

@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-dialer
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="A dialer for Plasma Mobile"
 # armhf blocked by qt6-qtdeclarative
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-b96004b9c914f3694afd22f57a8ae27f19c1fd4cc135d6c5ce2f664db0b62375153be1899a164bc15770013cce2ef2f0f6a78ce72997bb1984e350d01adfc6a5  plasma-dialer-6.4.2.tar.xz
+ba2fa5d0be81b8671043aaaf597c660c629b472391faf6a19444c6cbafdf52f38c198c8a65819aa8341fa89833566f9161f6fa4ce86ac81fa00a4a886fcdc913  plasma-dialer-6.4.5.tar.xz
 "

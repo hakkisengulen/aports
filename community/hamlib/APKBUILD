@@ -1,8 +1,8 @@
 # Contributor: Bradford D. Boyle <bradford.d.boyle@gmail.com>
 # Maintainer: Bradford D. Boyle <bradford.d.boyle@gmail.com>
 pkgname=hamlib
-pkgver=4.6.3
-pkgrel=1
+pkgver=4.6.5
+pkgrel=0
 pkgdesc="Library to control radio transceivers and receivers"
 url="https://hamlib.github.io/"
 arch="all"
@@ -61,5 +61,5 @@ tcl() {
 }
 
 sha512sums="
-f0571bc9cb702f481934772053730cc72068d636690f94165bc7b9aeb3e9a7ec00ab7296b5ff109f99a0cdb8605ca1be84c50e58f5ae69bae8e0e3458b556cb5  hamlib-4.6.3.tar.gz
+edd0f5101921d512d8c0069ef5c13f053867870e75bd781040f2cabb194c96bca57d537f0fad06072b6f93c6363c18b4b18b186afc6520f5ad2a606452f20b3d  hamlib-4.6.5.tar.gz
 "

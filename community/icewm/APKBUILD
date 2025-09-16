@@ -3,7 +3,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=icewm
-pkgver=3.8.1
+pkgver=3.9.0
 pkgrel=0
 pkgdesc="Window manager designed for speed, usability and consistency"
 url="https://github.com/ice-wm/icewm"
@@ -21,6 +21,7 @@ makedepends="
 	libsm-dev
 	libsndfile-dev
 	libxcomposite-dev
+	libxcursor-dev
 	libxdamage-dev
 	libxft-dev
 	libxinerama-dev
@@ -54,5 +55,5 @@ package() {
 }
 
 sha512sums="
-325a1b8fd150e2baca87d99be8e4e4ad8e9466fe52e100659354d44471afb53edcd4a12ebbb1b1f14f519891332e6cc6ccfcba695fd5778f316067d9438d13e1  icewm-3.8.1.tar.lz
+c45c3aef08a48ddaa16d2bb3b9f836d10312a5bf842d47146fd7e3d3719cbc744dd05452432105a8df4e4cb5ef0fc199d7da8be70966d9c1fa81acb4b3c4f40a  icewm-3.9.0.tar.lz
 "

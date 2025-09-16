@@ -2,7 +2,7 @@
 # Maintainer: Clayton Craft <clayton@craftyguy.net>
 pkgname=merge-usr
 pkgver=0_git20250703
-pkgrel=0
+pkgrel=1
 _commit="03e1aaad3b425cfe2fcad401de5ea3ec96702ced"
 pkgdesc="Script to produce a merged-usr system"
 url="https://gitlab.alpinelinux.org/postmarketos/merge-usr"
