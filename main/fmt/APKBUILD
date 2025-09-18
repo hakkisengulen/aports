@@ -2,8 +2,8 @@
 # Contributor: Duncan Bellamy <dunk@denkimushi.com>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=fmt
-pkgver=11.2.0
-pkgrel=1
+pkgver=12.0.0
+pkgrel=0
 pkgdesc="Open-source formatting library for C++"
 url="https://fmt.dev/latest/index.html"
 arch="all"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-75586d02284a33c0c101b6e78cbb1d61f169610ae9027ddfc20936751a8c2ac4453f3046e7b05fa167a8f8eedeafde0f4cb0bff4f798c17c80994521f660174d  fmt-11.2.0.zip
+41b6cc979a32d109849838d5f2e9b4b4f37eb3ac5aa57672a523728156143cffc64bce9e953ed5b1069145925274f4898984121be47da4f771b50b90c1df4feb  fmt-12.0.0.zip
 "
