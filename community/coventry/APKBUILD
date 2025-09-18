@@ -7,7 +7,15 @@ pkgdesc="Residential IP telephony gateway"
 url="https://gitlab.com/tychosoft/coventry"
 arch="all"
 license="GPL-3.0-or-later"
-makedepends="cmake fmt-dev>=8.1.0 openssl-dev moderncli-dev>=1.2.5 libosip2-dev>=5.3.0 libexosip2-dev>=5.3.0"
+makedepends="
+	cmake
+	fmt-dev>=8.1.0
+	libexosip2-dev>=5.3.0
+	libosip2-dev>=5.3.0
+	moderncli-dev>=1.2.5
+	openssl-dev
+	samurai
+	"
 subpackages="$pkgname-doc $pkgname-openrc"
 source="https://gitlab.com/tychosoft/coventry/-/archive/v$pkgver/coventry-v$pkgver.tar.gz coventry.initd"
 builddir="$srcdir"/$pkgname-v$pkgver
