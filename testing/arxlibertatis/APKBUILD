@@ -1,0 +1,52 @@
+# Contributor: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
+# Maintainer: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
+pkgname=arxlibertatis
+pkgver=1.2.1
+pkgrel=0
+pkgdesc="Cross-platform port of Arx Fatalis"
+url="https://arx-libertatis.org/"
+arch="all"
+license="GPL-3.0-or-later"
+makedepends="
+	boost-dev
+	cmake
+	freetype-dev
+	glm-dev
+	imagemagick
+	inkscape
+	libepoxy-dev
+	openal-soft-dev
+	optipng
+	samurai
+	sdl2-compat-dev
+	"
+checkdepends="cppunit-dev"
+subpackages="$pkgname-dbg $pkgname-dev $pkgname-doc"
+source="$pkgname-$pkgver.tar.gz::https://github.com/arx/ArxLibertatis/archive/refs/tags/$pkgver.tar.gz"
+builddir="$srcdir/ArxLibertatis-$pkgver/"
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake -B build \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DBUILD_TESTS="$(want_check && echo ON || echo OFF)" \
+		$crossopts
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+b44e10958aabe0fa74edbd2d670db3f3b38be73976b943f9e6beed221a1daf6e6aab3b695b5dfd60d0d7c6e5d3e9bc745db0535cc77654280ec8cdb3f211432f  arxlibertatis-1.2.1.tar.gz
+"
