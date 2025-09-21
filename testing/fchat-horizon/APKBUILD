@@ -1,0 +1,45 @@
+# Contributor: Levi Akatsuki <leviakatsuki@proton.me>
+# Maintainer: Levi Akatsuki <leviakatsuki@proton.me>
+pkgname=fchat-horizon
+pkgver=1.33.6
+pkgrel=0
+pkgdesc="Continuation of the heavily modified F-Chat Rising client. Uses system electron."
+url="https://horizn.moe/"
+arch="aarch64 x68_64" # same as electron
+license="GPL-3.0-or-later"
+depends="
+	electron
+	libnotify
+	libsecret
+	libayatana-appindicator
+	"
+subpackages="$pkgname-doc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/Fchat-Horizon/Horizon/releases/download/v$pkgver/F-Chat.Horizon-linux-x64.tar.gz
+	$pkgname.sh
+	$pkgname.desktop
+	$pkgname-v$pkgver.png::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/tags/v$pkgver/electron/build/icon.png
+	$pkgname-v$pkgver-LICENSE::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/tags/v$pkgver/LICENSE
+	"
+options="!check" # there are no test suites available
+builddir="$srcdir"
+
+package() {
+	# Move misc resources to their correct place
+	install -Dm755 "$pkgname".sh "$pkgdir"/usr/bin/$pkgname
+	install -Dm644 "$pkgname".desktop -t "$pkgdir"/usr/share/applications
+	install -Dm644 "$pkgname-v$pkgver.png" "$pkgdir"/usr/share/pixmaps/$pkgname.png
+	install -Dm644 "$pkgname-v$pkgver-LICENSE" "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+
+	# We're using system electron, we only need the resources folder
+	install -dm0755 "$pkgdir"/usr/share/$pkgname
+	cp -r "$srcdir/F-Chat.Horizon-linux-x64/resources" "$pkgdir"/usr/share/$pkgname
+}
+
+sha512sums="
+ded7433a11c5f7a188c2b5e1cb549bcfdd36b432cc1c84beb0765095f7247ab992285e9e88c9c09fc83b6aff779f954eda7f545f102a0ab150dd89e496f8d212  fchat-horizon-1.33.6.tar.gz
+8d1723eb79b1ae6d3fd6e5350b21888b4b60275a349e9175d11be5e04cf1edce727ba1cdf646e03910971074c310cfc94dae87e55eb241e6c138c8781e0c6642  fchat-horizon.sh
+d7772d8a514130df107dc7d16ee7ee0f2bf77655a97037e8d82fbc20d23ad75f01cbeeea585f7cdc83c252d78a2614c95ad07218081123c8c3d94cad68ba3444  fchat-horizon.desktop
+65769e8232d471221b11a0b8102f1e669b74f11ef2f23fac54448ab06e2387a80abaf9c94275d5797e264a295da6965f06aa1b08ef2f7f665e2dbd969c005370  fchat-horizon-v1.33.6.png
+9adaa8a68cb172e2f3f3c0c911320edb898c1958afbc94f74a2c1150dfde12f62906b5937e942f0ea8a65f712f144e8363baa3ad8aa94149448194a942eecaf7  fchat-horizon-v1.33.6-LICENSE
+"
