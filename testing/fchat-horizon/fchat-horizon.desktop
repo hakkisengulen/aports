@@ -2,7 +2,7 @@
 Type=Application
 Name=Horizon
 StartupWMClass=horizon-electron
-Comment=A continuation of the heavily modified F-Chat Rising client.
+Comment=Continuation of the heavily modified F-Chat Rising client.
 Exec=fchat-horizon %U
 Icon=fchat-horizon
 Categories=Internet;Network;InstantMessaging;
