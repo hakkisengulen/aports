@@ -5,7 +5,7 @@ pkgver=1.33.6
 pkgrel=0
 pkgdesc="Continuation of the heavily modified F-Chat Rising client. Uses system electron."
 url="https://horizn.moe/"
-arch="aarch64 x68_64" # same as electron
+arch="aarch64 x86_64" # same as electron
 license="GPL-3.0-or-later"
 depends="
 	electron
