@@ -1,7 +1,7 @@
-# Contributor: omni <omni+alpine@hack.org>
 # Maintainer: omni <omni+alpine@hack.org>
+maintainer="omni <omni+alpine@hack.org>"
 pkgname=py3-sqlglot
-pkgver=26.22.0
+pkgver=27.6.0
 pkgrel=0
 pkgdesc="Python SQL Parser and Transpiler"
 url="https://github.com/tobymao/sqlglot"
@@ -28,5 +28,5 @@ package() {
 }
 
 sha512sums="
-f5517fb3fea252d143cc9b30ff28cf96f1ebc06875e06b22c359d2b8a09dd0097258faf66ca287c67d2bd80a758b1eb9c0681d32c3b89d50d05b58ca01627670  sqlglot-26.22.0.tar.gz
+8033fbce129ff7f32865bbb6f3121a4c0a74d097e424458ddce494492bd8fa4a905f022275bdca49bd4d62c5f1f8774cdb5be6d57c273fc1fdfe40793f22e66a  sqlglot-27.6.0.tar.gz
 "

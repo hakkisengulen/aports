@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=slimcc-headers
-pkgver=0_git20250715
-_gitrev=830d328b1c38de9df07c3a5965e1494ed75583a6
+pkgver=0_git20250910
+_gitrev=764e1d4e51ad51038d71ca17fc9f1a8f37f7d96a
 pkgrel=0
 pkgdesc="C11 compiler with C23/C2y/GNU extensions (header files)"
 url="https://github.com/fuhsnn/slimcc"
@@ -24,5 +24,5 @@ package() {
 }
 
 sha512sums="
-47cd57b479b8420ec526ca08411e75f2b4a87897648364251201066a413b8af5eb62bfa157f4c8c236452a3554a4f025241611616c97f672cfd34e9e08349100  slimcc-830d328b1c38de9df07c3a5965e1494ed75583a6.tar.gz
+e9f0e64f3fabeeb05ddc2ec06e7b66c947f1d593c14424c1fa78c361bb2cbb10fa6f6bc3bc0802c00ba0efac58620b3672a19fcf1acd6753803635216163da74  slimcc-764e1d4e51ad51038d71ca17fc9f1a8f37f7d96a.tar.gz
 "

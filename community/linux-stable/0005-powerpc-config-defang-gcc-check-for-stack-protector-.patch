@@ -1,4 +1,4 @@
-From 2cd4daca43bc3d96670eca074acd0b2b47ead200 Mon Sep 17 00:00:00 2001
+From 51aa70488bb41451d84876cee9584117b3fa50be Mon Sep 17 00:00:00 2001
 From: Ariadne Conill <ariadne@dereferenced.org>
 Date: Tue, 18 Feb 2020 21:10:22 +0000
 Subject: [PATCH 5/6] powerpc: config: defang gcc check for stack-protector
@@ -13,15 +13,16 @@ HAVE_STACKPROTECTOR config option.
 
 Signed-off-by: Ariadne Conill <ariadne@dereferenced.org>
 Signed-off-by: Achill Gilgenast <fossdd@pwned.life>
+Signed-off-by: Achill Gilgenast <achill@achill.org>
 ---
  arch/powerpc/Kconfig | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index 6722625a406a..814baa323fd7 100644
+index c3e0cc83f120..4d14f4bad0f4 100644
 --- a/arch/powerpc/Kconfig
 +++ b/arch/powerpc/Kconfig
-@@ -285,8 +285,7 @@ config PPC
+@@ -286,8 +286,7 @@ config PPC
  	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI	if HAVE_DYNAMIC_FTRACE_WITH_DIRECT_CALLS
  	select HAVE_SETUP_PER_CPU_AREA		if PPC64
  	select HAVE_SOFTIRQ_ON_OWN_STACK
@@ -32,5 +33,5 @@ index 6722625a406a..814baa323fd7 100644
  	select HAVE_STATIC_CALL_INLINE		if PPC32
  	select HAVE_SYSCALL_TRACEPOINTS
 -- 
-2.50.1
+2.51.0
 

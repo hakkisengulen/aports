@@ -1,7 +1,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=py3-rpds-py
-pkgver=0.26.0
+pkgver=0.27.1
 pkgrel=0
 pkgdesc="Python bindings to the Rust Persistent Data Structures (rpds) crate"
 url="https://github.com/crate-py/rpds"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-ad93644c8dcde9400d195351f459ed9c17b625ef6de5731644488b886542498f2cb640c1da313bd958fe32d8cdf8624c277b5fbba40aae2848439654135eba64  rpds_py-0.26.0.tar.gz
+3d252925cc4a54c7d9c5908332f8c85efbdb1a0756fceec730bb844587c4421a46f731fc44e9578eba756c272f705bf879bec247d5cffc8ad7ae8ea3bfefd1ec  rpds_py-0.27.1.tar.gz
 "

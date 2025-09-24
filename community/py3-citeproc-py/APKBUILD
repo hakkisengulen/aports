@@ -2,8 +2,8 @@
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-citeproc-py
 _pkgorig=citeproc-py
-pkgver=0.6.0
-pkgrel=1
+pkgver=0.9.0
+pkgrel=0
 pkgdesc="Yet another Python CSL Processor"
 url="https://github.com/brechtm/citeproc-py"
 arch="noarch"
@@ -12,8 +12,8 @@ depends="python3 py3-lxml rnc2rng"
 makedepends="py3-gpep517 py3-setuptools python3-dev py3-wheel"
 checkdepends="py3-pytest-xdist"
 subpackages="$pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/c/citeproc-py/citeproc-py-$pkgver.tar.gz"
-builddir="$srcdir/$_pkgorig-$pkgver"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/c/citeproc-py/citeproc_py-$pkgver.tar.gz"
+builddir="$srcdir"/${_pkgorig/-/_}-$pkgver
 
 build() {
 	gpep517 build-wheel \
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-901a62c59189a652b589e4aa12e489f72f5ea40db1349fcdc0e4ffd6f5be8d364dccdc23cfab1a9003fbc672d75c5bdf06c74b9b5e1fcfb2c12e84df39fe1fb1  py3-citeproc-py-0.6.0.tar.gz
+8a3791f50bd2f120cd21e75c0c09c53cd988f78bf9b765bbfcdf7732468f282a0f87f88596f9326311f56fc209ee4b816e5a7bd7e9e406a39a080e069820ca9b  py3-citeproc-py-0.9.0.tar.gz
 "

@@ -2,12 +2,12 @@
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=messagelib
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
 pkgdesc="KDE PIM messaging library"
 # armhf blocked by qt6-qtdeclarative
-# armv7, ppc64le, s390x, riscv64 blocked by qt6-qtwebengine
-arch="all !armv7 !armhf !ppc64le !s390x !riscv64"
+# x86, ppc64le, s390x, riscv64 blocked by qt6-qtwebengine
+arch="all !armhf !x86 !ppc64le !s390x !riscv64"
 url="https://kontact.kde.org/"
 license="LGPL-2.0-only OR LGPL-3.0-only AND GPL-2.0-or-later"
 depends_dev="
@@ -89,6 +89,7 @@ check() {
 		messagecomposer-composerviewbase
 		messagecomposer-cryptocomposer
 		messagecomposer-messagefactoryng
+		messagecomposer-recipientseditor
 		messagecomposer-replystrategy
 		messagecore-autocryptrecipient
 		messageviewer-dkim-dkimchecksignaturejob
@@ -112,6 +113,13 @@ check() {
 		x86) tests="$tests webengineviewer-webengineexportpdfpagejobtest" ;;
 		loongarch64) tests="$tests akonadi-mysql-viewergrantleethemesupporttest" ;;
 		aarch64) tests="$tests messagecomposer-recipientseditor" ;;
+		armv7)
+			tests="$tests
+				akonadi-mysql-urlhandlermanager
+				akonadi-sqlite-urlhandlermanager
+				webengineviewer-webengineexportpdfpagejob
+				"
+			;;
 	esac
 	for test in $tests; do
 		skipped_tests="$skipped_tests|$test"
@@ -126,5 +134,5 @@ package() {
 }
 
 sha512sums="
-e24cacda9b220369fd328d3fe8732ef1e73544b8fb9b1693181fd78c80c51f511e20946b774d3d951eef4555b7f1c04aeeb43b26aebb7b7d6dfd637d49759bdd  messagelib-25.04.2.tar.xz
+9e96613e5cd469330196c1bd136f8e242d7872ae36195f7120eb0868dc4007c7d1a362b8467f0eb96b6bb04eccb8538d82d0820d21de97c26428e2f56677f64e  messagelib-25.08.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kguiaddons
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Addons to QtGui"
 # armhf blocked by qt6-qtdeclarative
@@ -11,6 +11,7 @@ url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-only OR LGPL-3.0-only"
 depends_dev="
 	plasma-wayland-protocols
+	qt6-qtdeclarative-dev
 	qt6-qttools-dev
 	qt6-qtwayland-dev
 	wayland-dev
@@ -25,6 +26,7 @@ makedepends="$depends_dev
 	py3-shiboken6
 	pyside6-dev
 	python3-dev
+	qt6-qtdeclarative-private-dev
 	samurai
 	"
 checkdepends="xwayland-run"
@@ -71,5 +73,5 @@ _py3() {
 }
 
 sha512sums="
-49bc1cc3797c127d974c6d5eabd003d95f42d3aa598957e070aa50393dff5fddbbadab76d9b28938a21f0551a30363347ae8ea2d9d2f3e0740983e263f1017c2  kguiaddons-6.15.0.tar.xz
+c6a4f925baf50a942676e1d82d7f3d5ec7ac9ab1cf6df7b2d686bf85e8a5256896fe5cbc2fe05a74b858a01bb16abcf66f1d4dbe3f07a3474c9dbb357a4589a7  kguiaddons-6.18.0.tar.xz
 "

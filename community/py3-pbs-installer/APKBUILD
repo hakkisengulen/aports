@@ -1,10 +1,10 @@
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-pbs-installer
-pkgver=2025.07.12
+pkgver=2025.09.18
 pkgrel=0
 pkgdesc="Installer for python-build-standalone"
 url="https://github.com/frostming/pbs-installer"
-arch="all"
+arch="noarch"
 license="MIT"
 makedepends="
 	py3-gpep517
@@ -13,6 +13,7 @@ makedepends="
 	py3-wheel
 	"
 checkdepends="py3-pytest"
+subpackages="$pkgname-pyc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/frostming/pbs-installer/archive/refs/tags/$pkgver.tar.gz"
 builddir="$srcdir/pbs-installer-$pkgver"
 options="!check" # no tests
@@ -35,5 +36,5 @@ package() {
 }
 
 sha512sums="
-15632e567e7989b451ebde8d9d32803510cf5e8c26fb2844d794cf85fe34342145b5846fcdceeb3489f2163cf31852b9d7c0239c58d068cd310452818217457f  py3-pbs-installer-2025.07.12.tar.gz
+379f0647459f10507a1741ab1c82eee8ba05fc664d90c898ea1bab315061fc88eb8a22af73d8027247f679d9bf4dd26121887a77178615c9f67b6fa1749313c7  py3-pbs-installer-2025.09.18.tar.gz
 "

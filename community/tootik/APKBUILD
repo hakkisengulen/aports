@@ -1,12 +1,12 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=tootik
-pkgver=0.17.1
+pkgver=0.19.4
 pkgrel=0
 pkgdesc="Federated nanoblogging service with Gemini frontend"
 url="https://github.com/dimkr/tootik"
-# riscv64: tests fail in CI, even with the 3 retries
-arch="all !riscv64"
+# riscv64, ppc64le: tests fail in CI, even with the 3 retries
+arch="all !riscv64 !ppc64le"
 license="Apache-2.0"
 depends_openrc="openssl"
 makedepends="go sqlite-dev"
@@ -14,7 +14,7 @@ install="$pkgname.pre-install"
 pkgusers="tootik"
 pkggroups="tootik"
 subpackages="$pkgname-openrc"
-source="https://github.com/dimkr/tootik/archive/refs/tags/$pkgver/tootik-$pkgver.tar.gz
+source="https://github.com/dimkr/tootik/archive/refs/tags/v$pkgver/tootik-$pkgver.tar.gz
 	tootik.cfg
 	tootik.initd
 	tootik.confd
@@ -65,8 +65,8 @@ package() {
 }
 
 sha512sums="
-7fc05ddab412891c98a890df4d9a54ab92a080a1012647ab8d238d20628230dc7389c7fc585428a488e597839be05b9275acee7ad6a9aca548b1444cb4837575  tootik-0.17.1.tar.gz
-17c51cde6ffe35a7c646819df8da8d19ec01b89a2500a186d28320cb33786e6f63b0c5b597b4f4062647b762f63a3bc603cd2d181d44e3a1ca22ceb84226a4d7  tootik.cfg
+28150c0cd081751d4436547b75791f04bf3ea53af0dc4964e0dacdf0599093e6a7444f34af4265d98f2e13fa7f64c047cd193d51feac909da602625c520d1ceb  tootik-0.19.4.tar.gz
+c40610ac9a92fdba9865f9e9f05e9df1eb1d7b9de30a84df5c96cc1bb2e59747f66d3b8dea53b7b2d1872ce4cbf013ffb7dcbab0a40b49c4e7c4caeaa17c3e1c  tootik.cfg
 27e2900591d93829dbde0775cffe8a6098cabb0f4366ebd059902da991229686145650a842adb2c28ccae7f9180bd80c8fd054af9e58799eeb4844a3b53ff503  tootik.initd
 11fa51d25baaeb295c80cf3e154eb1eab67f9633e23f01cc0a25c427af368746d536bff17de2153b5be925489e3f84ca5ba492a4a43c32aaf33b8c4d00d14fd6  tootik.confd
 "

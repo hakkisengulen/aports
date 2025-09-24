@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kidletime
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Monitoring user activity"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-8031977d91e9a31aa0b25a6e3ee8edfc656b596492bd9aff9e4d7249742450a15295f69d67c9dd93f834a444c0f60e108d686462dd7b30004b89bd96b3e85d2b  kidletime-6.15.0.tar.xz
+9ff90f2cb5546fd431a3aaa8209a61fe52fa7de9ee8ac935b7c3d8078781279c0c5d4550d79f035d878eace9e136b7a48dd456504f4dba6c8ded3116180973e2  kidletime-6.18.0.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman@gmail.com>
 # Maintainer: Hannes Braun <hannes@hannesbraun.net>
 pkgname=git-cola
-pkgver=4.13.0
+pkgver=4.15.0
 pkgrel=0
 pkgdesc="GUI application for git built on Python & Qt"
 url="https://git-cola.github.io"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-57b74cf98b6ec72946d730a5e59fbe4e57edaefa7b935a1d757e43e4faea6bc5d1752fbf37767250120d7192cb131c6565b6577e1857c3c6ad48ab6518f21316  git-cola-4.13.0.tar.gz
+c7fbc875beef606709339fdcb44b4ee0e6ed017f47b685b6ecb2a4c573eeb6ef2aeb9a96a0a925501eb8f0f735779dc9257abd2e77755beae90c2579c9e4fd00  git-cola-4.15.0.tar.gz
 "

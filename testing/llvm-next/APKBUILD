@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=llvm-next
-pkgver=21.0.0_pre20250628
-_gitrev=2248cdfa74ecc09bca2a142029cc4c96e5d00cda
+pkgver=22.0.0_pre20250830
+_gitrev=917f078adb3ffab4cf50aec3e13c977c092d7754
 pkgrel=0
 pkgdesc="Future LLVM Preview"
 url="https://llvm.org/"
@@ -26,7 +26,7 @@ _prevmajorver=$((_majorver - 1))
 : "${LLVM_SELF_HOST:=true}"
 
 if $LLVM_SELF_HOST; then
-	_bootllvm=$_majorver
+	_bootllvm=next
 	makedepends="
 		$pkgname-bootstrap
 		lld-next-bootstrap
@@ -141,10 +141,10 @@ case "$pkgver" in
 	;;
 esac
 
-_butime="2025-06-29_00-41"
-_buepoch=1751157661
-_bucommit=1d106f7e1c0
-_buver=2.44.50
+_butime="2025-08-31_00-44"
+_buepoch=1756601042
+_bucommit=7360f342d50
+_buver=2.45.50
 _bufile="binutils-with-gold-$_buver-$_bucommit"
 _budir="$srcdir/$_bufile"
 
@@ -167,9 +167,8 @@ source="$source
 	0017-32-bit-musl-sanitizer-fixes.patch
 	0018-Use-gas-as-clang-gnutools-assembler.patch
 	0019-LLD-add-build-shared-libs-option.patch
-	0020-AArch64-llvm-exegesis-musl-remove-redefinition-prctl.patch
-	0021-PyClang-cindex-add-sover-to-libclang.patch
-	0022-Offload-tblgen-depends-on-cxx-headers.patch
+	0020-PyClang-cindex-add-sover-to-libclang.patch
+	0021-Libunwind-link-ssp_nonshared.patch
 
 	trim-exports_patch
 	pyproject.toml
@@ -191,7 +190,7 @@ somask="
 	libgcc_s.so.1
 	LLVMPolly.so
 	LLVMgold.so
-	libclang_rt.scudo_standalone.so 
+	libclang_rt.scudo_standalone.so
 	libc++.so.1
 	libc++abi.so.1
 	libunwind.so.1
@@ -218,6 +217,9 @@ sonameprefix="$pkgname:"
 #
 _prefix="usr/lib/llvm$_majorver"
 
+# Synchronize CXXFLAGS with -DLIBCXX_HARDENING_MODE=fast passed to CMake below
+CXXFLAGS="${CXXFLAGS/-D_LIBCPP_ENABLE_HARDENED_MODE=1/-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST}"
+
 unpack() {
 	default_unpack
 
@@ -226,7 +228,7 @@ unpack() {
 
 prepare() {
 	sed -i "s/@@SOVER@@/$_sover/" \
-		"$srcdir"/0021-PyClang-cindex-add-sover-to-libclang.patch
+		"$srcdir"/0020-PyClang-cindex-add-sover-to-libclang.patch
 
 	default_prepare
 
@@ -277,6 +279,7 @@ build() {
 		-DLLVM_INSTALL_GTEST=ON \
 		-DLLVM_INSTALL_UTILS=ON \
 		-DLLVM_LINK_LLVM_DYLIB=ON \
+		-DLLVM_LIT_ARGS="-sv $([ "$CARCH" = riscv64 ] && echo --ignore-fail)" \
 		-DLLVM_USE_PERF=ON \
 		-DLLVM_TARGETS_TO_BUILD="host;X86;AMDGPU;BPF;WebAssembly;LoongArch;RISCV;SPIRV;AArch64;ARM;PowerPC" \
 		-DLLVM_VERSION_SUFFIX="" \
@@ -290,8 +293,8 @@ build() {
 		-DLLVM_ENABLE_LLD=ON \
 		-DLLVM_ENABLE_OCAMLDOC=OFF \
 		-DLLVM_ENABLE_PIC=ON \
-		-DLLVM_ENABLE_PROJECTS="clang;lld;lldb;libclc;polly;mlir;flang" \
-		-DLLVM_ENABLE_RUNTIMES="compiler-rt;libunwind;libcxx;libcxxabi;openmp;offload;flang-rt" \
+		-DLLVM_ENABLE_PROJECTS="clang;lld;lldb;polly;mlir;flang" \
+		-DLLVM_ENABLE_RUNTIMES="compiler-rt;libunwind;libcxx;libcxxabi;libclc;openmp;offload;flang-rt" \
 		-DLLVM_ENABLE_RTTI=ON \
 		-DLLVM_ENABLE_SPHINX=OFF \
 		-DLLVM_ENABLE_ZLIB=FORCE_ON \
@@ -385,6 +388,7 @@ build() {
 		-DCOMPILER_RT_BUILD_PROFILE=OFF \
 		-DCOMPILER_RT_BUILD_SANITIZERS=OFF \
 		-DCOMPILER_RT_BUILD_XRAY=OFF \
+		-DLIBCXX_HARDENING_MODE=fast \
 		-DLIBUNWIND_SHARED_OUTPUT_NAME="gcc_s" \
 		-DLLVM_DEFAULT_TARGET_TRIPLE="$CHOST" \
 		-DLLVM_ENABLE_RUNTIMES="llvm-libgcc" \
@@ -449,7 +453,8 @@ check() {
 
 	# https://github.com/llvm/llvm-project/issues/59429
 	if ! $LLVM_SELF_HOST; then
-		LIT_XFAIL="ExecutionEngine/MCJIT/eh-lg-pic.ll;\
+		LIT_XFAIL="${LIT_XFAIL}\
+ExecutionEngine/MCJIT/eh-lg-pic.ll;\
 ExecutionEngine/MCJIT/eh.ll;\
 ExecutionEngine/MCJIT/multi-module-eh-a.ll;\
 ExecutionEngine/MCJIT/remote/eh.ll;\
@@ -469,13 +474,38 @@ Bindings/OCaml/debuginfo.ml;\
 Bindings/OCaml/target.ml;\
 "
 		;;
+	loongarch64)
+		LIT_XFAIL="${LIT_XFAIL}\
+CodeGen/AArch64/inlineasm-S-constraint.ll;\
+ExecutionEngine/JITLink/AArch64/ELF_relocations.s;\
+ExecutionEngine/RuntimeDyld/AArch64/ELF_ARM64_relocations.s;\
+MC/AArch64/arm32-elf-relocs.s;\
+MC/AArch64/arm64-elf-relocs.s;\
+MC/AArch64/arm64-ilp32.s;\
+MC/AArch64/basic-a64-diagnostics.s;\
+MC/AArch64/basic-a64-instructions.s;\
+MC/AArch64/basic-pic.s;\
+MC/AArch64/coff-relocations-diags.s;\
+MC/AArch64/coff-relocations.s;\
+MC/AArch64/elf-globaladdress.ll;\
+MC/AArch64/elf-reloc-addsubimm.s;\
+MC/AArch64/ilp32-diagnostics.s;\
+MC/AArch64/inline-asm-modifiers.s;\
+MC/AArch64/jump-table.s;\
+MC/AArch64/tls-add-shift.s;\
+MC/AArch64/tls-relocs.s;\
+tools/llvm-cfi-verify/AArch64/protected-lineinfo.s;\
+tools/llvm-cfi-verify/AArch64/unprotected-lineinfo.s;\
+tools/llvm-mca/AArch64/Exynos/zero-latency-move.s;\
+tools/llvm-objdump/ELF/AArch64/symbolize-operands-relocatable.s;\
+"
+		;;
 	esac
 
 	export LIT_XFAIL
 	ninja -C build check-llvm
 
-	CLANG_LIBRARY_PATH="$builddir/build/lib" \
-	python3 -m unittest discover -s ./clang/bindings/python
+	ninja -C build check-clang-python
 }
 
 package() {
@@ -502,7 +532,11 @@ package() {
 	install -Dvm755 build-binutils/ld/ld-new "$pkgdir"/usr/bin/ld.bfd
 
 	# version-suffixed symlinks
-	local f; for f in lli lli-child-target llvm-config llvm-lit clang clang++ clang-cpp lldb flang; do
+	local f; for f in clang clang++; do
+		ln -sv ../lib/llvm$_majorver/bin/$f "$pkgdir"/usr/bin/$f-$_majorver
+		ln -sv ../lib/llvm$_majorver/bin/$f "$pkgdir"/usr/bin/$f-next
+	done
+	for f in lli lli-child-target llvm-config llvm-lit clang-cpp lldb flang; do
 		ln -sv ../lib/llvm$_majorver/bin/$f "$pkgdir"/usr/bin/$f-$_majorver
 	done
 
@@ -940,13 +974,11 @@ runtime() {
 # https://github.com/llvm/llvm-project/issues/119967
 libclc() {
 	pkgdesc="$pkgdesc (opencl c language implementation)"
-	depends="so:libc++.so.1" # prepare_builtins
 	provides="libclc=0 libclc-dev=0"
 	replaces="libclc-dev" # libclc.pc
 
 	amove \
 		usr/share/pkgconfig/libclc.pc \
-		$_prefix/bin/prepare_builtins \
 		$_prefix/share/clc
 }
 
@@ -1275,31 +1307,30 @@ pyc() {
 }
 
 sha512sums="
-13ebcbc6ebf3dd5bc4d4afc2cf76429c84b25d90ab0c7f8ecb5337a6f312516543235d51bcfab9c140c71542850828dfc653500e7504c6ae8556ff8c9915759a  llvm-project-2248cdfa74ecc09bca2a142029cc4c96e5d00cda.tar.gz
-3f86d2e6808aae4d8e1a59b0fcf4efb1ef8d3e927a076ee2bd23307e52e6ad2b44868dbead18ee031ac1970ee9fd721e0c56c003f2d3104284254be67205c8c3  0001-Disable-dynamic-lib-tests-for-musl-s-dlclose-is-noop.patch
+e4913304f384e3186f75a58b52617513c957362912b7a690131fbd30882f5ed08d5202c7e760b569c4b5fc1e0ecb4226db54b932dad7c95240c8b15d71b8e369  llvm-project-917f078adb3ffab4cf50aec3e13c977c092d7754.tar.gz
+d7ce61f13c2ee92de1faf33644a370356e14cce3764f31e5e4274c7502298aa08f3287be8e117a14c64e9ce2ece0800a73c939f709847f4adceaca82617f73fa  0001-Disable-dynamic-lib-tests-for-musl-s-dlclose-is-noop.patch
 c51dcd90def5dfcc70e14d50143c53d215a2a13d34051c26a6cad50c8b95be1e97c21295c7b1b3b9671da6add350d1cd26c5e049fd537226e089ab5d16c83907  0002-Fix-memory-mf_exec-on-aarch64.patch
 7384dacff265d9fd3a36433e3289455023c78fec442b3e847ead2c5fc0acbc3f3f81db742d1a298c6d752709a856a2efff8676cb7056983180af61a7aa3b08ec  0003-LLVM-install-prefix.patch
 2ca6276064ee25551524bc08648f728227b4e7ceacac0f3b42fac9db5e4de6ad3bd73bbecf475683b748ab4d2dbc2a82f5b5c60bef906a97179dddc73703da4e  0004-LLVM-stack-size.patch
 a45f078c4ddd5e1bece2e2e6795d4760a88dd3bb0921786d2f0650979268554e87e9190b42be1efa7e76e8d14a5a6db453dc367711576397e00fe647c9261791  0006-Skip-roundeven-tests.patch
-9b7ba5c842bc263a0f4b2bac69d4cee0f4ecf06024908ee87a1bdd8310405f5e5a9babbcf61e7445eb580772116e65240bb88aa67c5ef6e6304129eaef65e2ab  0007-Add-musl-triples.patch
-cf889b251459ef7fc8267b9d09deacb9cb0353dadb0a09ab033b747fc6ef6d9ade991374e857cf47195a271a33ca69dbd31711016d948c628fcbbe34f90844d6  0008-Enable-stack-protector-by-default-for-Alpine-Linux.patch
-184547d464287124193f35df5ee8891094663e788dcf8d67b93b7d49759000096015b3481cf38c611bc30b6980950742c3476605a0d0050536d4f30a048f01d1  0009-Switch-on-default-now-relro-without-reading-osrelease.patch
+13bb761d4ed7d9353cbee3e7ff9e2b06f96f4f2ca8e8584fcd773dfde8b60ce0387a8260b18413aecfda0e29067e1e70b341f4c734fcbda7f93d1f9b9e9dbb33  0007-Add-musl-triples.patch
+5972031dd6ecda591ed6a069230cd7eac0e04cfa074dd29d0e3bb050499758262178df5a35435d8f419bb82c4fa3f7015b7775a2b840bff183a16743b412d7ff  0008-Enable-stack-protector-by-default-for-Alpine-Linux.patch
+72d10e61085496714fed362514baaf21cd9a51f81aad1760260534297973a367c53bb0e5c1a082bf61196ff01e688057e8a8daf060d90ef3cfde7c4f7fbbff64  0009-Switch-on-default-now-relro-without-reading-osrelease.patch
 99e5f2274cd76679192fa59dfa4373e40970780aeab2ab132e539aa6567ed9ea7bdba0c1a2ab97d8beeacf512a573748441859224801be6595ef55211b89ed0b  0010-Install-lldb-tblgen-into-llvm-next-dev-subpackage.patch
-52614e2dffaf501a8275d3c715357073bce8b2247d4119c476170eeab56e1bc1326717fe2f3a7cd64e96f0f13c45d2e28905f2563d128b9bd1292d7b7eb0fafb  0011-Use-full-version-for-liblldb-symlink-target.patch
+e20c0a4ead4985805536000713682615446bea2676318d955852cda126c85d6eb8f5051559b910006e45f50b9a8a44714d005f1270bb4d193cdf5b35d47a5e98  0011-Use-full-version-for-liblldb-symlink-target.patch
 a49fe5620329f6e2400ad2ca545774d98e198e0b8585996013c0e771d0d38bc6c507d354a9c5611ab6e98e5f4be432ff747e48a86c770f1b6fce0d10f622fd84  0012-Add-version-to-libomp-soname.patch
-4ea9f9e79ec4158dd84661fa73aac3579a949b9b8d373f84511f45645ada777679df6b1f3e768b367e2568ef1fc55b6fd340fb2519ee8f40b42e0c7e60f44787  0013-Standalone-libatomic.patch
+d1e5b8acf3f77d8a31db38ec368dbb7d6ae233c9ca7401f2efafb43508763206e895dfa4f8bb9aa684180480f962390f91aae5b95566202654aa4725d4c80f62  0013-Standalone-libatomic.patch
 8602b013d5ee2ed2678743296339073c4675e619862ed32a2164b6c3cfe05a570c39a120f5876240849f66e5a2ab89b6a60b7cf0e17ef680dca4515de78bf8d2  0014-Fix-msan-with-musl.patch
 347b210c8313143d40c2e312a4c44ae8e1ea1715f7fd150cfa6a8831d3b6ac7b9ec233402ab8ea9eff4baff806b66c910bdc129bc73d273a150451af9a084388  0015-PPC-sanitizer-fixes.patch
 c1dd3309533314881201d35d42b85437262fdbe88675cd7e23ef3830b1b026b310c5a5d86aa4ada0b2e1db3c0c6853e1b1202292117c99b1d15f640ec55a52e8  0016-Basic-lsan-fixes-on-various-archs.patch
 524e4177ddcac6de054c2be2baafaa7326aa786cfcd00cca5f6ec2034b6ee3ed329c81bc3732808e5e0fc65bf146f8d35ba5dc1b276d4fcab96bd9e4aac8b47f  0017-32-bit-musl-sanitizer-fixes.patch
-64877f27d9efbb3f1a1ba4fcbf2b06f01298cd4c920e44912e795c2c3f0095b856f2287cf420f00e8f0545b629e51dbddf9ca673d253f493684e36fd7adcbff5  0018-Use-gas-as-clang-gnutools-assembler.patch
+7161f76147d2220b5effcb7866788f97e9b0823b817c7a619f1301278354b25704611b19a822e717bae61e19344fb2e1e0263e3913d34707a4c6fab6bcfd967a  0018-Use-gas-as-clang-gnutools-assembler.patch
 0e5ec6e690cfe5df3a87413142564ba7f09cac346082f0f7775b5f44be09c905788821c543bb1a3b7e538bfdb53feb9422d37ae7504395cc3865a000d68af8fe  0019-LLD-add-build-shared-libs-option.patch
-c4e9346c265cdd33406537964e4e4927dae4fe857da1d8cf8d14f30b7942f772766d36963aa4851698105ba41001802dc267a118e7c43c06662c697b412d21d9  0020-AArch64-llvm-exegesis-musl-remove-redefinition-prctl.patch
-c4a60289dbfea94d82d71a65c095d3003561768fdf19cb6cc350b2229fbb008729d1b636ecf1e07f72b25046749a335e248a687378308db564c9bab5378d28d4  0021-PyClang-cindex-add-sover-to-libclang.patch
-07b25eb7930ce40eb03657a65f1d6066bfacadad72ec34f5b2d1535ff5de924b094fcf0f61be369ea7fd53e581512d22ef90422678833a4ad3f2083731da1618  0022-Offload-tblgen-depends-on-cxx-headers.patch
-4852c7a1f322dc3ccbf68773def717852a9326148e272010e044dc554cd6411a5f86babddecc1257c14cb16ab8a14b6e9b8fed0769d424b11b321cc654478ecc  trim-exports_patch
+e54abedbf9ee4bfc97ce70006a69a0a16942450c335d1d74d81021e7bd3698e059dc17f87e37d17c89fbdf8efdb76cd12b73751ad8ac293d99341d277ef2922f  0020-PyClang-cindex-add-sover-to-libclang.patch
+0f3bd1a7dfdc10d1f484ddbf5e241a20f25ce1e33aa62557763a0b545e4cd842346852c4d14999584b19bc77a7fd0bb535fd134d64fe31ebc1e03980be33450c  0021-Libunwind-link-ssp_nonshared.patch
+b26e191cf82f9e494dc6462fa9d275177b8c16c6a8776a59b8473a7244cc02448ba6160b8113ba3c8e24530e5de983386ed4eda0013262c9e976179db95840ae  trim-exports_patch
 ac0857c554f890a4de112020d2ba16a66e3c8d44ffd27f8c1901f77a0294c605c13fb292a5bc62c5f76dbd0fc3e8c7b65adbffa1f95f51601263c8f39b43b3b9  pyproject.toml
-545521cf3ddba1d8921ca9cf80b441ba6be8431cb6fe4151c81540d14e566b6411573093a18afcd633563b8371f1b7c35edfb8c891780b2af3ae27a8fc6b4cb6  binutils-with-gold-2.44.50-1d106f7e1c0.tar.xz
-b305a04cc6ed335fd0c6f4d26d7f3b1cef2764a0d37e8db319d7b8effb1751831b60323cef5c0775ebe001027d84216d7120b11b3907b546e3f797341557273c  0801-Revert-PR25882-.gnu.attributes-are-not-checked-for-s.patch
+b5f35ab5350fad173bdba9137320462c64d74b03b46c9dac35042a61a11a4b1ca35f866e077ba2c3adeea31d0c367492a40c87810fd282fa764b8da33851764f  binutils-with-gold-2.45.50-7360f342d50.tar.xz
+08ae8864dd19bd1df1893be86739e5833099661ac454948baf97a586b27363f3f3c4ca1ee4d49a780dc6e371518075858c34dc01007ebc0f23cb86c09d856d3e  0801-Revert-PR25882-.gnu.attributes-are-not-checked-for-s.patch
 1ad8f0ed596a4faadc12d05809525aa1c52b4f76a6e266e88b7eb8ce10ab9337cc14536fd5876adaebbb9e6a03a0d837cc6e99680f8408125212b2228f4266e7  0802-Binutils-ld-fix-static-linking.patch
 "

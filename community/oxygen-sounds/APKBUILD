@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=oxygen-sounds
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="The Oxygen Sound Theme"
 arch="noarch"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-2dfa5223c1e2c8fd5e0fdd4fb2c642056e037235b32b210c1173ffe5899e50bea856af0448c3a35cebf1dad7cdb898a5dbe877a48c587d6a8cd125aaac4b5023  oxygen-sounds-6.4.2.tar.xz
+161b97c4842045f7b6dc09d2d0df80312c7c2477b9f7c19e1b0d3a3a352208047c645c520a756633ebf644a25780b69ed8eddedfe79b1bf4bf13bee0b90bafdc  oxygen-sounds-6.4.5.tar.xz
 "

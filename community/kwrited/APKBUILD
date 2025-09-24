@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwrited
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="KDE daemon listening for wall and write messages"
 arch="all !armhf" # qt6-qtdeclarative-dev  unavilable on armhf
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-76f7d90e08c6b47ec03f2935558ca7cb83e5e12421f6cd1567fbbc7f33a74e860a6de9ad1034d66a260bcbf2263d22e1de4e7a3147633d81e880696c342cbb56  kwrited-6.4.2.tar.xz
+aa347da9f4d752c7d6fd2fc050d08d6a9534a958a4dd38107ea4d23308b799e77514e5086192ceb6c23b848fb4933b31dcae3051dc23ef7aea4b695fdcede733  kwrited-6.4.5.tar.xz
 "

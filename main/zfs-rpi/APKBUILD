@@ -3,12 +3,12 @@
 
 # when changing _ver we *must* bump _rel
 _name=zfs
-_ver=2.3.3
-_rel=4
+_ver=2.3.4
+_rel=5
 # when changing _kver/_krel make sure _rel=0
 _flavor=${FLAVOR:-rpi}
 _kpkg=linux-$_flavor
-_kver=6.12.38
+_kver=6.12.44
 _krel=0
 
 _kpkgver="$_kver-r$_krel"
@@ -54,7 +54,7 @@ done
 prepare() {
 	default_prepare
 	# verify the kernel version
-	local _kapkbuild="$startdir"/../../main/linux-$_flavor-/APKBUILD
+	local _kapkbuild="$startdir"/../../main/linux-$_flavor/APKBUILD
 	if [ -f $_kapkbuild ]; then
 		(	. $_kapkbuild
 			pkgname=$_name-$_flavor
@@ -111,5 +111,5 @@ dev() {
 }
 
 sha512sums="
-0a18615da052989c19e889758972f14173e790710a2615fc186212d02f9909f0bf62debc19d85ff5c58411d8ef82aa85aff20804c3fbe2446913cd293a18b80d  zfs-2.3.3.tar.gz
+56b90960de6aa94b76f8efc3c84993454a8d544bd47e1270e02caa8d96569e866102e17ef1f16056722bf5f6624fad0bbe7f9ef0e94bc0c3fc16e61b681db815  zfs-2.3.4.tar.gz
 "

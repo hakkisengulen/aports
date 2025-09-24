@@ -2,7 +2,7 @@
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-botocore
 # Verify required version from py3-boto3 on this package before upgrading
-pkgver=1.39.4
+pkgver=1.40.25
 pkgrel=0
 pkgdesc="The low-level, core functionality of Boto3"
 url="https://github.com/boto/botocore"
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-a83143031cd36825f64eddf1063d5d9c7cccb4b949b754f7b465e9800957350b3c50a1eb9bca6f59050412be293330757616ec2247adb7e2107fed2d7d8a0988  botocore-1.39.4.tar.gz
+e5e6addf1b16ac5485963d70baa64c355506d86d1cc4b6911765d0b5abec3a7fdd55c2e4121c788a4e408d614ae836fb4e0c2fb158805af18eedb4729d26a7b6  botocore-1.40.25.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=py3-sentry-sdk
-pkgver=2.22.0
+pkgver=2.35.0
 pkgrel=0
 pkgdesc="The new Python SDK for Sentry.io"
 url="https://sentry.io/for/python/"
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-c2c3b6600bf2331f20dae4d27fa91e4de8c2f8990e945a14c35c6b1af2cb11f56c9fe299650de14df7c04cac28f3c5f2211a43e87929f2030a8527d92adfe5d1  py3-sentry-sdk-2.22.0.tar.gz
+71e06ee247a5ae586b9d6a1af8d34560c576c0e7ca2b7bd0fa708327b59fe8c63d32a0dbb9319c83570c3d5794e7adb0ea5561ac6840c12047bdff481baeedcc  py3-sentry-sdk-2.35.0.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Maxim Karasev <begs@disroot.org>
 # Maintainer: Dhruvin Gandhi <contact@dhru.vin>
 pkgname=nvim-lspconfig
-pkgver=2.2.0
+pkgver=2.5.0
 pkgrel=0
 pkgdesc="quickstart configurations for the neovim LSP client"
 url="https://github.com/neovim/nvim-lspconfig"
@@ -30,5 +30,5 @@ doc() {
 }
 
 sha512sums="
-9f88678d4cd49b65af88ac1e788b8905f7f90520dc95b80b0d9979fa1fa9028dae226814fd54bdfd0fb3e84eaa0482a086511fad820b5595d2f660efa288f41c  nvim-lspconfig-2.2.0.tar.gz
+b620cf9cdf778dffb8302334a472dda2dec430e33cc67f2eb0363f263fdd626ddb42fb68207611cffdcb1e3b9e9fa58b3ae2b56b75d182f391d089aa3477301f  nvim-lspconfig-2.5.0.tar.gz
 "

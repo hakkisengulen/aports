@@ -1,6 +1,6 @@
 maintainer="Krassy Boykinov <kboykinov@teamcentrixx.com>"
 pkgname=gst-plugins-good
-pkgver=1.26.3
+pkgver=1.26.6
 pkgrel=0
 pkgdesc="GStreamer streaming media framework good plugins"
 url="https://gstreamer.freedesktop.org"
@@ -65,10 +65,6 @@ case "$CARCH" in
 	*)
 		makedepends="
 			$makedepends
-			qt5-qtdeclarative-dev
-			qt5-qttools-dev
-			qt5-qtwayland-dev
-			qt5-qtx11extras-dev
 			qt6-qtdeclarative-dev
 			qt6-qtwayland-dev
 			qt6-qttools-dev
@@ -143,7 +139,6 @@ prepare() {
 }
 
 build() {
-	local qt5_qml="enabled"
 	local qt6_qml="enabled"
 	local qt_x11="enabled"
 	case "$CARCH" in
@@ -151,7 +146,6 @@ build() {
 		qt_x11="disabled"
 		;;
 	armhf)
-		qt5_qml="disabled"
 		qt6_qml="disabled"
 		qt_x11="disabled"
 		;;
@@ -172,7 +166,6 @@ build() {
 		-Damrnb=enabled \
 		-Damrwbdec=enabled \
 		-Dqt-x11=$qt_x11 \
-		-Dqt5=$qt5_qml \
 		-Dqt6=$qt6_qml \
 		. output
 
@@ -211,7 +204,7 @@ gtk() {
 	done
 }
 sha512sums="
-a4fd69640a4b5f87d73baeb16b6ed812b9668d43a8f0633a90b371b4bb87235b7a942bb8b30641c041e9e1ffdae16e77c37e593d16156b808cce83af85d0704a  gst-plugins-good-1.26.3.tar.xz
+55985d9c3fba24dfb1264a1a822718408e758faf54d1b7f69b1e0bab08d7c1e9e7315d39f1616efc74d30733769c81ad09bc46280ed6e3d74376025c80c78d47  gst-plugins-good-1.26.6.tar.xz
 e471a892c511c501fdd336cd1729df4e955e266a395260db50665b4ee717d881a007ae84873c57e386931c042ce08ee8f3ab8e102ba251632f724e167b5af913  flaky-test.patch
 9c6d0527a091e929770072e9cc8294da31ba4f0bc9b1bbd287948e70c1999efc74d1cff7ab412d159f1ba4b4a3048886503170dbe7013e7005951d1dd4a0c677  s390x-arithmetic-exception_patch
 "

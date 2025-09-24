@@ -2,7 +2,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=py3-retrying
-pkgver=1.4.0
+pkgver=1.4.2
 pkgrel=0
 pkgdesc="General purpose Python3 retrying library"
 url="https://github.com/groodt/retrying"
@@ -32,5 +32,5 @@ package() {
 }
 
 sha512sums="
-8b018c3f253835de40d568410f8c7ae14813bd1616cf8ad3b1d8b47b34359fc9c669958f60c94af3d32961a1369888c531f588a05d0b8af519b357c5ec954c4a  py3-retrying-1.4.0.tar.gz
+295adb6aabbdac0e9a97b3b5d1dbfe75c45eac45ce898c3caf1160bbe836fa2556f9d3eb29256870abf44bfb635393138f7f90042d093ad403c5daa9317d662b  py3-retrying-1.4.2.tar.gz
 "

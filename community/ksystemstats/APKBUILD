@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ksystemstats
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="A plugin based system monitoring daemon"
 # armhf blocked by qt6-qtdeclarative -> kio
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-7b8ef2522e2c2142d51d69ea0b1eaebe925e36a938dee8d32fbf3a30f8f80064b79a54126636c322ae1bdaca8b61b873740ab2857fb03ce97599959bb0d81e6f  ksystemstats-6.4.2.tar.xz
+aadd050eb0acbfb1402fdbc2e7419a1eb89e4a4b9982353b857f8c3e17b86755b3c49ab2cde4c8446ca9a6a690df39eccdebf7357c3ad7f331b588bf76a46303  ksystemstats-6.4.5.tar.xz
 "

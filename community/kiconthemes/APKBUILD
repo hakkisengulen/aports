@@ -2,10 +2,10 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kiconthemes
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Support for icon themes"
-# armhf blocked by qt6-qtdeclarative -> ki18n
+# armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-only"
@@ -17,12 +17,14 @@ depends_dev="
 	ki18n-dev
 	kitemviews-dev
 	kwidgetsaddons-dev
+	qt6-qtdeclarative-dev
 	qt6-qtsvg-dev
 	"
 makedepends="$depends_dev
 	doxygen
 	extra-cmake-modules
 	kde-qdoc-common
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -59,5 +61,5 @@ package() {
 }
 
 sha512sums="
-ec14c731891ee39fa17c034c55d86400169d13ba4b884915e768d68e96ab9dd5d11473a00bc1e4ddecfc17fe8dfc4ecfaaceef179678fd0fd99b322480d84e8c  kiconthemes-6.15.0.tar.xz
+c78609b9673efede7ed1cfc90e29c52d5a1cbc16773a07e7aaf73c15579bb0ef1ce2272a398742a313c81b74a13df3e453447aae8b6bdacace3ed287da870092  kiconthemes-6.18.0.tar.xz
 "

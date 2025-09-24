@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=aws-lc
-pkgver=1.55.0
-pkgrel=1
+pkgver=1.61.3
+pkgrel=0
 pkgdesc="General-purpose cryptographic library based on BoringSSL and OpenSSL"
 url="https://github.com/aws/aws-lc"
 # armhf, armv7, ppc64le, s390x: tests fail
@@ -14,6 +14,7 @@ sonameprefix="$pkgname:"  # avoid mix up with openssl
 makedepends="
 	cmake
 	go
+	linux-headers
 	perl-dev
 	samurai
 	"
@@ -52,6 +53,6 @@ tools() {
 }
 
 sha512sums="
-c5305d57a1dd2e1030cdbed92d293657f85a6911e82385004ba3705cbade5ffe75eb4ffa820c329c49fe64b3dd4c7df2945b72b8674225e8e199fb36ec1e0050  aws-lc-1.55.0.tar.gz
-9b56a304ae6341dd3286126f3f1875d47d092d271f2f97c3aa2b4d0eec51a0aaed8a2cb3c75084260e74b80382daec22b69ae5b178fe8aa3aea95dc7ca7224d1  move-cmake-dirs.patch
+e344857f8e27832332d74b40053ccc4d2f13c66c1e944d9a1f23e93d3e5010db45c98088d96a6c90bd71ac796601938afec77322e09f79b23b125a3f66f00562  aws-lc-1.61.3.tar.gz
+48913021f39a609a9b4e3735d56683f63a452f1e73724711c75c873e5dea4654f757af31ca56e13702e9a384a39f71234897016c0ef8cb69827be713f5b5c8c2  move-cmake-dirs.patch
 "

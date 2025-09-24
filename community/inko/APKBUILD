@@ -1,0 +1,52 @@
+# Maintainer: Celeste <cielesti@protonmail.com>
+maintainer="Celeste <cielesti@protonmail.com>"
+pkgname=inko
+pkgver=0.18.1_git20250920
+_gitrev=502048c3f268d817b794a6bf9e89328e681afd82
+pkgrel=0
+_llvmver=20
+pkgdesc="Language for building concurrent software"
+url="https://inko-lang.org/"
+arch="aarch64 x86_64"
+license="MPL-2.0"
+depends="
+	cmd:cc
+	cmd:git
+	musl-dev
+	"
+makedepends="
+	cargo
+	cargo-auditable
+	llvm$_llvmver-dev
+	"
+subpackages="$pkgname-doc"
+source="https://github.com/inko-lang/inko/archive/$_gitrev/inko-$_gitrev.tar.gz
+	cargo-auditable.patch
+	"
+builddir="$srcdir/$pkgname-$_gitrev"
+
+# use system llvm
+export LLVM_SYS_181_PREFIX=/usr/lib/llvm$_llvmver
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	make build
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="
+b7f5b8dd49603812cbaf29783afaa164926318af7ce9e33cfb8c4c0587809878821d60e7d4e11c7ae7bc673734300caddede6c6774faa4889e44c2fee2e1e677  inko-502048c3f268d817b794a6bf9e89328e681afd82.tar.gz
+15a95d2f7ba385202efd3a6a861cf91cddec3c6b9ed9ef53ac5d1e9f893e31035d26a05872528e005688864b5296daeb0752b960311928335f323d80d6559250  cargo-auditable.patch
+"

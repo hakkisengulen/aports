@@ -1,12 +1,13 @@
 # Contributor: S.M Mukarram Nainar <theone@sm2n.ca>
 # Maintainer: team/rust <alpine@ptrcnull.me>
 pkgname=rust-analyzer
-pkgver=2025.07.14
+pkgver=2025.08.11
 _pkgver=${pkgver//./-}
 pkgrel=0
 pkgdesc="Rust compiler front-end for IDEs"
 url="https://github.com/rust-lang/rust-analyzer"
-arch="all"
+# armhf: ftbfs, oom
+arch="all !armhf"
 license="MIT OR Apache-2.0"
 depends="rust-src"
 makedepends="cargo mimalloc2-dev cargo-auditable"
@@ -54,5 +55,5 @@ package() {
 }
 
 sha512sums="
-aea24e484ee5f874bdd96a7e14a99e47724ce2c765953ee7a1a1d25673c5c979fa007580a50f2ad2d08ea8a74a8e3b19a9f70baf7204aafcda392916f99bf158  rust-analyzer-2025.07.14.tar.gz
+19b9efa3d7bb772fcc9475634a8cc20afd4cc0d0df785392c4e8e85d62f3a09967182c4c6119315e6bfcc6ed630f89e40004707c8a5b18bcd8d91beffaf5a0c1  rust-analyzer-2025.08.11.tar.gz
 "

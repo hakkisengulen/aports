@@ -1,14 +1,12 @@
-# Contributor: Bart Ribbers <bribbers@disroot.org>
-
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kimagemapeditor
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
-# armhf blocked by extra-cmake-modules
+# armhf blocked by qt6-qtdeclarative -> ki18n
 # ppc64le, s390x and riscv64 blocked by qt6-qtwebengine
-arch="all !armhf !ppc64le !s390x !riscv64"
+arch="all !armhf !x86 !ppc64le !s390x !riscv64"
 url="https://kde.org/applications/development/org.kde.kimagemapeditor"
 pkgdesc="An editor of image maps embedded inside HTML files, based on the <map> tag"
 license="GPL-2.0-or-later"
@@ -37,7 +35,6 @@ options="!check" # No tests
 
 build() {
 	cmake -B build -G Ninja \
-		-DBUILD_WITH_QT6=ON \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib
@@ -49,5 +46,5 @@ package() {
 }
 
 sha512sums="
-70803c16c7d9700d0d33983f6ee248576efb1e2110757571f4519530102af5bc624b8bfb7d493c93e566030ea76d55302b0e2dfb023f813c4f2e354bf79a8516  kimagemapeditor-25.04.2.tar.xz
+8641c8b2f6c857bf82d91318a7faf01d5d9b0ca938a291e63643d8015e8b6c7dc78739df44a4bbb26654ce9226fd4a70999f423db16c898a5b3c478cce56292a  kimagemapeditor-25.08.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=breeze
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Artwork, styles and assets for the Breeze visual style for the Plasma Desktop"
 # armhf blocked by qt6-qtdeclarative
@@ -77,5 +77,5 @@ cursors() {
 }
 
 sha512sums="
-13e8c430a3f50f9570c447e89ef4dd20c86e691c9448b10d62780da76421b7b135a3596e089ced878ab289facf23d3bfddb6ce52a38eb47e5018ba248644884c  breeze-6.4.2.tar.xz
+6f956352d8ca4e6db3ac981507e4e6ce369a139240aa1d8b8543f8a45b4b7beab60bb26555339abb6308968ca94d4c12221dd3ec23458f047fd49837bda59c4c  breeze-6.4.5.tar.xz
 "

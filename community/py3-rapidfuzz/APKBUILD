@@ -1,6 +1,6 @@
 # Maintainer: Duncan Bellamy <dunk@denkimushi.com>
 pkgname=py3-rapidfuzz
-pkgver=3.13.0
+pkgver=3.14.1
 pkgrel=0
 pkgdesc="Rapid fuzzy string matching in Python using various string metrics"
 url="https://github.com/maxbachmann/RapidFuzz"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-6890d9a00e67b2efd89fd8582b7055ac006ed323ad254d8c640826b724f107063e1e4b8a88a905194f0b61d044cd0765a6715647cbaf04290165bcc5658550f3  rapidfuzz-3.13.0.tar.gz
+26a27055d9b591883d35805945b54e4b0710aaa11703874e30ecf40ecfe091628dcf03a98fdc060fa5f20b6c4d7e23fd977fc0ca134bd1993a33c2a52cb57395  rapidfuzz-3.14.1.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=aws-crt-cpp
-pkgver=0.33.0
+pkgver=0.34.4
 pkgrel=0
 pkgdesc="C++ wrapper around the aws-c-* libraries. Provides Cross-Platform Transport Protocols and SSL/TLS implementations for C++"
 url="https://github.com/awslabs/aws-crt-cpp"
@@ -61,5 +61,5 @@ package() {
 }
 
 sha512sums="
-cecabc6e1370b816c856f141b4ced9fa797112b7bde8e3b448d19be285e7276bcd562e2f93be878fc6a09af0933692cac914c2f3066a05756068acf1c97513b3  aws-crt-cpp-0.33.0.tar.gz
+12e45aca6efeb6bfce4c0cf06ef4b5007647ad3049a7dd3639fff0f10f7dd3643a216e6850625874f563e561c24d9000bad12217246c65e33f5892319c5d717d  aws-crt-cpp-0.34.4.tar.gz
 "

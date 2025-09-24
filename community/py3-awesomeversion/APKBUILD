@@ -1,14 +1,13 @@
-# Contributor: Michał Polański <michal@polanski.me>
-# Maintainer: Michał Polański <michal@polanski.me>
+maintainer="Michał Polański <michal@polanski.me>"
 pkgname=py3-awesomeversion
-pkgver=24.6.0
+pkgver=25.8.0
 pkgrel=0
 pkgdesc="Python module to deal with versions"
 url="https://github.com/ludeeus/awesomeversion"
 license="MIT"
 arch="noarch"
-makedepends="py3-gpep517 py3-installer py3-poetry-core"
-checkdepends="py3-pytest py3-pytest-snapshot"
+makedepends="py3-gpep517 py3-installer py3-hatchling"
+checkdepends="py3-pytest py3-pytest-codspeed py3-pytest-snapshot"
 subpackages="$pkgname-pyc"
 source="https://github.com/ludeeus/awesomeversion/archive/$pkgver/py3-awesomeversion-$pkgver.tar.gz
 	version-placeholder.patch
@@ -40,6 +39,6 @@ package() {
 }
 
 sha512sums="
-9205f39cc77a4e76b3ed4389d308c096e675ccd4eb5135cc8fe5680bdf0b372d21c5faf3fb538b023f5894b7237051a928d0e284d4c6fd0285d50a51e78105a7  py3-awesomeversion-24.6.0.tar.gz
-fff6ed74143de118289d6c0bd514d90a8a916e3604f0bfd1bbd230d537067f96229f8659e26e907f07d7e15ad33254ff4424384b3a56ff2090309d5cecf3a031  version-placeholder.patch
+63d31615890ed05e375249acc1f837c904ba93295b541cf9f36d6be25e66f48df3a7d09330a0b14c0ccfd12c559d40b592503a8aec906b12dd30759bd1c9512a  py3-awesomeversion-25.8.0.tar.gz
+33b9fdabb9031bc5c984c1f938b439b283ee7e56d1fa3e54e97451a18393abfec62543ee9ff4c33b00727977a7e0b40ca3e3425a10c3037cf7ad812105dce52d  version-placeholder.patch
 "

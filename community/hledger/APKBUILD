@@ -1,8 +1,8 @@
 # Contributor: Dhruvin Gandhi <contact@dhru.vin>
 # Maintainer: Leon White <badfunkstripe@gmail.com>
 pkgname=hledger
-pkgver=1.43.2
-pkgrel=1
+pkgver=1.50.1
+pkgrel=0
 pkgdesc="Command-line interface for the hledger accounting system"
 _uipkgdesc="Curses-style terminal interface for the hledger accounting system"
 _webpkgdesc="Web interface for the hledger accounting system"
@@ -28,6 +28,7 @@ subpackages="
 	$pkgname-web-doc:webdoc
 	$pkgname-web-openrc:webopenrc
 	"
+install="$pkgname-web.pre-install"
 source="https://github.com/simonmichael/hledger/archive/refs/tags/$pkgver/hledger-$pkgver.tar.gz
 	cabal.project.freeze
 	hledger-web.initd"
@@ -102,7 +103,6 @@ uidoc() {
 web() {
 	pkgdesc="$_webpkgdesc"
 	url="$_weburl"
-	install="$pkgname-web.pre-install"
 	amove usr/bin/hledger-web
 }
 
@@ -122,7 +122,7 @@ webopenrc() {
 }
 
 sha512sums="
-31bd0d6f57278fb8255b53f96004d3e5ce137c83faa1497c87fe5d3bcb07ebdd67315c24b2dba2756d373a5f0d098957bdcb530485f5107fc1249ce7f033c827  hledger-1.43.2.tar.gz
-8ae5e4b347b6443f604ea3c94a1cf4a30601f68cd5e1345d31273a0891a1e3e56af8e724de8db9228d1d1f48792c3a5e9830e1f68b0ad9b31a3cf24d7a2a7fb0  cabal.project.freeze
+db72e72b2ca95461fb89427ab813346197861b4aa851fe19927b7f914544a428bc57bc0b17dcf4bcc4092d4792d97407fbd5d3dc5cada3422fe0a511e9d510b4  hledger-1.50.1.tar.gz
+b5180d21b70f706ffd5ed5bba887a1a4b24049c2bd100f2bcd7dee2058961e5f26613c1fb04ae57df44a1cbd25bb27a971f1e82d1ae0f414a083b32d133e5b1c  cabal.project.freeze
 4fd0898b29736c1d7f5b41b1ccca8734f38999e5ba88656e092724a7ce4ed346b4f86d627c99be77934eaa7cd86e33ce20a33a60650f1ad8a527c57387179365  hledger-web.initd
 "

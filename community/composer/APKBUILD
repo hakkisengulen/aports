@@ -2,7 +2,7 @@
 # Contributor: Dave Hall <skwashd@gmail.com>
 # Maintainer: Paolo Barbolini <paolo.barbolini@m4ss.net>
 pkgname=composer
-pkgver=2.8.10
+pkgver=2.8.12
 pkgrel=0
 pkgdesc="Dependency manager for PHP"
 url="https://getcomposer.org/"
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-be8566dbe6a0d52ea4a56072546a63886df11dd2f6e67ce3eb4f232c4d7728ca8903c2648db7b7f06a56d99dec6522e0b53e00eb5083a9976844cf98da2ecf00  composer-2.8.10.phar
+9cc94c7dc1932d4ea2ed95dc439fbddcbcae97a0bae01a4d66ab4c3d53ba3ab6120e1640a32d3ef127c1a62c8b31ae40037156b7712d1889ebc15b4c939c2210  composer-2.8.12.phar
 "

@@ -1,8 +1,9 @@
 # Contributor: tetsumaki <yd-alpine@tetsumaki.net>
-# Maintainer: tetsumaki <yd-alpine@tetsumaki.net>
+# Maintainer: Celeste <cielesti@protonmail.com>
+maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=fx
-pkgver=35.0.0
-pkgrel=6
+pkgver=39.1.0
+pkgrel=0
 pkgdesc="Command-line tool and terminal JSON viewer"
 url="https://github.com/antonmedv/fx"
 arch="all"
@@ -24,10 +25,10 @@ check() {
 }
 
 package() {
-	install -Dm0755 -t "$pkgdir"/usr/bin/ fx
-	install -Dm0644 -t "$pkgdir"/usr/share/licenses/$pkgname/ LICENSE
+	install -Dvm0755 fx -t "$pkgdir"/usr/bin/
+	install -Dvm0644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
 
 sha512sums="
-3870b52a9b74494369c837041ce3f5dbe668159d5a823fcc4977a3bd348ca54510d346a2c3f78a47fbd6b7999820d819e47e55848da83482bb8f32c8a3ebaf81  fx-35.0.0.tar.gz
+3518aa1a3339c46828f4a890b9feffe8ab20d5692b26b512c53ad66cd0e9eba9a262dbb401b4a48c8cabcd1a67d7a8402d959ec68de1dfbdde5cc341eb3fa972  fx-39.1.0.tar.gz
 "

@@ -1,8 +1,8 @@
 # Contributor: Carlos Giraldo <cgiraldo@gradiant.org>
-# Maintainer: Carlos Giraldo <cgiraldo@gradiant.org>
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-pandas
 _pkgname=pandas
-pkgver=2.2.3
+pkgver=2.3.2
 pkgrel=0
 pkgdesc="Powerful data structures for data analysis, time series, and statistics"
 url="https://pandas.pydata.org/"
@@ -50,5 +50,5 @@ tests() {
 }
 
 sha512sums="
-9bbff5cf51d7fe5e53b207b3593ba92560dabb15294d6509c5be55e0c2a737fad156ca46e56a7e0bfba7d791edfbcbdf885d6f82e2e1a48b2d5e0fc0ef5e56f5  pandas-2.2.3.tar.gz
+4cbc4db60e36f07e483322eb734d229ef67af042a8f8be5f2285b3607f1a1f122ecdd95884ea12b1850b5d98423e2d0895fa5c738df6b40ff1950fe6d4371708  pandas-2.3.2.tar.gz
 "

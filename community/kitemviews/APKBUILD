@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kitemviews
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Widget addons for Qt Model/View"
 arch="all"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-87a16233cdac322e0166d118e8b976f7b2497a81f64b3892f9602504f7b2721a14d522c5acb4b538e612d487b567f30f16eb2d6fd101b8be6786192f4841a65d  kitemviews-6.15.0.tar.xz
+5106350bbb8806e84e7fa2d69790e7bca505dfc11a61701bd232d5a14220cd6917f81ad0846203d62d62e50bf8ab25aff238b692bae0f406e6f49b4163abefe3  kitemviews-6.18.0.tar.xz
 "

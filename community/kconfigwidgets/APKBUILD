@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kconfigwidgets
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Widgets for KConfig"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -47,7 +47,7 @@ build() {
 }
 
 check() {
-	wlheadless-run -- ctest --test-dir build -E "(kstandardaction|klanguagename)test"
+	wlheadless-run -- ctest --test-dir build -E "(kstandardaction|klanguagename|khamburgermenu)test"
 }
 
 package() {
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-056b47e246e5835e2d1e99caa174e574acf0e3c987cad8ef21e84ea0fa945a6989dfdedf41ea12ee83e5fca99544b204c15b9b21dca27fcf83cb7940f093cf69  kconfigwidgets-6.15.0.tar.xz
+4e046122adf497fe7d6c89abe2b2d7540e18ee1bd15bf26e099d55500d771aa7784b11df3e03ffc6cab5151649b11813c47923faae31c01e1b0842f7c83c1f07  kconfigwidgets-6.18.0.tar.xz
 "

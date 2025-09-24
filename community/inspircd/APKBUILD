@@ -1,8 +1,8 @@
 # Contributor: Alex Yam <alex@alexyam.com>
 # Maintainer: Sadie Powell <sadie@witchery.services>
 pkgname=inspircd
-pkgver=4.7.0
-pkgrel=1
+pkgver=4.8.0
+pkgrel=0
 pkgdesc="internet relay chat daemon (ircd)"
 url="https://www.inspircd.org/"
 pkgusers="inspircd"
@@ -15,15 +15,19 @@ makedepends="
 	libpq-dev
 	mariadb-dev
 	openldap-dev
+	openssl-dev
 	pcre2-dev
 	perl
 	re2-dev
 	sqlite-dev
 	yyjson-dev
 	"
-subpackages="$pkgname-doc"
+install="inspircd.pre-install"
+subpackages="$pkgname-doc $pkgname-openrc"
 options="!check" # no test suite
-source="$pkgname-$pkgver.tar.gz::https://github.com/inspircd/inspircd/archive/v$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/inspircd/inspircd/archive/v$pkgver.tar.gz
+	inspircd.initd
+	inspircd.confd"
 
 # secfixes:
 #   3.10.0-r0:
@@ -31,7 +35,7 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/inspircd/inspircd/archive/v$
 
 build() {
 	./configure \
-		--enable-extras "argon2 ldap log_json log_syslog mysql pgsql regex_pcre2 regex_posix regex_re2 sqlite3 ssl_gnutls sslrehashsignal"
+		--enable-extras "argon2 ldap log_json log_syslog mysql pgsql regex_pcre2 regex_posix regex_re2 sqlite3 ssl_openssl ssl_gnutls sslrehashsignal"
 	./configure \
 		--binary-dir /usr/bin \
 		--data-dir /var/lib/inspircd/data \
@@ -55,8 +59,13 @@ package() {
 	install -dm755 -o inspircd -g inspircd \
 		"$pkgdir"/var/log/inspircd "$pkgdir"/var/lib/inspircd/data \
 		"$pkgdir"/run/inspircd "$pkgdir"/etc/inspircd
+
+	install -D -m755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -D -m644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
 }
 
 sha512sums="
-547ffc24f5a3fcb4de41b10861144e2f458c50590eddad2e9491a4d569fb5b2d3f7f6efca8dcf26d999fb5340bf890075fcb5a12db4a0ff4df5d431a556afdcd  inspircd-4.7.0.tar.gz
+3979061b7c4f3a17ae313cfcf6189a153b93206cac6cd59c90517808ef475aff593c48af2fb559766ebc0a8b95736a4a9e7b01ba560b11ab4e9cfe1a083dbc7a  inspircd-4.8.0.tar.gz
+eee453fc74facbb748623b9155fd20f3c1a4071e46905befa44864e6268d7bb58d546b34acc5d141120f7ba2829226870044c57f2ca21242490bdb7bcabc167a  inspircd.initd
+89758f650dca70dfa230a8d449e2af0475fd17d61963e002ac8dc282c950ec56628dc3a8b331975a20af8ac7fe5d992e82311c6d811a12feca635a08f73aaf7b  inspircd.confd
 "

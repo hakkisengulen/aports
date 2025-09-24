@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=sonnet
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Spelling framework for Qt"
 # armhf blocked by qt6-qtdeclarative
@@ -19,6 +19,7 @@ makedepends="$depends_dev
 	extra-cmake-modules
 	hunspell-dev
 	kde-qdoc-common
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -53,5 +54,5 @@ package() {
 }
 
 sha512sums="
-7a32e771cb1c05196f3d6cfddd2f4da8932281c17f63d5e2b93bb8881bd5051a8bc7307a1f0170a5d347c0ac2b303d18e9642e6b614ab0bd2bf4ab7a92f9b353  sonnet-6.15.0.tar.xz
+885b308876c5055a5ad46153e7e3be06d2b454cd3e80f59ad3be597762130aadca3db3e025c8907ae2a83abf60986c414dd9afb33b7865868faaad54645e53df  sonnet-6.18.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kpackage
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Framework that lets applications manage user installable packages of non-binary assets"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-5ffdf77ef55f688777d1c4a0331d420183ea57e625111bae9c6ff26380ed7dda4da3d6651a65f757a1008b55e0eabc9c281b6ebdb5020340509d7106209f1b69  kpackage-6.15.0.tar.xz
+8e43db4e0713431964718c9722434311ce8e7ff01fdda74fe1e735586841c1c45f645217ae52a0fe851be1a0a77f67f4a40beca2b4fa6901dd092ffd5c0394a9  kpackage-6.18.0.tar.xz
 "

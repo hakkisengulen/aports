@@ -1,8 +1,8 @@
 # Contributor: Kevin Daudt <kdaudt@alpinelinux.org>
 # Maintainer: Kevin Daudt <kdaudt@alpinelinux.org>
 pkgname=go-task
-pkgver=3.44.0
-pkgrel=1
+pkgver=3.45.4
+pkgrel=0
 pkgdesc="Task runner written in Go, installed as go-task"
 url="https://taskfile.dev/"
 arch="all"
@@ -33,7 +33,7 @@ check() {
 
 package() {
 	install -Dm0755 task "$pkgdir"/usr/bin/go-task
-	install -Dm0644 website/docs/usage.mdx -t "$pkgdir"/usr/share/doc/go-task/
+	install -Dm0644 website/src/docs/reference/cli.md -t "$pkgdir"/usr/share/doc/go-task/
 
 	install -Dm0644 completion/bash/task.bash \
 		"$pkgdir"/usr/share/bash-completion/completions/go-task.bash
@@ -54,6 +54,6 @@ task() {
 }
 
 sha512sums="
-f0a87378973e5c3ca6a5ea9b8aec5c51b4b194e606d9e3a76b3a3ca6967214602866e02ee0237d31afbb7d294463ad2f742aeee5357fae556f29e1f934d4ea2e  go-task-3.44.0.tar.gz
+ffeb07f4b72d9631901b08298164f46a9fb3c8f8a698ba12102ce10858b633e2e1020e271d03d86336ea2934f9814180574b41e574ac2e4fcbc6fd0db457af11  go-task-3.45.4.tar.gz
 da73c22442b253dd225e29ab2b9d0b195a96b2a435fe553bbb4aa6d0a410f81cc95c67ba732e180c4c40c0cecdf305a9673da842a182a679bf4d43b039b14aad  completion-rename-to-go-task.patch
 "

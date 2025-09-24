@@ -1,0 +1,39 @@
+# Maintainer: Celeste <cielesti@protonmail.com>
+maintainer="Celeste <cielesti@protonmail.com>"
+pkgname=otree
+pkgver=0.6.1
+pkgrel=0
+pkgdesc="View JSON/YAML/TOML objects in a TUI tree widget"
+url="https://github.com/fioncat/otree"
+arch="all"
+license="MIT"
+makedepends="cargo cargo-auditable"
+subpackages="$pkgname-doc"
+source="https://github.com/fioncat/otree/archive/refs/tags/v$pkgver/otree-$pkgver.tar.gz"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	cargo auditable build --frozen --release
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	local targetdir="target/${CARGO_BUILD_TARGET:+$CARGO_BUILD_TARGET/}"
+
+	install -Dvm755 $targetdir/release/otree -t "$pkgdir"/usr/bin/
+
+	install -Dvm644 docs/actions.md -t "$pkgdir"/usr/share/doc/$pkgname/
+	install -Dvm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+
+sha512sums="
+075103b077b833f05a4e1e21846bb1cca8d717a6dd5d7fb698e0e745af0b46e142e498085269d23ea36434e11bfdf0880a66e922380769d358c5f88f0b35d091  otree-0.6.1.tar.gz
+"

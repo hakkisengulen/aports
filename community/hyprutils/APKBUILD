@@ -1,7 +1,7 @@
 # Contributor: Zach DeCook <zachdecook@librem.one>
 maintainer="Zach DeCook <zachdecook@librem.one>"
 pkgname=hyprutils
-pkgver=0.7.1
+pkgver=0.8.4
 pkgrel=0
 pkgdesc="Hyprland utilities library used across the ecosystem"
 url="https://github.com/hyprwm/hyprutils"
@@ -31,5 +31,5 @@ package() {
 
 
 sha512sums="
-3f0019affb212f71c04b4f79c41bb2fc9a2d382c93af23afc2207c487f018ce2fe3cf5e0d187dffc39b4da6a5f6821fcb151b5935917e9a8ecc12e2cb5beb978  hyprutils-v0.7.1.tar.gz
+851a1783d064eefecdfe7dd3255fd148dbaa33fdb495d2500c0b08248ae7ad0e1b74c437226ba07c5c296466f291bbf21f0a6c75f6bd35341c11deea5bb1ca52  hyprutils-v0.8.4.tar.gz
 "

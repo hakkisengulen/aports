@@ -1,7 +1,7 @@
 # Contributor: Krassy Boykinov <kboykinov@teamcentrixx.com>
 maintainer="Francesco Colista <fcolista@alpinelinux.org>"
 pkgname=libvirt
-pkgver=11.5.0
+pkgver=11.7.0
 _ver="${pkgver/_rc/-rc}"
 pkgrel=0
 pkgdesc="Virtualization API for several hypervisor and container systems"
@@ -16,6 +16,7 @@ _daemon_deps="
 	dnsmasq
 	iproute2-tc
 	iptables
+	util-linux-misc
 	"
 _client_deps="
 	gnutls-utils
@@ -145,6 +146,14 @@ build() {
 		-Ddriver_qemu=enabled \
 		-Ddriver_vbox=enabled \
 		-Ddriver_vmware=enabled \
+		-Dstorage_dir=enabled \
+		-Dstorage_disk=enabled \
+		-Dstorage_fs=enabled \
+		-Dstorage_lvm=enabled \
+		-Dstorage_mpath=enabled \
+		-Dstorage_scsi=enabled \
+		-Dstorage_vstorage=enabled \
+		-Dstorage_zfs=enabled \
 		. output
 
 	meson configure --no-pager output
@@ -241,7 +250,7 @@ _common_drivers() {
 }
 
 sha512sums="
-76faa65ca747cb1f302847edecb76eb1cf53fd608779ccd96c8b1f909f56a709ff8f2a6c286ac1f29433adf5b11f3175bdbf3d98033fd512f139e915a6939d7e  libvirt-11.5.0.tar.xz
+69b5ad14aeabe28dd265dc83dfb63ac4d9956bfa9c67fa1d9cf7ebd4e13354cd3266bbb8941efe7347962bad432c84d10d4c48f70f74a18087ba5dfe17d6365f  libvirt-11.7.0.tar.xz
 c3647366e589f2134599baefcbd7ec480cbc0830c71f95cd903cacb28e463d4cd8d972fbd1db81aa17eef81c1f701bd3937c9b8eb71d56ee630e1ed8b89887e9  libvirt.confd
 4e28dc733a5db0e102ed529f3215d44c52ce0495dc109e2ef53465a0e205e2ba6f5f0ff56cc6e27318572ca560d778dd24a3faf092e7ab7819674c42876aa764  libvirt.initd
 78f419a89de7aabaad860903c24f1c070786fc1296d987e61dd537705b0e7f71a46c315888028f3826c3417e42861ca8471788be4ec5695e98427c5f18ae63fc  libvirt-guests.confd

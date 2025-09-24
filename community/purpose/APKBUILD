@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=purpose
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Framework for providing abstractions to get the developer's purposes fulfilled"
 # armhf blocked by qt6-qtdeclarative -> kirigami
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-3250d59032d34ee2e3d0d2f5b9edee57c311f67cada1d085da73601561ca80940da25c036505c2d1b5ca7a7cf16c6967607b47e164430337ba50a6567193f7aa  purpose-6.15.0.tar.xz
+d40bf661e5fb9496a7e4c059586f9afddba5cb8fe4b516110e92d4684532dde6a230a10fc0ab819ba07b8fab8c7654345c6a4148b988aacb636876822cdf3ae1  purpose-6.18.0.tar.xz
 "

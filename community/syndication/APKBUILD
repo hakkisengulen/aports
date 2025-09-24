@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=syndication
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="An RSS/Atom parser library"
 arch="all"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-a612902e653bbaf54cf98b16f95b4203fb31668bdcc119438501e7f4c6d91eb45ff8e45f22353dbb557b9303ce28fb2277485f4125153d32f8798e7b26afa504  syndication-6.15.0.tar.xz
+913ce931ade0644d4d4e41b372bf05836f1c767ff1fa8d53c2776d3f8d86e3085377b81f8436f849e0dc8d3360a8c0cf6108ccdc8a5e553a1aafb1567a74e827  syndication-6.18.0.tar.xz
 "

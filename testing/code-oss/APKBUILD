@@ -1,9 +1,9 @@
 maintainer="lauren n. liberda <lauren@selfisekai.rocks>"
 pkgname=code-oss
-pkgver=1.102.0
-pkgrel=0
+pkgver=1.104.1
+pkgrel=1
 # get this from vscodium
-_productjson=9058cdcc7dcbe45e08c4a3232922877729f89539
+_productjson=284d83b24e420d56702beb4f88b7160e6173dbaf
 pkgdesc="Visual Studio Code (OSS, with VSX)"
 url="https://github.com/microsoft/vscode"
 arch="aarch64 x86_64" # electron
@@ -189,8 +189,8 @@ package() {
 }
 
 sha512sums="
-f697c60e397577fa910e766f4dd1de9433f5fe3cc86db592ee20f61e03c9fb39c10eccc8a8553f528ee6da543e82983f851b9a1d3bc9335736278a941b86e668  code-oss-1.102.0.tar.gz
-bd88399fd0e7ad2999b195e28016e0d8c0bdc2ffffcffc357357bd17389d7833b6ccd8dc8023752c0f6168a0bc4e28e316bafd0c3550b5bb1279c2ab00509a4b  product-9058cdcc7dcbe45e08c4a3232922877729f89539.json
+dc32bed43a3abd8c18d4f4b1b6caa4887ac26f0a82892bf56c10b7b31e2e1cd7a40fc16cf1c7e6a1f514d8ef17be7c54f974c4134947ed43ac1e3f27dde740c9  code-oss-1.104.1.tar.gz
+091d8753b4463ae33ac57f84bf9ddfc19615e2952f0e4fa8ec10fbf96d35ea2b40b16ed2288008b0695e848a4920125ff4f512ed867efc61b6e574c036cd7fe4  product-284d83b24e420d56702beb4f88b7160e6173dbaf.json
 cca94a1762eec922b6fc4a93301087588455a82ea0e19733cb1067deec1fc64e05d466613860820d680dd8cf16e2aca30bc11afc84a315de1a9c2cb12854cbea  launcher
 9f36c7fa6f0fd6a516f8e22c47f53013337985e59085bf1ea70165d42a513a92aa2a7a99ef0715e752c7190fd39ba703d405838e61bcfb60cabe47c421781eb4  enable-extensions.patch
 4f10b14aaab71e69652662dea0dd5ba00d996282bc864743210185d93a9b7c54c71942fe1e7cd630abd914e3c770eca6c2110c13fb6a8c5e728c5172d1d0cd9f  no-git.patch

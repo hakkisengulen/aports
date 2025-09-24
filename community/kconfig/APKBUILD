@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kconfig
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Configuration system"
 # armhf blocked by qt6-qtdeclarative
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-7b4dd05ef0555c9f921382b96af57a458538db8810a1487faa9980f0b1aafd3200ec1423094c03d5974f557e9504b29398e0b062cc76548051693219c7b84cc1  kconfig-6.15.0.tar.xz
+66fc0e68bc75626455486b0ff5bbef54ed7c8840c314511d5b08513dc95360b2c50ff0656940186f7239c337e82710d7e64b45fa6ea94d17b84b02bdcd911cce  kconfig-6.18.0.tar.xz
 "

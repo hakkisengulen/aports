@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=bluedevil
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Integrate the Bluetooth technology within KDE workspace and applications"
 # armhf blocked by qt6-qtdeclarative
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-8dd47f804bf93dda1039f20f6e3c074d5934d1b9d772b085206d1b93b41fc285917966da803ad0ed9187d7bb4c654e57718b0f75bb04531ed13521163b2f5c50  bluedevil-6.4.2.tar.xz
+a8166b07b54aeff058e0f436bdf81753df576c43bc22122967393ba20ae52570ab58f74b41496fb336321099c362987180e2cc562e0d34ab277d9315136424cf  bluedevil-6.4.5.tar.xz
 "

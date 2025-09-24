@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kuserfeedback
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Framework for collecting user feedback for applications via telemetry and surveys"
 url="https://kde.org/products/frameworks/"
@@ -17,9 +17,10 @@ depends_dev="
 	"
 makedepends="$depends_dev
 	extra-cmake-modules
+	qt6-qtdeclarative-private-dev
 	samurai
 	"
-checkdepends="xvfb-run"
+checkdepends="xwayland-run"
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/libraries/kuserfeedback.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kuserfeedback-$pkgver.tar.xz"
@@ -34,7 +35,7 @@ build() {
 
 check() {
 	# openglinfosourcetest requires OpenGL
-	xvfb-run -a ctest --test-dir build -E "openglinfosourcetest"
+	wlheadless-run -- ctest --test-dir build -E "openglinfosourcetest"
 }
 
 package() {
@@ -42,5 +43,5 @@ package() {
 }
 
 sha512sums="
-b5463bf22176922f79ca62e0c239e0dd49ed1906e81fcbbcf33177a83586b44ab2501522ab357fb3ccbc2be7ee609dfaac1ea9aac7bd812b94436276cdfc9e48  kuserfeedback-6.15.0.tar.xz
+d936c4da0bbebf7981b5f847bd5ada420061424df8e49472fb253006db9d1df0b66044870815d8298360400c7a8f1c3359d7c419bff8976b9ba2330af6ea4138  kuserfeedback-6.18.0.tar.xz
 "

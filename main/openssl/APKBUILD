@@ -2,9 +2,9 @@
 # Contributor: Timo Teras <timo.teras@iki.fi>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=openssl
-pkgver=3.5.1
+pkgver=3.5.3
 _abiver=${pkgver%.*.*}
-pkgrel=0
+pkgrel=1
 pkgdesc="Toolkit for Transport Layer Security (TLS)"
 url="https://www.openssl.org/"
 arch="all"
@@ -13,18 +13,19 @@ provider_priority=100  # highest
 makedepends_build="perl"
 makedepends_host="linux-headers"
 makedepends="$makedepends_host $makedepends_build"
+install="$pkgname-fips.post-install"
 subpackages="
 	$pkgname-dbg
 	$pkgname-libs-static
 	$pkgname-dev
 	$pkgname-doc
 	$pkgname-misc::noarch
+	$pkgname-fips
 	libcrypto$_abiver:_libcrypto
 	libssl$_abiver:_libssl
 	"
 source="https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz
 	auxv.patch
-	man-section.patch
 	"
 builddir="$srcdir/openssl-$pkgver"
 
@@ -169,6 +170,7 @@ build() {
 		--prefix=/usr \
 		--libdir=lib \
 		--openssldir=/etc/ssl \
+		enable-fips \
 		enable-ktls \
 		shared \
 		no-zlib \
@@ -224,6 +226,19 @@ misc() {
 	amove etc/ssl/misc
 }
 
+fips() {
+	depends="libssl$_abiver=$pkgver-r$pkgrel libcrypto$_abiver=$pkgver-r$pkgrel"
+	pkgdesc="FIPS module from openssl"
+
+	amove etc/ssl/fipsmodule.cnf
+	amove usr/lib/ossl-modules/fips.so
+
+	cp "${pkgdir}"/etc/ssl/openssl.cnf "${subpkgdir}"/etc/ssl/openssl.cnf.fips
+	sed -i 's/^default\s=\sdefault_sect/# default = default_sect/' "${subpkgdir}"/etc/ssl/openssl.cnf.fips
+	sed -i 's/^#\s\.include\sfipsmodule.cnf/\.include \/etc\/ssl\/fipsmodule.cnf/' "${subpkgdir}"/etc/ssl/openssl.cnf.fips
+	sed -i 's/^#\sfips\s=\sfips_sect/fips = fips_sect\nbase = base_sect\n\n[base_sect]\nactivate=1/' "${subpkgdir}"/etc/ssl/openssl.cnf.fips
+}
+
 _libcrypto() {
 	pkgdesc="Crypto library from openssl"
 	replaces="libcrypto1.1"
@@ -242,7 +257,6 @@ _libssl() {
 }
 
 sha512sums="
-0fa152ae59ab5ea066319de039dfb1d24cbb247172d7512feb5dd920db3740f219d76b0195ea562f84fe5eae36c23772302eddfbb3509df13761452b4dafb9d3  openssl-3.5.1.tar.gz
+58265c05d208a269418d4928d3127d22738e696d5d080ab8f1c0cbd2cd30e4e1e07e244a1d81c9b40f1a7f972fe835f4f122c098a7b2177ac48492881416aa78  openssl-3.5.3.tar.gz
 63f7b46f11c222d2c49200f252937516cbca0bfeb475f008a18ad1abeb1d73110ba7a0506898353c8c6c760c5cb446215da7c83a420afa57e0d73f7fb8c3af7a  auxv.patch
-8c44e990fe8a820f649631b9f81cf28225b7516065169a7f68e2dd7c067b30df9b2c6cb88fa826afbc9fcdaf156360aabf7c498d2d9ed452968815b12b004809  man-section.patch
 "

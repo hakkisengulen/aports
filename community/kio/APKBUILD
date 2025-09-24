@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kio
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Resource and network access abstraction"
 # armhf blocked by qt6-qtdeclarative -> ki18n, qt6-qtmultimedia -> knotifications
@@ -85,5 +85,5 @@ kwallet() {
 }
 
 sha512sums="
-88478cc460e4d3eb1b50ff064b9eb95627552a396e3fb522cc58f9f6e0960ea88cc97ff1385a376bb49fe875bfee9819da26b7527fa3329a88ae61a7c4b9e4cd  kio-6.15.0.tar.xz
+b291ee877f715668319f6ad7680c30f8f0f85b46fbb668c93d119ee6707a866d44bc4d209275e2887e4652b346b53f845fcf71dc8c886b925ddb9b0c453f881f  kio-6.18.0.tar.xz
 "

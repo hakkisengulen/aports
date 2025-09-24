@@ -2,8 +2,8 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kjobwidgets
-pkgver=6.15.0
-pkgrel=1
+pkgver=6.18.0
+pkgrel=0
 pkgdesc="Widgets for tracking KJob instances"
 # armhf blocked by qt6-qtdeclarative -> kcoreaddons
 arch="all !armhf"
@@ -62,5 +62,5 @@ _py3() {
 }
 
 sha512sums="
-8d1821d2f0dfe026469e4df3e90b462dba55c381c1d2e68465a884bb5ecd1f5db95df0736f68f1407a206bf4a356a0470bf830a9e457149b26fe4c4ae1a2bc13  kjobwidgets-6.15.0.tar.xz
+7101536a15f4fd1bed95476afa92f2e637ce59ef535365b403fc2e732338c9c5610717375453e70879c93640eeb9cb9cf7e5b76b6386afccacc268184bac58da  kjobwidgets-6.18.0.tar.xz
 "

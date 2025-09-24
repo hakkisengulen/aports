@@ -1,6 +1,6 @@
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=neovide
-pkgver=0.15.0
+pkgver=0.15.2
 pkgrel=0
 pkgdesc="No Nonsense Neovim Client in Rust"
 url="https://neovide.dev/"
@@ -75,5 +75,5 @@ package() {
 }
 
 sha512sums="
-834cca1151de718b12e6b13ff22f2b620aec21a02c922ec84526908f8efc9f535b07cebe3ee2c7615c3881a4a9c7533d7fc7893d0d65455195ddd09e13bcbc4f  neovide-0.15.0.tar.gz
+f6bf790f9c134633f1e5ba6bfc0b55303488a5e9df3009acb75844be3c6ef5dad3277e14f68393d4eed1bdf5ab04fff8d2a3db5da26337e9cd2d1ed802d4eafb  neovide-0.15.2.tar.gz
 "

@@ -1,25 +1,38 @@
-# Maintainer:
+maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
 pkgname=biome
-pkgver=1.9.4
-pkgrel=1
+pkgver=2.1.4
+pkgrel=0
 pkgdesc="Toolchain of the web"
 url="https://biomejs.dev/"
 license="MIT"
-arch="aarch64 x86_64" # architectures supported by upstream
+# s390x: snapshot tests fail (cases::reporter_gitlab::reports_diagnostics_gitlab_*_command), due to having incorrect fingerprints
+# 32 bit: many tests fail on arm (18 exactly), x86 exits after many tests fail due to "signal: 6, SIGABRT: process abort signal"
+arch="all !s390x !armhf !armv7 !x86"
 makedepends="cargo cargo-auditable"
-source="https://github.com/biomejs/biome/archive/cli/v$pkgver/biome-$pkgver.tar.gz"
-builddir="$srcdir/biome-cli-v$pkgver"
+source="https://github.com/biomejs/biome/archive/@biomejs/biome@$pkgver/biome-$pkgver.tar.gz"
+builddir="$srcdir/biome--biomejs-biome-$pkgver"
+options="net" # cargo packages
+
+# flaky tests that pass in rootbld, but fail in CI (confirmed for x86_64) for some reason
+_tests_to_skip="--skip cases::diagnostics::max_diagnostics_are_lifted \
+	--skip commands::check::max_diagnostics_default \
+	--skip commands::check::maximum_diagnostics \
+	--skip commands::check::file_too_large \
+	--skip commands::ci::max_diagnostics \
+	--skip commands::ci::max_diagnostics_default \
+	--skip commands::ci::file_too_large"
+
+# test failed on aarch64 builder
+# thread 'commands::lsp_proxy::lsp_proxy_help' panicked [...] snapshot assertion for 'lsp_proxy_help' failed in line 432
+case "$CARCH" in
+	aarch64) _tests_to_skip="$_tests_to_skip
+		--skip commands::lsp_proxy::lsp_proxy_help" ;;
+esac
 
 prepare() {
 	default_prepare
 
 	cargo fetch --target="$CTARGET" --locked
-
-	git init
-	git config --local user.name "example"
-	git config --local user.email "example@example.com"
-	git add .
-	git commit -m "needed for symlink tests"
 }
 
 build() {
@@ -27,14 +40,7 @@ build() {
 }
 
 check() {
-	cargo test -p biome_cli --frozen -- \
-		--skip cases::diagnostics::max_diagnostics_are_lifted \
-		--skip commands::check::max_diagnostics_default \
-		--skip commands::check::maximum_diagnostics \
-		--skip commands::check::file_too_large \
-		--skip commands::ci::max_diagnostics \
-		--skip commands::ci::max_diagnostics_default \
-		--skip commands::ci::file_too_large
+	cargo test -p biome_cli --frozen -- $_tests_to_skip
 }
 
 package() {
@@ -42,5 +48,5 @@ package() {
 }
 
 sha512sums="
-5c0cdcd8e407739ef9ca8ccc14107dcb9e335d705930e3391caa975614fe132ac64690f8f69fa0bd50ae95f0c4d4e36ec53adfd2d950bd9a1cf0215513b840fc  biome-1.9.4.tar.gz
+52c8fb71ded575b9aa1c6754f6ad94f3b44bcc95ca7c519ddcf13ae4694100182d9a49681ecbb88787543269f56481eb840c13efb7bbd34c4e98c62086afa114  biome-2.1.4.tar.gz
 "

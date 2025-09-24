@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kpeople
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="A library that provides access to all contacts and the people who hold them"
 # armhf blocked by qt6-qtdeclarative
@@ -23,6 +23,7 @@ makedepends="$depends_dev
 	doxygen
 	extra-cmake-modules
 	kde-qdoc-common
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -56,5 +57,5 @@ package() {
 }
 
 sha512sums="
-9d198110e4012284714429bbc366b791b44a877830bb23aef871f31598ef5e152e3eb9fb02124a5c8a063a3412d16c55265d18986c3c697622f4f7866c07f56e  kpeople-6.15.0.tar.xz
+faf1d4c578a00f062ef50ead98438c2b70e7ba12b906e85a4f523a29d1d8ceb52ab979226be03341c203cf582fde810d6a66bd0ed1c398dd753a357fc625516a  kpeople-6.18.0.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=git-annex
-pkgver=10.20250630
+pkgver=10.20250828
 pkgrel=0
 pkgdesc="Manage files with git, without checking their contents into git"
 url="http://git-annex.branchable.com"
@@ -28,16 +28,17 @@ makedepends="
 	ncurses-dev
 	zlib-dev
 	"
+checkdepends="gpg"
 source="
-	https://git.joeyh.name/index.cgi/git-annex.git/snapshot/git-annex-$pkgver.tar.gz
+	$pkgname-$pkgver.tar.gz::https://ayakael.net/mirrors/git-annex/archive/$pkgver.tar.gz
 	https://ayakael.net/api/packages/mirrors/generic/git-annex/$pkgver/git-annex-$pkgver-edge.cabal
 	fix-makefile.patch
 	ghc-9.8.patch
-	wai-extra-downgrade-3.1.16.patch
 	git-annex.desktop
 	git-annex-autostart.desktop
 	"
 subpackages="$pkgname-doc $pkgname-bash-completion $pkgname-fish-completion $pkgname-zsh-completion"
+builddir="$srcdir"/$pkgname
 
 _feature_flags="+assistant +webapp +pairing +production +torrentparser +magicmime +benchmark -debuglocks +dbus +networkbsd +gitlfs +httpclientrestricted"
 
@@ -82,9 +83,7 @@ build() {
 }
 
 check() {
-	# add dup: passes locally and on aarch64, but fails in ci for x86_64
-	"$builddir"/git-annex test \
-		-p '!/add dup/'
+	"$builddir"/git-annex test
 }
 
 package() {
@@ -97,11 +96,10 @@ package() {
 }
 
 sha512sums="
-044c48f73922d530f5beb0ff9fbfdd7d62d1b45659ffecc5c94e834b2c6d674cc1e554f5c8ed8393284b60a2215758846859f3b95e388db318cdad93e6075415  git-annex-10.20250630.tar.gz
-d20d92c26f4db92b20f2182f94c0cc4ed3ec2c2ee74ea48ba30f175d84f4fa0912698b83ddd316c6ee14126affb52a8b98cf574bc519f473b5004ebdf21d6f0c  git-annex-10.20250630-edge.cabal
-0ec1e99dd4abba94dfa0ab707731dca0de6e4fe73e3ecb10db8dec315db1dabfcb978f14c4d17fdfa66d5a89515e9dc41e1daf4206cb94c3731e9c24a95e80f5  fix-makefile.patch
+c90120e83c5ac2700d13dafa488c1ca6c3298ee52f0c3b487288642a5a1a721c2c0198313a7b9eedbd54e9d8f88b738384c580600ed25ef1a08f5681f0d85a0a  git-annex-10.20250828.tar.gz
+d1c53aaaf3364c85e04ec6f25872342b15a6729d55ff69d4f2782349b433ad9a0ba321ff58f8811f4fcddfefdec80ec1ffcd3f407ba0668bb92ae1f4ba4278d8  git-annex-10.20250828-edge.cabal
+5204d418b2e4c58338e21dc3d7193b48afcbb61255dac2e6e92584ad363af5ef5d93aed513037dc775aa80a313a052ddd837a7ec01398cc451a3febb4219f36e  fix-makefile.patch
 05b2f7248ebe3244e7a89a889bc6b6acf91114aa72b8b8e63c742483f7bd94e2ba8b16e917a091954893ba57a6ab0b0a9ccc23c219f2fd626d78d06b9fa106f1  ghc-9.8.patch
-81b67fc0c4eb44bf045ef472ccbb41efbf3fae2eb983ccf2a9776cb97862d09f507e0c67030371345107f63b57b99481ae52f9b88d6a52fd6518cd05f54498b0  wai-extra-downgrade-3.1.16.patch
 1c16197c00a6fd8dcdc3e1ddc8ac3b874301d435b3cde68cb28b3122443da2c511ca05d4ac23fe20ae16a3544e4b3dae154aece49164b28989aeafe473903919  git-annex.desktop
 fc1326dcadffdc70d8a2d19b9f4892e0ee58ca46cac30a8553750504402d695602c466aae38bf6c04b9f63a212fc6eb58096176c7cdb33920fa3c8e610aa112c  git-annex-autostart.desktop
 "

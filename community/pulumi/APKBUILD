@@ -2,8 +2,8 @@
 # Contributor: Fraser Waters <frassle@gmail.com>
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=pulumi
-pkgver=3.170.0
-pkgrel=1
+pkgver=3.187.0
+pkgrel=2
 pkgdesc="Infrastructure as Code SDK"
 url="https://pulumi.com/"
 # Tests show that pulumi's plugin system doesn't work on any other platforms
@@ -65,15 +65,14 @@ check() {
 	# PULUMI_ACCEPT=true is required for TestProgressEvents test
 	# PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION is set to work around GitHub API's rate limit (ref: https://github.com/pulumi/pulumi/issues/15900)
 	# TestProjectNameOverrides, TestProjectNameDefaults, TestPulumiNewOrgTemplate tests depend on pulumi-language-yaml
-	# TestPulumiNewSetsTemplateTag test requires PULUMI_ACCESS_TOKEN to be set for running `pulumi new` without prompting
-	# TestAzureCloudManager, TestAzureKeyVault* tests require Azure CLI installed
 	# TestGoModEdits hardcode pulumi/ as the root path to search for sdk/go.mod file.
+	# TestAnalyzerCancellation, TestLanguageRuntimeCancellation are flaky asserting their error messages (`BAIL: context canceled` vs `BAIL: canceled`)
 	# shellcheck disable=2046
 	PULUMI_ACCEPT=true \
 		PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION=true \
 		go test \
-		-skip 'TestPulumiNewSetsTemplateTag/python|TestGoModEdits|TestProjectName*|TestAzure*|TestPulumiNewOrgTemplate' \
-		$(go list ./... | grep -v -E 'github.com/pulumi/pulumi/pkg/v3/codegen/(dotnet|nodejs|python)')
+		-skip 'TestGoModEdits|TestProjectName*|TestPulumiNewOrgTemplate|TestAnalyzerCancellation|TestLanguageRuntimeCancellation' \
+		$(go list ./... | grep -v -E "github.com/pulumi/pulumi/pkg/v${pkgver%%.*}/codegen/(dotnet|nodejs|python)")
 }
 
 package() {
@@ -117,5 +116,5 @@ _python() {
 }
 
 sha512sums="
-07883e8585e20eb4fd9697beb5731d2a75b09bf72de3e2be3787e8ade01ea8e674435a5bf885cf6bc37782dbd6d0457a1db598f4203cc6647291cabf427dce2a  pulumi-3.170.0.tar.gz
+a28d2063a3a9ef31d454c3885d5caf61873619bfc708b3c632018abd561c3985e95e608fee9cc65d28328266856149fbd58812a39747d87d9571dcdc93cc7f16  pulumi-3.187.0.tar.gz
 "

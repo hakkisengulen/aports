@@ -1,12 +1,18 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=dysk
-pkgver=2.10.1
+pkgver=3.0.0
 pkgrel=0
 pkgdesc="Get information on your mounted disks"
 url="https://github.com/Canop/dysk"
 license="MIT"
 arch="all"
 makedepends="cargo cargo-auditable"
+subpackages="
+	$pkgname-doc
+	$pkgname-bash-completion
+	$pkgname-fish-completion
+	$pkgname-zsh-completion
+	"
 source="https://github.com/Canop/dysk/archive/v$pkgver/dysk-$pkgver.tar.gz"
 options="net" # cargo fetch
 
@@ -21,13 +27,21 @@ build() {
 }
 
 check() {
-	cargo test --release --locked
+	cargo test --locked
 }
 
 package() {
-	install -Dm755 target/release/dysk -t "$pkgdir"/usr/bin/
+	cd target/release
+
+	install -Dm755 $pkgname -t "$pkgdir"/usr/bin/
+
+	install -Dm644 build/*/out/$pkgname.1 "$pkgdir"/usr/share/man/man1/$pkgname.1
+
+	install -Dm644 build/*/out/$pkgname.bash "$pkgdir"/usr/share/bash-completion/completions/$pkgname
+	install -Dm644 build/*/out/$pkgname.fish "$pkgdir"/usr/share/fish/vendor_completions.d/$pkgname.fish
+	install -Dm644 build/*/out/_$pkgname "$pkgdir"/usr/share/zsh/site-functions/_$pkgname
 }
 
 sha512sums="
-b64ade755b848739deb973cb02016ca4ae61006ed41a8a898d1893f9a335bb707062a35cbd4050a58ad42ff5037069e32a0f35fe692913ddd1cabe27684fdc8e  dysk-2.10.1.tar.gz
+a0a2fa078044a2ad2a5a9b6e6b52a8b1b95e9e63d5ec0ad0ec80606ae5bd440e04b329aca9bfb41a68169d8c49d0332ac55243f0df68171c76c56589a2a0c085  dysk-3.0.0.tar.gz
 "

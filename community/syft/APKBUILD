@@ -1,7 +1,7 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=syft
-pkgver=1.28.0
-pkgrel=1
+pkgver=1.32.0
+pkgrel=0
 pkgdesc="Generate a Software Bill of Materials (SBOM) from container images and filesystems"
 url="https://github.com/anchore/syft"
 license="Apache-2.0"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-a84abe6ad1c08fd50f8ec775aa7f9153e835cd4387ea1e77c7d9719742262a7dcb22fd9f71582ccb786d8430f172ff0dce3d682fb5ad1a74740a687bf4e52d93  syft-1.28.0.tar.gz
+dec570e72f33754c863a9b955371f451594e89f9ac2cb8a0f4b19c8775ccf926fb86090b2abc3e465f231cf7b42cd832662afc8b4f02f70d04d50a98d6675586  syft-1.32.0.tar.gz
 "

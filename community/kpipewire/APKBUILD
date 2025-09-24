@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kpipewire
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Components relating to pipewire use in Plasma"
 # armhf blocked by qt6-qtdeclarative
@@ -22,6 +22,7 @@ depends_dev="
 	plasma-wayland-protocols
 	qt6-qtbase-dev
 	qt6-qtdeclarative-dev
+	qt6-qtdeclarative-private-dev
 	qt6-qtwayland-dev
 	wayland-dev
 	"
@@ -60,5 +61,5 @@ package() {
 }
 
 sha512sums="
-1ec8fa2fe4703eb76274947d7bdc76fffbad27370abf7cefc1dba28a6290478fad603b71b72687aaeefbf7745e40e60036e02b0172f6ff21cdf2cf957331dce1  kpipewire-6.4.2.tar.xz
+7a0405027e0460c931f8a4b854348e0d1443e201982b5e4cab3aac2facc2002e462ac11fe877373999a84ac1ffb535a98421f4aaece3eff767b8e7d0d24051f7  kpipewire-6.4.5.tar.xz
 "

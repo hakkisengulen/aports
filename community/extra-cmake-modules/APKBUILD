@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=extra-cmake-modules
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Extra CMake modules"
 url="https://invent.kde.org/frameworks/extra-cmake-modules"
@@ -65,5 +65,5 @@ package() {
 }
 
 sha512sums="
-e3d0be54f22de4768d891a0deec78127d5916c1f7d06bb65654288e805ee718a6111191b5da847a80630a55c875f50e96e5df9eea22d7e1e49281346452b8534  extra-cmake-modules-6.15.0.tar.xz
+b657f22a27bb968fa67092c8037698613270feb18b4a87a53e97280d8db3df38558d0eff5c7f350d9b17b4270004139a9a71a5eb0586746bf447b3a44b57b9f0  extra-cmake-modules-6.18.0.tar.xz
 "

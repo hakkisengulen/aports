@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=breeze-gtk
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="A GTK Theme Built to Match KDE's Breeze"
 # armhf blocked by qt6-qtdeclarative -> breeze
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-23cd7af03abbdbbec7bf122f73c41e83500c31c587ea93b2c283e09043dc3082ad3789d2c4d99ff5dc72196315d06ec92dc2bfd9463f0127c7759988c08f5cb0  breeze-gtk-6.4.2.tar.xz
+816da5b545a18523bf2fe28eb23c761bd464b67ca3a4999bc648e60f50fa3977d43ba995e436dc532bdb77c5482d6f44ee1a41a46b9e70540f8de849f823a008  breeze-gtk-6.4.5.tar.xz
 "

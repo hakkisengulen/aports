@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=enchant2
-pkgver=2.8.10
+pkgver=2.8.12
 pkgrel=0
 pkgdesc="wrapper library for generic spell checking (v2)"
 url="https://rrthomas.github.io/enchant/"
@@ -78,5 +78,5 @@ nuspell() {
 }
 
 sha512sums="
-14be87291dc884d87d3ca415d341efa02c9e84712946b8772bd43649d750154a8ce5a6df96287f5848618d2f27bf5377f6efe10076adf61c3002245f59fe4495  enchant-2.8.10.tar.gz
+2bcd22afd97e348bc2925c41cb25f7aec9cb67debca4bcf58f6e30ac06dd09582e01896728e8943ba549b76854905b43b9d51c4ca720dd9e5dcd19d7c996d13b  enchant-2.8.12.tar.gz
 "

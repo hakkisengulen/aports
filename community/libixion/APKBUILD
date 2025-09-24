@@ -1,8 +1,8 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Timo Teräs <timo.teras@iki.fi>
 pkgname=libixion
-pkgver=0.19.0
-pkgrel=1
+pkgver=0.20.0
+pkgrel=0
 pkgdesc="A general purpose formula parser & interpreter"
 url="https://gitlab.com/ixion/ixion"
 arch="all"
@@ -10,7 +10,7 @@ license="MPL-2.0"
 makedepends="boost-dev mdds-dev"
 checkdepends="bash"
 subpackages="$pkgname-dev"
-source="https://kohei.us/files/ixion/src/libixion-$pkgver.tar.xz"
+source="https://gitlab.com/api/v4/projects/ixion%2Fixion/packages/generic/source/$pkgver/libixion-$pkgver.tar.gz"
 
 build() {
 	./configure \
@@ -39,5 +39,5 @@ dev() {
 }
 
 sha512sums="
-f06edbcf5ae7459a46e01273952ce6fbc4e8f2b7782c7e07645dc30e102f20f542e449acafc26484765207b10656e0b350f4108cbf1e03947ee7267254cf6f97  libixion-0.19.0.tar.xz
+ca52e85c8f264a17c2971a5b06a6877c29d15218077d7e5e65d928a67ca3e13ea46250e9f3050f1648e754f4dadc488d2adeb13edfe994e9a8147c9bb05c1754  libixion-0.20.0.tar.gz
 "

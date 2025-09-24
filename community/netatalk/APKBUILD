@@ -2,16 +2,18 @@
 # Contributor: Daniel Markstedt <daniel@mindani.net>
 # Maintainer: Daniel Markstedt <daniel@mindani.net>
 pkgname=netatalk
-pkgver=4.2.4
+pkgver=4.3.2
 pkgrel=0
 pkgdesc="Open Source AFP fileserver"
 url="https://netatalk.io/"
-arch="all"
+# disable on riscv64 since bstring is not yet available on builders
+arch="all !riscv64"
 license="GPL-2.0-or-later"
 options="suid"  # needed for /usr/bin/afppasswd
 makedepends="
 	acl-dev
 	attr-dev
+	bstring-dev
 	cmark
 	db-dev
 	file
@@ -51,10 +53,7 @@ source="https://github.com/Netatalk/netatalk/releases/download/netatalk-${pkgver
 #     - CVE-2018-1160
 
 build() {
-	meson setup build \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		-Dbuildtype=release \
+	abuild-meson \
 		-Ddefault_library=shared \
 		-Dwith-acls=true \
 		-Dwith-afpstats=false \
@@ -76,7 +75,8 @@ build() {
 		-Dwith-statedir-path=/var/lib \
 		-Dwith-tcp-wrappers=false \
 		-Dwith-tests=true \
-		-Dwith-zeroconf=false
+		-Dwith-zeroconf=false \
+		. build
 	meson compile -C build
 }
 
@@ -89,5 +89,5 @@ package() {
 }
 
 sha512sums="
-ece2f6c223b70ca99e56edef29dc5f66af51550aa0f0600b62533beccc0b31b525d93c86eb43d277fe82e596d998b17b90f07dd0cbe86d89e846a8702265ffe9  netatalk-4.2.4.tar.xz
+9b2c36b7e850e1680766f7c9b0b262062484c236c8ea06b0122f25043688214f9c724aa4acc275a30a27d86f83821cdb522d01131a90d7afe2f9e81a6151cc97  netatalk-4.3.2.tar.xz
 "

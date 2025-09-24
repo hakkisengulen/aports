@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kholidays
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Support for icon themes"
 # armhf blocked by qt6-qtdeclarative
@@ -17,6 +17,7 @@ makedepends="$depends_dev
 	doxygen
 	extra-cmake-modules
 	kde-qdoc-common
+	qt6-qtdeclarative-private-dev
 	qt6-qttools-dev
 	samurai
 	"
@@ -29,8 +30,7 @@ build() {
 	cmake -B build -G Ninja \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DBUILD_QCH=ON
+		-DCMAKE_INSTALL_LIBDIR=lib
 	cmake --build build
 
 	cmake --build build --target prepare_docs
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-df047b3b54f4eaed9110dd0d59737503ad252db04c3841d961469597f6ca6cdf1b276cd4e3c25b2bf6762bc08995ffcc865c17f7e41c9b339e3075bc92c22900  kholidays-6.15.0.tar.xz
+5dba271e49319a3715126fde8c5c2d648e08f0dc636504ec2ee4eb40d04062a5f6af35521b8fa87ee95b88df126fc3192913d6a77c1d8681366c877e478632f4  kholidays-6.18.0.tar.xz
 "

@@ -2,8 +2,8 @@
 # Maintainer: omni <omni+alpine@hack.org>
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=passt
-pkgver=2025.06.11
-_commit=0293c6f
+pkgver=2025.09.19
+_commit=623dbf6
 _tag=${pkgver//./_}.$_commit
 pkgrel=0
 pkgdesc="Plug A Simple Socket Transport"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-53224aa213cce718d20c9226c025808a28941cda321e8f0af1be7bf2b9177a924abe47b71c7f5c5e512105147f515445b16db352d100ef607be595f9c15c0712  passt-2025_06_11.0293c6f.tar.gz
+77ba4861052ff717978d449690cbc37772dfbf76a6f8ab2c3263c764c457e5d3eeda8e1eee2a7e3837a5611bdd1073403c84fdb2c8f79b4a1c20cf59a28468e9  passt-2025_09_19.623dbf6.tar.gz
 "

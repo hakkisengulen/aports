@@ -2,7 +2,7 @@
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=py3-identify
 _pyname=identify
-pkgver=2.6.12
+pkgver=2.6.14
 pkgrel=0
 pkgdesc="File identification library for Python"
 url="https://github.com/pre-commit/identify"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-54f979248629435fadaf991c66855c9fa78a26e4f09e29798643b69c2a6c4f4d436c19cdd2dfc3b11dc4776c1d8e83eb199317e00104e1eadd9aaf60a8235a0a  identify-2.6.12.tar.gz
+3fd6a669824adfbea77fab483d8cdba9e4b4665cbca1e705e83de3f4bf540e07a376cdca5d2a690fec305b1b8f41174fc734d630fe2034937763ad365e17a6e4  identify-2.6.14.tar.gz
 "

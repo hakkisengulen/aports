@@ -2,33 +2,40 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=unit-php85
-pkgver=1.34.2
-pkgrel=0
+pkgver=1.35.0
+pkgrel=1
 pkgdesc="PHP 8.5 module for NGINX Unit"
 url="https://unit.nginx.org/"
 arch="all"
 license="Apache-2.0"
 _phpver=85
 depends="unit"
+_clang_ver=20
 makedepends="
+	brotli-dev
+	clang$_clang_ver
 	linux-headers
 	openssl-dev>3
 	php$_phpver-dev
 	php$_phpver-embed
-	php$_phpver-opcache
+	rust cargo
+	zlib-dev
+	zstd-dev
 	"
 checkdepends="procps-ng
 	py3-openssl
 	py3-pytest
-	php$_phpver-opcache
 	"
 #source="https://unit.nginx.org/download/unit-$pkgver.tar.gz
-source="unit-$pkgver.tar.gz::https://github.com/nginx/unit/archive/refs/tags/$pkgver.tar.gz
-	fix-ssl-shutdown.patch
-	"
+source="unit-$pkgver.tar.gz::https://github.com/nginx/unit/archive/refs/tags/$pkgver.tar.gz"
 builddir="$srcdir/unit-$pkgver"
 
 build() {
+	local _otel=--otel
+	case "$CARCH" in
+		arm*|x86) _otel='' ;;
+	esac
+
 	./configure \
 		--prefix="/usr" \
 		--localstatedir="/var" \
@@ -42,6 +49,9 @@ build() {
 		--openssl \
 		--user=unit \
 		--group=unit \
+		--brotli --zlib --zstd \
+		$_otel \
+		--cc=clang-$_clang_ver \
 		--tests
 	./configure php --module=php$_phpver --config=php-config$_phpver --lib-path=/usr/lib/php$_phpver
 
@@ -60,6 +70,8 @@ check() {
 		test_php \
 		and not test_php_isolation \
 		and not test_php_application_forbidden \
+		and not test_php_application_disable_classes \
+		and not test_php_application_disable_classes_user \
 	" || [ "$_allow_fail" = yes ]
 }
 
@@ -68,6 +80,5 @@ package() {
 }
 
 sha512sums="
-f30f54d00d1d0fd2e2378574c365bf464bbd9c1b4d14d69aada2bc3b7c2cec3467a499374cd655f2deb098486d4f2c64be5fd75d9ec4cab2973bb81a2c43097f  unit-1.34.2.tar.gz
-42d8c510419868cc13c997e8c340a0143d6f667a90f162adc18c11f56f85de393b3034702686c12e5a96f52350681e6092e4b25a4d8d7ba746f9ad1116c08e70  fix-ssl-shutdown.patch
+3587a3520126015b165e76dfde2427930e33c51aad7238450bf05bab14c3a46167426879b60f234bcb1122b716e410f7581c3085ccc773214ce59757a4d82c4e  unit-1.35.0.tar.gz
 "

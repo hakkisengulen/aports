@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwidgetsaddons
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Addons to QtWidgets"
 # armhf blocked by qt6-qtdeclarative
@@ -51,7 +51,7 @@ build() {
 
 check() {
 	# ktwofingertaptest and ktwofingerswipetest are broken
-	wlheadless-run -- ctest --test-dir build -E '(ktwofinger(tap|swipe)|kdatecombobox)test'
+	wlheadless-run -- ctest --test-dir build -E '(ktwofinger(tap|swipe)|kdatecombobox|kmessagewidgetauto|kselectaction_unit|ktooltipwidget)test'
 }
 
 package() {
@@ -66,5 +66,5 @@ _py3() {
 }
 
 sha512sums="
-8c2ab0d3f5467a0cda5582e325975733bb18e6fc4b412ec63bb6581fbbb65800710e7f647566901b2e48cf1b9ee453ef11a24187c6815b9444a856b408039d05  kwidgetsaddons-6.15.0.tar.xz
+0f87a2e1f7fbf2119709a3d7c513f076f36dd5812684297a3b98fca206b1ed67788208dc60d534c1c1f7eb49c14552161b89935114fa3c45b3a0016f95f5dd85  kwidgetsaddons-6.18.0.tar.xz
 "

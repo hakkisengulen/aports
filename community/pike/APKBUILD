@@ -3,7 +3,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=pike
-pkgver=8.0.2020
+pkgver=8.0.2026
 pkgrel=0
 pkgdesc="Pike programming language"
 url="https://pike.lysator.liu.se/"
@@ -176,5 +176,5 @@ full() {
 }
 
 sha512sums="
-206acc5784018fd495749fa454322d76c94b1e4e2c2aa37b9ecf2d3b3e7b405172445dd68cd8dd0e893881ed18d0ef0c62a1f7f9389db68dfa8f295982358bd0  pike-8.0.2020.tar.gz
+dc2ddc0fc12826b8456b5d353c53b84130862f1586f89499fa5b16b544da6555f0b454178eea36c0f129d999b3257f7f16d66bfa4bff74b5b6688aa8d12dfacc  pike-8.0.2026.tar.gz
 "

@@ -2,7 +2,7 @@
 # Contributor: Grigory Kirillov <txgk@bk.ru>
 # Maintainer: Haelwenn (lanodan) Monnier <contact+alpine@hacktivis.me>
 pkgname=gumbo-parser
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=0
 pkgdesc="An HTML5 parsing library in pure C99"
 url="https://codeberg.org/grisha/gumbo-parser"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-22bdaac728e79fb176ea82d40bfab77500a85952d731f832ffa6defb48264a1f108a9bbde19fd60e9d829d23059feab0744b4dabf887997596892b815cb26f17  gumbo-parser-0.13.1.tar.gz
+1513e88acfc3240081039b30ab63ca6fc23a85b7d1415cb8e90e9c43f9c3d99d37634a7a50d81ef7f6d43a4facac3802feea6959256a2330b26b16523a288568  gumbo-parser-0.13.2.tar.gz
 "

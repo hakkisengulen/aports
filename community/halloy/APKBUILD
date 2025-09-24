@@ -1,7 +1,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=halloy
-pkgver=2025.6
+pkgver=2025.9
 pkgrel=0
 pkgdesc="Rust graphical IRC client supporting IRCv3.2 capabilities"
 url="https://github.com/squidowl/halloy"
@@ -12,6 +12,7 @@ makedepends="
 	alsa-lib-dev
 	cargo
 	cargo-auditable
+	libxcb-dev
 	openssl-dev
 	"
 source="https://github.com/squidowl/halloy/archive/$pkgver/halloy-$pkgver.tar.gz"
@@ -48,5 +49,5 @@ package() {
 }
 
 sha512sums="
-ad637b7cc81fc215280d8c3d5f68a796f61787d5313bc135648543e1f8a46ba3904c307aa7f6ebe610378eddfb824d0633fcc3e5897cecadc2318da55a6eeaed  halloy-2025.6.tar.gz
+ae7c511fbca460063567876edd1f6df114c1f7361074a9f6acd9a780134ddcd44eb79f44b029bf61a56662287552f5a86ee994fd51687275f504b8f07011b256  halloy-2025.9.tar.gz
 "

@@ -2,19 +2,19 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=catch2-3
-pkgver=3.8.1
+pkgver=3.10.0
 pkgrel=0
-arch="all"
-url="https://github.com/catchorg/Catch2"
 pkgdesc="Modern, C++-native, header-only, test framework for unit-tests (v3)"
+url="https://github.com/catchorg/Catch2"
+arch="all"
 license="BSL-1.0"
 makedepends="
 	cmake
 	python3
 	samurai
 	"
-source="https://github.com/catchorg/Catch2/archive/v$pkgver/catch2-v$pkgver.tar.gz"
 subpackages="$pkgname-doc"
+source="https://github.com/catchorg/Catch2/archive/v$pkgver/catch2-v$pkgver.tar.gz"
 builddir="$srcdir/Catch2-$pkgver"
 
 build() {
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-071f407dfefa84c3f766e32de48525dcaa50f5c5b0a2e2e9e615fdfff8d36476c7a28c9c27f4030fcf2f5f612043124efe61582bc2c174ddb62b4f307f74ffc5  catch2-v3.8.1.tar.gz
+e36ad4eb68984d277bb8e4e609cdfb4305ef05a8896e17a646a1846cb848039314b98aca0034a1d6538b3cf8bb134736f0ddda12210d106de73b3ae828d36473  catch2-v3.10.0.tar.gz
 "

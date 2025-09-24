@@ -1,8 +1,7 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
-# Contributor: fossdd <fossdd@pwned.life>
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=s2n-tls
-pkgver=1.5.22
+pkgver=1.5.26
 pkgrel=0
 pkgdesc="AWS C99 implementation of the TLS/SSL protocols"
 url="https://github.com/aws/s2n-tls"
@@ -52,5 +51,5 @@ dev() {
 }
 
 sha512sums="
-2de07830b13c4e8346f812799a6f51ebac728f6cb8ddd6d005579665f1038cd537a9eb82d6f68fff1c5da0ad49e688ba031cdf4c3a4cf1b8958e1ea606ce08c9  s2n-tls-1.5.22.tar.gz
+aa730bb66f40230b7524bc25c1f0a9147e6694c46dea2037f825d9b647c694823342e37d5695ca56cb7d68869ef136ba6e0c911c92461858eae8d316fda93fd5  s2n-tls-1.5.26.tar.gz
 "

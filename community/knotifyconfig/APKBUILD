@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=knotifyconfig
-pkgver=6.15.0
+pkgver=6.18.0
 pkgrel=0
 pkgdesc="Configuration system for KNotify"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-fc8407eb48c424415f6601a6cde59d87d0da34b57d4ac15f94b3ee4d1967d54259dd6963152e5e4cfdcc380bfb72fd3e6fb0016e8e908db846d7cf897d391fe9  knotifyconfig-6.15.0.tar.xz
+c15b8d8a3bb11ce845975c941d59afc44195fbd129087204819cdee9c6ab24be11a7d04e30f27c29cb518b504d4f8efa85b97b78c9c3d0365987115ff9b7e570  knotifyconfig-6.18.0.tar.xz
 "

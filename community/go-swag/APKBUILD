@@ -2,8 +2,8 @@
 # Contributor: Will Sinatra <wpsinatra@gmail.com>
 maintainer="leso-kn <info@lesosoftware.com>"
 pkgname=go-swag
-pkgver=1.16.4
-pkgrel=7
+pkgver=1.16.6
+pkgrel=1
 pkgdesc="Automatically generate RESTful API documentation with Swagger 2.0 for Go"
 url="https://github.com/swaggo/swag"
 arch="all"
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-2a0f418ae87da8d32aa0a9dd2bdb3e19bf24d0e2ad46af7eb8fa1bee7fc6f974ee5294bbc49f86a0a0822310d4d4797e10a959e8961fce93c27e32c4cc3d0d2c  go-swag-1.16.4.tar.gz
+4302704925e5ecc2f6ab0dc5db1395f1f9a356fdd917168b6f53d30e7de4f9814d252c3c918d47c8339395cf1108966a0d559e62ac2a81376d90bd9932dc5383  go-swag-1.16.6.tar.gz
 "

@@ -2,12 +2,11 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=powerdevil
-pkgver=6.4.2
+pkgver=6.4.5
 pkgrel=0
 pkgdesc="Manages the power consumption settings of a Plasma Shell"
 # armhf blocked by qt6-qtdeclarative -> ki18n
-# s390x blocked by plasma-workspace
-arch="all !armhf !s390x"
+arch="all !armhf"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later AND LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends="upower"
@@ -73,5 +72,5 @@ package() {
 }
 
 sha512sums="
-50a4d8dd10158bc306b7dd613fbdda6bc94b8544554f21a2105923437758447e8c6bee82370212ea9a8f0fb9e59b7be59cfdd707b78082d0d83fb5ab7f0960b6  powerdevil-6.4.2.tar.xz
+0b364eca1cb0d42fd30990d79de8b872f75b6a26345591ad990628b6e259a9eb209f680c29173dfce850beeaf2b4ff0b382a14175521e96f0a0b25630dfb7475  powerdevil-6.4.5.tar.xz
 "

@@ -1,11 +1,11 @@
 # Contributor: Aiden Grossman <agrossman154@yahoo.com>
-# Maintainer:
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=jupyter-notebook-shim
 pkgver=0.2.4
-pkgrel=1
+pkgrel=3
 pkgdesc="Shim layer for notebook traits and config"
 url="https://github.com/jupyter/notebook_shim"
-arch="noarch"
+arch="noarch !armhf !armv7 !x86 !loongarch64 !riscv64 !s390x !ppc64le !riscv64" # jupyter-server
 license="BSD-3-Clause"
 depends="jupyter-server"
 makedepends="py3-gpep517 py3-installer py3-hatchling"

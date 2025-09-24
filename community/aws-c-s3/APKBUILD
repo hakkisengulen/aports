@@ -1,7 +1,7 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
-maintainer="fossdd <fossdd@pwned.life>"
+maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=aws-c-s3
-pkgver=0.8.4
+pkgver=0.9.0
 pkgrel=0
 pkgdesc="AWS C99 library implementation for communicating with the S3 service"
 url="https://github.com/awslabs/aws-c-s3"
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-8e9040bbddc8e123f58a3296efe883a891bc5da12d36232861d70774fbff2aed4a33b91032a69bd1c430ea5b63cbad143be0e8156261fc068302242a2b7bace7  aws-c-s3-0.8.4.tar.gz
+3803f669027c0c4270edb8075de4dc18c6400c12c31815d7e2f209106e7401e873cd389dc66c6e5cffa5dbc748fbd95b3e2fda8a9f28065a49607ca1b9d6ae9d  aws-c-s3-0.9.0.tar.gz
 "

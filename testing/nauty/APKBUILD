@@ -2,24 +2,21 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=nauty
-pkgver=2.8.9
-_pkgver=${pkgver//./_}
+pkgver=2.9.1
 pkgrel=0
+_pkgver=${pkgver//./_}
 pkgdesc="Programs for computing automorphism groups of graphs and digraphs"
 url="https://pallini.di.uniroma1.it/"
 arch="all"
 license="Apache-2.0"
 subpackages="$pkgname-dev $pkgname-libs"
-source="https://pallini.di.uniroma1.it/nauty$_pkgver.tar.gz
-	fix-test-uniqg.patch
-	"
+source="https://pallini.di.uniroma1.it/nauty$_pkgver.tar.gz"
 builddir="$srcdir/$pkgname$_pkgver"
 
 build() {
 	export CFLAGS="${CFLAGS/-Os/-O3}" # gotta go fast
 
 	./configure \
-		--target=$CTARGET \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -45,6 +42,5 @@ libs() {
 }
 
 sha512sums="
-4310747ae357d11547f9c9b45329775ffa2cedbff4bb4f9b12fb7b577c9e7c15e3f3c5279d3de145f2a1c3f8c727b1d9507a644093d1cbe58a93eb7b1436d8ee  nauty2_8_9.tar.gz
-616419a1240bcdcc4df8fef8e368a03583594bf84db6bd2894a1b851216f24cfeb82429ddb6ca4229edfe67d5719770ef0a0e3cd17c3780f8d1f807a016f4d5b  fix-test-uniqg.patch
+d46f08b2ab91fd972a2415ab79b5d19d75922816944e24e090eb8ed2f4522fdc2c7368cbfac1d11887732d17945d56def065121b42dccc43e096bee40a1daec2  nauty2_9_1.tar.gz
 "
