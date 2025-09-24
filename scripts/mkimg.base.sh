@@ -2,10 +2,15 @@ build_kernel() {
 	local _flavor="$2" _modloopsign= _add
 	shift 3
 	local _pkgs="$@"
-	[ "$modloop_sign" = "yes" ] && _modloopsign="--modloopsign"
+	if [ "$modloop_sign" = "yes" ]; then
+		_modloopsign="--modloopsign --apk-pubkey $_abuild_pubkey"
+		if [ -z "$PACKAGER_PRIVKEY" ]; then
+			error "Need \$PACKAGER_PRIVKEY to be set for modloop_sign=yes"
+			return 1
+		fi
+	fi
 	update-kernel \
 		$_hostkeys \
-		${_abuild_pubkey:+--apk-pubkey $_abuild_pubkey} \
 		$_modloopsign \
 		--media \
 		--cache-dir "$APKROOT/etc/apk/cache" \
@@ -16,8 +21,7 @@ build_kernel() {
 		--feature "$initfs_features" \
 		--modloopfw "$modloopfw" \
 		--repositories-file "$APKROOT/etc/apk/repositories" \
-		"$DESTDIR" \
-		|| return 1
+		"$DESTDIR"
 	for _add in $boot_addons; do
 		apk fetch --root "$APKROOT" --quiet --stdout $_add | tar -C "${DESTDIR}" -zx boot/
 	done
@@ -85,7 +89,7 @@ build_syslinux() {
 	mkdir -p "$DESTDIR"/boot/syslinux
 	apk fetch --root "$APKROOT" --stdout syslinux | tar -C "$DESTDIR" -xz usr/share/syslinux
 	for _fn in isohdpfx.bin isolinux.bin ldlinux.c32 libutil.c32 libcom32.c32 mboot.c32; do
-		mv "$DESTDIR"/usr/share/syslinux/$_fn "$DESTDIR"/boot/syslinux/$_fn || return 1
+		mv "$DESTDIR"/usr/share/syslinux/$_fn "$DESTDIR"/boot/syslinux/$_fn
 	done
 	rm -rf "$DESTDIR"/usr
 }
