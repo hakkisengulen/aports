@@ -13,7 +13,7 @@ makedepends="
 	autoconf
 	curl-dev
 	faad2-dev
-	ffmpeg4-dev
+	ffmpeg-dev
 	file
 	jack-dev
 	libmad-dev
