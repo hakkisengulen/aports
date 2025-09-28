@@ -36,10 +36,10 @@ source="
 	0002-Adapted-the-opus-patch-to-config.example.in.patch
 	0003-The-AX_PATH_BDB_NO_OPTIONS-is-broken.patch
 	0004_playtime_perc.patch
-	0008-Rename-configure.in-to-configure.ac.patch
-	0009-Add-https-to-is_url.patch
-	0012-fix-iconv-musl.patch
 	0005-ffmpeg-8.0.patch
+	0006-Rename-configure.in-to-configure.ac.patch
+	0007-Add-https-to-is_url.patch
+	0008-fix-iconv-musl.patch
 	"
 builddir="$srcdir/$pkgname-$pkgver-$_subver"
 
@@ -83,14 +83,15 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
+
 sha512sums="
 e38e277e5e945827308f47a8f3614eb1e52c16271da372f50e7b6427a7dfc994e1c66761a9e46326bf483b91e9127efe7796a329c62e95524609edfb3a7603bf  moc-2.6-alpha3.tar.xz
 01b4efe5abc49e30d324e5f6257e4382b845f75049617ab2e8c1ec1c8315fe2218ae505cf081079e4626927e8202300424f7c8d10b1dce3222bb6c9abf4f5d80  0001-Refreshed-opus-patch-from-Tomasz-Golinski-tomaszg-al.patch
 b04c40598e60bb3e6063e49ec16ae8679a608250265c44e6c72c432eaa9e3171136187bbf8165b77273e660acea780eb73e83785749ec239465851159f9a9ccd  0002-Adapted-the-opus-patch-to-config.example.in.patch
 267aa224106a8913cc8c1b5f6efa22f450a280370c899ba45d86e8f4b36da1c9986e45ccae899681b8110a6755b9c8a2a98776bbe3e035bdbcc8df31b44f8bfd  0003-The-AX_PATH_BDB_NO_OPTIONS-is-broken.patch
 246c510f2b76f0ac0c8a23f37fe8407d98ebefdf23d00020728557d3b8461586d43457cf3dde3cfdf4202cf1809e0bbfe2d59326d3c5152a9ad3c205f48a3147  0004_playtime_perc.patch
-b78f65edb1e02b4b74e3227b96a9810c5e38f863b0e3f0ec68eb4c1a463c2165577162ed2c8056266e11b36a4063e7bee3ae13c25543f5ef9055b55c612f52fc  0008-Rename-configure.in-to-configure.ac.patch
-00f8284abf3f31c397b557a58f4836b25ca53e437cba7a66ffca13640f09df687db4edfaf663a71e9d6308a5add68935958f2e6ea6a2a17a183ac7073eaf796c  0009-Add-https-to-is_url.patch
-3435201065dda1fde4feb5407ec270b35f26087330989d48b8c37816dbaaeb08f99ffd94a3af1893f119edd3778fd8b6a48068fac499b4d2f32c4db32df70dd2  0012-fix-iconv-musl.patch
 b2eb7e68b4c5344ebeb795d0c18c6fce4d6023896eae06f6d406a6213c5b00154c383cd39cdc9f91cf85a53dcac939edbb48e407d7b60908fca32aff595314f3  0005-ffmpeg-8.0.patch
+b78f65edb1e02b4b74e3227b96a9810c5e38f863b0e3f0ec68eb4c1a463c2165577162ed2c8056266e11b36a4063e7bee3ae13c25543f5ef9055b55c612f52fc  0006-Rename-configure.in-to-configure.ac.patch
+00f8284abf3f31c397b557a58f4836b25ca53e437cba7a66ffca13640f09df687db4edfaf663a71e9d6308a5add68935958f2e6ea6a2a17a183ac7073eaf796c  0007-Add-https-to-is_url.patch
+3435201065dda1fde4feb5407ec270b35f26087330989d48b8c37816dbaaeb08f99ffd94a3af1893f119edd3778fd8b6a48068fac499b4d2f32c4db32df70dd2  0008-fix-iconv-musl.patch
 "
