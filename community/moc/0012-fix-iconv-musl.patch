@@ -1,0 +1,19 @@
+--- a/configure.ac	2025-09-27 22:59:18.917754992 -0400
++++ b/configure.ac	2025-09-27 22:59:56.726545731 -0400
+@@ -107,11 +107,11 @@
+ AC_C_BIGENDIAN
+ 
+ dnl Require with iconv for charset translation.
+-AM_ICONV
+-if test "x$am_cv_func_iconv" != xyes; then
+-	AC_MSG_ERROR([No iconv library found.])
+-fi
+-EXTRA_LIBS="$EXTRA_LIBS $LIBICONV"
++dnl Use musl's built-in iconv instead of AM_ICONV
++AC_CHECK_FUNC([iconv], [AC_DEFINE([HAVE_ICONV], 1, [Define if you have iconv])], 
++              [AC_MSG_ERROR([No iconv function found.])])
++AC_CHECK_HEADERS([iconv.h])
++LIBICONV=""
+ 
+ dnl librcc
+ COMPILE_RCC=no
