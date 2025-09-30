@@ -53,7 +53,6 @@ pyc() {
 	pkgdesc="Precompiled Python bytecode for ${subpkgname%-pyc}"
 	install_if="${subpkgname%-pyc}=$pkgver-r$pkgrel pyc"
 
-	cd "$pkgdir" || return 0
 	find usr/lib -type d -name __pycache__ | while IFS='
 ' read -r line; do
 		amove $line
