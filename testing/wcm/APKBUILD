@@ -2,7 +2,7 @@
 # Maintainer: Maarten van Gompel <proycon@anaproy.nl>
 pkgname=wcm
 pkgver=0.9.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Wayfire Config Manager"
 url="https://wayfire.org"
 arch="all"

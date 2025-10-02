@@ -15,7 +15,7 @@ depends_dev="
 	"
 makedepends="
 	$depends_dev
-	libxml2-dev~2.13
+	libxml2-dev
 	meson
 	"
 subpackages="

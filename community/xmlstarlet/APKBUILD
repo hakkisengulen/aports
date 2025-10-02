@@ -2,14 +2,16 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=xmlstarlet
 pkgver=1.6.1
-pkgrel=2
+pkgrel=3
 pkgdesc="A set of tools to transform, query, validate, and edit XML documents"
 url="https://xmlstar.sourceforge.net/"
 arch="all"
 license="MIT"
 makedepends="ghostscript libxml2-dev libxslt-dev"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://sourceforge.net/projects/xmlstar/files/xmlstarlet/$pkgver/xmlstarlet-$pkgver.tar.gz/download"
+source="$pkgname-$pkgver.tar.gz::https://sourceforge.net/projects/xmlstar/files/xmlstarlet/$pkgver/xmlstarlet-$pkgver.tar.gz/download
+	libxml2-2.14.patch
+	"
 
 prepare() {
 	default_prepare
@@ -38,4 +40,7 @@ package() {
 	install -Dm0644 Copyright $pkgdir/usr/share/licenses/$pkgname/COPYING
 }
 
-sha512sums="4228df812caec7059d7a76986c4d9a4262bd861cc53dca05f341ae6c062be05f1c39fc637918ab00f60f40587c6c556e3c9bfaf8a18b149e3c321a92214dbe8b  xmlstarlet-1.6.1.tar.gz"
+sha512sums="
+4228df812caec7059d7a76986c4d9a4262bd861cc53dca05f341ae6c062be05f1c39fc637918ab00f60f40587c6c556e3c9bfaf8a18b149e3c321a92214dbe8b  xmlstarlet-1.6.1.tar.gz
+cdef4080ee50b0143c86bc93cbe55cba78c3501b48d869f6be9143c38031d23c5053feefde0e97c8b2f83438976b35d4589cbf2afdeaec29174c76da53998ec7  libxml2-2.14.patch
+"

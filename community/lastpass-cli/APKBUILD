@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=lastpass-cli
 pkgver=1.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc="LastPass command line interface tool"
 url="https://lastpass.com/"
 arch="all"
@@ -28,7 +28,7 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/lastpass/lastpass-cli/archiv
 	"
 
 build() {
-	cmake -B build -G Ninja \
+	cmake3.5 -B build -G Ninja \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_MANDIR=/usr/share/man

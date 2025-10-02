@@ -29,7 +29,7 @@ makedepends="
 	krb5-dev
 	libcap-dev
 	libuv-dev
-	libxml2-dev~2.13
+	libxml2-dev
 	json-c-dev
 	linux-headers
 	nghttp2-dev

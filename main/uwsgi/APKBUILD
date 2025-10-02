@@ -23,7 +23,7 @@ makedepends="
 	linux-headers
 	linux-pam-dev
 	libpq-dev
-	libxml2-dev~2.13
+	libxml2-dev
 	libxslt-dev
 	lua5.3-dev
 	openssl-dev
