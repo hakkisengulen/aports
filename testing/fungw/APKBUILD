@@ -2,7 +2,7 @@
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=fungw
 pkgver=1.2.2
-pkgrel=0
+pkgrel=1
 pkgdesc="C function gateway for different programming languages"
 url="http://www.repo.hu/projects/fungw/"
 arch="all"
@@ -39,7 +39,7 @@ build() {
 check() {
 	cd regression
 	local l; for l in bas fawk js lua pas pl py3 sh tcl; do
-		SCRIPT=../doc/example/00_hello/hello.$l ./test_script 
+		SCRIPT=../doc/example/00_hello/hello.$l ./test_script
 	done
 }
 
