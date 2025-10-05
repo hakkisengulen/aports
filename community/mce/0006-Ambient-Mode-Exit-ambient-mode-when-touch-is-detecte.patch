@@ -8,18 +8,18 @@ Subject: [PATCH] Ambient Mode: Exit ambient mode when touch is detected.
  1 file changed, 27 insertions(+)
 
 diff --git a/modules/display.c b/modules/display.c
-index 85d0df3..3c50973 100644
+index bd64b44..68b437e 100644
 --- a/modules/display.c
 +++ b/modules/display.c
-@@ -413,6 +413,7 @@ static bool                mdy_shutdown_in_progress(void);
+@@ -423,6 +423,7 @@ static bool                mdy_shutdown_in_progress(void);
   * ------------------------------------------------------------------------- */
  
- static void                mdy_datapipe_ambient_light_level_cb(gconstpointer data);;
+ static void                mdy_datapipe_ambient_light_level_cb(gconstpointer data);
 +static void                mdy_datapipe_touch_detected_cb(gconstpointer data);
- static void                mdy_datapipe_packagekit_locked_cb(gconstpointer data);;
+ static void                mdy_datapipe_packagekit_locked_cb(gconstpointer data);
  static void                mdy_datapipe_system_state_cb(gconstpointer data);
  static void                mdy_datapipe_submode_cb(gconstpointer data);
-@@ -1767,6 +1768,28 @@ EXIT:
+@@ -1857,6 +1858,28 @@ EXIT:
      return;
  }
  
@@ -48,7 +48,7 @@ index 85d0df3..3c50973 100644
  /** Keypad slide input state; assume closed */
  static cover_state_t keyboard_slide_input_state = COVER_CLOSED;
  
-@@ -2276,6 +2299,10 @@ static datapipe_handler_t mdy_datapipe_handlers[] =
+@@ -2424,6 +2447,10 @@ static datapipe_handler_t mdy_datapipe_handlers[] =
          .datapipe  = &light_sensor_filtered_pipe,
          .output_cb = mdy_datapipe_ambient_light_level_cb,
      },
@@ -59,3 +59,6 @@ index 85d0df3..3c50973 100644
      {
          .datapipe  = &packagekit_locked_pipe,
          .output_cb = mdy_datapipe_packagekit_locked_cb,
+-- 
+2.51.0
+
