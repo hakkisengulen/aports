@@ -1,0 +1,33 @@
+maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
+pkgname=yubico-authenticator-helper
+pkgver=7.3.0
+pkgrel=0
+pkgdesc="Yubico Authenticator Helper"
+url="https://developers.yubico.com/yubioath-flutter/"
+arch="noarch"
+license="Apache-2.0"
+depends="yubikey-manager py3-fido2 py3-mss py3-pillow py3-zxing-cpp py3-pyscard"
+makedepends="py3-poetry-core py3-gpep517"
+checkdepends="py3-pytest"
+subpackages="$pkgname-pyc"
+source="yubioath-$pkgver.tar.gz::https://github.com/Yubico/yubioath-flutter/archive/refs/tags/$pkgver.tar.gz
+	"
+builddir="$srcdir/yubioath-flutter-$pkgver/helper/"
+options="!check" # no tests
+
+build() {
+	gpep517 build-wheel --wheel-dir dist --output-fd 3 3>&1
+}
+
+check() {
+	pytest
+}
+
+package() {
+	python3 -m installer --destdir="$pkgdir" dist/*.whl
+	install -Dm 755 "$builddir/authenticator-helper.py" "$pkgdir/usr/bin/authenticator-helper"
+}
+
+sha512sums="
+12bf1b3859c012fc364dbc0d08bbf1e2fa5ac3aa4d43d2884f9d4280d0ec0e29f133abd54f998f80af134550de554d7c2cc1b6a2b06c45179dec6de29cdf962b  yubioath-7.3.0.tar.gz
+"
