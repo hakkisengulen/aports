@@ -1,0 +1,101 @@
+maintainer="Dominic <git@msrd0.de>"
+pkgname=probe-rs
+pkgver=0.30.0
+pkgrel=0
+pkgdesc="A collection of on chip debugging tools to communicate with microchips"
+url="https://probe.rs"
+# s390x and loongarch64: dependency nix 0.26.4 fails to compile
+arch="all !s390x !loongarch64"
+license="Apache-2.0 OR MIT"
+# cargo is a (non-make) dependency: probe-rs will call cargo metadata
+depends="cargo"
+makedepends="cargo-auditable eudev-dev zstd-dev"
+subpackages="
+	$pkgname-bash-completion
+	$pkgname-fish-completion
+	$pkgname-zsh-completion
+	$pkgname-udev:_udev:noarch
+	cargo-embed:_embed
+	cargo-flash:_flash
+	rtthost:_rtthost
+	"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/probe-rs/probe-rs/archive/refs/tags/v$pkgver.tar.gz
+	probe-rs-complete-print.patch
+	69-probe-rs.rules
+	"
+
+# net: needed for downloading dependencies
+# check: unable to run tests: needs thumbv7m-none-eabi rust target installed which is not
+#        shipped by the alpine linux rust package
+options="net !check"
+
+prepare() {
+	default_prepare
+
+	# keeping rust-toolchain.toml will likely cause the build to fail on systems with
+	# rustup installed that don't have that specific toolchain version installed,
+	# eventhough using any (newer) stable rust compiler works perfectly
+	rm rust-toolchain.toml
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	export ZSTD_SYS_USE_PKG_CONFIG=1
+	cargo auditable build --target="$CHOST" --release --frozen -p probe-rs-tools
+	cargo auditable build --target="$CHOST" --release --frozen -p rtthost
+	ls -lh "target/$CHOST/release"
+}
+
+# check() {
+# 	cargo test --release --frozen
+# }
+
+package() {
+	install -Dm755 "target/$CHOST/release/$pkgname" -t "$pkgdir"/usr/bin/
+
+	install -d "$pkgdir"/usr/share/bash-completion/completions
+	"target/$CHOST/release/$pkgname" complete --shell bash print > "$pkgdir/usr/share/bash-completion/completions/$pkgname"
+
+	install -d "$pkgdir"/usr/share/fish/vendor_completions.d
+	"target/$CHOST/release/$pkgname" complete --shell fish print > "$pkgdir/usr/share/fish/vendor_completions.d/$pkgname.fish"
+
+	install -d "$pkgdir"/usr/share/zsh/site-functions
+	"target/$CHOST/release/$pkgname" complete --shell zsh print > "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
+}
+
+_flash() {
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	cd "$builddir"
+	install -Dm755 "target/$CHOST/release/cargo-flash" -t "$subpkgdir"/usr/bin/
+}
+
+_embed() {
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	cd "$builddir"
+	install -Dm755 "target/$CHOST/release/cargo-embed" -t "$subpkgdir"/usr/bin/
+}
+
+_rtthost() {
+	pkgdesc="RTT (Real-Time Transfer) client"
+	depends=""
+
+	cd "$builddir"
+	install -Dm755 "target/$CHOST/release/rtthost" -t "$subpkgdir"/usr/bin/
+}
+
+_udev() {
+	install_if="$pkgname=$pkgver-r$pkgrel udev"
+	depends=""
+
+	install -Dm755 "$srcdir/69-probe-rs.rules" -t "$subpkgdir"/usr/lib/udev/rules.d/
+}
+
+sha512sums="
+53737045001d9263c9dece00fc46522a90bcb3c4206f0951c2405aff46b737e548f2f555e87de3c7d4bd01f4cd7b8861198996dfb4f79c526baf03de2d638747  probe-rs-0.30.0.tar.gz
+3398ea3e38f402c096f0944f8f8253075ab759a60e9d84fa735155ce4d10e9f0e885bbbd00d8909474c3546b6a6ccc23a596f36e68479e35ade7cb1b78a97bb8  probe-rs-complete-print.patch
+bb16b7e2c1d1522bae4b457c3547337531d4ebc9f2db1f1e319c4d7ad4308da6888afa746516cb2a41349cca6114b7cf1927825936ab879b066b362197b15095  69-probe-rs.rules
+"
