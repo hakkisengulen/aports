@@ -1,7 +1,7 @@
 # Contributor: Dhruvin Gandhi <contact@dhru.vin>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=reuse
-pkgver=5.1.1
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Tool for compliance with the REUSE recommendations"
 url="https://reuse.software"
@@ -65,6 +65,6 @@ package() {
 }
 
 sha512sums="
-3c4896cc524bc8301319ade07c83bbdf9455faadf1158ad0fcaec17f59e20f0e3e7912bc26d630b4851231461f12ca634c1f7f54f58d3470699fb7a925ca981f  reuse-5.1.1.tar.gz
+e7e29377b386facfc7a659d88daf3fbe81a0022caaccb91a473ed1410da8c4ff3358fea63c84d121b42709476a7049db1b992f62bdfbad4b0d8c8b252a4de5f3  reuse-6.1.2.tar.gz
 ac8038203ce522b027b2435d1beea05ea2b813eb2e598fc237e5b8fce826e40cf0266f408cbafcdd9c3f6af6fad56e59cae796b42c0e85a578d83e2d11abc2f8  skip-failing-tests.patch
 "
