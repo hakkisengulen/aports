@@ -1,0 +1,49 @@
+# Contributor: Matthias Ahouansou <matthias@ahouansou.cz>
+maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
+pkgname=cargo-semver-checks
+pkgver=0.45.0
+pkgrel=0
+pkgdesc="manage cargo cache, print sizes of dirs and remove dirs selectively"
+url="https://github.com/obi1kenobi/cargo-semver-checks"
+arch="all"
+license="MIT OR Apache-2.0"
+makedepends="cargo-auditable"
+checkdepends="bash"
+depends="cargo"
+subpackages="$pkgname-doc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/obi1kenobi/cargo-semver-checks/archive/refs/tags/v$pkgver.tar.gz
+	test.patch
+"
+options="net"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	./scripts/regenerate_test_rustdocs.sh
+	sed -i "s/cargo-semver-checks \[VERSION] (\[HASH])/cargo-semver-checks $pkgver/" test_outputs/integration_snapshots__bugreport.snap
+
+	cargo test --frozen
+}
+
+package() {
+	install -Dm 755 target/release/cargo-semver-checks "$pkgdir"/usr/bin/cargo-semver-checks
+
+	for l in APACHE MIT
+	do
+		install -Dm 644 LICENSE-"$l" "$pkgdir"/usr/share/licenses/"$pkgname"/LICENSE-"$l"
+	done
+}
+
+sha512sums="
+3bc81e40b4dabff2189ae2bd1cdb609894903cc90a73966acd8490be5581ad4c7710709cf5fc61ba1ffc7814647748d32b033f127c7ac24da53353238d31c22d  cargo-semver-checks-0.45.0.tar.gz
+084dbfe1f8a3b95bfb2330b6f7950d0d48717a8891b6f49e835fecdcf700acb6a347bfca06a01f0d78e4219da8228b5584f88ee487d9b23ed382a39936bfcf50  test.patch
+"

@@ -1,0 +1,13 @@
+diff --git a/tests/lint_config.rs b/tests/lint_config.rs
+index d2684a7..96ee3e3 100644
+--- a/tests/lint_config.rs
++++ b/tests/lint_config.rs
+@@ -23,7 +23,7 @@ fn command_for_workspace(workspace: &str, package: &str) -> Command {
+         .args([
+             "semver-checks",
+             "--baseline-root",
+-            "old",
++            &format!("old/{package}"),
+             "--manifest-path",
+             &format!("new/{package}"),
+             "-v", // needed to show pass/fail of individual lints
