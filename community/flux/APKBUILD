@@ -1,7 +1,7 @@
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=flux
-pkgver=2.6.3
-pkgrel=3
+pkgver=2.7.2
+pkgrel=0
 pkgdesc="Open and extensible continuous delivery solution for Kubernetes"
 url="https://fluxcd.io/"
 # blocked by kubernetes
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-2c1902b9c5d104507e2ba72672622e037eac67b52ef26a5f7855881d220f76f97e389972a8f73b4c8d5c3d6afd88ce3c0a6d62598098861e5e9f5f29588d4ab1  flux-2.6.3.tar.gz
+9b15f0245248ba6596a90ca2744a31cc2d05d4410b500a75261c097a1453dbf30c9b21e0a5d430220d36f62cab1dbcacdfa145260922ba797424be749ad5b960  flux-2.7.2.tar.gz
 "

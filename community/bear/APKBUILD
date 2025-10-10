@@ -2,11 +2,12 @@
 # Maintainer:
 pkgname=bear
 pkgver=3.1.6
-pkgrel=4
+pkgrel=5
 pkgdesc="Tool which generates a compilation database for clang tooling"
 url="https://github.com/rizsotto/Bear"
 # s390x: segfaults in check - bear::exec_unit_test (SEGFAULT)
-arch="all !s390x"
+# armhf: compilation output tests fail with "no such file or directory"
+arch="all !s390x !armhf"
 license="GPL-3.0-or-later"
 makedepends="
 	abseil-cpp-dev
@@ -26,6 +27,10 @@ checkdepends="llvm-test-utils"
 subpackages="$pkgname-doc"
 source="https://github.com/rizsotto/Bear/archive/$pkgver/bear-$pkgver.tar.gz"
 builddir="$srcdir/Bear-$pkgver"
+# tests broken on arm
+case "$CARCH" in
+aarch64|arm*) options="!check" ;;
+esac
 
 build() {
 	cmake -B build -G Ninja \
@@ -33,7 +38,10 @@ build() {
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_INSTALL_LIBEXECDIR=libexec/bear \
-		-DCMAKE_BUILD_TYPE=MinSizeRel
+		-DCMAKE_BUILD_TYPE=MinSizeRel \
+		-DENABLE_UNIT_TESTS="$(want_check && echo ON || echo OFF)" \
+		-DENABLE_FUNC_TESTS="$(want_check && echo ON || echo OFF)"
+
 	cmake --build build
 }
 

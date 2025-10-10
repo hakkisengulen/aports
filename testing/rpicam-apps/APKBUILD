@@ -1,8 +1,8 @@
 # Contributor: Zach DeCook <zachdecook@librem.one>
 maintainer="Krystian Chachuła <krystian@krystianch.com>"
 pkgname=rpicam-apps
-pkgver=1.8.1
-pkgrel=1
+pkgver=1.9.1
+pkgrel=0
 pkgdesc="Suite of libcamera-based applications to drive the Raspberry Pi cameras"
 url="https://github.com/raspberrypi/rpicam-apps"
 arch="aarch64 armhf armv7" # libcamera by default only includes rpi/vc4 pipeline on these archs
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-4164de4e495d1e1dd83edc5f8d3c033635b5904ea4b5b1786aa515e63a9f8f003341a2d2691721bb7325ce1783ed169f1e71662ca9f91e3fc14dd15cb30b0bfa  rpicam-apps-v1.8.1.tar.gz
+cbde92980740d8df4e35854a1614078e7ca92aa3c17554ed28018e6734fd04b4d39fe2717f6349ece6092dfbb41c4ba9f34005ef93c32400962408441c716a52  rpicam-apps-v1.9.1.tar.gz
 "

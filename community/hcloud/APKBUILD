@@ -1,7 +1,7 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=hcloud
-pkgver=1.51.0
-pkgrel=2
+pkgver=1.53.0
+pkgrel=1
 pkgdesc="Command-line interface for Hetzner Cloud"
 url="https://github.com/hetznercloud/cli"
 license="MIT"
@@ -14,10 +14,7 @@ subpackages="
 	"
 source="https://github.com/hetznercloud/cli/archive/v$pkgver/hcloud-$pkgver.tar.gz"
 builddir="$srcdir/cli-$pkgver"
-
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
+options="net" # Go modules
 
 build() {
 	go build \
@@ -29,9 +26,9 @@ build() {
 		-v \
 		./cmd/hcloud
 
-	./hcloud completion bash > $pkgname.bash
-	./hcloud completion fish > $pkgname.fish
-	./hcloud completion zsh > $pkgname.zsh
+	./hcloud completion bash >$pkgname.bash
+	./hcloud completion fish >$pkgname.fish
+	./hcloud completion zsh >$pkgname.zsh
 }
 
 check() {
@@ -47,5 +44,5 @@ package() {
 }
 
 sha512sums="
-1c18bea5fdc78d45e940ef99f6dcb04b150e0f299587d4547f1cd8e9659e79aa22c672b463fd523d4985f62ab15d8fc11d80c6807afe602bf268bad5d7c8bcee  hcloud-1.51.0.tar.gz
+feacd9f7e19b69d292feb949dec0d460667ae4d425adc20be7917f6c8bcdf91e239a17ff30d4a4d6237b0ea96b2a0f6a994f5f3598407aeb63bca565e981dc09  hcloud-1.53.0.tar.gz
 "

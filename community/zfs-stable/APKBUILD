@@ -7,8 +7,8 @@ _rel=0
 # when changing _kver make sure _krel=0 & _rel=0
 _flavor=${FLAVOR:-stable}
 _kpkg=linux-$_flavor
-_kver=6.16.8
-_krel=1
+_kver=6.16.11
+_krel=0
 
 _kpkgver="$_kver-r$_krel"
 
@@ -63,7 +63,7 @@ build() {
 	for flavor in $_flavor $_extra_flavors; do
 		kabi="$_kver-$_krel-$flavor"
 		cp -a -l "$builddir" "$srcdir"/$kabi
-		( cd "$srcdir"/$kabi
+		cd "$srcdir"/$kabi
 		./configure --prefix=/usr \
 			--with-tirpc \
 			--sysconfdir=/etc \
@@ -74,7 +74,6 @@ build() {
 			--with-linux=/usr/src/linux-headers-$kabi
 
 		make
-		)
 	done
 }
 
@@ -82,7 +81,7 @@ package() {
 	local flavor= kabi=
 	for flavor in $_flavor $_extra_flavors; do
 		kabi="$_kver-$_krel-$flavor"
-		(cd "$srcdir"/$kabi && make DESTDIR="$pkgdir" install)
+		make -C "$srcdir"/$kabi DESTDIR="$pkgdir" install
 	done
 }
 

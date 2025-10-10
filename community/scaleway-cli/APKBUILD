@@ -1,8 +1,8 @@
 # Contributor: Thomas Kienlen <kommander@laposte.net>
 # Maintainer: Thomas Kienlen <kommander@laposte.net>
 pkgname=scaleway-cli
-pkgver=2.37.0
-pkgrel=6
+pkgver=2.43.0
+pkgrel=1
 pkgdesc="Command-line client for Scaleway Cloud"
 url="https://www.scaleway.com/en/cli"
 arch="all"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-9be78f49820c03ba435de12a859430175108544f6c7dbaf670591e134cc2c58dceba61b7e8ebd97b17e01ecdcc3b647af8c2f3613b9a2fffe1d6ae4877dc5daa  scaleway-cli-2.37.0.tar.gz
+f6890fc46da19024e16fd072d2f5fe0b09e35e2dc4966fef8fdf3c048cfa5d20714f21a55e2ff3420ab8ca9fc48f85f9cbe61e5f86545041c5a29a0ee4dc5493  scaleway-cli-2.43.0.tar.gz
 "

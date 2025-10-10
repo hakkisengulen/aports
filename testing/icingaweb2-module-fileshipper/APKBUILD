@@ -6,22 +6,16 @@ pkgver=1.2.0
 pkgrel=3
 pkgdesc="Provide CSV, JSON, XML and YAML files as an Import Source for the Icinga Director"
 url="https://icinga.com/"
-arch="noarch !armhf !armv7 !x86" # see icingaweb2-module-director
+arch="noarch"
 license="GPL-2.0"
 _php=php82
-depends="icingaweb2-module-director ${_php}-xml"
+depends="icingaweb2-module-director $_php-xml"
 pkggroups="icingaweb2"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/Icinga/$pkgname/archive/v$pkgver.tar.gz"
-builddir="$srcdir/$pkgname-$pkgver"
-
-build() {
-	cd "$builddir"
-	return 0
-}
+source="$pkgname-$pkgver.tar.gz::https://github.com/Icinga/icingaweb2-module-fileshipper/archive/v$pkgver.tar.gz"
+options="!check"
 
 package() {
-	cd "$builddir"
 	mkdir -p "$pkgdir/etc/icingaweb2/modules/$_module"
 	mkdir -p "$pkgdir/usr/share/doc/$pkgname"
 	mkdir -p "$pkgdir/usr/share/webapps/icingaweb2/modules/$_module"

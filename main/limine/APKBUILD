@@ -1,179 +1,149 @@
 # Maintainer: streaksu <streaksu@ironclad-os.org>
 pkgname=limine
-pkgver=10.0.0
-pkgrel=0
+pkgver=10.1.0
+pkgrel=1
 pkgdesc="Advanced, portable, multiprotocol bootloader"
 url="https://limine-bootloader.org"
-# only these supported
-arch="aarch64 x86 x86_64 riscv64 loongarch64"
+# armhf, armv7, and ppc64le do not have the required LLVM targets enabled
+arch="all !armhf !armv7 !ppc64le"
 license="BSD-2-Clause"
-install="
-	$pkgname-efi-updater.post-upgrade
-	"
+triggers="$pkgname-efi-updater.trigger=/usr/share/limine"
 makedepends="
 	clang
 	lld
 	llvm
-	llvm20
 	mtools
 	nasm
 	"
 subpackages="
-	$pkgname-doc
 	$pkgname-dev
-	$pkgname-cd:_cd
-	$pkgname-efi-updater:updater
+	$pkgname-doc
+	$pkgname-efi-updater:efi_updater:noarch
+	$pkgname-efi-aarch64:efi_aarch64:noarch
+	$pkgname-efi-loongarch64:efi_loongarch64:noarch
+	$pkgname-efi-riscv64:efi_riscv64:noarch
+	$pkgname-efi-x86:efi_x86:noarch
+	$pkgname-efi-x86_64:efi_x86_64:noarch
+	$pkgname-bios::noarch
+	$pkgname-bios-pxe:bios_pxe:noarch
+	$pkgname-cd:_cd:noarch
 	"
 source="https://codeberg.org/Limine/Limine/releases/download/v$pkgver/limine-$pkgver.tar.gz
 	limine-efi-updater.sh
-	limine-efi.conf
+	limine-efi-updater.conf
 	"
 options="!check" # no tests in tarball
 
-case "$CARCH" in
-aarch64|x86_64)
-	# can't build these on all targets.
-	subpackages="
-		$subpackages
-		$pkgname-sys
-		$pkgname-pxe
-		$pkgname-x86:_32
-		$pkgname-x86_64:_64
-		$pkgname-aarch64:_64_arm
-		$pkgname-riscv64:_64_riscv
-		$pkgname-loongarch64:_64_loongarch
-		"
-	_conf="--enable-all"
-	;;
-riscv64)
-	# riscv64 disabled all targets on llvm but riscv64, so we try to follow
-	# their lead.
-	subpackages="
-		$subpackages
-		$pkgname-riscv64:_64_riscv
-		"
-	_conf="
-		--enable-uefi-riscv64
-		--enable-uefi-cd
-		"
-	;;
-x86)
-	subpackages="
-		$subpackages
-		$pkgname-sys
-		$pkgname-pxe
-		$pkgname-x86:_32
-		"
-	_conf="
-		--enable-bios
-		--enable-bios-cd
-		--enable-bios-pxe
-		--enable-uefi-cd
-		--enable-uefi-ia32
-		"
-	;;
-loongarch64)
-	# Same as riscv64
-	subpackages="
-		$subpackages
-		$pkgname-loongarch64:_64_loongarch
-		"
-	_conf="
-		--enable-uefi-loongarch64
-		--enable-uefi-cd
-		"
-	;;
-esac
-
 build() {
+	CFLAGS="$CFLAGS -flto=auto" \
 	./configure \
+		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
-		$_conf
+		--enable-all
 	make
 }
 
 package() {
-	provides="$pkgname-enroll-config=$pkgver-r$pkgrel $pkgname-deploy=$pkgver-r$pkgrel"
 	make DESTDIR="$pkgdir" install
 
-	install -Dm644 "$srcdir"/limine-efi.conf -t "$pkgdir"/etc/limine/
+	install -Dm644 "$srcdir"/limine-efi-updater.conf -t "$pkgdir"/etc/limine/
 	install -Dm755 "$srcdir"/limine-efi-updater.sh -t "$pkgdir"/usr/bin/
 }
 
 _cd() {
-	pkgdesc="$pkgdesc (cd/efi files)"
-	depends="$pkgname=$pkgver-r$pkgrel $pkgname-sys=$pkgver-r$pkgrel"
+	pkgdesc="$pkgdesc (CD files)"
+	depends="$pkgname=$pkgver-r$pkgrel $pkgname-bios=$pkgver-r$pkgrel"
 
 	amove usr/share/limine/limine-*-cd.bin
 }
 
-pxe() {
-	pkgdesc="$pkgdesc (pxe executable)"
-	depends="$pkgname=$pkgver-r$pkgrel $pkgname-sys=$pkgver-r$pkgrel"
+bios_pxe() {
+	pkgdesc="$pkgdesc (BIOS PXE executable)"
+	depends="$pkgname=$pkgver-r$pkgrel $pkgname-bios=$pkgver-r$pkgrel"
+
+	# renamed to be less vague
+	provides="$pkgname-pxe=$pkgver-r$pkgrel"
+	replaces="$pkgname-pxe"
 
 	amove usr/share/limine/limine-bios-pxe.bin
 }
 
-sys() {
-	pkgdesc="$pkgdesc (sys file)"
+bios() {
+	pkgdesc="$pkgdesc (BIOS sys file)"
 	depends="$pkgname=$pkgver-r$pkgrel"
+
+	# renamed to be less vague
+	provides="$pkgname-sys=$pkgver-r$pkgrel"
+	replaces="$pkgname-sys"
 
 	amove usr/share/limine/limine-bios.sys
 }
 
-_32() {
-	pkgdesc="$pkgdesc (32-bit x86 uefi image)"
+efi_x86() {
+	pkgdesc="$pkgdesc (IA-32 EFI image)"
 	depends="$pkgname=$pkgver-r$pkgrel"
 
 	# renamed to be less vague
-	provides="$pkgname-32=$pkgver-r$pkgrel $pkgname-x86_32=$pkgver-r$pkgrel"
-	replaces="$pkgname-32 $pkgname-x86_32"
+	provides="$pkgname-x86=$pkgver-r$pkgrel"
+	replaces="$pkgname-x86"
 
 	amove usr/share/limine/BOOTIA32.EFI
 }
 
-_64() {
-	pkgdesc="$pkgdesc (64-bit x86 uefi image)"
+efi_x86_64() {
+	pkgdesc="$pkgdesc (x86-64 EFI image)"
 	depends="$pkgname=$pkgver-r$pkgrel"
 
 	# renamed to be less vague
-	provides="$pkgname-64=$pkgver-r$pkgrel"
-	replaces="$pkgname-64"
+	provides="$pkgname-x86_64=$pkgver-r$pkgrel"
+	replaces="$pkgname-x86_64"
 
 	amove usr/share/limine/BOOTX64.EFI
 }
 
-_64_arm() {
-	pkgdesc="$pkgdesc (64-bit aarch64 uefi image)"
+efi_aarch64() {
+	pkgdesc="$pkgdesc (aarch64 EFI image)"
 	depends="$pkgname=$pkgver-r$pkgrel"
+
+	# renamed to be less vague
+	provides="$pkgname-aarch64=$pkgver-r$pkgrel"
+	replaces="$pkgname-aarch64"
 
 	amove usr/share/limine/BOOTAA64.EFI
 }
 
-_64_riscv() {
-	pkgdesc="$pkgdesc (64-bit riscv64 uefi image)"
+efi_riscv64() {
+	pkgdesc="$pkgdesc (riscv64 EFI image)"
 	depends="$pkgname=$pkgver-r$pkgrel"
+
+	# renamed to be less vague
+	provides="$pkgname-riscv64=$pkgver-r$pkgrel"
+	replaces="$pkgname-riscv64"
 
 	amove usr/share/limine/BOOTRISCV64.EFI
 }
 
-_64_loongarch() {
-	pkgdesc="$pkgdesc (64-bit loongarch64 uefi image)"
+efi_loongarch64() {
+	pkgdesc="$pkgdesc (loongarch64 EFI image)"
 	depends="$pkgname=$pkgver-r$pkgrel"
+
+	# renamed to be less vague
+	provides="$pkgname-loongarch64=$pkgver-r$pkgrel"
+	replaces="$pkgname-loongarch64"
 
 	amove usr/share/limine/BOOTLOONGARCH64.EFI
 }
 
-updater() {
+efi_updater() {
 	pkgdesc="Limine auto-updater for EFI payload"
 
-	amove etc/limine/limine-efi.conf
+	amove etc/limine/limine-efi-updater.conf
 	amove usr/bin/limine-efi-updater.sh
 }
 
 sha512sums="
-68e204c75a40b5ad4ad4b42011018bb27e49ffd3764d4b19856ca287edd115d9baa48472551d5911b9fb405279b92981ad08c77f0c5ac0a8b4308cd353beebd8  limine-10.0.0.tar.gz
-e4a92c519e5a17bae16ec31dcdc7faeefbbaf12531744839e4ce5335a347a15c3955ac2c36ddf848abc33651b2e9536d298356dac8f2c6a54f9a8dff34a69a0d  limine-efi-updater.sh
-394c5067b850eb7b8b236c172471c6b9d152a4ef823d2f6b71396199fbe798638ef4031e60402fdfdfc9425aed0b7e119d15625fc0007622d35fbfadf9457cf8  limine-efi.conf
+0f9038075dd16b7d7f0070004795ea1727a2995497d959775f76d4d5d0e56c55b63a4dcc0599175b852a4ae150a499c9919956351f78e1616af3fa955c7d05c4  limine-10.1.0.tar.gz
+5d489bdf4457749852e22abcac6ad64a9e2f46f8c6b3874b27219ac32f48074fc52bed871703b648d6415fff00f8b7eb6109345a1d0ecd00efde11dc882c0b8f  limine-efi-updater.sh
+2836c4ccaf650b8c8070c2c08e5254982f8f346a8b2a80d4d69d0c600ad29a4da77c1a6611ed01a69a143be41d0667a5ad0120f713c22281c070bcedd40a4b5b  limine-efi-updater.conf
 "

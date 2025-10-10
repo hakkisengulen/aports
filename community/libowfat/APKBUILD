@@ -8,10 +8,10 @@ url="http://www.fefe.de/libowfat/"
 arch="all"
 license="GPL-2.0-only"
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://www.fefe.de/libowfat/libowfat-$pkgver.tar.xz"
+source="http://www.fefe.de/libowfat/libowfat-$pkgver.tar.xz"
 
 build() {
-	make CFLAGS="$CFLAGS -I$builddir" -j1
+	make CFLAGS="$CFLAGS -std=gnu17 -I$builddir" -j1
 }
 
 package() {

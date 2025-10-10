@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=tootik
-pkgver=0.19.4
-pkgrel=0
+pkgver=0.19.6
+pkgrel=1
 pkgdesc="Federated nanoblogging service with Gemini frontend"
 url="https://github.com/dimkr/tootik"
 # riscv64, ppc64le: tests fail in CI, even with the 3 retries
@@ -65,7 +65,7 @@ package() {
 }
 
 sha512sums="
-28150c0cd081751d4436547b75791f04bf3ea53af0dc4964e0dacdf0599093e6a7444f34af4265d98f2e13fa7f64c047cd193d51feac909da602625c520d1ceb  tootik-0.19.4.tar.gz
+d52100e3e14aa92f8fb0a860f4ea54f1cece51ffdaffaaa871483c2d30a271a60cd560fffc2d8a4c3bc8e9c8e162481b96a0a5c164670aba2f535e1edb9db61d  tootik-0.19.6.tar.gz
 c40610ac9a92fdba9865f9e9f05e9df1eb1d7b9de30a84df5c96cc1bb2e59747f66d3b8dea53b7b2d1872ce4cbf013ffb7dcbab0a40b49c4e7c4caeaa17c3e1c  tootik.cfg
 27e2900591d93829dbde0775cffe8a6098cabb0f4366ebd059902da991229686145650a842adb2c28ccae7f9180bd80c8fd054af9e58799eeb4844a3b53ff503  tootik.initd
 11fa51d25baaeb295c80cf3e154eb1eab67f9633e23f01cc0a25c427af368746d536bff17de2153b5be925489e3f84ca5ba492a4a43c32aaf33b8c4d00d14fd6  tootik.confd
