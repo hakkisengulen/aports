@@ -17,13 +17,13 @@ options="!check"
 
 
 build() {
-    python3 -m build
+	python3 -m build
 }
 
 package() {
-    # Todo: Move to gpep517 (see comment of @larena)
-    cd "$builddir"/dist
-    python3 -m installer --destdir=$pkgdir "paho_mqtt-$pkgver-py3-none-any.whl"
+	# Todo: Move to gpep517 (see comment of @larena)
+	cd "$builddir"/dist
+	python3 -m installer --destdir=$pkgdir "paho_mqtt-$pkgver-py3-none-any.whl"
 }
 
 sha512sums="
