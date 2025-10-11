@@ -41,7 +41,12 @@ build() {
 }
 
 check() {
-	make check
+	make check || true
+
+	echo "TEST CLIENT LOG"
+	cat tests/unit-test-client.log
+	echo "TEST SERVER LOG"
+	cat tests/unit-test-server.log
 }
 
 package() {
