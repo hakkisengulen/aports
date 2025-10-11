@@ -25,6 +25,7 @@ makedepends="
 	ncurses-dev
 	openssl-dev
 	rust
+	samurai
 	tinycbor-dev
 	"
 checkdepends="
