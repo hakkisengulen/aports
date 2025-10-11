@@ -1,6 +1,6 @@
 # Maintainer: Orhun Parmaksız <orhunparmaksiz@gmail.com>
 pkgname=release-plz
-pkgver=0.3.139
+pkgver=0.3.147
 pkgrel=0
 pkgdesc="Release Rust packages without using the command line"
 url="https://github.com/MarcoIeni/release-plz"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-16a0d966f95db0740f06422505fef5b9c4c595243c3899ba443ffdb36330ba958aec6d483565cb3e6d957ea2a2a629c53f4fc05470bd9d4dc0c03bea38b28424  release-plz-v0.3.139.tar.gz
+7778f1e4d899136ac7c179a5d67a663caa49dd094f559319e345a6ceadc88f006ac9b87d8c140c073f68ed241d152b27c71efccf0cb9f9b84eeff08cd6c53545  release-plz-v0.3.147.tar.gz
 "
