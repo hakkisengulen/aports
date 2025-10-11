@@ -11,9 +11,9 @@ url="https://github.com/immunant/c2rust"
 arch="all !riscv64 !s390x !ppc64le !loongarch64"
 license="BSD-3-Clause"
 # Note: LLVM's CMake hooks check for presence of static libs and tools and
-# failif they are missing. So they are needed for building even when linking
+# fail if they are missing. So they are needed for building even when linking
 # dynamically
-_llvmver=20
+_llvmver=21
 makedepends="
 	cargo
 	cargo-auditable
