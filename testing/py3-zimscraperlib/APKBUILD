@@ -2,7 +2,7 @@
 maintainer="Oleg Titov <oleg.titov@gmail.com>"
 pkgname=py3-zimscraperlib
 pkgver=3.4.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Collection of python code to re-use across python-based scrapers"
 url="https://github.com/openzim/python-scraperlib"
 arch="noarch"
@@ -12,7 +12,6 @@ depends="
 	gifsicle
 	py3-iso639-lang
 	py3-pillow
-	py3-six
 	wget
 	"
 makedepends="
