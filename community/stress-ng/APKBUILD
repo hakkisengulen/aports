@@ -1,7 +1,7 @@
 # Contributor: Olliver Schinagl <oliver@schinagl.nl>
 # Maintainer: Olliver Schinagl <oliver@schinagl.nl>
 pkgname=stress-ng
-pkgver=0.19.03
+pkgver=0.19.05
 pkgrel=0
 pkgdesc="stress-ng will stress test a computer system in various selectable ways"
 url="https://github.com/ColinIanKing/stress-ng"
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-36bb7e6106558df647b305ff7b3aed58e8d076e93f3abd5013104d1275f45562311135c142c33f8963c57686b4b777fada24bb7f372f1c33b77675c846754c07  stress-ng-0.19.03.tar.gz
+66c4c58d37820531f4d21e4ebb5e94fdea5a6e78e3ffc48e049c214288cfb4a5a8f0031b277ac9b5d039ca6402b2138ed5acab2e1f64dd87fc7c50a7a56d54f6  stress-ng-0.19.05.tar.gz
 "
