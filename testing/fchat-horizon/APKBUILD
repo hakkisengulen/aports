@@ -20,7 +20,7 @@ builddir="$srcdir"
 # it's arm64 on github instead of aarch64, oh well.
 case $CARCH in
 	x86_64) _arch="x64";;
-	aarch64) _="arm64";;
+	aarch64) _arch="arm64";;
 	*) _arch="$CARCH";;
 esac
 
