@@ -1,0 +1,39 @@
+# Maintainer: Pedro Lucas Porcellis <porcellis@eletrotupi.com>
+# Contributor:
+pkgname=impala
+pkgver=0.3.0
+pkgrel=0
+pkgdesc="TUI for managing wifi"
+url="https://github.com/pythops/impala"
+arch="all"
+license="GPL-3.0-only"
+makedepends="cargo iwd"
+checkdepends="check-dev"
+subpackages="$pkgname-doc"
+source="$pkgname-$pkgver.tar.gz::https://github.com/pythops/impala/archive/v$pkgver.tar.gz"
+options="net !check" # fetch depends, test require running desktop
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+check() {
+	cargo test --frozen
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/impala "$pkgdir/usr/bin/$pkgname"
+
+	# XXX: Why only the capital letter?
+	install -Dm644 Readme.md -t "$pkgdir/usr/share/doc/$pkgname/"
+}
+
+sha512sums="
+4e11f4328ea42126b5e94cf76aa8d8908d9a1c16c186b7a16f56b6fe2a453123838e0f31dbc948d10d42a73bb6184816230a573f425bc6447a32062fd16e9da4  impala-0.3.0.tar.gz
+"
