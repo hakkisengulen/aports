@@ -1,6 +1,6 @@
 --- a/lldap_config.docker_template.toml
 +++ b/lldap_config.docker_template.toml
-@@ -96,7 +96,7 @@
+@@ -99,7 +99,7 @@
  ##  - "mysql://mysql-user:password@mysql-server/my-database"
  ##
  ## This can be overridden with the LLDAP_DATABASE_URL env variable.
@@ -9,7 +9,7 @@
  
  ## Private key file.
  ## Not recommended, use key_seed instead.
-@@ -106,13 +106,13 @@
+@@ -109,13 +109,13 @@ database_url = "sqlite:///data/users.db?
  ## each password.
  ## Randomly generated on first run if it doesn't exist.
  ## Env variable: LLDAP_KEY_FILE
