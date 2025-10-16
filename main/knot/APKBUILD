@@ -5,7 +5,7 @@
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=knot
 pkgver=3.5.2
-pkgrel=0
+pkgrel=1
 pkgdesc="An high-performance authoritative-only DNS server"
 url="https://www.knot-dns.cz/"
 arch="all"
@@ -22,6 +22,7 @@ makedepends="
 	flex
 	fstrm-dev
 	gnutls-dev
+	hiredis-dev
 	jansson-dev
 	libcap-ng-dev
 	libedit-dev
@@ -51,6 +52,7 @@ subpackages="
 	$pkgname-dev
 	$pkgname-doc
 	$pkgname-openrc
+	$pkgname-redis
 	"
 source="https://secure.nic.cz/files/knot-dns/knot-$pkgver.tar.xz
 	knotd.confd
@@ -76,6 +78,7 @@ build() {
 		--libexecdir="/usr/lib/$pkgname" \
 		--enable-maxminddb \
 		--enable-quic=yes \
+		--enable-redis=yes \
 		--with-rundir="/run/$pkgname" \
 		--with-storage="/var/lib/$pkgname" \
 		--with-moduledir=/usr/lib/$pkgname/modules-${pkgver%.*} \
@@ -114,6 +117,12 @@ utils() {
 	amove usr/sbin/keymgr
 	amove usr/sbin/kjournalprint
 	amove usr/sbin/kcatalogprint
+}
+
+redis() {
+	pkgdesc="Knot DNS module for Redis"
+
+	amove usr/lib/$pkgname/redis
 }
 
 _module() {
