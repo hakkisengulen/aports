@@ -3,7 +3,7 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtwebengine
 pkgver=6.9.3
-pkgrel=1
+pkgrel=2
 # latest commit of 130-based branch of qtwebengine-chromium
 _chromium_commit="064efb300efcdaebede8d84e58dd6a221fecc36f"
 pkgdesc="Provides support for web applications using the Chromium browser project"
