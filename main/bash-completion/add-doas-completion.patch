@@ -45,7 +45,7 @@ index 00000000000..1b5abc64b19
 +
 +    for ((i = 1; i <= cword; i++)); do
 +        if [[ ${words[i]} != -* ]]; then
-+            local PATH=$PATH:/sbin:/usr/sbin:/usr/local/sbin
++            local PATH=$PATH:/usr/local/sbin:/usr/sbin:/sbin
 +            local root_command=${words[i]}
 +            _command_offset $i
 +            return
