@@ -46,20 +46,20 @@ builddir="$srcdir/sqlite-src-$_ver"
 _tools="showdb showjournal showstat4 showwal sqldiff
 	sqlite3_analyzer sqlite3_rsync"
 
+# copied from main/sqlite
+_amalgamation="-DSQLITE_ENABLE_FTS3_PARENTHESIS \
+	-DSQLITE_ENABLE_COLUMN_METADATA \
+	-DSQLITE_SECURE_DELETE \
+	-DSQLITE_ENABLE_UNLOCK_NOTIFY \
+	-DSQLITE_ENABLE_RTREE \
+	-DSQLITE_ENABLE_GEOPOLY \
+	-DSQLITE_USE_URI \
+	-DSQLITE_ENABLE_DBSTAT_VTAB \
+	-DSQLITE_SOUNDEX \
+	-DSQLITE_MAX_VARIABLE_NUMBER=250000"
+
 prepare() {
 	default_prepare
-
-	if [ -f "$startdir"/../sqlite/APKBUILD ]; then
-	_amalgamation=$(
-		_toolsver=$pkgver
-		# shellcheck disable=SC1091
-		. "$startdir"/../sqlite/APKBUILD
-		if [ "$_toolsver" != "$pkgver" ]; then
-			die "sqlite version mismatch ($_toolsver != $pkgver)"
-		fi
-		echo "$_amalgamation"
-		)
-	fi
 
 	# based on what tool/mkautoconfamal.sh does to build the TEA tarball
 	mkdir -vp autoconf/tea/generic

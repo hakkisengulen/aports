@@ -34,8 +34,8 @@ prepare() {
 	# Create our own build-version.inc since we disabled git versioning
 	# need to keep this in sync with glslang and SPIRV-Tools versions
 	# this is displayed with 'glslc --version'
-	_glslang_ver="$( . $startdir/../../*/glslang/APKBUILD; echo $pkgver)"
-	_spirv_ver="$( . $startdir/../../*/spirv-tools/APKBUILD; echo $pkgver)"
+	_glslang_ver=$(apk list -I glslang-dev | sed -e 's/^glslang-dev-//' -e 's/-r.*$//')
+	_spirv_ver=$(apk list -I spirv-tools-dev | sed -e 's/^spirv-tools-dev-//' -e 's/-r.*$//')
 
 	cat <<- EOF > glslc/src/build-version.inc
 		"shaderc $pkgver\n"

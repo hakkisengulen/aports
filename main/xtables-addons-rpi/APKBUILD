@@ -28,19 +28,6 @@ source="https://inai.de/files/xtables-addons/xtables-addons-$_ver.tar.xz"
 builddir="$srcdir/$_name-$_ver"
 options="!check"
 
-prepare() {
-	default_prepare
-	local _kapkbuild="$startdir"/../../main/linux-$_flavor/APKBUILD
-	if [ -f $_kapkbuild ]; then
-		(	. $_kapkbuild
-			pkgname=$_name-$_flavor
-			[ "$_kver" != "$pkgver" ] && die "please update _kver to $pkgver"
-			[ "$_krel" != "$pkgrel" ] && die "please update _krel to $pkgrel"
-			return 0
-		)
-	fi
-}
-
 build() {
 	unset LDFLAGS
 	./configure \

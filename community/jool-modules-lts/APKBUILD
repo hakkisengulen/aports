@@ -47,15 +47,6 @@ done
 
 prepare() {
 	default_prepare
-
-	if [ -z "$FLAVOR" ]; then
-		(	. "$startdir"/../../main/linux-$_flavor/APKBUILD
-			[ "$_kver" != "$pkgver" ] && die "please update _kver to $pkgver"
-			[ "$_krel" != "$pkgrel" ] && die "please update _krel to $pkgrel"
-			return 0
-		)
-	fi
-
 	local flavor; for flavor in $_flavor $_extra_flavors; do
 		cp -r "$builddir" "$srcdir"/$flavor
 	done
