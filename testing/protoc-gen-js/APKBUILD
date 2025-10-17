@@ -18,8 +18,8 @@ options="net !check"
 
 build() {
 	# prevent broken ccache use
+	PATH=/usr/bin:/bin \
 	JAVA_HOME=/usr/lib/jvm/java-21-openjdk \
-	PATH=/bin:/usr/bin \
 		bazel build plugin_files
 }
 
