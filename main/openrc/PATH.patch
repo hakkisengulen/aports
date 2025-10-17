@@ -1,0 +1,48 @@
+--- a/sh/functions.sh.in
++++ b/sh/functions.sh.in
+@@ -54,44 +54,7 @@ rc_runlevel()
+     rc-status --runlevel
+ }
+ 
+-_sanitize_path()
+-{
+-	local IFS=":" p= path=
+-	for p in $PATH; do
+-		case "$p" in
+-			@LIBEXECDIR@/bin|@LIBEXECDIR@/sbin);;
+-			@BINDIR@|@SBINDIR@|/usr/bin|/usr/sbin);;
+-			@PKG_PREFIX@/bin|@PKG_PREFIX@/sbin);;
+-			@LOCAL_PREFIX@/bin|@LOCAL_PREFIX@/sbin);;
+-			*) path="$path${path:+:}$p";;
+-		esac
+-	done
+-	echo "$path"
+-}
+-
+-# Allow our scripts to support zsh
+-if [ -n "$ZSH_VERSION" ]; then
+-	emulate sh
+-	NULLCMD=:
+-	alias -g '${1+"$@"}'='"$@"'
+-	setopt NO_GLOB_SUBST
+-fi
+-
+-# Make a sane PATH
+-_PKG_PREFIX=@PKG_PREFIX@
+-_LOCAL_PREFIX=@LOCAL_PREFIX@
+-_LOCAL_PREFIX=${_LOCAL_PREFIX:-/usr/local}
+-_PATH="@LIBEXECDIR@/bin:/bin:/sbin:/usr/bin:/usr/sbin"
+-
+-if [ -n "$_PKG_PREFIX" ]; then
+-	_PATH="$_PATH:$_PKG_PREFIX/bin:$_PKG_PREFIX/sbin"
+-fi
+-if [ -n "$_LOCAL_PREFIX" ]; then
+-	_PATH="$_PATH:$_LOCAL_PREFIX/bin:$_LOCAL_PREFIX/sbin"
+-fi
+-_path="$(_sanitize_path "$PATH")"
+-PATH="$_PATH${_path:+:}$_path" ; export PATH
+-unset _sanitize_path _PREFIX _PKG_PREFIX _LOCAL_PREFIX _PATH _path
++export PATH="@LIBEXECDIR@/bin:${PATH:-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin}"
+ 
+ for arg; do
+ 	case "$arg" in
