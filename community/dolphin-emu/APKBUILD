@@ -1,7 +1,7 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=dolphin-emu
 pkgver=2503a
-pkgrel=0
+pkgrel=1
 _commit_cubeb="54217bca3f3e0cd53c073690a23dd25d83557909"
 _commit_tinygltf="c5641f2c22d117da7971504591a8f6a41ece488b"
 _commit_gtest="58d77fa8070e8cec2dc1ed015d66b454c8d78850"
@@ -68,6 +68,8 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/dolphin-emu/dolphin/archive/
 	https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/$_commit_vulkan_memory/VulkanMemoryAllocator-$_commit_vulkan_memory.tar.gz
 	https://github.com/zlib-ng/zlib-ng/archive/$_commit_zlib/zlib-ng-$_commit_zlib.tar.gz
 	gcc13.patch
+	fmt-localtime.patch
+	fmt12.patch
 	"
 subpackages="$pkgname-doc $pkgname-lang"
 builddir="$srcdir/dolphin-$pkgver"
@@ -198,4 +200,6 @@ ba9281099d9ef335d881cdad8fb43d89461eb7b77dbd6c6c61699211e64a41681e38974c7c40e9cb
 3a47a4bc81562b96f598f357b803d2219fa167e6eb87779837efa6e85fc6eaff8e1cfbdea0935117a7b3c630cc99944b94e91823eafa8a94d80b2c459f33c317  VulkanMemoryAllocator-009ecd192c1289c7529bff248a16cfe896254816.tar.gz
 73f4e56410ae298ef211ebab52b1a0d3d5bfae91c2de3cd294b56cd0a78ab50e1203b396c7df462f360c1aaaa9392ec5625473d1e9eb084cc64bc813e28d12a1  zlib-ng-ce01b1e41da298334f8214389cc9369540a7560f.tar.gz
 8cdd88c93c49325de4cae62af14a14576f679c5b4c1350fb835e7007916d228811ecf5ba9e526760bd2388c69c46990fa33d2dd8bbb1b673dc7e6896ea958b44  gcc13.patch
+411b0cf0ef468b5f754a2b90e7c06d1bc6787a680ea29cad7c2008304ac1dc3b7c5c0df82c91bcae279a15f5fcf94ed4686c8eeb8fa2b02b746629d9cbfe1bac  fmt-localtime.patch
+58f6f20b0c44b3f6f014490bef8f810fa5ff064659284f7c0d5bd37f21a85f49ec1e097b99dc61449d346a17995d1ccf8748c8a2ceb8841e5b3e061f4dc8a74a  fmt12.patch
 "
