@@ -1,13 +1,14 @@
 # Contributor: Jakub Panek <me@panekj.dev>
 # Maintainer: Matthias Ahouansou <matthias@ahouansou.cz>
 pkgname=wezterm
-pkgver=20240203.110809
+pkgver=20240203.110809_git20251014
+_gitrev=64f2907c635b7bab407ac300b2261c77a85c1c8e
 _pkgver="${pkgver/./-}-5046fc22"
-pkgrel=5
+pkgrel=0
 pkgdesc="GPU-accelerated cross-platform terminal emulator and multiplexer written in Rust"
-url="https://wezfurlong.org/wezterm/"
-# s390x and loongarch64 blocked by nix crate
-arch="all !s390x !loongarch64"
+url="https://wezterm.org/"
+# s390x blocked by nix crate
+arch="all !s390x"
 license="MIT"
 # See remove-bundled-fonts.patch for more info about fonts.
 _depends_fonts="
@@ -31,6 +32,7 @@ makedepends="
 	ncurses
 	openssl-dev>3
 	python3
+	sqlite-dev
 	wayland-dev
 	xcb-imdkit-dev
 	xcb-util-dev
@@ -51,12 +53,10 @@ subpackages="
 	$pkgname-zsh-completion
 	"
 source="
-	https://github.com/wez/wezterm/releases/download/$_pkgver/wezterm-$_pkgver-src.tar.gz
+	https://github.com/wez/wezterm/archive/$_gitrev.tar.gz
 	link-against-system-libs.patch
-	rust1.78-from_raw_parts.patch
-	time-crate-update.patch
 	"
-builddir="$srcdir/wezterm-$_pkgver"
+builddir="$srcdir/wezterm-$_gitrev"
 options="net"
 
 export LIBSSH2_SYS_USE_PKG_CONFIG=1  # use system libssh2
@@ -100,14 +100,12 @@ build() {
 }
 
 check() {
-	# Test ligatures_jetbrains is somehow broken; it's *not* related to our
-	# patches, but probably to fontconfig or freetype version.
-	# e2e::sftp::symlink* failures: https://github.com/wezterm/wezterm/issues/6984
+	# these tests pass in `abuild -r`, but not CI, need to figure out why
 	cargo test --frozen -- \
-		--skip shapecache::test::ligatures_jetbrains \
 		--skip e2e::sftp::symlink_should_create_symlink_pointing_to_directory \
 		--skip e2e::sftp::symlink_should_create_symlink_pointing_to_file \
 		--skip e2e::sftp::symlink_should_succeed_even_if_path_missing
+
 
 	# required to unstuck CI
 	killall -q sshd || true
@@ -165,8 +163,6 @@ fonts() {
 }
 
 sha512sums="
-2413e1537ed4cf699f0754d76f35cd679591e4e215e782fab61f5bd7c4615e3916398e16709445406ef241e3fb721111daed917c546abb1f5130109b40bb2774  wezterm-20240203-110809-5046fc22-src.tar.gz
-d4c13f079dd0348d60eed577a0467cf4da9b202c5c959902b0626019c95d945d2a91023bc6844c19d5a3aecaa8d0de007966a6a2113549fe5328c3c8de79381f  link-against-system-libs.patch
-a13edbf756ef697ecc640103589d686043f4790b36ac0867a777c47cae1b6cd7482eca229d514fb6feb61e5b274c564e304eacad90001dff82e3dc01f20a3ffa  rust1.78-from_raw_parts.patch
-13ff3f0cbba05263234826ade6f27a58fd01c29372f55d431ebbac15d1ef0b01dd577d0ad9595ab7f626ff3a270f749e5c7f47d9b8584b3a2ca0b16ff47e06c2  time-crate-update.patch
+4dfc6013b4c3b09954ed4178ec4aee9fa425929868ec7416439c0057b05ad1d4559e01796cb90361ff4b8f11c8c8cd9b09de646ea3b9e9504623fc32462a6aeb  64f2907c635b7bab407ac300b2261c77a85c1c8e.tar.gz
+610373b6be8c84e8d511e9ac74e1a1c70cf4605a7a181dcead0791935accec61da9b5ddc3c897563804a6890047a5da74a99aaa3dd1e43e7d1c03e25091a8be1  link-against-system-libs.patch
 "

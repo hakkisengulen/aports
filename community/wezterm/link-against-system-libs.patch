@@ -1,42 +1,146 @@
-commit ce5835fb59d8d52354875d73f103527d704b93cd
-Author: Jakub Panek <me@panekj.dev>
-Date:   Sun Jun 26 16:27:19 2022 +0200
-Author: Jakub Jirutka <jakub@jirutka.cz>
-Date:   Mon Jul 25 01:56:21 2022 +0200
-
-    fix: link against system libraries
-
-diff --git a/codec/Cargo.toml b/codec/Cargo.toml
-index 6ba4a6d..2c1fe9b 100644
---- a/codec/Cargo.toml
-+++ b/codec/Cargo.toml
-@@ -21,7 +21,7 @@ termwiz = { path = "../termwiz" }
- thiserror = "1.0"
- varbincode = "0.1"
- wezterm-term = { path = "../term", features=["use_serde"] }
+diff --git a/Cargo.lock b/Cargo.lock
+index 83e2a7c21..da3ab0d96 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1511,12 +1511,6 @@ dependencies = [
+  "regex",
+ ]
+ 
+-[[package]]
+-name = "env_home"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c7f84e12ccf0a7ddc17a6c41c93326024c42920d7ee630d04950e6926645c0fe"
+-
+ [[package]]
+ name = "env_logger"
+ version = "0.10.2"
+@@ -3101,7 +3095,6 @@ version = "0.30.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2e99fb7a497b1e3339bc746195567ed8d3e24945ecd636e3619d20b9de9e9149"
+ dependencies = [
+- "cc",
+  "pkg-config",
+  "vcpkg",
+ ]
+@@ -3126,7 +3119,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "01d528ea9ac190fa364ff12193da82222dfc645e7ab28666ae91493bd288a1a0"
+ dependencies = [
+  "cc",
+- "libz-sys",
+  "openssl-sys",
+  "pkg-config",
+ ]
+@@ -3239,15 +3231,6 @@ dependencies = [
+  "hashbrown 0.15.5",
+ ]
+ 
+-[[package]]
+-name = "lua-src"
+-version = "547.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1edaf29e3517b49b8b746701e5648ccb5785cde1c119062cbabbc5d5cd115e42"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "luahelper"
+ version = "0.1.0"
+@@ -3258,16 +3241,6 @@ dependencies = [
+  "wezterm-dynamic",
+ ]
+ 
+-[[package]]
+-name = "luajit-src"
+-version = "210.5.12+a4f56a4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b3a8e7962a5368d5f264d045a5a255e90f9aa3fc1941ae15a8d2940d42cac671"
+-dependencies = [
+- "cc",
+- "which",
+-]
+-
+ [[package]]
+ name = "mac_address"
+ version = "1.1.8"
+@@ -3461,8 +3434,6 @@ checksum = "380c1f7e2099cafcf40e51d3a9f20a346977587aa4d012eae1f043149a728a93"
+ dependencies = [
+  "cc",
+  "cfg-if",
+- "lua-src",
+- "luajit-src",
+  "pkg-config",
+ ]
+ 
+@@ -7355,18 +7326,6 @@ dependencies = [
+  "web-sys",
+ ]
+ 
+-[[package]]
+-name = "which"
+-version = "7.0.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "24d643ce3fd3e5b54854602a080f34fb10ab75e0b813ee32d00ca2b44fa74762"
+-dependencies = [
+- "either",
+- "env_home",
+- "rustix 1.1.2",
+- "winsafe",
+-]
+-
+ [[package]]
+ name = "whoami"
+ version = "1.6.1"
+@@ -8003,12 +7962,6 @@ dependencies = [
+  "winapi",
+ ]
+ 
+-[[package]]
+-name = "winsafe"
+-version = "0.0.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d135d17ab770252ad95e9a872d365cf3090e3be864a34ab46f48555993efc904"
+-
+ [[package]]
+ name = "wio"
+ version = "0.2.2"
+diff --git a/Cargo.toml b/Cargo.toml
+index a2ffb3718..bc9a61455 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -270,11 +270,11 @@ windows = "0.33.0"
+ winreg = "0.10"
+ x11 = "2.21"
+ xcb = "1.3"
+-xcb-imdkit = { version="0.3", git="https://github.com/wezterm/xcb-imdkit-rs.git", rev="212330f7c6c37794d78061a773e8f4f9e4785bbb"}
++xcb-imdkit = { version="0.3", git="https://github.com/wezterm/xcb-imdkit-rs.git", rev="212330f7c6c37794d78061a773e8f4f9e4785bbb", features = ["use-system-lib"]}
+ xkbcommon = "0.7.0"
+ xml-rs = "0.8"
+ zbus = "4.2"
 -zstd = "0.11"
 +zstd = { version = "0.11", features = ["pkg-config"] }
+ zvariant = "4.0"
  
- [dev-dependencies]
- base91 = { path = "../base91" }
+ [patch.crates-io]
 diff --git a/config/Cargo.toml b/config/Cargo.toml
-index 262edd5..40393cd 100644
+index 6e140b1da..20490c3e9 100644
 --- a/config/Cargo.toml
 +++ b/config/Cargo.toml
-@@ -23,7 +23,7 @@ lazy_static = "1.4"
- libc = "0.2"
- log = "0.4"
- luahelper = { path = "../luahelper" }
--mlua = {version="0.9", features=["vendored", "lua54", "async", "send"]}
-+mlua = { version="0.9", features = ["lua54", "async", "send"] }
- # file change notification
- notify = "5.0.0"
- once_cell = "1.8"
+@@ -24,7 +24,7 @@ lazy_static.workspace = true
+ libc.workspace = true
+ log.workspace = true
+ luahelper.workspace = true
+-mlua = {workspace=true, features=["vendored", "lua54", "async", "send", "serialize"]}
++mlua = {workspace=true, features=["lua54", "async", "send", "serialize"]}
+ notify.workspace = true
+ ordered-float = { workspace=true, features = ["serde"] }
+ portable-pty = { workspace=true, features = ["serde_support"]}
 diff --git a/deps/freetype/build.rs b/deps/freetype/build.rs
-index b4a8407..c3b16d4 100644
+index 356ce0323..db7f03aba 100644
 --- a/deps/freetype/build.rs
 +++ b/deps/freetype/build.rs
-@@ -235,9 +235,9 @@ fn git_submodule_update() {
+@@ -238,9 +238,9 @@ fn git_submodule_update() {
  }
  
  fn main() {
@@ -48,12 +152,12 @@ index b4a8407..c3b16d4 100644
 +    println!("cargo:rustc-link-lib=freetype");
      let out_dir = env::var("OUT_DIR").unwrap();
      println!("cargo:outdir={}", out_dir);
-     println!("cargo:rustc-env=MACOSX_DEPLOYMENT_TARGET=10.9");
+     println!("cargo:rustc-env=MACOSX_DEPLOYMENT_TARGET=10.12");
 diff --git a/deps/harfbuzz/build.rs b/deps/harfbuzz/build.rs
-index e5ad24c..af0af28 100644
+index 5e6aae78a..b7d72e448 100644
 --- a/deps/harfbuzz/build.rs
 +++ b/deps/harfbuzz/build.rs
-@@ -64,7 +64,7 @@ fn git_submodule_update() {
+@@ -65,7 +65,7 @@ fn git_submodule_update() {
  }
  
  fn main() {
@@ -61,119 +165,30 @@ index e5ad24c..af0af28 100644
 +    println!("cargo:rustc-link-lib=harfbuzz");
      let out_dir = env::var("OUT_DIR").unwrap();
      println!("cargo:outdir={}", out_dir);
-     println!("cargo:rustc-env=MACOSX_DEPLOYMENT_TARGET=10.9");
+     println!("cargo:rustc-env=MACOSX_DEPLOYMENT_TARGET=10.12");
+diff --git a/sync-color-schemes/Cargo.toml b/sync-color-schemes/Cargo.toml
+index 95d638649..1719e165e 100644
+--- a/sync-color-schemes/Cargo.toml
++++ b/sync-color-schemes/Cargo.toml
+@@ -16,7 +16,7 @@ lazy_static.workspace = true
+ libflate.workspace = true
+ log.workspace = true
+ reqwest.workspace = true
+-rusqlite = {workspace=true, features=["bundled", "blob"]}
++rusqlite = {workspace=true, features=["blob"]}
+ serde.workspace = true
+ serde_json.workspace = true
+ serde_yaml.workspace = true
 diff --git a/wezterm-ssh/Cargo.toml b/wezterm-ssh/Cargo.toml
-index 5efae43..5bb9278 100644
+index 6c43869a5..689fe97ae 100644
 --- a/wezterm-ssh/Cargo.toml
 +++ b/wezterm-ssh/Cargo.toml
-@@ -31,7 +31,7 @@ portable-pty = { version="0.8", path = "../pty" }
- regex = "1"
- smol = "1.2"
- ssh2 = {version="0.9.3", features=["openssl-on-win32"], optional = true}
--libssh-rs = {version="0.2.1", features=["vendored"], optional = true}
-+libssh-rs = {version="0.2.1", optional = true}
+@@ -27,7 +27,7 @@ filenamegen.workspace = true
+ gethostname.workspace = true
+ hex = { workspace = true, features = ["std"] }
+ libc.workspace = true
+-libssh-rs = {workspace=true, features=["vendored"], optional = true}
++libssh-rs = {workspace=true, optional = true}
  #libssh-rs = {path="../../libssh-rs/libssh-rs", features=["vendored"], optional = true}
- thiserror = "1.0"
- socket2 = "0.5"
-diff --git a/window/Cargo.toml b/window/Cargo.toml
-index 304e67b..9d3f8e7 100644
---- a/window/Cargo.toml
-+++ b/window/Cargo.toml
-@@ -79,7 +79,7 @@
- wayland-protocols = {version="0.29", optional=true}
- wayland-client = {version="0.29", optional=true}
- wayland-egl = {version="0.29", optional=true}
--xcb-imdkit = { version="0.3", git="https://github.com/wez/xcb-imdkit-rs.git", rev="215ce4b08ac9c4822e541efd4f4ffb1062806051"}
-+xcb-imdkit = { version="0.3", git="https://github.com/wez/xcb-imdkit-rs.git", rev="215ce4b08ac9c4822e541efd4f4ffb1062806051", features = ["use-system-lib"] }
- zbus = "3.14"
- zvariant = "3.15"
- futures-util = "0.3"
-diff --git a/Cargo.lock b/Cargo.lock
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -2459,15 +2459,6 @@
- checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
- 
- [[package]]
--name = "home"
--version = "0.5.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e3d1354bf6b7235cb4a0576c2619fd4ed18183f689b12b006a0ee7329eeff9a5"
--dependencies = [
-- "windows-sys 0.52.0",
--]
--
--[[package]]
- name = "hostname"
- version = "0.3.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -3029,7 +3020,6 @@
- checksum = "3af07827858d82a7b74d6f935ad4201ff764fb1de8efcc26aeaa33e5f9c89ca2"
- dependencies = [
-  "cc",
-- "libz-sys",
-  "openssl-sys",
-  "pkg-config",
- ]
-@@ -3132,15 +3122,6 @@
- ]
- 
- [[package]]
--name = "lua-src"
--version = "546.0.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2da0daa7eee611a4c30c8f5ee31af55266e26e573971ba9336d2993e2da129b2"
--dependencies = [
-- "cc",
--]
--
--[[package]]
- name = "luahelper"
- version = "0.1.0"
- dependencies = [
-@@ -3151,16 +3132,6 @@
- ]
- 
- [[package]]
--name = "luajit-src"
--version = "210.5.5+f2336c4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d8bcba9790f4e3b1c1467d75cdd011a63bbe6bc75da95af5d2cb4e3631f939c4"
--dependencies = [
-- "cc",
-- "which",
--]
--
--[[package]]
- name = "mac_address"
- version = "1.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -3376,8 +3347,6 @@
- dependencies = [
-  "cc",
-  "cfg-if",
-- "lua-src",
-- "luajit-src",
-  "pkg-config",
- ]
- 
-@@ -6728,19 +6697,6 @@
-  "bitflags 2.4.2",
-  "js-sys",
-  "web-sys",
--]
--
--[[package]]
--name = "which"
--version = "5.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9bf3ea8596f3a0dd5980b46430f2058dfe2c36a27ccfbb1845d6fbfcd9ba6e14"
--dependencies = [
-- "either",
-- "home",
-- "once_cell",
-- "rustix 0.38.30",
-- "windows-sys 0.48.0",
- ]
- 
- [[package]]
+ log.workspace = true
+ portable-pty.workspace = true
