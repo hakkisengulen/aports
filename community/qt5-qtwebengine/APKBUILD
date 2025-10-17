@@ -13,7 +13,7 @@ arch="all !ppc64le !riscv64 !s390x !loongarch64"
 license="LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0"
 depends="mesa-dri-gallium"
 depends_dev="
-	ffmpeg-dev
+	ffmpeg6-dev
 	glib-dev
 	gst-plugins-base-dev
 	gstreamer-dev
@@ -103,6 +103,8 @@ source="$pkgname-$pkgver-lts.tar.gz::https://github.com/qt/qtwebengine/archive/r
 	ffmpeg5.patch
 	pipewire-0.3.patch
 	qtwebengine-5.15.14_p20240510-icu-75.patch
+	fix-cstdint.patch
+	fix-chromium-gpu-as_string.patch
 	"
 builddir="$srcdir/qtwebengine-$pkgver-lts"
 
@@ -566,4 +568,6 @@ f4cb20796922b6e26433a18ab2ba5dd8750e8bbfb479e9416a362073c9e6a3ac12ee9e9868f6c933
 01d31c13f15af6b40e0595c7ebe6c13905dd7ae3fd3b564a2e13b538451f14d44081332c9279ece7c9b01a40802e1381e197442f94946cf713ea8cb3326e502f  ffmpeg5.patch
 1fbe738bfa09831df540cff355193d096232eefcf51ddd3be7509e1c63e5107bd8087179140ce84bc67a901795cd804a8e538a32fadc776608b9914dab617c3f  pipewire-0.3.patch
 b812dc26e6135cd69df9ef3b9049509be9888e012394af3c496b03666e80c63f4c827916398d94f7499f73739ca70829108b60705d5b2329f3134dd695a029eb  qtwebengine-5.15.14_p20240510-icu-75.patch
+e6f59584e0d6f548e07d7c2a5d8d9d2ed6bf6d84604fc37652565ded0369f6af5fd1f205245752b3f5156e9376e371ca8091fc3c1b8b18fef5232b113bb74cd7  fix-cstdint.patch
+d039368a1b4b479547c91b6fdd0753f278071cfd96720be3e0e7a8b7dbf2b59a116b60b5efacfc054fbc2e3c25104fe64d6438d6a7f66ad5f97de77149cad20d  fix-chromium-gpu-as_string.patch
 "
