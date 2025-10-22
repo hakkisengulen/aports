@@ -4,11 +4,13 @@
 # Maintainer: Sören Tempel <soeren+alpine@soeren-tempel.net>
 pkgname=busybox
 pkgver=1.37.0
-pkgrel=27
+pkgrel=28
 pkgdesc="Size optimized toolbox of many common UNIX utilities"
 url="https://busybox.net/"
 arch="all"
 license="GPL-2.0-only"
+# Ensure etc/{passwd,group} exists before any install script is run
+depends="alpine-baselayout-data"
 # Documentation needs pod2man (silently fails otherwise)
 makedepends_build="perl"
 makedepends_host="linux-headers openssl-dev>3"
