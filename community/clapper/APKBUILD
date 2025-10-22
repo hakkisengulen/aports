@@ -1,7 +1,7 @@
 # Maintainer: Willow Barraco <contact@willowbarraco.fr>
 pkgname=clapper
 pkgver=0.8.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Modern media player designed for simplicity and ease of use"
 url="https://github.com/Rafostar/clapper"
 arch="all"
@@ -49,7 +49,9 @@ package() {
 
 libs() {
 	default_libs
-	amove usr/lib/girepository-1.0 usr/lib/gstreamer-1.0
+	amove usr/lib/girepository-1.0 \
+		usr/lib/gstreamer-1.0 \
+		usr/lib/clapper-0.0
 }
 
 sha512sums="
