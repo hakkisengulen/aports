@@ -13,3 +13,8 @@ depend() {
 	provide ntp-client
 	use dns
 }
+
+# force synchronous time sync before forking service
+start_pre() {
+	$command $command_args -q
+}
