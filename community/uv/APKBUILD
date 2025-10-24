@@ -15,6 +15,7 @@ makedepends="
 	py3-wheel
 	py3-maturin
 	"
+checkdepends="clang-dev"
 subpackages="
 	$pkgname-bash-completion
 	$pkgname-zsh-completion
