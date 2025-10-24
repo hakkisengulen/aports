@@ -51,7 +51,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen --release --bin uv
+	cargo test --frozen
 }
 
 package() {
