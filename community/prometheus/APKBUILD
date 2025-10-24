@@ -23,10 +23,6 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/prometheus/prometheus/archiv
 #   2.27.1-r0:
 #     - CVE-2021-29622
 
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
 build() {
 	GOLDFLAGS="-X github.com/prometheus/common/version.Version=$pkgver
 		-X github.com/prometheus/common/version.Revision=AlpineLinux

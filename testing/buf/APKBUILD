@@ -20,10 +20,6 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/bufbuild/buf/archive/refs/ta
 	"
 options="net" # download Go modules
 
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
 build() {
 	for binary in buf protoc-gen-buf-breaking protoc-gen-buf-lint; do
 		go build -v ./cmd/$binary

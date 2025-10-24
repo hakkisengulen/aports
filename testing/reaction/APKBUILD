@@ -16,10 +16,6 @@ source="$pkgname-$pkgver.tar.gz::https://framagit.org/ppom/reaction/-/archive/v$
 options="net !check" # check needs a postgres instance
 builddir="$srcdir/$pkgname-v$pkgver"
 
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
 prepare() {
 	default_prepare
 

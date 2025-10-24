@@ -14,10 +14,6 @@ checkdepends="bash tzdata"
 subpackages="$pkgname-doc"
 source="https://github.com/go-acme/lego/archive/v$pkgver/lego-$pkgver.tar.gz"
 
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
 build() {
 	go build -v -trimpath -ldflags "-X main.version=$pkgver" -o ./bin/lego ./cmd/lego
 }
