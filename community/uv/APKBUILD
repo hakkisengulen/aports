@@ -35,7 +35,7 @@ prepare() {
 build() {
 	gpep517 build-wheel \
 		--wheel-dir .dist \
-		--config-json '{"build-args": "--locked", "build-option": "--release"}' \
+		--config-json '{"build-args": "--locked", "build-option": "--minimal-size"}' \
 		--output-fd 3 3>&1 >&2
 
 	mkdir -p completions
@@ -46,7 +46,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen
+	cargo test --frozen --release
 }
 
 package() {
