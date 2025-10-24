@@ -1,16 +1,12 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=youki
-pkgver=0.4.1
+pkgver=0.5.5
 pkgrel=0
 pkgdesc="Container runtime written in Rust"
-url="https://github.com/containers/youki"
-# ppc64le: syscalls crate inline asm is unstable for ppc64le
+url="https://youki-dev.github.io/youki/"
 # s390x: nix crate lacks support
-# riscv64: syscalls crate lacks support
-# armhf: nc crate fails on invalid instruction
-# armv7: need for rustc to catch to up pass thumb-mode properly
-arch="all !armhf !armv7 !ppc64le !s390x !riscv64"
+arch="all !s390x"
 license="Apache-2.0"
 makedepends="
 	cargo
@@ -19,9 +15,9 @@ makedepends="
 	libseccomp-dev
 	zlib-dev
 	"
+checkdepends="bash" # used by test_run_hook test case
 subpackages="$pkgname-dbg"
-source="https://github.com/containers/youki/archive/v$pkgver/youki-$pkgver.tar.gz"
-options="!check" # FIXME: some tests fail
+source="https://github.com/youki-dev/youki/archive/v$pkgver/youki-$pkgver.tar.gz"
 
 # prioritize crun and runc
 provides="oci-runtime"
@@ -32,7 +28,7 @@ provider_priority=80
 #     - CVE-2024-21626
 
 # Disable systemd_cgroups
-_cargo_opts='--frozen --no-default-features --features=libcgroups/v1,libcgroups/v2'
+_cargo_opts='--frozen --no-default-features --features=youki/v1,youki/v2,youki/seccomp'
 
 prepare() {
 	default_prepare
@@ -41,11 +37,25 @@ prepare() {
 }
 
 build() {
-	cargo auditable build $_cargo_opts --release
+	cargo auditable build $_cargo_opts --release \
+		--bin youki
 }
 
 check() {
-	cargo test $_cargo_opts
+	# Skip tests trying to connect to DBus socket, making syscalls or creating user namespaces
+	# FIXME: unblock workload::default::tests::test_get_executable_path once usr-merge is implemented (it checks for the existence of /usr/bin/sh)
+	cargo test $_cargo_opts -- \
+		--skip process::seccomp_listener::tests::test_sync_seccomp \
+		--skip rootfs::mount::tests::test_make_parent_mount_private \
+		--skip syscall::linux::tests::test_ \
+		--skip systemd::dbus_native::dbus::tests::test_dbus \
+		--skip systemd::manager::tests::test_task_addition \
+		--skip tty::tests::test_setup_console_ \
+		--skip user_ns::tests::test_write_ \
+		--skip utils::tests::test_userns_ \
+		--skip workload::default::tests::test_executor_set_envs \
+		--skip workload::default::tests::test_get_executable_path \
+		--skip run_init_process_as_
 }
 
 package() {
@@ -53,5 +63,5 @@ package() {
 }
 
 sha512sums="
-ff3c6a416844f25093630f19d8e92812fbb5d7359c148ae72abacc614a4ebc3d8263cf40429431c2f55c912cea12d91194bae49889d8998ed509b450c58a57a1  youki-0.4.1.tar.gz
+70b3bd274b21043f1e1456df2b37483ada45e8714dbfab83196ff4877e1472c2049b17a3c00714d3a233e1478be45cdd0590a17fbf4d30b5f6b803b276213336  youki-0.5.5.tar.gz
 "
