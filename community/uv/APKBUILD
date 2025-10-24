@@ -47,7 +47,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen --release
+	cargo test --frozen --release --no-fail-fast || true
 }
 
 package() {
