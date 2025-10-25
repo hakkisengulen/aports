@@ -1,0 +1,48 @@
+make py3-py dependency optional without conflicting providers
+
+diff --git a/src/_pytest/compat.py b/src/_pytest/compat.py
+index 2f5a4c863..65265dfa5 100644
+--- a/src/_pytest/compat.py
++++ b/src/_pytest/compat.py
+@@ -16,7 +16,10 @@ from typing import Any
+ from typing import Final
+ from typing import NoReturn
+ 
+-import py
++try:
++    from py import path as py_path
++except ImportError:
++    import _pytest._py.path as py_path
+ 
+ 
+ if sys.version_info >= (3, 14):
+@@ -28,7 +31,7 @@ if sys.version_info >= (3, 14):
+ 
+ # fmt: off
+ # intentional space to create a fake difference for the verification
+-LEGACY_PATH = py.path. local
++LEGACY_PATH = py_path. local
+ # fmt: on
+ 
+ 
+diff --git a/src/py.py b/src/py.py
+deleted file mode 100644
+index 5c661e66c..000000000
+--- a/src/py.py
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# shim for pylib going away
+-# if pylib is installed this file will get skipped
+-# (`py/__init__.py` has higher precedence)
+-from __future__ import annotations
+-
+-import sys
+-
+-import _pytest._py.error as error
+-import _pytest._py.path as path
+-
+-
+-sys.modules["py.error"] = error
+-sys.modules["py.path"] = path
+-
+-__all__ = ["error", "path"]
