@@ -2,7 +2,7 @@
 # Maintainer: hon <greek.team.blog2@gmail.com>
 maintainer="hon <greek.team.blog2@gmail.com>"
 pkgname=htorrentcreator
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=0
 pkgdesc="An open source C++ command line torrent creator."
 url="https://github.com/hon4/hTorrentCreatorCLI"
@@ -23,6 +23,6 @@ package() {
 }
 
 sha512sums="
-b799451f94e51dd70a629479bb5e52e39a9df7c7e9eb99b9047548412e926f9cd7522b54a1d3742c4fb9505154468199fe228736881a567800eb0cb636b0b8c8  hTorrentCreatorCLI-0.0.2.tar.gz
+e51c2066d6882b76e9aea09c5596e3b165dfed1d853a114592c0bd75f50892b70d8618faacaaa84aa258d5125ba6cc515d80f7df2ff8b1e11fa491a98a9b8d1a  hTorrentCreatorCLI-0.0.3.tar.gz
 0448d6bda20916f12f33366d285c705db6a4160003e696a05b191b57bcfa9f374444f683ba34c98872faf4c57b86aafc96d88a2b61b62eb106c4c87c7eccdb62  symlink.patch
 "
