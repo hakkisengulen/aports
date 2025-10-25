@@ -46,3 +46,46 @@ index 5c661e66c..000000000
 -sys.modules["py.path"] = path
 -
 -__all__ = ["error", "path"]
+diff --git a/testing/_py/test_local.py b/testing/_py/test_local.py
+index 7064d1daa..52f89bd23 100644
+--- a/testing/_py/test_local.py
++++ b/testing/_py/test_local.py
+@@ -9,9 +9,9 @@ import time
+ from unittest import mock
+ import warnings
+ 
+-from py.path import local
++from _pytest._py.path import local
+ 
+-from py import error
++from _pytest._py.error import error
+ 
+ import pytest
+ 
+@@ -498,7 +498,7 @@ def setuptestfs(path):
+     module_b.write_text('stuff="got it"\n', encoding="utf-8")
+     module_c = otherdir.ensure("c.py")
+     module_c.write_text(
+-        """import py;
++        """
+ import otherdir.a
+ value = otherdir.a.result
+ """,
+@@ -506,7 +506,7 @@ value = otherdir.a.result
+     )
+     module_d = otherdir.ensure("d.py")
+     module_d.write_text(
+-        """import py;
++        """
+ from otherdir import a
+ value2 = a.result
+ """,
+@@ -1170,7 +1170,7 @@ def test_pypkgdir_unimportable(tmpdir)
+ 
+ def test_isimportable():
+     try:
+-        from py.path import isimportable  # py vendored version
++        from _pytest._py.path import isimportable  # py vendored version
+     except ImportError:
+         from py._path.local import isimportable  # py library
+ 

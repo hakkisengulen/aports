@@ -14,7 +14,7 @@ depends="
 	py3-pygments
 	"
 makedepends="py3-gpep517 py3-setuptools_scm py3-wheel"
-checkdepends="bash py3-hypothesis py3-virtualenv py3-xmlschema"
+checkdepends="bash py3-hypothesis py3-attrs py3-xmlschema"
 subpackages="$pkgname-pyc"
 source="https://files.pythonhosted.org/packages/source/p/pytest/pytest-$pkgver.tar.gz
 	py-optional.patch
@@ -52,5 +52,5 @@ package() {
 
 sha512sums="
 4f8177b30e39a644763d3e37a78d28d2e8b40e47a834862096571255279adfde22278d27801e36e366cc49e7ab59c38a0f4597b9f5b4c3e45912bd046ef214c9  pytest-9.0.2.tar.gz
-278d40c09c0369728c09f6e960f260af91fa5b3f1b5f43d1f2bb103a96dd449ba41562d163c884d9d380cf3ee869becde234d110fc6e90190ebf2569424e8752  py-optional.patch
+4bf914641fc73a709117c3336161fa7abf9e4c314d0bb4ae7b98784fe5115e912ef6db037fd5a38fe32d5f76feeb093b910181a5ba737d09c72b166fce18918d  py-optional.patch
 "
