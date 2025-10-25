@@ -2,7 +2,7 @@
 # Maintainer: hon <greek.team.blog2@gmail.com>
 maintainer="hon <greek.team.blog2@gmail.com>"
 pkgname=htorrentcreator
-pkgver=0.0.5
+pkgver=0.0.6
 pkgrel=0
 pkgdesc="An open source C++ command line torrent creator."
 url="https://github.com/hon4/hTorrentCreatorCLI"
@@ -10,8 +10,7 @@ arch="all"
 license="GPL-2.0-or-later"
 makedepends="openssl-dev"
 options="!check" # no tests
-source="https://github.com/hon4/hTorrentCreatorCLI/releases/download/v$pkgver/hTorrentCreatorCLI-$pkgver.tar.gz
-	symlink.patch"
+source="https://github.com/hon4/hTorrentCreatorCLI/releases/download/v$pkgver/hTorrentCreatorCLI-$pkgver.tar.gz"
 builddir="$srcdir/hTorrentCreatorCLI-$pkgver"
 
 build() {
@@ -23,6 +22,5 @@ package() {
 }
 
 sha512sums="
-189687a065061748f8b02b9a6fc4d1ebe89786de8f4998034cb6a250edd60cad66ecced07c8c41a2064decc9f8fb60f32036f28998ed0394be6eec2498a4e82e  hTorrentCreatorCLI-0.0.5.tar.gz
-0448d6bda20916f12f33366d285c705db6a4160003e696a05b191b57bcfa9f374444f683ba34c98872faf4c57b86aafc96d88a2b61b62eb106c4c87c7eccdb62  symlink.patch
+c93b092663eadce9384969cc4f2782e0cc11e557c111799a53ee6c01656c32ed858e7cb08babfe3c449c8b7a472940c67c85f241fb9bf2c0b81a56c01b216e8d  hTorrentCreatorCLI-0.0.6.tar.gz
 "
