@@ -24,10 +24,6 @@ source="
 	"
 
 export GOFLAGS="$GOFLAGS -tags=embed,netgo,libsqlite3"
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
 # secfixes:
 #   0.56.1-r0:
 #     - CVE-2025-48948
