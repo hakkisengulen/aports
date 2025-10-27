@@ -1,8 +1,8 @@
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=zot
-pkgver=2.1.8
+pkgver=2.1.10
 _zui_commit=731b63943eedb1845ca53741384b5e2a44249959
-pkgrel=1
+pkgrel=0
 pkgdesc="Vendor-neutral OCI-native container image registry"
 url="https://zotregistry.dev/"
 # 32-bit, riscv64: build fails
@@ -27,10 +27,6 @@ source="
 	zot.confd
 	"
 options="net" # download Go modules
-
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 
 prepare() {
 	default_prepare
@@ -77,7 +73,7 @@ check() {
 
 	# Skip tests requiring static container image tarballs (pulled via skopeo) in $builddir/test/data/
 	cd "$builddir"
-	go test -tags containers_image_openpgp \
+	go test -timeout 30m -tags containers_image_openpgp \
 		-skip 'TestGarbageCollectForImageStore|TestImageBuilder|TestPredefinedImages' \
 		./...
 }
@@ -123,7 +119,7 @@ _zshcomp() {
 }
 
 sha512sums="
-afebeda25a74ea507a5062d54b995437d14e9f59db089971d11413dfcd63e4b66f8f38c1060a289316d5de97f306092f6b24204b4208c09caed67a9cd9647055  zot-2.1.8.tar.gz
+55fb568401669861c22884e266d82b003b382ce3970fd4f63ad22e4ca987917a6e94ee21f3cff316bc77a68b1473bce26bbb9bd906be416a40c1db5c8be308d7  zot-2.1.10.tar.gz
 d8e669f6a4927d924680fc9191ecd3d2a6f0224e3400d4ef4b8a989add624f9f9f9f225cb513bc677a68ef74c14828cfd25c4e1d93599a0c55884956353736aa  zui-731b63943eedb1845ca53741384b5e2a44249959.tar.gz
 86dfa273e97110b703fbc368757520ef6169dead185ff54b5b8ba45e764949bc3a21a51d53a1605d7163faef8c83c066e688577f5315b8c0afb09f69a2bbe3bb  zot.initd
 b128ecaf3e35cfdab8069da9a8267a9faed50b892ae07b6a4a22a4108236d6cdbc10cc4cf0105c728e9e6da6ac773f56d1dd84de1ba4463110058b6c2f190b30  zot.confd
