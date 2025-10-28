@@ -1,7 +1,7 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=bzmenu
-pkgver=0.2.1
-pkgrel=3
+pkgver=0.3.0
+pkgrel=0
 pkgdesc="Launcher-driven Bluetooth manager for Linux"
 url="https://github.com/e-tho/bzmenu"
 arch="all"
@@ -26,5 +26,5 @@ package() {
 }
 
 sha512sums="
-1c30b48e07fbb5e03a6dac6f0eabd6f77361ebf2adc1754ef4cc372e460376c2c34c1c2185ad4204a2ead3e6f5d42dd435614c0a96a5fe4b4d161edee2463a7d  bzmenu-0.2.1.tar.gz
+5cff59cdc8ba6ea5532f983841ad0c693e9d04c2a810cb307a570edfa7f8891e07b07ec079f1bb3fa65131325a67c01f50a042cd73213b486b84a61f66c96fbd  bzmenu-0.3.0.tar.gz
 "
