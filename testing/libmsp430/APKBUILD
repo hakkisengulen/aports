@@ -1,0 +1,26 @@
+# Maintainer: Bryce Vandegrift <bryce@brycevandegrift.xyz>
+pkgname=libmsp430
+pkgver=3.15.1.1
+pkgrel=0
+pkgdesc="MSP Debug Stack library"
+url="https://www.ti.com/tool/MSPDS"
+arch="all"
+license="custom"
+makedepends="boost-dev hidapi-dev libusb-dev"
+source="https://dr-download.ti.com/software-development/driver-or-library/MD-4vnqcP1Wk4/$pkgver/MSPDebugStack_OS_Package_3_15_1_1.zip
+	fix-linux-build.patch"
+builddir="$srcdir/"
+options="!check" # no unit tests provided
+
+build() {
+	make
+}
+
+package() {
+	install -Dm755 "$srcdir/$pkgname.so" -t "$pkgdir/usr/lib/"
+}
+
+sha512sums="
+0131828850843f0fdbeaa21f5323e4afd0e687a149c3dd773f4e42e520074b42957a3a45955fb805b46490a1955e7409b8cdc3a7be977a7cab97052a215b8807  MSPDebugStack_OS_Package_3_15_1_1.zip
+569bf575b3a5f81416fad8048eb164eafbd982de56c9c61b44a7e3375dcff5a516628383d354013bdb4ac9a96d30d85f11284441d62546eda9314736687ab9d2  fix-linux-build.patch
+"
