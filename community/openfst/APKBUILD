@@ -2,7 +2,7 @@
 # Maintainer: John Gebbie <me@johngebbie.com>
 pkgname=openfst
 pkgver=1.8.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Finite-state transducers library"
 url="https://www.openfst.org"
 arch="all"
@@ -18,7 +18,8 @@ subpackages="
 	"
 source="https://www.openfst.org/twiki/pub/FST/FstDownload/openfst-$pkgver.tar.gz
 	fix-check.patch
-	gcc14.patch"
+	gcc14.patch
+	fix-bi-table-selector.patch"
 
 build() {
 	CFLAGS="$CFLAGS -O2" \
@@ -86,4 +87,5 @@ sha512sums="
 26717ee019a05412d29ea611af651a443823999aab4e9834d2da7ce67d9aa1434ccacbcd19c0247386129272ddaec286f608be4d118ebef68d74c29a3b861d54  openfst-1.8.3.tar.gz
 8826567c4a2627e7115ca2269ddaaca5bab4430a8cb3b163106e524023c55983ba1da490ccba0f1379266f42b87dfcdeb0cbb627cf5183e07a7e5fe84d08ed68  fix-check.patch
 1fe1ac83e107f287d2360a4fb43fba2e29634b2c17a491ff5f3828d90cb5e7062826cac16df5cafee507f8f604d8fe30354a7eaa4655cbddd2d18e8b568aec4f  gcc14.patch
+b1b657bf0dabaed20c03e20a6fa698bc05f69f6d66229e1a106c7177943f543bf4da06a6cc81b91e33f3c690a087225dc3225ca1ae8d4d1b2c4eafe2cf190726  fix-bi-table-selector.patch
 "
