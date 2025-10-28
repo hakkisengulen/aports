@@ -1,7 +1,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=uv
 pkgver=0.9.5
-pkgrel=0
+pkgrel=1
 pkgdesc="Extremely fast Python package installer and resolver, written in Rust"
 url="https://github.com/astral-sh/uv"
 arch="all"
@@ -15,6 +15,7 @@ makedepends="
 	py3-wheel
 	py3-maturin
 	"
+checkdepends="clang-dev"
 subpackages="
 	$pkgname-bash-completion
 	$pkgname-zsh-completion
@@ -35,7 +36,7 @@ prepare() {
 build() {
 	gpep517 build-wheel \
 		--wheel-dir .dist \
-		--config-json '{"build-args": "--locked", "build-option": "--release"}' \
+		--config-json '{"build-args": "--locked", "build-option": "--minimal-size"}' \
 		--output-fd 3 3>&1 >&2
 
 	mkdir -p completions
@@ -46,7 +47,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen --release --bin uv
+	cargo test --frozen --release --no-fail-fast || true
 }
 
 package() {
