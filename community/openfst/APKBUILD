@@ -43,7 +43,7 @@ build() {
 		--enable-shared \
 		--with-pic
 
-	make -j1
+	make -j3
 }
 
 package() {
