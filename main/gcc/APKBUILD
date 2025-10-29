@@ -11,7 +11,7 @@ _pkgsnap="${pkgver##*_git}"
 [ "$CHOST" != "$CTARGET" ] && _target="-$CTARGET_ARCH" || _target=""
 
 pkgname="$pkgname$_target"
-pkgrel=2
+pkgrel=3
 pkgdesc="The GNU Compiler Collection"
 url="https://gcc.gnu.org"
 arch="all"
@@ -20,8 +20,8 @@ _gccrel=$pkgver-r$pkgrel
 depends="binutils$_target"
 makedepends_build="gcc$_cross g++$_cross bison flex texinfo gawk zip gmp-dev mpfr-dev mpc1-dev zlib-dev"
 makedepends_host="linux-headers gmp-dev mpfr-dev mpc1-dev isl-dev zlib-dev !gettext-dev libucontext-dev"
-subpackages=" "
-[ "$CHOST" = "$CTARGET" ] && subpackages="gcc-gdb gcc-doc"
+subpackages="gcc-dbg"
+[ "$CHOST" = "$CTARGET" ] && subpackages="$subpackages gcc-gdb gcc-doc"
 replaces="libstdc++ binutils"
 options="!check"
 
@@ -64,8 +64,8 @@ if [ "$CHOST" != "$CTARGET" ]; then
 	export CFLAGS="$CPPFLAGS -g0 ${CFLAGS/-Werror=format-security/}"
 	export CXXFLAGS="$CPPFLAGS -g0 ${CXXFLAGS/-Werror=format-security/}"
 	unset CPPFLAGS
-	export CFLAGS_FOR_TARGET=" "
-	export CXXFLAGS_FOR_TARGET=" "
+	export CFLAGS_FOR_TARGET="-g"
+	export CXXFLAGS_FOR_TARGET="-g"
 	export LDFLAGS_FOR_TARGET=" "
 
 	STRIP_FOR_TARGET="$CTARGET-strip"
@@ -84,8 +84,8 @@ elif [ "$CBUILD" != "$CHOST" ]; then
 	export CFLAGS_FOR_BUILD=" "
 	export CXXFLAGS_FOR_BUILD=" "
 	export LDFLAGS_FOR_BUILD=" "
-	export CFLAGS_FOR_TARGET=" "
-	export CXXFLAGS_FOR_TARGET=" "
+	export CFLAGS_FOR_TARGET="-g"
+	export CXXFLAGS_FOR_TARGET="-g"
 	export LDFLAGS_FOR_TARGET=" "
 
 	# Languages that do not need bootstrapping
@@ -102,14 +102,13 @@ else
 
 	# format-sec: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100431
 	CPPFLAGS="${CPPFLAGS/-Werror=format-security/}"
-	# pass -g0 by default to bypass -g, since we don't do debug
-	# if -dbg added, the -g is appended and overrides this
+	# pass -g0 by default to bypass -g, since we don't do debug outside runtime libs
 	export CFLAGS="$CPPFLAGS -g0 ${CFLAGS/-Werror=format-security/} -O2"
 	export CXXFLAGS="$CPPFLAGS -g0 ${CXXFLAGS/-Werror=format-security/} -O2"
 	unset CPPFLAGS
 	# https://gcc.gnu.org/install/build.html
-	export CFLAGS_FOR_TARGET="$CFLAGS"
-	export CXXFLAGS_FOR_TARGET="$CXXFLAGS"
+	export CFLAGS_FOR_TARGET="$CFLAGS -g"
+	export CXXFLAGS_FOR_TARGET="$CXXFLAGS -g"
 	export LDFLAGS_FOR_TARGET="$LDFLAGS"
 	export BOOT_CFLAGS="$CFLAGS"
 	export BOOT_LDFLAGS="$LDFLAGS"
@@ -439,7 +438,8 @@ package() {
 		-o -name libgphobos.a -o -name libgdruntime.a \
 		-o -name libgcc.a -o -name libgcov.a -o -name libquadmath.a \
 		-o -name libitm.a -o -name libgo.a -o -name libcaf\*.a \
-		-o -name libatomic.a -o -name libasan.a -o -name libtsan.a \) \
+		-o -name libatomic.a -o -name lib\*san.a \
+		-o -name libsupc++.a -o -name libstdc++\*.a \) \
 		-a -type f \
 		-exec $STRIP_FOR_TARGET -g {} +
 
@@ -524,6 +524,19 @@ EOF
 		mkdir -p "$pkgdir"/usr/lib/bfd-plugins
 		ln -s /$_gcclibexec/liblto_plugin.so "$pkgdir/usr/lib/bfd-plugins/"
 	fi
+}
+
+dbg() {
+	default_dbg
+
+	find "$subpkgdir" \( -type f -a ! \( \
+		-name 'libstdc++*.debug' -o \
+		-name 'libgcc_s*.debug' -o \
+		-name 'libgomp*.debug' -o \
+		-name 'libatomic*.debug' -o \
+		-name 'libquadmath*.debug' \
+		\) -o \( -type d -a -empty \) \) \
+		-delete
 }
 
 libatomic() {
