@@ -1,0 +1,71 @@
+maintainer="Strange Person <_strangeperson@disroot.org>"
+pkgname=rpxy
+pkgver=0.10.2
+pkgrel=0
+_rustls_acme_commit="7501442d9461a1c528accd1777e6a1928222537c"
+_rusty_http_cache_semantics_commit="e5069f9dbb9db846b29d6dafa4a0186c930cf906"
+_s2n_quic_commit="814e0348b5ee3aa72083a722c34d7446c91cfc69"
+pkgdesc="A simple and ultrafast HTTP reverse proxy, written in Rust. Pronounced [ahr-pik-see]"
+url="https://rpxy.io/"
+arch="all"
+license="MIT"
+options="!check" # TODO no test suite yet
+makedepends="
+	cargo-auditable
+	clang21-dev
+	ninja-build
+	ninja-is-really-ninja
+	cmake
+	rust
+"
+pkgusers="$pkgname"
+pkggroups="$pkgname"
+install="$pkgname.pre-install"
+source="
+	$pkgname.initd
+	$pkgname.confd
+	$pkgname.toml
+	$pkgname-$pkgver.tar.gz::https://github.com/junkurihara/rust-rpxy/archive/refs/tags/$pkgver.tar.gz
+	$pkgname-$pkgver-rustls-acme.tar.gz::https://github.com/junkurihara/rustls-acme/archive/$_rustls_acme_commit.tar.gz
+	$pkgname-$pkgver-rusty-http-cache-semantics.tar.gz::https://github.com/junkurihara/rusty-http-cache-semantics/archive/$_rusty_http_cache_semantics_commit.tar.gz
+	$pkgname-$pkgver-s2n-quic.tar.gz::https://github.com/junkurihara/s2n-quic/archive/$_s2n_quic_commit.tar.gz
+	"
+builddir="$srcdir/rust-$pkgname-$pkgver"
+
+prepare() {
+	default_prepare
+
+	mv "$srcdir"/rustls-acme-$_rustls_acme_commit/* \
+		"$builddir"/submodules/rustls-acme
+	mv "$srcdir"/rusty-http-cache-semantics-$_rusty_http_cache_semantics_commit/* \
+		"$builddir"/submodules/rusty-http-cache-semantics
+	mv "$srcdir"/s2n-quic-$_s2n_quic_commit/* "$builddir"/submodules/s2n-quic
+
+	# TODO remove it when a new tag is released
+	# without this cargo-auditable won't build the package
+	sed --in-place 's/dep://' "$builddir"/rpxy-lib/Cargo.toml
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+package() {
+	install -Dm755 target/release/rpxy "$pkgdir"/usr/bin/rpxy
+
+	install -Dm755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -Dm644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
+	install -Dm644 "$srcdir"/$pkgname.toml -t "$pkgdir"/etc/$pkgname/
+}
+
+sha512sums="
+3e5d4a2e689906d573b20223ad0448136a92126ce9a84e476b3f6b4eec6f3288076c0d6e3f0f228e952f9f0fb83614033a4be0306ec5bc016f6da97deed31772  rpxy.initd
+593be4cf8322dc4d4abbcc0b458863079b91f39edf12d82a22d8165071dfd43e131f8cde66c660ad840ac44b0387bd63893d0f74afb264bbd945d60a56ac43d3  rpxy.confd
+4f5226ffa235d4fa269f78e46ccede6e38184fa19c3a43ee78f98b8dbfca415fb612bf4be819f99ac1a15d99fc59402494d221bdd9fa2688b854f6b3a0202a91  rpxy.toml
+4c34c331adad4c070e1856237ef5b1d0c2761961f8511c61244d92a5a60f77e54a604322b379edf728343d18f2c24974ad30d4cb0c7d3aa7e79ce7b1906159fb  rpxy-0.10.2.tar.gz
+1bba8d000241b6d2ad70230a9f1eb6992923aecd78f25d0a54d832de6d2dc01932827e097147b88158d34b5cb9bf2d592792594d9e0def7f7fd3ed7ecb2f606d  rpxy-0.10.2-rustls-acme.tar.gz
+10af5c5eedf99d67f517c65cdc6bb9e04c3c7a9c735cd54923b40466152772e21a024b454e0734d8ccb667c6a8e20520dd25ed13a3971f4969598bf4b9062dd4  rpxy-0.10.2-rusty-http-cache-semantics.tar.gz
+1e10d9a770a9d9518926599407a446043c3d59f20a6ab0a6dc7b775b696a4a2e0c19aeae5a38cba4dece6a2d29966d96aab171229263016b75541de8e19e5eb8  rpxy-0.10.2-s2n-quic.tar.gz
+"

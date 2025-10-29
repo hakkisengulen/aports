@@ -1,0 +1,8 @@
+# rpxy's configuration file
+# see: https://rpxy.io/docs/
+
+listen_port = 8080
+
+[apps.app1]
+server_name = 'app1.example.com'
+reverse_proxy = [{ upstream = [{ location = 'app1.local:80' }] }]
