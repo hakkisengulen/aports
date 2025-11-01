@@ -3,9 +3,9 @@
 # Contributor: Ryan Walklin <ryan@testtoast.com>
 #
 # WARNING: There may be breakages!
-maintainer="Jakub Jirutka <jakub@jirutka.cz>"
 pkgname=nim
-pkgver=2.2.0
+pkgver=2.2.6
+maintainer="Jakub Jirutka <jakub@jirutka.cz>"
 pkgrel=0
 pkgdesc="A systems and applications programming language"
 url="https://nim-lang.org/"
@@ -13,11 +13,13 @@ arch="all !s390x"
 license="MIT"
 depends="libucontext-dev"  # used by nims compiler
 _gdb_depends="$pkgname gdb"
-makedepends="$_gdb_depends"
-checkdepends="
-	gc-dev
+makedepends="
+	$_gdb_depends
 	nodejs
 	pcre
+"
+checkdepends="
+	gc-dev
 	sqlite-libs
 	valgrind
 	"
@@ -51,16 +53,16 @@ build() {
 	./build.sh
 
 	msg2 "Building koch..."
-	./bin/nim compile -d:release -d:nimUse64BitCTime koch
+	./bin/nim compile -d:release koch
 
 	msg2 "Building nim..."
-	./koch boot -d:release -d:nimUse64BitCTime
+	./koch boot -d:release
 
 	msg2 "Building tools..."
-	./koch toolsNoExternal -d:release -d:nimUse64BitCTime
+	./koch toolsNoExternal -d:release
 
 	msg2 "Building niminst..."
-	./bin/nim compile -d:release -d:nimUse64BitCTime tools/niminst/niminst.nim
+	./bin/nim compile -d:release tools/niminst/niminst.nim
 }
 
 check() {
@@ -86,23 +88,15 @@ package() {
 	mkdir -p "$pkgdir"/usr/share/nimble/pkgs/nim-$pkgver/dist
 	cp -r dist/checksums "$pkgdir"/usr/share/nimble/pkgs/nim-$pkgver/dist/
 
-	cd "$pkgdir"
-	rmdir usr/share/doc/nim
-	mkdir -p usr/include
-	local file; for file in usr/lib/nim/*.h; do
-		mv $file usr/include/
-		ln -s ../../include/${file##*/} usr/lib/nim/${file##*/}
-	done
-
-	# Fix wrong path for system.nim.
-	# https://github.com/nim-lang/Nim/issues/22369
-	ln -s . usr/lib/nim/lib
+	# make compiler sources available (eg. nimble requires this)
+	ln -s ../../share/nimble/pkgs/nim-$pkgver/compiler "$pkgdir"/usr/lib/nim/compiler
 }
 
 dbg() {
-	pkgdesc="$pkgdesc (debug build)"
+	default_dbg
 
 	amove usr/bin/nim_dbg
+	amove usr/lib/nim/tools/debug
 }
 
 gdb() {
@@ -110,7 +104,6 @@ gdb() {
 	depends="$_gdb_depends"
 
 	amove usr/bin/nim-gdb
-	amove usr/lib/nim/tools/debug
 }
 
 dev() {
@@ -126,11 +119,11 @@ nimsuggest() {
 }
 
 sha512sums="
-56374815770b1b92bef3521471a3b1a8b810646eb7f978ff329075d64d231a7d1591a928c28407aa507f1b59375d539fc81b678b84f6b8b4a88ed274048ebf21  nim-2.2.0.tar.xz
-26eb35cdaae908c96c20889b3561d0fb7ef3f6bdfe0c582eaa6122c7982a032a3e50174175dfb67b919b9e38691849d87966a9c093677774491e32b49eed3c6b  niminst-fix-paths.patch
+caa5fa311c473ffb930adb01f84d4e90da53c55d71afa4605a77e48593ecf3e46450da73fa761cad0e2a3aaef67393fc65538406e4c6f7608ef61692295aea7d  nim-2.2.6.tar.xz
+b84b23b8a101f7443831cb86e610e4bba1ac3ed8e209dc8090bd5ceb7bc792c17c676821ec83363f80547898f4fbff6beef6a569616d697b30c2ac4e2ee4ff41  niminst-fix-paths.patch
 7667963a1f3370a7625c1ee6575239f20ea501b0ba8342f8dcea6020692411fc177e7f101edd81a48bb3885e1d1cbece2d6ecd1a4d7640f0f78de109a97eeea9  nim-config-fix-paths.patch
 4f94829c0e0692b5563f871779b53d3639ffe0926aaacfc54a346fbc56fdad999ddbbeda894f54a243ff21c05dbc29668b3ae93c01b319f573d1b585116e2334  nim-gdb-fix-posix-and-sysroot.patch
 4bff5b687fc4154a4b3c8e888e4fcdd2340acfcc87b1a5eeaa9feb173cadd6047bd73d68983461c1edcec232aca6014dbeab8efaedcf4d8a52662780de4b51d3  nim-config-enable-ucontext.patch
 89bee424af033117d110d0948f7c34ceed14d635ad82ed5bac74a5541c29cdc8e3f8e6922559e9bada3f4505bd227c9e42b0d3f0526a95f6aad47582cb4651bc  nim-pthreads-fix-define.patch
-2fa15a86d7f711c280f327496619185a1d8aaef29514c0d566378d8827a69b6954e99ee378ddf914b257ca014dd189d3671c222f5872024dd17a306c4eb0aa4b  nim-fix-32-bit-time.patch
+fc89ca051896c9991bdb2be68c9717a03ed21a0a46edb10c0c786c3f8d13be44bddd5592b8490ed9c89c9e176f2b2b46c96cbe89deb0932f6d49ef1feafd965b  nim-fix-32-bit-time.patch
 "
