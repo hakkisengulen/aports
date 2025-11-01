@@ -37,6 +37,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=MinSizeRel \
 		-DNEKO_JIT_DISABLE=ON \
 		-DRELOCATABLE=OFF \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
 		-DRUN_LDCONFIG=OFF
 	cmake --build build
 }
