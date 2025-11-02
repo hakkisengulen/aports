@@ -1,7 +1,7 @@
 # Contributor: Hugo Wang <w@mitnk.com>
 # Maintainer: Hugo Wang <w@mitnk.com>
 pkgname=cicada
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=0
 pkgdesc="A bash-like Unix shell"
 url="https://github.com/mitnk/cicada"
@@ -37,6 +37,6 @@ package() {
 }
 
 sha512sums="
-fdb0c8284557a0a0c28808633e2e9fdce600908b7d676273fa918036f01c6cb34d40aaee1bd3140a2ef77389f2cce784856e7b10aaf0221bc0255a39441d4c41  cicada-1.1.2.tar.gz
-65dde847e839accdf751a747c9098fab0dbcdb1d783fdc69279d0b344ad0312a799256064190fa372e86dcaa600e698ab3b253e0db73706174cd8e945ab64ecf  unbundle-sqlite.patch
+becadd3f53c14d08c9125757b1f7c3a9cb37c8f6d104558ddb86bd1b9a2e835b245c78141d454317c1cf739fe5ac6c97dc6d64525b79e5773bd1cd1ee391e4db  cicada-1.1.3.tar.gz
+de9b77ace9c9554590ce038b84b0aa6a2ec0cc941b38493d35afd747bfcf0def9487364ed692f8332fc7eee7df365789c9c245447c22fe6692f8eaa003b34e23  unbundle-sqlite.patch
 "
