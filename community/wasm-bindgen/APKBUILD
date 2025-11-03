@@ -11,7 +11,7 @@ makedepends="cargo-auditable"
 source="https://github.com/rustwasm/wasm-bindgen/archive/refs/tags/$pkgver/wasm-bindgen-$pkgver.tar.gz
 	Cargo.lock
 	"
-options="net !check" # most tests fail outside of x86_64
+options="net"
 
 prepare() {
 	# https://github.com/rustwasm/wasm-bindgen/issues/1819
