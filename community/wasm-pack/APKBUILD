@@ -22,7 +22,7 @@ makedepends="
 	zstd-dev
 	"
 source="https://github.com/rustwasm/wasm-pack/archive/refs/tags/v$pkgver/wasm-pack-v$pkgver.tar.gz"
-options="net !check" # most tests fail outside of x86_64
+options="net"
 
 export OPENSSL_NO_VENDOR=1
 
