@@ -1,0 +1,42 @@
+# Contributor: Zach DeCook <zachdecook@librem.one>
+maintainer="Leon White <badfunkstripe@gmail.com>"
+pkgname=py3-pidng
+_pyname=PiDNG
+pkgver=4.0.9
+pkgrel=0
+_commit=84278351ca9b6fa0421aae5e0d02718c4a0be4cc
+pkgdesc="Python utility for creating Adobe DNG files from RAW image data"
+url="https://github.com/schoolpost/PiDNG"
+arch="all"
+license="MIT"
+source="$pkgname-$pkgver.tar.gz::https://github.com/schoolpost/PiDNG/archive/$_commit.tar.gz"
+depends="py3-numpy"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-wheel
+	python3-dev
+	"
+builddir="$srcdir/$_pyname-$_commit"
+subpackages="$pkgname-pyc"
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --system-site-packages testenv
+	testenv/bin/python3 -m installer .dist/*.whl
+	testenv/bin/python3 examples/raw2dng.py
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+sha512sums="
+bd75e4467503dedb07ada427688fd683ff89c5a8c991f246b6d7761d11223dee3371215434a946ffe4cee2d50aa4229d07fe464bd4f8973b6469237735f02e2b  py3-pidng-4.0.9.tar.gz
+"
