@@ -1,0 +1,54 @@
+# Contributor: Zach DeCook <zachdecook@librem.one>
+maintainer="Leon White <badfunkstripe@gmail.com>"
+pkgname=py3-simplejpeg
+_pyname=simplejpeg
+pkgver=1.9.0
+pkgrel=0
+pkgdesc="Simple python package for fast JPEG encoding and decoding"
+url="https://gitlab.com/jfolz/simplejpeg"
+arch="all"
+license="MIT"
+source="
+	https://gitlab.com/jfolz/simplejpeg/-/archive/$pkgver/simplejpeg-$pkgver.tar.gz
+	no-static-libs.patch
+"
+makedepends="
+	libjpeg-turbo-dev
+	py3-gpep517
+	py3-numpy-dev
+	py3-setuptools
+	py3-wheel
+	python3-dev
+	"
+checkdepends="
+	py3-pillow
+	py3-pytest
+	"
+subpackages="$pkgname-doc $pkgname-pyc"
+builddir="$srcdir/$_pyname-$pkgver"
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+
+	cd .testenv
+	bin/python3 -m pytest --import-mode=importlib ..
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+
+sha512sums="
+22a1e7768d046de0c4c98317a11c8fb6c1c9b73477bdba1da5a7eb2abbad8992fbe107a9edc813be1756ec285cc90238fdb47a5a12adee6712e0c61501f7267c  simplejpeg-1.9.0.tar.gz
+fef81978a128e740c5826945e684950b5a91c4199442e6b7f2b0b1a73e5eaf019e1aceb2621805c574f8ccff851751275585fdae1a090f03d309728e7d95fa30  no-static-libs.patch
+"
