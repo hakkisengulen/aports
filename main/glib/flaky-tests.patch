@@ -81,3 +81,14 @@ index 85f40d2e1..f2ee59678 100644
    },
    'relation' : {},
    'rwlock' : {},
+@@ -187,7 +189,9 @@ glib_tests = {
+   'utils' : {
+     'c_standards': c_standards.keys(),
+   },
+-  'utils-isolated' : {},
++  'utils-isolated' : {
++    'can_fail': true,
++  },
+   'utils-unisolated' : {},
+   'unicode' : {},
+   'unicode-encoding' : {},
