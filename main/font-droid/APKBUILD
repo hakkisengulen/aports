@@ -2,7 +2,7 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=font-droid
 pkgver=20200215
-pkgrel=5
+pkgrel=6
 pkgdesc="General-purpose fonts released by Google as part of Android."
 url="https://code.google.com/android/"
 arch="noarch"
