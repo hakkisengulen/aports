@@ -3,7 +3,7 @@
 pkgname=font-liberation
 _fontname=${pkgname#font-}
 pkgver=2.1.5
-pkgrel=2
+pkgrel=3
 pkgdesc="Fonts to replace commonly used Microsoft Windows fonts"
 url="https://github.com/liberationfonts/liberation-fonts"
 license="OFL-1.1"
