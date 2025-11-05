@@ -1,7 +1,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=libxpm
 pkgver=3.5.17
-pkgrel=0
+pkgrel=1
 pkgdesc="X11 pixmap library"
 url="https://xorg.freedesktop.org/"
 arch="all"
