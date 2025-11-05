@@ -69,6 +69,7 @@ build() {
 		-DWITH_PYTHON=ON \
 		-DWITH_AQBANKING=ON \
 		-DWITH_OFX=OFF \
+		-DWITH_SQL=ON \
 		$crossopts
 
 	cmake --build build
