@@ -1,0 +1,288 @@
+# Contributor: Díaz Urbaneja Diego <sodomon2@gmail.com>
+maintainer="Díaz Urbaneja Diego <sodomon2@gmail.com>"
+pkgname=virtualbox
+pkgver=7.2.4
+pkgrel=0
+pkgdesc="General-purpose full virtualizer for x86 hardware"
+url="https://www.virtualbox.org"
+arch="x86_64" # TODO
+license="GPL-3.0-only AND CDDL-1.0"
+install="$pkgname.pre-install"
+depends="
+	alsa-lib
+	device-mapper-libs
+	glu
+	mesa
+	libcap
+	liblzf
+	libcurl
+	libvpx
+	libxslt
+	libtpms
+	libxrandr
+	libxcursor
+	libxext
+	linux-pam
+	libxcb
+	lvm2
+	opus
+	qt6-qtbase
+	qt6-qtscxml
+	qt6-qttools
+	sdl12-compat
+	$pkgname-modules-vboxdrv
+	$pkgname-modules-vboxnetadp
+	$pkgname-modules-vboxnetflt
+	"
+makedepends="
+	alsa-lib-dev
+	bison
+	curl-dev
+	flex
+	glib-dev
+	glu-dev
+	glslang
+	iasl
+	kbuild
+	mesa-dev
+	libcap-dev
+	liblzf-dev
+	libtpms-dev
+	libvncserver-dev
+	libvpx-dev
+	libxcomposite-dev
+	libxinerama-dev
+	libxslt-dev
+	libxcursor-dev
+	libxrandr-dev
+	lvm2-dev
+	libxmu-dev
+	linux-pam-dev
+	opus-dev
+	perl
+	pulseaudio-dev
+	qt6-qtbase-dev
+	qt6-qtscxml-dev
+	qt6-qttools-dev
+	sdl12-compat-dev
+	xorg-server-dev
+	yasm
+	"
+# !check: fails with validationkit-build-linux and the postcheck()
+# textrels: for the .r0 and .fd files
+options="!check textrels"
+subpackages="$pkgname-modules-vboxdrv::noarch
+	$pkgname-modules-vboxnetadp::noarch
+	$pkgname-modules-vboxnetflt::noarch
+	"
+source="$pkgname-$pkgver.tar.bz2::https://download.virtualbox.org/virtualbox/$pkgver/VirtualBox-$pkgver.tar.bz2
+	013-Makefile.patch
+	019-libxml-2-12.patch
+	030-curl-8.16.patch
+	glibc-symvers.patch
+	musl-dlmopen.patch
+	musl-fix.patch
+	musl-no-glibc.patch
+	musl-off_t.patch
+	musl-testcase-fixes.patch
+	LocalConfig.kmk
+	virtualbox.conf
+	60-vboxdrv.rules
+	"
+builddir="$srcdir/VirtualBox-$pkgver"
+_srcmod="$builddir/out/linux.amd64/release/bin/src"
+
+prepare() {
+	default_prepare
+	rm -rf "$builddir/tools" "$builddir"/kBuild/bin/linux.amd64/*
+
+	# fix qt6 unit not found with kbuild system files
+	for f in kDepIDB kDepObj kDepPre kObjCache kmk kmk_append \
+		kmk_ash kmk_cat kmk_chmod kmk_cmp kmk_cp kmk_echo kmk_expr \
+		kmk_gmake kmk_install kmk_ln kmk_md5sum kmk_mkdir kmk_mv \
+		kmk_printf kmk_redirect kmk_rm kmk_rmdir kmk_sed kmk_sleep \
+		kmk_test kmk_time kmk_touch; do
+		ln -s "/usr/bin/$f" "$builddir/kBuild/bin/linux.amd64/$f"
+	done
+
+	cp "$srcdir"/LocalConfig.kmk LocalConfig.kmk
+}
+
+build() {
+	./configure --nofatal \
+		--disable-docs \
+		--disable-kmods \
+		--disable-python \
+		--disable-hardening \
+		--disable-java \
+		--enable-vde \
+		--with-makeself=/bin/echo
+		source ./env.sh
+
+	kmk all
+}
+
+package() {
+	cd out/linux.amd64/release/bin
+	for dir in bin lib/virtualbox/components \
+		share/virtualbox; do
+		mkdir -p "$pkgdir"/usr/"$dir"
+	done
+
+	install -m0755 VBox.sh "$pkgdir"/usr/bin/VBox
+	for f in VirtualBox VBoxManage VBoxHeadless \
+		VBoxBalloonCtrl; do
+		ln -sf VBox "$pkgdir/usr/bin/$f"
+	done
+
+	# components
+	install -m0755 components/* -t "$pkgdir"/usr/lib/virtualbox/components
+	strip "$pkgdir"/usr/lib/virtualbox/components/*.so
+
+	# libs
+	install -m0755 *.so "$pkgdir"/usr/lib/virtualbox
+	install -m0644 *.r0 *.fd "$pkgdir"/usr/lib/virtualbox
+
+	# bin
+	install -m0755 VirtualBoxVM VBoxHeadless VBoxNetDHCP VBoxNetAdpCtl \
+		VBoxNetNAT -t "$pkgdir"/usr/lib/virtualbox
+
+	install -m0755 VirtualBox VBoxManage VBoxSVC VBoxExtPackHelperApp \
+		VBoxBalloonCtrl -t "$pkgdir"/usr/lib/virtualbox
+
+	for f in VirtualBox VirtualBoxVM VBoxManage VBoxHeadless \
+		VBoxBalloonCtrl VBoxNetAdpCtl VBoxNetDHCP VBoxNetNAT VBoxSVC \
+		VBoxExtPackHelperApp; do
+		strip "$pkgdir"/usr/lib/virtualbox/$f
+		strip "$pkgdir"/usr/lib/virtualbox/*.so
+	done
+
+	# locales
+	install -d -m0755 "$pkgdir/usr/lib/virtualbox/nls"
+	install -m0755 nls/*.qm -t "$pkgdir/usr/lib/virtualbox/nls"
+
+	# scripts
+	install -m0755 VBoxCreateUSBNode.sh VBoxSysInfo.sh \
+		-t "$pkgdir"/usr/share/virtualbox
+
+	# icons and desktop
+	install -Dm644 VBox.png "$pkgdir"/usr/share/pixmaps/VBox.png
+	install -Dm644 virtualbox.desktop "$pkgdir"/usr/share/applications/virtualbox.desktop
+	install -Dm644 virtualbox.xml "$pkgdir"/usr/share/mime/packages/virtualbox.xml
+	sed -i -e "s|Icon=VBox|Icon=VBox.png|" "$pkgdir"/usr/share/applications/virtualbox.desktop
+
+	install -d "$pkgdir"/usr/share/icons/hicolor
+	for i in icons/*; do
+		ldir=$(basename "$i")
+		install -d "$pkgdir/usr/share/icons/hicolor/$ldir/mimetypes"
+		cp -a "$i"/* "$pkgdir/usr/share/icons/hicolor/$ldir/mimetypes"
+	done
+
+	# configuration file
+	mkdir -p "$pkgdir"/etc/vbox
+	echo 'INSTALL_DIR=/usr/lib/virtualbox' > "$pkgdir"/etc/vbox/vbox.cfg
+
+	# licenses
+	install -D -m0644 "$builddir"/COPYING "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -D -m0644 "$builddir"/COPYING.CDDL "$pkgdir/usr/share/licenses/$pkgname/LICENSE.CDDL"
+
+	# files for unattended installs
+	mv 'UnattendedTemplates' "${pkgdir}/usr/share/virtualbox/"
+
+	# Install rules.d file.
+	install -Dm0644 "$srcdir"/60-vboxdrv.rules "$pkgdir"/usr/lib/udev/rules.d/60-vboxdrv.rules
+
+	# Install modules-load.d file.
+	install -Dm0644 "$srcdir"/virtualbox.conf "$pkgdir"/usr/lib/modules-load.d/virtualbox.conf
+}
+
+vboxdrv() {
+	pkgdesc="vboxdrv Kernel module source"
+	depends="akms"
+
+	mkdir -p "$subpkgdir"/usr/src/
+	cd $_srcmod
+
+	sed -i 's|obj ?= $(CURDIR)||g' "$_srcmod"/vboxdrv/Makefile
+	sed -i 's|include $(obj)/Makefile-header.gmk|include /usr/src/vboxdrv/Makefile-header.gmk|g' \
+		"$_srcmod"/vboxdrv/Makefile
+
+	sed -i 's|include $(obj)/Makefile-footer.gmk|include /usr/src/vboxdrv/Makefile-footer.gmk|g' \
+		"$_srcmod"/vboxdrv/Makefile
+
+	cat >vboxdrv/AKMBUILD <<-EOF
+	modname=vboxdrv
+	modver=$pkgver-r$pkgrel
+	built_modules='vboxdrv.ko'
+	EOF
+
+	# fix compiling vboxnetadp and vboxnetflt
+	echo -e 'build() {
+	make $MAKEFLAGS -C "$kernel_srcdir" M="$builddir" src="$srcdir" modules
+	cp $builddir/Module.symvers $srcdir\n}' >> vboxdrv/AKMBUILD
+
+ 	mv vboxdrv/ "$subpkgdir"/usr/src/
+ 	chmod 777 $subpkgdir/usr/src/vboxdrv/
+}
+
+vboxnetadp() {
+	pkgdesc="vboxnetadp Kernel module source"
+	depends="$pkgname-modules-vboxdrv"
+
+	mkdir -p "$subpkgdir"/usr/src/
+	cd $_srcmod
+
+	sed -i 's|obj ?= $(CURDIR)||g' "$_srcmod"/vboxnetadp/Makefile
+	sed -i 's|include $(obj)/Makefile-header.gmk|include /usr/src/vboxnetadp/Makefile-header.gmk|g' \
+		"$_srcmod"/vboxnetadp/Makefile
+
+	sed -i 's|include $(obj)/Makefile-footer.gmk|include /usr/src/vboxnetadp/Makefile-footer.gmk|g' \
+		"$_srcmod"/vboxnetadp/Makefile
+
+	cat >vboxnetadp/AKMBUILD <<-EOF
+	modname=vboxnetadp
+	modver=$pkgver-r$pkgrel
+	built_modules='vboxnetadp.ko'
+	EOF
+
+	mv vboxnetadp/ "$subpkgdir"/usr/src/
+}
+
+vboxnetflt() {
+	pkgdesc="vboxnetflt Kernel module source"
+	depends="$pkgname-modules-vboxdrv"
+
+	mkdir -p "$subpkgdir"/usr/src/
+	cd $_srcmod
+
+	sed -i 's|obj ?= $(CURDIR)||g' "$_srcmod"/vboxnetflt/Makefile
+	sed -i 's|include $(obj)/Makefile-header.gmk|include /usr/src/vboxnetflt/Makefile-header.gmk|g' \
+		"$_srcmod"/vboxnetflt/Makefile
+
+	sed -i 's|include $(obj)/Makefile-footer.gmk|include /usr/src/vboxnetflt/Makefile-footer.gmk|g' \
+		"$_srcmod"/vboxnetflt/Makefile
+
+	cat >vboxnetflt/AKMBUILD <<-EOF
+	modname=vboxnetflt
+	modver=$pkgver-r$pkgrel
+	built_modules='vboxnetflt.ko'
+	EOF
+
+	mv vboxnetflt/ "$subpkgdir"/usr/src/
+}
+
+sha512sums="
+49bf9d860ef2f7393c3da9fc0c267358a5a70657a3664a3075e233f4c1c0785921d9b020c2f8d52c11022c3f92923b181c14893e50264b5dbbf9898336faa174  virtualbox-7.2.4.tar.bz2
+53b31045be6828505f1746634468692d02210e384ea7a54315cf349fada640f84378b7c62a92870265f4dd4329c770d9c07ff6b83174db0951ec9562944bd25c  013-Makefile.patch
+8e1b59e13dc833398a81fff44f26d1310a1759007a2451d60f2e0db913607ca662b5e13cfddca64e62f8987db28d16ac3ac95afad7f0a65980924f2a39df147b  019-libxml-2-12.patch
+3f471fdb1ab036dde8d7664cba8be95c3d88f3933940f16bad169f3dd4be67e34feb0c4951ade2445181d0a6b53bbfd0435aec976e33e894c01e89df22b71aa3  030-curl-8.16.patch
+ce9f805c3557fe73f778bb98d6f94c6d14e0db752a5c53c64af84a466c8f341c0675205d294431e5ad37aa2ef364d40e6618a422b5c3b3266284fc50f0e69ee8  glibc-symvers.patch
+8b3708cbc3f80b3a79aedfaecd73c99ee521b602466aafca6623588029d419a66f5a5ab48fc4ff1b9b50de56053b7ed33f187fbd86825aea628cb2ca36018e2d  musl-dlmopen.patch
+c00676f0e878f8ac76d1dd4c197e9ac6e425c62ec57e1fcd200fe16f4d489f713080fd7b8b53bded9886d727df9fcc1cc8aab7457a674fee90fa120848f68ed9  musl-fix.patch
+c339b985943ecf7e55ce9f09d01313d6bc252023a3811e11c98b7685a375953cc264ec80c012d324bc31d3ebeccfdae5164380673e14172286556b9484913d32  musl-no-glibc.patch
+d6e6ea23a26871f40041b07c83dbd87b3010e6dbb89a365ae2204061a78245b7216dee60e2dd84d0b1d56bd5ec2c9320e68e6106a29523b063eb3862b5b24ded  musl-off_t.patch
+89fae33cf938e093848b7ec4dd846e8e639661c47335721187ea7b63dc5b54659f29f522b69c321f08b4dbeced9f52b57411369c4dd5eae87779aa8d5af565b1  musl-testcase-fixes.patch
+c3a9e2a542de8799a3c63ca3eb3e1be42d8f0e9af1caa48788dd3d3754d0225ac502709333812096e170c29a20b4c7e1059c1dcba669a76505885d2fe4da1c06  LocalConfig.kmk
+7cafb7eb3166641a3dbec551a77f7e00d6da59bceaebba401e7c9b34259fab00aa8b1bdd33e9b7ac4c3531811bdea6ce056a1de2e0694f2e90f1984924fb656d  virtualbox.conf
+8f368adb7f7a90699c99d4df392d0539a4b3f23d83f6906a3aed7b3fd2ff011189934e415e2b4947e951893a6484812915ccaf7b8d4cf801fc66049371c1223f  60-vboxdrv.rules
+"
