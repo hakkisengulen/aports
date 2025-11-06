@@ -1,0 +1,23 @@
+--- a/pytest_tempdir/plugin.py	2025-11-06 04:00:47.233352796 +0000
++++ b/pytest_tempdir/plugin.py	2025-11-06 04:00:57.417391992 +0000
+@@ -101,10 +101,16 @@
+         # session
+         mpatch.setattr(self.config, '_tempdir', self, raising=False)
+         # Register the cleanup actions
+-        self.config._cleanup.extend([
+-            mpatch.undo,
+-            self._clean_up_tempdir
+-        ])
++        # Use add_cleanup() for pytest >= 5.2
++        if hasattr(self.config, 'add_cleanup'):
++            self.config.add_cleanup(mpatch.undo)
++            self.config.add_cleanup(self._clean_up_tempdir)
++        else:
++            # Fallback for older pytest
++            self.config._cleanup.extend([
++                mpatch.undo,
++                self._clean_up_tempdir
++            ])
+         self.tempdir = tempdir
+ 
+     def _clean_up_tempdir(self):

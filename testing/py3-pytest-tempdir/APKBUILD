@@ -1,0 +1,43 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-pytest-tempdir
+pkgver=2019.10.12
+pkgrel=0
+pkgdesc="Predictable and repeatable tempdir support for pytest"
+url="https://github.com/saltstack/pytest-tempdir"
+arch="noarch"
+license="Apache-2.0"
+depends="py3-pytest"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-wheel
+	"
+checkdepends="py3-pytest"
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/p/pytest-tempdir/pytest-tempdir-$pkgver.tar.gz
+	fix-pytest-cleanup.patch"
+builddir="$srcdir/pytest-tempdir-$pkgver"
+options="!check" # no tests
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+416cf92ecd462fda94cb4ae652d1aa355d9a5776b790d8f8c1f2a6c8805a529a54ca376e57d5b14bd75104b478801db9f7ef1110a7a26b2b3e4b4ee7c1c583a8  pytest-tempdir-2019.10.12.tar.gz
+947fd32db6ac6c158a1daf7da12be2f24bc37776efd8f50466bfdaf69490c582b279460ec8c470eb71c22d1d1619bd04777afe6da32ecbce3560d149d5ba9798  fix-pytest-cleanup.patch
+"
