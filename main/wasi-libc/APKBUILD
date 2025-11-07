@@ -3,7 +3,7 @@
 pkgname=wasi-libc
 pkgver=0.20250204
 _gitrev=e9524a0980b9bb6bb92e87a41ed1055bdda5bb86
-pkgrel=1
+pkgrel=2
 pkgdesc="WASI libc implementation for WebAssembly"
 url="https://github.com/WebAssembly/wasi-libc"
 arch="all"

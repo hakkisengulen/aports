@@ -1,7 +1,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=font-dejavu
 pkgver=2.37
-pkgrel=6
+pkgrel=7
 pkgdesc="Font family based on the Bitstream Vera Fonts with a wider range of characters"
 url="https://dejavu-fonts.github.io/"
 arch="noarch"

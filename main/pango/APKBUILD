@@ -3,7 +3,7 @@
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=pango
 pkgver=1.56.4
-pkgrel=0
+pkgrel=1
 pkgdesc="library for layout and rendering of text"
 url="https://www.pango.org/"
 arch="all"

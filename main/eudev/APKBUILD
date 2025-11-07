@@ -3,7 +3,7 @@
 pkgname=eudev
 pkgver=3.2.14
 _pkgver=${pkgver/_pre/-pre}
-pkgrel=5
+pkgrel=6
 pkgdesc="init system agnostic fork of systemd-udev"
 url="https://github.com/eudev-project/eudev"
 arch="all"
