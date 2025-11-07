@@ -1,0 +1,44 @@
+# Contributor: John D. Rowell <me@jdrowell.com>
+# Maintainer: John D. Rowell <me@jdrowell.com>
+pkgname=age-plugin-fido2-hmac
+pkgver=0.3.1
+pkgrel=0
+pkgdesc="Age plugin to encrypt/decrypt using FIDO2 hmac-secret extension"
+url="https://github.com/olastor/age-plugin-fido2-hmac"
+arch="all"
+license="MIT"
+makedepends="go libfido2-dev"
+depends="libfido2"
+options="!check net"
+source="$pkgname-$pkgver.tar.gz::https://github.com/olastor/age-plugin-fido2-hmac/archive/refs/tags/v$pkgver.tar.gz
+        x86-compatible-slice.patch.other"
+builddir="$srcdir/$pkgname-$pkgver"
+
+prepare() {
+	default_prepare
+
+        # we need to patch a dependency
+	git clone https://github.com/olastor/go-libfido2.git "$srcdir/go-libfido2"
+	patch -d "$srcdir/go-libfido2" -p1 < "$srcdir/x86-compatible-slice.patch.other"
+	cd "$builddir"
+	go mod edit -replace github.com/olastor/go-libfido2=../go-libfido2
+}
+
+build() {
+	cd "$builddir"
+	make build
+}
+
+check() {
+	cd "$builddir"
+	go test ./...
+}
+
+package() {
+	install -Dm755 "$builddir/$pkgname" "$pkgdir/usr/bin/$pkgname"
+}
+
+sha512sums="
+6f9a3b82659728f53c2d77284a8e5c539271e0f6061f433e2f494d5f6f33666f55ece8e928b3e2a3249514ef2da10cfb81d0e8e3ee8fd05d849dac935f54ba38  age-plugin-fido2-hmac-0.3.1.tar.gz
+ec790a83a7b85f025d6c300d3424898ffd95b21813fd0021baf5ac993fc546164e00a3f6b96ac5827dcca96863c8a3ed8856976ab85cfc0774465758f6071bee  x86-compatible-slice.patch.other
+"
