@@ -1,26 +1,23 @@
 maintainer="Strange Person <_strangeperson@disroot.org>"
 pkgname=rpxy
-pkgver=0.10.2
+pkgver=0.10.3
 pkgrel=0
-_rustls_acme_commit="7501442d9461a1c528accd1777e6a1928222537c"
+_rustls_acme_commit="4fa73883684c09d45f74bcab4f885cfdf218357c"
 _rusty_http_cache_semantics_commit="e5069f9dbb9db846b29d6dafa4a0186c930cf906"
-_s2n_quic_commit="814e0348b5ee3aa72083a722c34d7446c91cfc69"
+_s2n_quic_commit="ad596e698873579c710c9edccb022616236c2c6a"
 pkgdesc="A simple and ultrafast HTTP reverse proxy, written in Rust. Pronounced [ahr-pik-see]"
 url="https://rpxy.io/"
 arch="all"
 license="MIT"
-options="!check" # TODO no test suite yet
+options="!check" # TODO no test suite
 makedepends="
-	cargo-auditable
 	clang21-dev
-	ninja-build
-	ninja-is-really-ninja
 	cmake
-	rust
+	ninja-is-really-ninja
+	cargo-auditable
 "
-pkgusers="$pkgname"
-pkggroups="$pkgname"
 install="$pkgname.pre-install"
+subpackages="$pkgname-doc $pkgname-openrc"
 source="
 	$pkgname.initd
 	$pkgname.confd
@@ -41,10 +38,6 @@ prepare() {
 		"$builddir"/submodules/rusty-http-cache-semantics
 	mv "$srcdir"/s2n-quic-$_s2n_quic_commit/* "$builddir"/submodules/s2n-quic
 
-	# TODO remove it when a new tag is released
-	# without this cargo-auditable won't build the package
-	sed --in-place 's/dep://' "$builddir"/rpxy-lib/Cargo.toml
-
 	cargo fetch --target="$CHOST" --locked
 }
 
@@ -53,19 +46,22 @@ build() {
 }
 
 package() {
-	install -Dm755 target/release/rpxy "$pkgdir"/usr/bin/rpxy
+	install -m755 -D target/release/rpxy "$pkgdir"/usr/bin/rpxy
 
-	install -Dm755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
-	install -Dm644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
-	install -Dm644 "$srcdir"/$pkgname.toml -t "$pkgdir"/etc/$pkgname/
+	install -m755 -D "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -m644 -D "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
+	install -m644 -D "$srcdir"/$pkgname.toml -t "$pkgdir"/etc/$pkgname/
+
+	install -m644 -D "$builddir"/LICENSE \
+		 "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }
 
 sha512sums="
 3e5d4a2e689906d573b20223ad0448136a92126ce9a84e476b3f6b4eec6f3288076c0d6e3f0f228e952f9f0fb83614033a4be0306ec5bc016f6da97deed31772  rpxy.initd
-593be4cf8322dc4d4abbcc0b458863079b91f39edf12d82a22d8165071dfd43e131f8cde66c660ad840ac44b0387bd63893d0f74afb264bbd945d60a56ac43d3  rpxy.confd
+a29c59eb1e6671a9858995643d8ed5adb68a0f607ce63fd0f2d4f3d01744d995267f503d4830fb39735347eed35e8dde1303ecffbcddc364e0c1db0206aaae83  rpxy.confd
 4f5226ffa235d4fa269f78e46ccede6e38184fa19c3a43ee78f98b8dbfca415fb612bf4be819f99ac1a15d99fc59402494d221bdd9fa2688b854f6b3a0202a91  rpxy.toml
-4c34c331adad4c070e1856237ef5b1d0c2761961f8511c61244d92a5a60f77e54a604322b379edf728343d18f2c24974ad30d4cb0c7d3aa7e79ce7b1906159fb  rpxy-0.10.2.tar.gz
-1bba8d000241b6d2ad70230a9f1eb6992923aecd78f25d0a54d832de6d2dc01932827e097147b88158d34b5cb9bf2d592792594d9e0def7f7fd3ed7ecb2f606d  rpxy-0.10.2-rustls-acme.tar.gz
-10af5c5eedf99d67f517c65cdc6bb9e04c3c7a9c735cd54923b40466152772e21a024b454e0734d8ccb667c6a8e20520dd25ed13a3971f4969598bf4b9062dd4  rpxy-0.10.2-rusty-http-cache-semantics.tar.gz
-1e10d9a770a9d9518926599407a446043c3d59f20a6ab0a6dc7b775b696a4a2e0c19aeae5a38cba4dece6a2d29966d96aab171229263016b75541de8e19e5eb8  rpxy-0.10.2-s2n-quic.tar.gz
+89ca94fa4f958af520334d142f522066b15ae4073f54042a5df6e9d02ab7a43d8e2dcf37ea53b75defca761ef7e158bf47900afb145afa41fd5563d1809adbc4  rpxy-0.10.3.tar.gz
+ad8d09ff8eb62dba575c6cc3f18dfd8c9c9d86988927439bae9a954ed56bc6ae6b1f3d77f63d4204d80c5752e9fc6b34fba177e020af0b09baaeed9af42360f9  rpxy-0.10.3-rustls-acme.tar.gz
+10af5c5eedf99d67f517c65cdc6bb9e04c3c7a9c735cd54923b40466152772e21a024b454e0734d8ccb667c6a8e20520dd25ed13a3971f4969598bf4b9062dd4  rpxy-0.10.3-rusty-http-cache-semantics.tar.gz
+937d52e5343d6a4cfb033525a2cc57070f34326f6ff147f5de4c4bf81181f943056fef3157a402e75ed646d4e4e0861aa1595febef059ea46209c0c3c18f31f6  rpxy-0.10.3-s2n-quic.tar.gz
 "
