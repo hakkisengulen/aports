@@ -2,7 +2,7 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=signal-desktop
-pkgver=7.76.0
+pkgver=7.78.0
 pkgrel=0
 pkgdesc="A messaging app for simple private communication with friends"
 url="https://github.com/signalapp/Signal-Desktop/"
@@ -66,7 +66,7 @@ options="net !check"
 
 # use _check_depends to validate this
 _libsignalver=0.83.0
-_ringrtcver=2.59.0
+_ringrtcver=2.59.2
 _webrtcver=7339c
 _sqlcipherver=2.4.4
 
@@ -481,9 +481,9 @@ package() {
 }
 
 sha512sums="
-c847d3679df77ca137b4c3345b3b941a08639677efcd5eeea6613572fa90b8ad1b8d1d53e077902d4f47c05c480c408787024906d6917dcbf4a840838bf6d79d  Signal-Desktop-7.76.0.tar.gz
+401ff0aa2ceae8899b5faad75fc52a88f7457d5c06bf10dacaba75da2f2edc3684e33debb71901d2e2caa2435da85bc907dfd66ccca4d2c9ccebed6a32d798b0  Signal-Desktop-7.78.0.tar.gz
 43271a64f65a4cf0e7855fb84476ff811ef248665cb74fdaa9ce12b02d2039abdf8fca28554e7e884eabaa9bdd77e8f5383e6354e589436671675ddab7194d81  libsignal-0.83.0.tar.gz
-ba4a1850bd096470a6370a0bf730550f64df4a2349cacca3b4864ef1a3a04713dd200307b9ad7ba47425322573148d6bd2ce85c11c2a49232d41e739ef5e788d  ringrtc-2.59.0.tar.gz
+76f38e359cb9356c77cf5d2e45f6ec3b4e3bb445c4e2e877a5bff6eb994018c14657ed65c88202e9e5e0a749e767dd0afe344008cc6b2ad29af8318ad318b7fb  ringrtc-2.59.2.tar.gz
 79dd21548329b4ee409fa73b013c18ed4e85038aeef7a4cfe196fd6b5113279da8ad287a259fa6a6b546b52a5a6dd6ae2cb1050007043d25f76d7917dbbbc02d  node-sqlcipher-2.4.4.tar.gz
 06ffb4cdb82f818cc419d42ff2de03977d7e94c5f3eb8ac8a401bcb52ec38fa988c5d757f4bd79e5d9968fa83754fc9046180c950961c90a59eeb6130bf5552f  webrtc-7339c.tar.zst
 8d2d2d82c8546c2dd1fef161b61df79918f8c22235a56a46adb375a0beb4acef12c5fe53e67242a4be97f77adc522ff79b47949c352956c742a70d50f4179f7f  libsignal-auditable.patch
