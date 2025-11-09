@@ -2,7 +2,7 @@
 # Contributor: Bartłomiej Piotrowski <nospam@bpiotrowski.pl>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=libtorrent
-pkgver=0.15.4
+pkgver=0.16.0
 pkgrel=0
 pkgdesc="BitTorrent library written in C++"
 url="https://rakshasa.github.io/rtorrent"
@@ -16,6 +16,7 @@ makedepends="
 	linux-headers
 	openssl-dev>3
 	zlib-dev
+	curl-dev
 	"
 checkdepends="cppunit-dev"
 subpackages="$pkgname-dev"
@@ -44,5 +45,5 @@ package() {
 }
 
 sha512sums="
-a910e675d265ffa63137de513fc02cd4dd59e9509397f3a4f1a4dc2677bf00343f51aca0b8c6e4eb95b2b129befdead8b35ea577a0612a9ae37c743cf7872fc1  libtorrent-0.15.4.tar.gz
+64d4f0d583358dabf4b8f71ebb998908fd9b2d19f9c95cfdcf32e41391353cd26dfbcb537f6a3ff025e1c3cba6a0d26373d1c2bd6302996b5939a762db5eaedd  libtorrent-0.16.0.tar.gz
 "
