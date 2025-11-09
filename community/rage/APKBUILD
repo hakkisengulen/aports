@@ -1,7 +1,7 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=rage
 pkgver=0.11.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Simple, modern and secure encryption tool"
 url="https://github.com/str4d/rage"
 license="MIT OR Apache-2.0"
@@ -9,6 +9,7 @@ arch="all !s390x" # fails to build nix crate
 makedepends="cargo cargo-auditable bzip2-dev fuse3-dev zstd-dev"
 subpackages="
 	$pkgname-doc
+	$pkgname-age-compat:_age_compat
 	$pkgname-bash-completion
 	$pkgname-fish-completion
 	$pkgname-zsh-completion
@@ -58,6 +59,15 @@ package() {
 		install -Dm644 completions/_$cmd \
 			"$pkgdir"/usr/share/zsh/site-functions/_$cmd
 	done
+}
+
+_age_compat() {
+	pkgdesc="Symlink from age to rage for script compatibility"
+	provides="age=$pkgver-r$pkgrel"
+	depends="$pkgname"
+	provider_priority=10 # lowest priority, users should get age by default
+	mkdir -p "$subpkgdir"/usr/bin
+	ln -sf /usr/bin/rage "$subpkgdir"/usr/bin/age
 }
 
 sha512sums="
