@@ -332,8 +332,8 @@ prepare() {
 }
 
 build() {
-	export CFLAGS="$CFLAGS -g1 -D_LARGEFILE64_SOURCE -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
-	export CXXFLAGS="$CXXFLAGS -g1 -D_LARGEFILE64_SOURCE -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
+	export CFLAGS="$CFLAGS -D_LARGEFILE64_SOURCE -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
+	export CXXFLAGS="$CXXFLAGS -D_LARGEFILE64_SOURCE -Wno-builtin-macro-redefined -Wno-deprecated-declarations"
 
 	case "$CARCH" in
 		aarch64) _neon_enabled="-DQT_FEATURE_webengine_arm64_udot_support=OFF"
