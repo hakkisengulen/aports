@@ -3,7 +3,7 @@
 maintainer="Bart Ribbers <bribbers@disroot.org>"
 pkgname=qt6-qtwebengine
 pkgver=6.9.3
-pkgrel=2
+pkgrel=3
 # latest commit of 130-based branch of qtwebengine-chromium
 _chromium_commit="f649291890c799493f6df1356d64c887c2465618"
 pkgdesc="Provides support for web applications using the Chromium browser project"
@@ -52,7 +52,10 @@ makedepends="$depends_dev
 	qt6-qtdeclarative-private-dev
 	samurai
 	"
-subpackages="$pkgname-dev"
+subpackages="
+	$pkgname-dbg
+	$pkgname-dev
+	"
 source="$pkgname-$pkgver.tar.gz::https://github.com/qt/qtwebengine/archive/refs/tags/v$pkgver.tar.gz
 	qtwebengine-chromium-$_chromium_commit.tar.gz::https://github.com/qt/qtwebengine-chromium/archive/$_chromium_commit.tar.gz
 	0001-Enable-building-on-musl.patch
