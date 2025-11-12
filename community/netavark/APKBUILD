@@ -1,7 +1,7 @@
 # Contributor: Michał Polański <michal@polanski.me>
 # Maintainer: Michał Polański <michal@polanski.me>
 pkgname=netavark
-pkgver=1.16.1
+pkgver=1.17.1
 pkgrel=0
 pkgdesc="Container network stack"
 url="https://github.com/containers/netavark"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-2cb1c68fc13b0cb1773c1310beea48210ef2151e333b2c7f3896638b90411ce2d239dc011ac28a1a17a19def544597fd5da8c0ca023c80912632c27aba68fc39  netavark-1.16.1.tar.gz
+44b2082c0493560ff24ec8011141041c6b00c259fb6b629573ae4a55a8f854f999503b5717400cb000e47a94f1a6c8bd13377be58ad253a505e2048a50e31825  netavark-1.17.1.tar.gz
 "
