@@ -1,8 +1,8 @@
 # Contributor: techknowlogick <techknowlogick@gitea.com>
 # Maintainer: techknowlogick <techknowlogick@gitea.com>
 pkgname=helm
-pkgver=3.19.0
-pkgrel=1
+pkgver=4.0.0
+pkgrel=0
 pkgdesc="The Kubernetes Package Manager"
 url="https://helm.sh/"
 arch="all"
@@ -46,7 +46,7 @@ export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 export GOFLAGS="$GOFLAGS -modcacherw"
 
 build() {
-	make GOFLAGS="$GOFLAGS" GIT_TAG="v$pkgver" GIT_COMMIT="" GIT_DIRTY=""
+	make build GOFLAGS="$GOFLAGS" GIT_TAG="v$pkgver" GIT_COMMIT="" GIT_DIRTY=""
 
 	./bin/helm completion bash > $pkgname.bash
 	./bin/helm completion fish > $pkgname.fish
@@ -54,7 +54,7 @@ build() {
 }
 
 check() {
-	make test-unit GOFLAGS="$GOFLAGS"
+	make test-coverage GOFLAGS="$GOFLAGS"
 }
 
 package() {
@@ -66,6 +66,6 @@ package() {
 }
 
 sha512sums="
-39e990124111853d4dc6dcdc732a1adba4484f7a641e0baa3734e7a97cd5d0809420032b4ac090b61cffdb5b0a928e4a592db12c355da437c5a54cddf9b31533  helm-3.19.0.tar.gz
+d3455def42fef6619c2d9d7e7b9d32372e7ab6b903a180b0a1ba578ced7ae119c73082b1e3f907e61db480524db84e1badd75cb099503226742c21e952262e6f  helm-4.0.0.tar.gz
 e76132b99ffa3429d4da7f8f2dc165976bcf7cf1e85646ae15cdef166148ea9637cedccd7a9f3705251fbde0d48d4dbc4635088ad7de58d007380cd0358088e7  unset-CGO_ENABLED.patch
 "
