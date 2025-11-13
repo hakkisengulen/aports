@@ -1,6 +1,6 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=bazaar
-pkgver=0.5.8
+pkgver=0.5.10
 pkgrel=0
 pkgdesc="New App Store for GNOME"
 url="https://github.com/kolunmi/bazaar/"
@@ -16,6 +16,7 @@ makedepends="
 	libdex-dev
 	libsoup3-dev
 	libxmlb-dev
+	md4c-dev
 	meson
 	yaml-dev
 	"
@@ -39,6 +40,6 @@ package() {
 }
 
 sha512sums="
-28e43430921e852a73b53583773a9df7692910f9e41ff9596deb2ff4e74dcc66f3420f69ad9ceca1e67f36108524e369163aebae8a1448f211b549ee32ed120d  bazaar-0.5.8.tar.gz
+5f88ba137ac82ed6a2d7c7638261a4d382aa59163a7263734d9124d587098ef4377557a5c97e0e1c03de4679e387100a6c799c706c0e0379962328f71cca7822  bazaar-0.5.10.tar.gz
 ee7c730fd635405709057e917249cf9130990520f767fff9e5cf3aaeb1b5104bed71b0ca6ed36b7d85fad0637a9259052d07177677b631286fcaf5e7bdb8873c  strcasestr.patch
 "
