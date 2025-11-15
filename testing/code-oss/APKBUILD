@@ -1,9 +1,9 @@
 maintainer="lauren n. liberda <lauren@selfisekai.rocks>"
 pkgname=code-oss
-pkgver=1.105.1
-pkgrel=1
+pkgver=1.106.0
+pkgrel=0
 # get this from vscodium
-_productjson=f81d3d53ad4f7fdb48ca8c2211673936b6424873
+_productjson=cec35aab947e06d3ff0c9e401e7493ad07b47e5f
 pkgdesc="Visual Studio Code (OSS, with VSX)"
 url="https://github.com/microsoft/vscode"
 arch="aarch64 x86_64" # electron
@@ -31,6 +31,8 @@ install="$pkgname.post-install"
 source="$pkgname-$pkgver.tar.gz::https://github.com/microsoft/vscode/archive/refs/tags/$pkgver.tar.gz
 	product-$_productjson.json::https://github.com/VSCodium/vscodium/raw/$_productjson/product.json
 	launcher
+	disable-cloud.patch
+	disable-signature-verification.patch
 	enable-extensions.patch
 	no-git.patch
 	no-res.patch.noauto
@@ -189,9 +191,11 @@ package() {
 }
 
 sha512sums="
-3cf1e0c8f2cd87914d82769a08a1169ef4a4bae807f3eab50b0cadfa16fb602919169304b28202c5952b6d0a9b55ffb691815f61e17e070802c51454bc6fd2df  code-oss-1.105.1.tar.gz
-b9e73abe7b211f18306147866532346f2d3d073e5e10c193bd613f39e6b0a9487c134f26a34e229e57da1013729ea6e1f644f621562c29b55cd8efe40b2f210f  product-f81d3d53ad4f7fdb48ca8c2211673936b6424873.json
+a1e5f5b2adc78b6cb7555eac11b8bd3f618eaa87f89797f69d47256cb8d26eb12e390896b2a1fd3c9af5a8e7f9e06a6028adb8ce6f663601cd2f12328e86c271  code-oss-1.106.0.tar.gz
+5f66432a7f42738fd3d9f03cd7e4f0a30792130f9a3e0954d1e48e2bbbf995f136acb9e17117e15b2128dfa2b61002a3c25f85d999fe8ca273376bc9074117a0  product-cec35aab947e06d3ff0c9e401e7493ad07b47e5f.json
 cca94a1762eec922b6fc4a93301087588455a82ea0e19733cb1067deec1fc64e05d466613860820d680dd8cf16e2aca30bc11afc84a315de1a9c2cb12854cbea  launcher
+aa8be7d27e08df5814a3c935b2c670eb11f061815c2dcd007e8613d25e59740ead9a210a1943799c2fbf655d4f389c485849595e0adc52579eeea9669efb12b6  disable-cloud.patch
+a372d241d2383af7399678de4d48ad862d959b1d1560c30bf9662e1c733d1fbea56c546a36c272a9363c1f36cc958984afdd2a4c7ca9f6112ed2f8c3766fd477  disable-signature-verification.patch
 9f36c7fa6f0fd6a516f8e22c47f53013337985e59085bf1ea70165d42a513a92aa2a7a99ef0715e752c7190fd39ba703d405838e61bcfb60cabe47c421781eb4  enable-extensions.patch
 4f10b14aaab71e69652662dea0dd5ba00d996282bc864743210185d93a9b7c54c71942fe1e7cd630abd914e3c770eca6c2110c13fb6a8c5e728c5172d1d0cd9f  no-git.patch
 48e46bd2ec1490e456a9227c4d74eae5e5c6a7e48a98f8f463370bf60eb7fcb140337e3e02577dea1eabbc48174e2e3b31a4717a945d5dc21ccdbfd3a9807349  no-res.patch.noauto
