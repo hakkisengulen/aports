@@ -1,0 +1,22 @@
+--- a/abuild.in
++++ b/abuild.in
+@@ -2659,7 +2659,7 @@ rootbld() {
+ 		${APORTS_BOOTSTRAP:+--setenv APORTS_BOOTSTRAP "$APORTS_BOOTSTRAP"} \
+ 		--setenv SOURCE_DATE_EPOCH "$SOURCE_DATE_EPOCH" \
+ 		--setenv ABUILD_LAST_COMMIT "$ABUILD_LAST_COMMIT" \
+-		--setenv PATH ${USE_CCACHE:+/usr/lib/ccache/bin:}/bin:/usr/bin:/sbin:/usr/sbin \
++		--setenv PATH ${USE_CCACHE:+/usr/lib/ccache/bin:}/usr/sbin:/usr/bin:/sbin:/bin \
+ 		--setenv FAKEROOTDONTTRYCHOWN 1 \
+ 		--unsetenv CBUILD \
+ 		/usr/bin/abuild $force $verbose rootbld_actions
+--- a/bootchartd
++++ b/bootchartd
+@@ -13,7 +13,7 @@
+ # bootup procedure only.
+ #
+ 
+-PATH="/sbin:/bin:/usr/sbin:/usr/bin:$PATH"
++PATH="/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
+ 
+ # Configuration for bootchartd, the bootchart logger script.
+ TMPFS_SIZE=32m

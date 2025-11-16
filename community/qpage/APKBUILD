@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=qpage
 pkgver=3.3
-pkgrel=4
+pkgrel=5
 pkgdesc="Sends messages to an alphanumeric pager via TAP protocol."
 url="https://web.archive.org/web/20241213130709/http://www.qpage.org/"
 arch="all"
@@ -31,7 +31,9 @@ package() {
 	install -m755 -D "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
 }
 
-sha512sums="a100e531aaf3a1c04af5f32d4df5a47b2fd454e5b4d46fcb6dc9730f43e731044f26c7cf0a72165d2c26033e385a2ed06c4c846f822982548e3fa83921c61fef  qpage-3.3.tar.gz
+sha512sums="
+a100e531aaf3a1c04af5f32d4df5a47b2fd454e5b4d46fcb6dc9730f43e731044f26c7cf0a72165d2c26033e385a2ed06c4c846f822982548e3fa83921c61fef  qpage-3.3.tar.gz
 82772a1dcac5617c7a9ffde4ffe174c4e2d078ff644c873ccc39ac09ced23519f70ef79bf0ad9c69e1ae6c70dee2f57cb0e322f3f102e9849fc501737273856d  config.input
-14c7af4b794b763e761b42eaa7447e00bf7a503cb640c07ffef41ff830c65c73ccee02f4c56405ce6a939b722ff83262ba34852695d785f085334385d6ad2819  qpage.initd
-dbfbbdf7a1d9035a0906a2e2c70be3090ef60dd1a55622588d6a0cdd3b0bc565553857f3dbad6ec7774dc6240c5fdd061ed8269dd39e32df7758e21b8375963c  qpage.patch"
+582d3239d1f00df1a9e5b37814157f2856abaee283f914a4866faed44c42af9f59a0c79c3cb3b243a5dca77df0ab89f2d1dee3436026ec49f143861655054ddd  qpage.initd
+dbfbbdf7a1d9035a0906a2e2c70be3090ef60dd1a55622588d6a0cdd3b0bc565553857f3dbad6ec7774dc6240c5fdd061ed8269dd39e32df7758e21b8375963c  qpage.patch
+"

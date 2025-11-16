@@ -5,8 +5,6 @@
 
 OPTS_ARGS="q10"
 
-PATH=/sbin:/usr/sbin:/bin:/usr/bin
-
 start() {
 	ebegin "Starting QuickPage daemon"
 	start-stop-daemon --start --quiet --pidfile $PIDFILE --exec qpage -- ${OPTS_ARGS} >/dev/null

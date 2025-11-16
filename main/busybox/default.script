@@ -22,7 +22,7 @@ export staticroutes
 export router
 export subnet
 
-export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 run_scripts() {
 	local dir="$1"
