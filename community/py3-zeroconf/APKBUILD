@@ -1,7 +1,7 @@
 # Contributor: Fabian Affolter <fabian@affolter-engineering.ch>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-zeroconf
-pkgver=0.147.2
+pkgver=1.0.0
 pkgrel=0
 pkgdesc="Python implementation of multicast DNS service discovery"
 url="https://github.com/jstasiak/python-zeroconf"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-f17e8d6c03ce5638f15764d1dca51eb73d3c05287a7436c76ded121e5daef9b2d1a78f4b7d08a0321478a6ebe969b3e23a4789aa9a120b1465db6cbb071cca0a  python-zeroconf-0.147.2.tar.gz
+5265f1f5da8a9b028ffe1631d43a8b5c99254065a03bfd23bad27849ef24ae011f0e5ea6cc97d54f57063291decfde51ac4d4f9fa7254271b175111fc9d02618  python-zeroconf-1.0.0.tar.gz
 "
