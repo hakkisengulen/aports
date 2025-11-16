@@ -4,25 +4,23 @@
 # Contributor: Fabricio Silva <hi@fabricio.dev>
 # Maintainer: techknowlogick <techknowlogick@gitea.com>
 pkgname=gitea
-pkgver=1.24.6
-pkgrel=1
+pkgver=1.25.1
+pkgrel=0
 pkgdesc="Self-hosted Git service written in Go"
 url="https://about.gitea.com/"
 arch="all"
 license="MIT"
 depends="git git-lfs gnupg"
-makedepends="go"
+makedepends="go nodejs-dev npm pnpm"
 checkdepends="bash openssh openssh-keygen sqlite tzdata npm icu-data-full"
 install="$pkgname.pre-install"
 pkgusers="gitea"
 pkggroups="www-data"
 subpackages="$pkgname-doc $pkgname-openrc"
-source="$pkgname-$pkgver.tar.gz::https://dl.gitea.com/gitea/$pkgver/gitea-src-$pkgver.tar.gz
+source="$pkgname-$pkgver.tar.gz::https://github.com/go-gitea/gitea/archive/v$pkgver/gitea-v$pkgver.tar.gz
 	$pkgname.initd
 	$pkgname.ini
-	fix-url-test.patch
 	"
-builddir="$srcdir/gitea-src-$pkgver"
 options="net"
 
 # secfixes:
@@ -56,6 +54,10 @@ options="net"
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
 export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
+# Don't let pnpm pollute $HOME.
+export XDG_CACHE_HOME="${tmpdir:-$srcdir}/.cache"
+export XDG_STATE_HOME="${tmpdir:-$srcdir}/.state"
+export PNPM_HOME="${tmpdir:-$srcdir}/.pnpm"
 
 # Skip tests for archs that fail unrelated in CI
 #   32bits breaks tests
@@ -65,6 +67,12 @@ export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 case "$CARCH" in
 	x86|armhf|armv7|s390x|riscv64|ppc64le|loongarch64) options="$options !check" ;;
 esac
+
+prepare() {
+	default_prepare
+
+	pnpm install --frozen-lockfile
+}
 
 build() {
 	# XXX: LARGEFILE64
@@ -118,8 +126,7 @@ package() {
 }
 
 sha512sums="
-52f64506a0ce75a1489d779d1a0cbe8db955c9f17c5ef156007282756f3d5e3263d37718f27e474b26da440752526cbd7c471bb9e066006584b83097c11ad6dc  gitea-1.24.6.tar.gz
+8fb9ecdb79792afcb20e4bbdae636c071d632b15b64e8417eec1d552f21e8c4fa8256ffda2159403ff8148c5c414eabfa64ecab07f867ddf17541ea0816b620a  gitea-1.25.1.tar.gz
 71c767f9e851d99e6d87032faa833617ded28a292507c492bce63d0b87208819aa9ccbf8301d885da14901a4bdb93b21859883eaea78f980e8c8deb63ae8e57a  gitea.initd
 431184faffa8996873d92d7b0d16bc4b1a0178d264cd2928d1f49b13ad3e6470d9ede7a18c12112deeeb38f0647ccc0b012e98bcbd96e7b8496a3dc18f5b1fb7  gitea.ini
-c16e77771f13b2a8434ea20cf6b529b841aea2ff1e9b61686f9c0801eb8dbc4400a5781da9a107ffd6a18fcebf7ccbd05b57b7e47ed862a4e34707b38f99752b  fix-url-test.patch
 "
