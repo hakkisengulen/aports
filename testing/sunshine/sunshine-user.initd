@@ -1,0 +1,7 @@
+#!/sbin/openrc-run
+
+name="Sunshine"
+description="Self-hosted game stream host for Moonlight"
+
+supervisor=supervise-daemon
+command="/usr/bin/sunshine"
