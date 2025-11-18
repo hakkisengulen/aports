@@ -1,7 +1,7 @@
 # Contributor: Levi Akatsuki <leviakatsuki@proton.me>
 # Maintainer: Levi Akatsuki <leviakatsuki@proton.me>
 pkgname=fchat-horizon
-pkgver=1.34.2
+pkgver=1.35.0
 pkgrel=0
 pkgdesc="Continuation of the heavily modified F-Chat Rising client. Uses system electron."
 url="https://horizn.moe/"
@@ -46,10 +46,10 @@ package() {
 }
 
 sha512sums="
-efc70f5e8c3e1fa77f6c7a66275f09d8975169c5f83fbbe9f7c3aaae3fbb344c99c79b10616b8eec05016cf3fbba0ea91cfda52bff0ae99ac7891890c525bd1f  fchat-horizon-1.34.2-x86_64.tar.gz
-4b9c171fc21c61e231664d6bee8933b64689b32c5535b14a22456c63b7e65055f4703e16b542f71084ef859cfb787f73fa886a7f6388c42ad653f8bb67227e07  fchat-horizon-1.34.2-aarch64.tar.gz
+2239fae5d357d3a8c0326adc140ca83b086a5575e0685ea29dd393e316f9b69352952f93f31d41387c288da950831dee64bb5b83f4f25ef1fdd5b9a5b381c02f  fchat-horizon-1.35.0-x86_64.tar.gz
+b474a5de3a06bb9d4a9326b27c7a4f5369d7f5d61b96a6296ef1eced7012fc396d09d951613c3a64c91f7fc5bc56bfc5611f64ed14918dc269beedb0be46228a  fchat-horizon-1.35.0-aarch64.tar.gz
 ca9c4a81714e503e38b717f61dca43b186773333c5f2eeb189f8957d6e19cb2bcab8e9bb156a9ae7e15370057b6b2be6fe8957fdb32edede8494030d20a5444e  fchat-horizon.sh
 b44221c2bd583751bf0ace221868fa87f2dc16bd581e96ef98d9862de02e394abbcef9e8b4fd29d532ca0c2ea60061dfd05db11a5fd8e5da1595a3f0486db4d2  fchat-horizon.desktop
-65769e8232d471221b11a0b8102f1e669b74f11ef2f23fac54448ab06e2387a80abaf9c94275d5797e264a295da6965f06aa1b08ef2f7f665e2dbd969c005370  fchat-horizon-v1.34.2.png
-9adaa8a68cb172e2f3f3c0c911320edb898c1958afbc94f74a2c1150dfde12f62906b5937e942f0ea8a65f712f144e8363baa3ad8aa94149448194a942eecaf7  fchat-horizon-v1.34.2-LICENSE
+65769e8232d471221b11a0b8102f1e669b74f11ef2f23fac54448ab06e2387a80abaf9c94275d5797e264a295da6965f06aa1b08ef2f7f665e2dbd969c005370  fchat-horizon-v1.35.0.png
+9adaa8a68cb172e2f3f3c0c911320edb898c1958afbc94f74a2c1150dfde12f62906b5937e942f0ea8a65f712f144e8363baa3ad8aa94149448194a942eecaf7  fchat-horizon-v1.35.0-LICENSE
 "
