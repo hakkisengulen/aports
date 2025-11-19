@@ -1,0 +1,41 @@
+# Contributor: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
+# Maintainer: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
+pkgname=xsnow
+pkgver=3.8.6
+pkgrel=0
+pkgdesc="Let it snow on your desktop"
+url="https://sourceforge.net/projects/xsnow/"
+arch="all"
+license="GPL-3.0-or-later"
+makedepends="autoconf automake libtool intltool gtk-doc gettext gtk+3.0-dev libxpm-dev libxt-dev gsl-dev"
+checkdepends="psmisc scrot xdotool xdpyinfo xvfb xvfb-run"
+subpackages="$pkgname-doc $pkgname-lang"
+source="https://sourceforge.net/projects/xsnow/files/xsnow-$pkgver.tar.gz"
+
+#prepare(){
+#	./bootstrap
+#}
+
+build() {
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	amove usr/games/xsnow$pkgname
+}
+
+sha512sums="
+9757e30669565b841debc332691b2334440371bb1dbf0da7ec9638debe129a699bb241a59dc2c99fc630ac487b846cc65d3982767283fc57564785e8b2aa2f16  xsnow-3.8.6.tar.gz
+"
