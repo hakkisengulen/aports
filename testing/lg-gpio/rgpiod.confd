@@ -1,0 +1,2 @@
+# rgpiod launch options
+RGPIOD_OPTS="-p 8889 -c /etc/rgpiod/ -w /var/run/rgpiod"
