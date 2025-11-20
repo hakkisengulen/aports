@@ -18,7 +18,7 @@ makedepends="
 	rustfmt
 	"
 source="$pkgname-$pkgver.tar.gz::https://github.com/mthom/scryer-prolog/archive/refs/tags/v$pkgver.tar.gz
-	fix-test-ffi.patch
+	fix-system-ffi.patch
 	"
 
 # system libs
@@ -38,7 +38,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen
+	cargo test --frozen -- --skip issue_file_time
 }
 
 package() {
@@ -47,5 +47,5 @@ package() {
 
 sha512sums="
 48fa675acdb56fc5405953b4d1a5d55adce00808eebd76d32157bff205b610d98dbcf25ca5903d274e6d8e22d177ead981d61cdae06ecc9264f30b1692c5db8b  scryer-prolog-0.10.0.tar.gz
-40866d73748297d3b7a2c21b9267a175cbfd93bc7e922d721f9263d992b1c609021a030b903880b7d974e1b6cc6044fffad303a9576a64842e3ec23733aa5951  fix-test-ffi.patch
+dc22560c4968758ace48e9aafc674e9c3254acffe3f5309f08d3c1869abd0121d8b12102dce86593096cc58906df926ceb82843c95dbd924fbcfce83316df3f0  fix-system-ffi.patch
 "

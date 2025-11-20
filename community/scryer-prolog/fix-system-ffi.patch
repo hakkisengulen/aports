@@ -11,15 +11,3 @@ index 5971a229..ebc7e27c 100644
  native-tls = { version = "0.2.12", optional = true }
  # the version requirement of reqwest is kept low for compatibility with old deno versions
  # that pin reqwest to 0.11.20
-diff --git a/tests/scryer/issues.rs b/tests/scryer/issues.rs
-index cb321746..dfed41d8 100644
---- a/tests/scryer/issues.rs
-+++ b/tests/scryer/issues.rs
-@@ -104,6 +104,7 @@ fn issue_file_size() {
- #[serial]
- #[test]
- #[cfg_attr(miri, ignore = "it takes too long to run")]
-+#[ignore]
- fn issue_file_time() {
-     load_module_test("tests-pl/issue_file_time.pl", "");
- }
