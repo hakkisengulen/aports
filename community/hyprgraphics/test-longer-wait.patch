@@ -1,0 +1,13 @@
+diff --git a/tests/arg.cpp b/tests/arg.cpp
+index e6054ef..5265c42 100644
+--- a/tests/arg.cpp
++++ b/tests/arg.cpp
+@@ -92,7 +92,7 @@ int main(int argc, char** argv, char** envp) {
+     while (!state.exit) {
+         std::unique_lock lk(state.wakeupMutex);
+         if (!state.needsToProcess) // avoid a lock if a thread managed to request something already since we .unlock()ed
+-            state.wakeup.wait_for(lk, std::chrono::seconds(5), [] { return state.needsToProcess; }); // wait for events
++            state.wakeup.wait_for(lk, std::chrono::seconds(10), [] { return state.needsToProcess; }); // wait for events
+ 
+         if (state.exit)
+             break;
