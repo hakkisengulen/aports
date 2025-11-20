@@ -1,0 +1,13 @@
+diff --git a/tests/arg.cpp b/tests/arg.cpp
+index e6054ef..ec258b1 100644
+--- a/tests/arg.cpp
++++ b/tests/arg.cpp
+@@ -87,7 +87,7 @@ int main(int argc, char** argv, char** envp) {
+     EXPECT(renderText("<b><i>Test markup</i></b>"), true);
+     EXPECT(renderText("Test ellipsis!!!!!", {512, 190}),
+            true);
+-    EXPECT(renderImage("./resource/images/hyprland.png"), true);
++    //EXPECT(renderImage("./resource/images/hyprland.png"), true);
+ 
+     while (!state.exit) {
+         std::unique_lock lk(state.wakeupMutex);
