@@ -17,7 +17,6 @@ makedepends="
 	py3-gpep517
 	py3-setuptools
 	py3-wheel
-	py3-pip
 	"
 subpackages="$pkgname-pyc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/OfflineIMAP/offlineimap3/archive/v$pkgver.tar.gz"
@@ -31,7 +30,7 @@ build() {
 }
 
 package() {
-    python3 -m pip install --no-deps --root "$pkgdir" .dist/*.whl
+	python3 -m installer -d "$pkgdir" .dist/*.whl
 }
 
 sha512sums="
