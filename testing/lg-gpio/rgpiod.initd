@@ -10,7 +10,3 @@ command_background="yes"
 start_pre() {
 	checkpath --directory /run/$RC_SVCNAME
 }
-
-alpine-build:~/lg-gpio$ cat rgpiod.confd 
-# rgpiod launch options
-RGPIOD_OPTS="-p 8889 -c /etc/rgpiod/ -w /var/run/rgpiod"
