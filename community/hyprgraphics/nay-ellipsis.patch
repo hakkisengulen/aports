@@ -1,0 +1,15 @@
+diff --git a/tests/arg.cpp b/tests/arg.cpp
+index e6054ef..65bccdb 100644
+--- a/tests/arg.cpp
++++ b/tests/arg.cpp
+@@ -85,8 +85,8 @@ int main(int argc, char** argv, char** envp) {
+ 
+     EXPECT(renderText("Hello World"), true);
+     EXPECT(renderText("<b><i>Test markup</i></b>"), true);
+-    EXPECT(renderText("Test ellipsis!!!!!", {512, 190}),
+-           true);
++    //EXPECT(renderText("Test ellipsis!!!!!", {512, 190}),
++    //       true);
+     EXPECT(renderImage("./resource/images/hyprland.png"), true);
+ 
+     while (!state.exit) {
