@@ -8,8 +8,6 @@ pkgdesc="A library for Linux Single Board Computers (SBC) which allows control o
 url="https://abyz.me.uk/lg/index.html"
 arch="all"
 license="Unlicense"
-depends=""
-makedepends=""
 options="!check" # no testsuite
 subpackages="$pkgname-dev $pkgname-doc $pkgname-openrc"
 source="$pkgver.tar.gz::https://github.com/joan2937/lg/archive/refs/tags/v$pkgver.tar.gz
@@ -30,7 +28,6 @@ package() {
 
 openrc() {
 	pkgdesc="OpenRC init scripts for rgpiod"
-	depends=""
 	install -D -m755 "$srcdir"/rgpiod.initd "$subpkgdir"/etc/init.d/rgpiod
 	install -D -m644 "$srcdir"/rgpiod.confd "$subpkgdir"/etc/conf.d/rgpiod
 }
