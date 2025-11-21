@@ -1,6 +1,6 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=refine
-pkgver=0.6.1
+pkgver=0.6.3
 pkgrel=0
 pkgdesc="Explore and tweak advanced settings in GNOME"
 url="https://tesk.page/refine/"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-00e57c20313a66714b4333a0a34632cbdb349fc10e85d74b096664917ede624d305d4f9d4446fd9cd75a96e163d08efe27b30187df3cc34c6b08978d6a2b7bc4  Refine-0.6.1.tar.gz
+d5c57569820d0249122d3300d3258e2b51620a8b5afecbd7c090f09a894e3acbfe32a959c12c1af5ec0d2a5ce511c80bec1c7a953d3b17b29fef5bc19d25c637  Refine-0.6.3.tar.gz
 "
