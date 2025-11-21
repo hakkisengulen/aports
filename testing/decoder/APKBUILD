@@ -1,7 +1,7 @@
 # Contributor: Guy Godfroy <guy.godfroy@gugod.fr>
 # Maintainer: Guy Godfroy <guy.godfroy@gugod.fr>
 pkgname=decoder
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=0
 pkgdesc="Scan and generate QR codes"
 url="https://welcome.gnome.org/app/Decoder/"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-b9f2479c144fd39feb7b58a4d194c6f7ea58efd1230d1596143058722b3a6f6c986e11bd48802d1c770a99f562f9699e83022ffad2a01fa1f29835ad30c9d600  decoder-0.7.0.tar.gz
+82f12cf5da772e9c091a1f1ad1b9a58e950af6a90f373d68d86cee63c9711d53d47b04abaaa442fa268660d3890ece53ba64ca8a269f4dd10a4decb53ff1bc2b  decoder-0.8.0.tar.gz
 "
