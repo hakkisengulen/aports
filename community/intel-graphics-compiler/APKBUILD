@@ -1,20 +1,21 @@
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=intel-graphics-compiler
-pkgver=2.14.1
+pkgver=2.24.2
 pkgrel=0
 pkgdesc="Intel® Graphics Compiler for OpenCL™"
 url="https://github.com/intel/intel-graphics-compiler"
 arch="x86_64"
 license="MIT"
-_llvmver=15.0.7
-_vciver=0.23.1
-_oclclangver=15.0.1
-_spirvllvmver=15.0.11
+_llvmver=16.0.6
+_vciver=0.23.4
+_oclclangver=16.0.4
+_spirvllvmver=16.0.18
 options="!check net" # no tests, fetches SPIRV-Headers
 makedepends="bash
 	bison
 	cmake
 	flex-dev
+	git
 	py3-mako
 	py3-yaml
 	python3
@@ -25,11 +26,13 @@ subpackages="$pkgname-dev $pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/intel/intel-graphics-compiler/archive/refs/tags/v$pkgver.tar.gz
 	fix-includes.patch
 	fix-metadata.patch
+	fix_add_strerror_r_to_error.patch
 	https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-$_llvmver.tar.gz
-	lfs64.nopatch
+	fix-cstdint.nopatch
 	vc-intrinsics-$_vciver.tar.gz::https://github.com/intel/vc-intrinsics/archive/refs/tags/v$_vciver.tar.gz
 	spirv-llvm-translator-$_spirvllvmver.tar.gz::https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v$_spirvllvmver.tar.gz
 	opencl-clang-$_oclclangver.tar.gz::https://github.com/intel/opencl-clang/archive/refs/tags/v$_oclclangver.tar.gz"
+	#lfs64.nopatch"
 
 prepare() {
 	default_prepare
@@ -40,7 +43,8 @@ prepare() {
 	mv ../SPIRV-LLVM-Translator-$_spirvllvmver ../llvm-project/llvm/projects/llvm-spirv
 
 	cd ../llvm-project
-	patch -p1 -i $srcdir/lfs64.nopatch
+	ls
+	patch -p1 -i $srcdir/fix-cstdint.nopatch
 }
 
 build() {
@@ -55,7 +59,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DIGC_METRICS=OFF \
 		-DIGC_OPTION__ARCHITECTURE_TARGET=Linux64 \
 		-DIGC_OPTION__SPIRV_TOOLS_MODE=Prebuilds \
 		-DIGC_OPTION__USE_PREINSTALLED_SPIRV_HEADERS=ON \
@@ -64,8 +67,8 @@ build() {
 		-DIGC_OPTION__LLVM_PREFERRED_VERSION="${_llvmver}" \
 		-DIGC_OPTION__LLVM_MODE=Source \
 		-DIGC_OPTION__LINK_KHRONOS_SPIRV_TRANSLATOR=ON \
-		-DIGC_OPTION__USE_KHRONOS_SPIRV_TRANSLATOR_IN_SC=ON \
 		-DIGC_OPTION__VC_INTRINSICS_MODE=Source \
+		-DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr/include/spirv/ \
 		$crossopts . -Wno-dev
 	cmake --build build
 }
@@ -80,12 +83,13 @@ package() {
 }
 
 sha512sums="
-9903e7a2672bd41d94ddd31bf3ee6cd23581324be249ffa7471f8d1f42561dc8c3cabbe4c90088c39e57cb7dd0036de3a777980a06d59e6075e6cb4d9da04490  intel-graphics-compiler-2.14.1.tar.gz
+4566ee8412d0d79170245b78e98e7931822082e0e37ccb0323b71f280e9291f700169e81062b3b8a510100e562890ed2f6ab25edba00b6a75a721a8027d3f86d  intel-graphics-compiler-2.24.2.tar.gz
 9fb547a904657c453abf5515c779749d4dbf1f026b8550d4eb8300db97dd6fd78bbd0354c2d907fefe69e1038086e524ee3b624346b5ad06a8838be4356f647d  fix-includes.patch
 ce3ccd44f2d7474b9f1e23f4f279b9e04196ae7d9801b10b20e90380ca9e3cccdceed9cee316c2c012a9535679e4a13c0006778a61bf12d1c73333f07e8c2846  fix-metadata.patch
-99beff9ee6f8c26f16ea53f03ba6209a119099cbe361701b0d5f4df9d5cc5f2f0da7c994c899a4cec876da8428564dc7a8e798226a9ba8b5c18a3ef8b181d39e  llvmorg-15.0.7.tar.gz
-c1802340b68abdef274f78a9845797c663a569f074c5925f1dea89ed7a6a29f20c1359acb88c233e75d17fd0536bbd1071ef7f6b61123800b263a0fd1939298e  lfs64.nopatch
-3be993ead20a9226fa8129ab662722338db4d47a00e977baaae5c7d719191efebd32932a4ae3a0b8420779a18098659c6d180c67a9d164e1ad1112e1c0c8366c  vc-intrinsics-0.23.1.tar.gz
-99c8633f0406788106141999e27380cd65172b255dfcf5b17572eee4f4e8e270656171702de95b8eb69c97ce7bc4bd56b1c4aec6bffe7708f60484b05ba38315  spirv-llvm-translator-15.0.11.tar.gz
-194eec1e2582eb7fba2d2956c1fc80b6107ff68c55052a338bed0d61f214a177f05ff3230b21cc1f5a8d11fc4812ab6bd1aaddab8ae6725275493a83fb6cc2fd  opencl-clang-15.0.1.tar.gz
+6d9192c665c3358e20afb04b302ac7078ab03a9fcd6123ab6fed5f6ae3202fc4108b97eef09ab99e12b3498faa45d02bb8d621c6d5118e581a5a8df3ea60ffad  fix_add_strerror_r_to_error.patch
+6f084ac08cc5ec99996eb59fa7d5a8ea3b9ebc5b78159b87a868ebfd049b9f9a9048824df1a545e2a20bedff57ebe26f57e57cbc7bd9433edcd36424d973a4d5  llvmorg-16.0.6.tar.gz
+8d98470bce2fa566e7566127268a119f3d46bd283d0f2a3424588858ff8f912813ed332e929aa540755a298256b24cfc121d3c9c896b9533989922f2fcda849c  fix-cstdint.nopatch
+904c97be5a77dd35c6850923e93e12337db83a40b52f64c20000366f00d065a2f84c35f1292b8a26e600091ac83adc12c0bbec1b65bad6ec8a18ee44349fcdec  vc-intrinsics-0.23.4.tar.gz
+225b9050ac1ba90220c2d11f2ed343f7346521cfc3121dfd128952393c9f8aa403bee02b67d449aa5e02c2391d5f118ee3554aa8c71bec867fa999af841bfe63  spirv-llvm-translator-16.0.18.tar.gz
+f2292d480fdbb8914226651cc9c6b207033981d2a907db8f4057fab0c00b5b70c8b7efe4c3ecd88b1fc6ee529f470c84b8e5194dd58ca2733f98c3c481b4d9eb  opencl-clang-16.0.4.tar.gz
 "
