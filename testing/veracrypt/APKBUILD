@@ -6,7 +6,7 @@ pkgdesc="Disk encryption with strong security based on TrueCrypt (GUI version)"
 url="https://www.veracrypt.fr/"
 arch="x86_64"
 license="Apache-2.0 AND TrueCrypt-3.0"
-depends="fuse lvm2 sudo bash"
+depends="fuse bash device-mapper" # mount.veracrypt requires bash
 makedepends="wxwidgets-dev fuse-dev pcsc-lite-dev yasm pkgconf libsecret-dev libsm-dev gtk+3.0-dev"
 subpackages="$pkgname-doc $pkgname-nogui"
 
@@ -14,10 +14,8 @@ replaces="$pkgname-nogui"
 
 source="
     https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_${pkgver}/VeraCrypt_${pkgver}_Source.zip
-    https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_${pkgver}/VeraCrypt_${pkgver}_Source.zip.sig
 "
 
-validpgpkeys="5069A233D55A0EEB174A5FC3821ACD02680D16DE"
 builddir="$srcdir"
 
 _build_gui="$builddir/src-gui"
@@ -76,7 +74,7 @@ package() {
 
 nogui() {
 	pkgdesc="Disk encryption with strong security based on TrueCrypt (CLI only)"
-	depends="fuse lvm2 sudo bash"
+	depends="fuse bash device-mapper"
 
 	provides="veracrypt=$pkgver-r$pkgrel"
 	replaces="veracrypt"
@@ -91,5 +89,4 @@ nogui() {
 
 sha512sums="
 8f5bd1949b379be3899b87c2f8ac1391511ef8fc67fb9ce89cb512f0bd4618372aa4e192e63bee1c5b001514e184d441d2b936960983ddd44fab08fcb0bee040  VeraCrypt_1.26.24_Source.zip
-5566095df35bdcbf52c620b900a3898c66181357634ebf50334479fbbc5be70e7428c9def888535f7cca9de9722efd7cf987e42529f20150bc5248aa20ba307d  VeraCrypt_1.26.24_Source.zip.sig
 "
