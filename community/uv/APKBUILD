@@ -1,7 +1,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=uv
 pkgver=0.7.22
-pkgrel=0
+pkgrel=1
 pkgdesc="Extremely fast Python package installer and resolver, written in Rust"
 url="https://github.com/astral-sh/uv"
 arch="all"
@@ -22,8 +22,15 @@ subpackages="
 	py3-$pkgname-pyc
 	py3-$pkgname:py3:noarch
 	"
-source="$pkgname-$pkgver.tar.gz::https://github.com/astral-sh/uv/archive/refs/tags/$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/astral-sh/uv/archive/refs/tags/$pkgver.tar.gz
+	CVE-2025-54368.patch
+	secbump-astral-tokio-tar.patch
+	"
 options="net"
+
+# secfixes:
+#   0.7.22-r1:
+#     - CVE-2025-54368
 
 prepare() {
 	default_prepare
@@ -44,7 +51,7 @@ build() {
 }
 
 check() {
-	cargo test --frozen --release --bin uv
+	cargo test --frozen
 }
 
 package() {
@@ -67,4 +74,6 @@ py3() {
 
 sha512sums="
 e1c4f7ba7a2c679c87840cc4a1b56bb7c4d0ecdbe14347052f96af90a4ce869627a0659ab9266b433a39f4b600711d2c64f88bd38a7d477017fc9c596194354f  uv-0.7.22.tar.gz
+fd9502ec1b661779bc11880f5bbfe9cc4ad625a4b7be98918c3b384ee56dd1076496097c09de565dfba0743ba5084d7ee570b3da95c16b15d5090c984cca8e94  CVE-2025-54368.patch
+318863e28ce34f1dc6199e1f03abbb8dfbe6512eb213368f8cbdbef334a305bb28064d9cf6b50f3097cbc4a36217e64f7046e0f192eefd9a7d709a90e869d452  secbump-astral-tokio-tar.patch
 "
