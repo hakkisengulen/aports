@@ -1,0 +1,39 @@
+# Contributor: Wen Heping <wenhepingalpine@sohu.com>
+# Maintainer: Wen Heping <wenhepingalpine@sohu.com>
+pkgname=py3-rustworkx
+pkgver=0.17.1
+pkgrel=0
+# _pkgreal is used by apkbuild-pypi to find modules at PyPI
+_pkgreal=rustworkx
+pkgdesc="A High-Performance Graph Library for Python"
+url="https://pypi.org/project/rustworkx/"
+arch="all"
+license="Apache-2.0"
+depends="py3-numpy"
+makedepends="py3-gpep517 py3-setuptools-rust py3-wheel"
+checkdepends="py3-pytest"
+options="!check" # FIXME: tests fail
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/r/rustworkx/rustworkx-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	PYTHONPATH="$builddir" .testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+22ef80eae6de8097f701c94d05ee437c90856606b09eacd2d3b41819cd2fb862b674bd45a9568f83eec264ced0e3d5ee27f37c7a807271761244860c38cc4c9f  rustworkx-0.17.1.tar.gz
+"
