@@ -31,14 +31,14 @@ prepare() {
 
 build() {
 	cd "$_build_gui"
-	make -j$(nproc) \
+	make \
 		PKG_CONFIG_PATH="/usr/lib/pkgconfig" \
 		TC_EXTRA_CFLAGS="$CFLAGS $CPPFLAGS" \
 		TC_EXTRA_CXXFLAGS="$CXXFLAGS $CPPFLAGS" \
 		TC_EXTRA_LFLAGS="$LDFLAGS"
 
 	cd "$_build_nogui"
-	make -j$(nproc) NOGUI=1 \
+	make NOGUI=1 \
 		PKG_CONFIG_PATH="/usr/lib/pkgconfig" \
 		TC_EXTRA_CFLAGS="$CFLAGS $CPPFLAGS" \
 		TC_EXTRA_CXXFLAGS="$CXXFLAGS $CPPFLAGS" \
