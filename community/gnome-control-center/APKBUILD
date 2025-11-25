@@ -3,7 +3,7 @@
 # Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-control-center
 pkgver=49.2
-pkgrel=0
+pkgrel=1
 pkgdesc="GNOME control center"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
 arch="all"
