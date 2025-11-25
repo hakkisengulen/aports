@@ -1,0 +1,29 @@
+Patch-Source: https://gitlab.alpinelinux.org/alpine/mkinitfs/-/merge_requests/211
+---
+From 2a0a5258b63acc6265e4ccd7211fa1a204898625 Mon Sep 17 00:00:00 2001
+From: Achill Gilgenast <achill@achill.org>
+Date: Tue, 25 Nov 2025 15:14:20 +0100
+Subject: [PATCH] mkinitfs: remove prefix of create-message
+
+See https://gitlab.alpinelinux.org/alpine/aports/-/work_items/17747 and
+https://gitlab.alpinelinux.org/alpine/apk-tools/-/issues/11159#note_562059
+---
+ mkinitfs.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/mkinitfs.in b/mkinitfs.in
+index 964ff92..6b217fe 100755
+--- a/mkinitfs.in
++++ b/mkinitfs.in
+@@ -316,7 +316,7 @@ if [ -z "$keeptmp" ]; then
+ fi
+ 
+ if [ -z "$list_sources" ] && [ -z "$quiet" ]; then
+-	echo "==> initramfs: creating $outfile for $kernel"
++	echo "creating $outfile for $kernel"
+ fi
+ 
+ complevel_gzip="${complevel_gzip:--9}"
+-- 
+GitLab
+
