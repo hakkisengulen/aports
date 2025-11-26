@@ -1,107 +1,128 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=ipfixprobe
-pkgver=4.16.0
+pkgver=5.5.0
 pkgrel=0
 pkgdesc="High-performance net flow exporter"
 url="https://github.com/CESNET/ipfixprobe"
 arch="all"
 license="BSD-3-Clause"
+depends="
+	bash
+	py3-jsonschema
+	py3-pyaml
+	python3
+	"
 makedepends="
-	autoconf
-	automake
 	bsd-compat-headers
 	cesnet-telemetry-dev
+	cmake
 	libpcap-dev
 	libtool
+	libunwind-dev
 	linux-headers
-	openssl-dev
 	lz4-dev
+	openssl-dev
+	samurai
 	"
 checkdepends="bash"
 install="$pkgname.pre-install"
 subpackages="
-	$pkgname-doc
+	$pkgname-input-pcap:_input_pcap
+	$pkgname-process-experimental:_process_experimental
 	$pkgname-openrc
-	$pkgname-bash-completion
 	"
 source="https://github.com/CESNET/ipfixprobe/archive/v$pkgver/ipfixprobe-$pkgver.tar.gz
+	fix-missing-include.patch
+	lib64.patch
 	$pkgname.initd
 	$pkgname.confd
 	"
+options="!check"  # tests requires nemea-framework-dev
 
-_with_dpdk=no
+_enable_dpdk=OFF
 case "$CARCH" in
 # dpdk is supported only on these architectures:
 aarch64 | ppc64le | riscv64 | x86_64)
-	_with_dpdk=yes
+	_enable_dpdk=ON
 	makedepends="$makedepends dpdk-dev"
-	subpackages="$subpackages $pkgname-dpdk"
+	subpackages="$subpackages $pkgname-input-dpdk:_input_dpdk"
 esac
 
-prepare() {
-	default_prepare
-	autoreconf -iv
+# XXX: This is a workaround for:
+# >>> ipfixprobe*: Tracing dependencies...
+# >>> ERROR: ipfixprobe*: libipfixprobe-output-ipfix.so: path not found
+prepare_trace_rpaths() {
+	:
 }
 
 build() {
-	if [ "$_with_dpdk" = yes ]; then
-		_build --with-dpdk
-		mv ipfixprobe ipfixprobe.dpdk
-	fi
-
-	_build --without-dpdk
-}
-
-_build() {
-	export CXXFLAGS="${CXXFLAGS/-Os/-O2}"
-
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		--mandir=/usr/share/man \
-		--localstatedir=/var \
-		--with-pcap \
-		"$@"
-	make
+	local crossopts
+	[ "$CBUILD" != "$CHOST" ] \
+		&& crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	cmake -B build -G Ninja \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=ON \
+		-DENABLE_INPUT_PCAP=ON \
+		-DENABLE_INPUT_DPDK="$_enable_dpdk" \
+		-DENABLE_INPUT_NFB=OFF \
+		-DENABLE_PROCESS_EXPERIMENTAL=ON \
+		-DENABLE_NEMEA=OFF \
+		-DENABLE_RPMBUILD=OFF \
+		-DENABLE_TESTS="$(want_check && echo ON || echo OFF)" \
+		$crossopts
+	cmake --build build
 }
 
 check() {
-	make check
+	ctest --test-dir build
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" cmake --install build
 
 	cd "$pkgdir"
 
 	rm -rf usr/lib/systemd
 
-	mv usr/share/doc/ipfixprobe/ipfixprobe/* usr/share/doc/ipfixprobe/
-	rmdir usr/share/doc/ipfixprobe/ipfixprobe
-
+	mkdir -p usr/share/doc/ipfixprobe
 	mv etc/ipfixprobe/*.example usr/share/doc/ipfixprobe/
 	rmdir etc/ipfixprobe
-
-	mkdir -p usr/share/bash-completion/completions
-	mv etc/bash_completion.d/ipfixprobe.bash usr/share/bash-completion/completions/ipfixprobe
-	rmdir etc/bash_completion.d
 
 	install -D -m755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
 	install -D -m644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
 }
 
-dpdk() {
-	pkgdesc="$pkgdesc (with DPDK interface)"
-	replaces="$pkgname"
+_input_dpdk() {
+	pkgdesc="ipfixprobe high-speed input plugin using DPDK"
+	depends="$pkgname=$pkgver-r$pkgrel"
+	provides="$pkgname-dpdk=$pkgver-r$pkgrel"  # backward compatibility (Alpine <3.23)
 
-	install -D -m755 "$builddir"/ipfixprobe.dpdk "$subpkgdir"/usr/bin/ipfixprobe
+	amove usr/lib/ipfixprobe/input/libipfixprobe-input-dpdk.so
+}
+
+_input_pcap() {
+	pkgdesc="ipfixprobe input plugin for PCAP files and live capture"
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/lib/ipfixprobe/input/libipfixprobe-input-pcap.so
+}
+
+_process_experimental() {
+	pkgdesc="ipfixprobe experimental process plugins"
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	local name; for name in nettisa sip rtsp mpls ntp; do
+		amove usr/lib/ipfixprobe/process/libipfixprobe-process-$name.so
+	done
 }
 
 sha512sums="
-a08f04753d73b45d5465a5cf2b06e19390f38be9a71b9d687fcf1f5eed6a1ace52bceeb3bd4d0374190a9a2a77d56865c088aaa0f37fed905f639ab5995634a2  ipfixprobe-4.16.0.tar.gz
+714bf668b829050fce78d7c564166b97513b48e21cc62faee09e2963b39b8e710b2c401a1f6885bb58927211aebacaf2c86d199859d2106063847300fcfd05d8  ipfixprobe-5.5.0.tar.gz
+34990448b49efc7c36a2f9b30da50db232448d625de76664fbfd247baea452f4eb7571056e7a6a11cffe51fd58b0ff927e6f8b80f6cf933579abfdbff9f21069  fix-missing-include.patch
+307b38dea6bd263c780f486475130d27969fef86f0a9a21ba0f161a0c88e09b7d5d7d3567a9819f8065a8e29878e7e706f8174f4f3165678454d6d9f88964566  lib64.patch
 f249b80012909231f01469016ff1f78cb214d0b0e9590950a0143437028ec58e9ba7ac2e10020261bf99d3d0c260a901d453828be7388612257f286137fe84a8  ipfixprobe.initd
 7d86866beb9797910ebc4970cf8d2fca3c72071084fa637edf8e882024467f8337e02b8d7d0a69372c46968bc3589721cd81815277162e2f1510779d6c52beec  ipfixprobe.confd
 "
