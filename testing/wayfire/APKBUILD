@@ -1,7 +1,7 @@
 # Contributor: Danct12 <danct12@disroot.org>
 # Maintainer: Maarten van Gompel <proycon@anaproy.nl>
 pkgname=wayfire
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=0
 pkgdesc="Compiz-clone Wayland compositor"
 url="https://wayfire.org"
@@ -9,15 +9,16 @@ arch="all"
 license="MIT"
 install="$pkgname.post-install"
 makedepends="
-	meson
-	wlroots0.17-dev
-	glm-dev
-	wf-config-dev
 	cairo-dev
+	glm-dev
 	libxml2-dev
-	wayland-protocols
-	pango-dev
+	meson
 	nlohmann-json
+	pango-dev
+	wayland-protocols
+	wf-config-dev
+	wlroots-dev
+	yyjson-dev
 	"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/WayfireWM/wayfire/releases/download/v$pkgver/wayfire-$pkgver.tar.xz"
@@ -37,8 +38,11 @@ package() {
 	install -Dm644 wayfire.ini "$pkgdir"/usr/share/wayfire/wayfire.ini.default
 	install -Dm644 wayfire.desktop "$pkgdir"/usr/share/wayland-sessions/wayfire.desktop
 	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/"$pkgname"/LICENSE
+
+	# owned by wf-config-dev
+	rm "$pkgdir"/usr/include/wayfire/nonstd/safe-list.hpp
 }
 
 sha512sums="
-572bfbe1821490842eae33285a0a5607f70b96b0d5b994246ffe6f0bd74ef03d8d699f3f429bff4d376a0a9390312aa67332e8f614fefa2400e0b844b2d74ab9  wayfire-0.9.0.tar.xz
+0eebfe10ad4697102b00b338462b7a04f8d1cacf30f32c1b5902b277302b8657aa6eafde047e81e726292dfadb016f3596bce5ae3c1be8a64034119034a04980  wayfire-0.10.0.tar.xz
 "
