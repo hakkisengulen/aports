@@ -1,11 +1,11 @@
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=rapidyaml
-pkgver=0.5.0
-pkgrel=4
-_c4core=28d2b807b9b58ec7754e00d6a13057fb708b78cd # tag: 0.2.2
-_cmake=195043e830735c8d0c168793a85974e33888527b
-_fast_float=052975dd5f8166d0f9e4a215fa75a349d5985b91
-_debugbreak=5dcbe41d2bd4712c8014aa7e843723ad7b40fd74
+pkgver=0.10.0
+pkgrel=0
+_c4core=f6acc1d3eb5b61b4cfe75ec67c5a7a2beee59e8a # tag: 0.2.7
+_cmake=469017f6ddab72e860aa80221736c00d3dae0587
+_fast_float=d28a3320c2de0963b6e469b8ca3bbc36496de684
+_debugbreak=328e4abca3384cbd0a69e70f263cc7b2794bff09
 pkgdesc="Library to parse and emit YAML, and do it fast"
 url="https://github.com/biojppm/rapidyaml/"
 arch="all"
@@ -53,7 +53,8 @@ build() {
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DBUILD_SHARED_LIBS=ON \
-		-DRYML_BUILD_API=ON
+		-DRYML_BUILD_API=ON \
+		-DRYML_DEFAULT_CALLBACK_USES_EXCEPTIONS=ON
 	cmake --build build
 	gpep517 build-wheel \
 		--wheel-dir .dist \
@@ -80,9 +81,9 @@ _py3() {
 }
 
 sha512sums="
-861f1d2c39c5c8d455e8d40e3ecadd828b948c5dea2bcb88ba92686ca77b9a7d69ab2d94407732eab574e4e3c7b319d0f1b31250b18fb513310847192623a2f7  rapidyaml-0.5.0.tar.gz
-7a1b35e0a5425f2e3927505f0ab2204c4dd84ea5ab37835d1acfd84c17a46f5807d03865985c29aa7fc291ac733bf79be7e4a0605aa3a77c54066d254f1aa7f6  c4core-28d2b807b9b58ec7754e00d6a13057fb708b78cd.tar.gz
-2947eb214a6c6a34513d1dd5e649152a01bb2d8d7a452c70a700bb4e0de17151706da8e63b3b2bcc05a3883964a2fa998d96f5245822a7c815c3d41625bed209  cmake-195043e830735c8d0c168793a85974e33888527b.tar.gz
-28c1f88b6afbade3cfae892292957e7e239bf8e887639fc66b7d627fb39e17a3390854fee76af6c19e2bd81fb35f29b0dec8495dc3092b884d3aae9a63867c16  fast_float-052975dd5f8166d0f9e4a215fa75a349d5985b91.tar.gz
-8c63cbab94c049d6f04a48b9de73f22c50ed1e68eba2b77a0fdcb63952d88b1f7248c59e3f4d519c1211a93f378c0200f62fae5a2596a1decd5df18204d4f488  debugbreal-5dcbe41d2bd4712c8014aa7e843723ad7b40fd74.tar.gz
+e0dd2409e08e556c65fb906de546c1012627aea97a36964d65a1265e7c2465bee1d7dceafebb843ae294a348f8c5fe7b6887e7ddffbc1b1eb419e924d94b41fa  rapidyaml-0.10.0.tar.gz
+8a5acf9129f8c4455d07233ba63fd0cf5f8dbf20b98711d0bc67d614420ac2ad9d59ac3743c2a70c059b1016b7b05a44c90d4b363e3b34d62e6da5454a8bc26f  c4core-f6acc1d3eb5b61b4cfe75ec67c5a7a2beee59e8a.tar.gz
+a10fdaa93b8ce8034a55123ada3534456285875b1eade71a706ecc6293edcd112015c28f3af32d1dfc64548becab4a66ab7ec4eddf4183f9fc81cc13af9d830d  cmake-469017f6ddab72e860aa80221736c00d3dae0587.tar.gz
+6666b6e27f55de67b1fafcd24b210761de8ec28116040eaf1d8f32c94b913106d29a16323a8debf770bcd88d1ebfdc91d4c2c7867953851b003389b3b335523a  fast_float-d28a3320c2de0963b6e469b8ca3bbc36496de684.tar.gz
+d03857cfb402a453ac4ae5411ac1ba0edf90be3a88a1ed7110fbdcc33a5a66a213750088181c23306cf5239a03d62dae173d4de8d9f3231b04667cf584819f64  debugbreal-328e4abca3384cbd0a69e70f263cc7b2794bff09.tar.gz
 "
