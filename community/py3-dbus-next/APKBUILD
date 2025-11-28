@@ -2,7 +2,7 @@
 # Maintainer: Steven Guikal <void@fluix.one>
 pkgname=py3-dbus-next
 pkgver=0.2.3
-pkgrel=6
+pkgrel=7
 pkgdesc="DBus library with asyncio support"
 url="https://github.com/altdesktop/python-dbus-next"
 arch="noarch"
@@ -20,7 +20,10 @@ checkdepends="
 	py3-pytest-timeout
 	"
 subpackages="$pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/altdesktop/python-dbus-next/archive/refs/tags/v$pkgver.tar.gz"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/altdesktop/python-dbus-next/archive/refs/tags/v$pkgver.tar.gz
+	0001-Remove-event_loop-fixture-from-tests.patch
+	"
 builddir="$srcdir/python-dbus-next-$pkgver"
 
 build() {
@@ -50,4 +53,5 @@ package() {
 
 sha512sums="
 7836d855c755c8ac6cbbb251ca0cbd2f4df9b573f31b1ea1cab480e47896d36b4cb0d479b2469b0bf0b5c700068361a18874b4a087f73020cdcb4e04a2d7dbe7  py3-dbus-next-0.2.3.tar.gz
+fac0931d9ea18b6f30f0a5365ec7ca3a6c2550be2eac0b3e4419c68f97808660441514c66766955a4def35346d9e7063f901232afb04d4e54aa674df90d1139f  0001-Remove-event_loop-fixture-from-tests.patch
 "
