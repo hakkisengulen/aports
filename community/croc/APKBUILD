@@ -1,8 +1,8 @@
 # Contributor: André Klitzing <aklitzing@gmail.com>
 # Maintainer: André Klitzing <aklitzing@gmail.com>
 pkgname=croc
-pkgver=10.2.2
-pkgrel=4
+pkgver=10.3.1
+pkgrel=0
 pkgdesc="Easily and securely send things from one computer to another"
 url="https://github.com/schollz/croc"
 license="MIT"
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-968023061e145bca70079bba73902b7f843e9038bc159711977f4d9490fba5e546b1a929415ede829a353a92c321d699df4e991c1c40c960e5c3ad5817ae7f00  croc-10.2.2.tar.gz
+ea71a2cfaec5fc872fbb9b19ba06184058012a2b4732b18b5fcce8c8c7ac39b109f97160537a2cfbff006aba337535ba82109f6d15ffc0b0ab5784156af29d20  croc-10.3.1.tar.gz
 "
