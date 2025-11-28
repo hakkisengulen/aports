@@ -1,8 +1,8 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=alpine-baselayout
-pkgver=3.7.1
-pkgrel=6
+pkgver=3.7.2
+pkgrel=0
 pkgdesc="Alpine base dir structure and init scripts"
 url="https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout"
 arch="noarch"
@@ -30,6 +30,8 @@ source="crontab
 	profile
 	protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols
 	services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services
+
+	apk-config
 	"
 builddir="$srcdir/build"
 
@@ -264,6 +266,8 @@ package() {
 
 	install -Dm755 "$srcdir"/usr_merge_nag.sh \
 		-t "$pkgdir"/lib/apk/commit_hooks.d/
+	install -Dm644 "$srcdir"/apk-config \
+		"$pkgdir"/lib/apk/config
 }
 
 nag() {
@@ -285,4 +289,5 @@ f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9
 4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile
 3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4
 47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4
+c85f084bdbe6bce3bd15ae35c430ced40d21e0b73c767ee9038915b7d2c7115d290042745d66656de0b741840fa71b2b131bdda1c2125f3140e05262cabf73e3  apk-config
 "
