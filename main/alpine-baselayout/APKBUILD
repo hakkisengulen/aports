@@ -1,7 +1,7 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=alpine-baselayout
-pkgver=3.7.2
+pkgver=4.0.0
 pkgrel=0
 pkgdesc="Alpine base dir structure and init scripts"
 url="https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout"
@@ -13,7 +13,7 @@ options="!fhs !check keepdirs"
 depends="$pkgname-data=$pkgver-r$pkgrel"
 subpackages="$pkgname-data usr-merge-nag:nag"
 install="$pkgname.pre-install $pkgname.pre-upgrade $pkgname.post-upgrade
-	$pkgname.post-install"
+	$pkgname.post-install $pkgname-data.post-install"
 _nbver=6.4
 source="crontab
 	color_prompt.sh.disabled
@@ -53,7 +53,7 @@ build() {
 
 data() {
 	replaces="alpine-baselayout"
-	depends=
+	depends="merge-usr"
 
 	amove etc/fstab
 	amove etc/group
