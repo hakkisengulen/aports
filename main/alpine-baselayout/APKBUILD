@@ -98,10 +98,6 @@ package() {
 		etc/profile.d \
 		etc/sysctl.d \
 		home \
-		lib \
-		lib/firmware \
-		lib/modules-load.d \
-		lib/sysctl.d \
 		media \
 		media/cdrom \
 		media/floppy \
@@ -111,12 +107,12 @@ package() {
 		opt \
 		run \
 		run/lock \
-		sbin \
 		srv \
 		sys \
 		usr \
 		usr/bin \
 		usr/lib \
+		usr/lib/firmware \
 		usr/lib/modules-load.d \
 		usr/lib/sysctl.d \
 		usr/local \
@@ -139,6 +135,7 @@ package() {
 		var/spool/cron \
 		var/mail
 
+	ln -s usr/bin usr/sbin usr/lib .
 	ln -s ../run var/run
 	ln -s ../run/lock var/lock
 	install -d -m 0555 var/empty
@@ -265,14 +262,14 @@ package() {
 	ln -s ../mail "$pkgdir"/var/spool/mail
 
 	install -Dm755 "$srcdir"/usr_merge_nag.sh \
-		-t "$pkgdir"/lib/apk/commit_hooks.d/
+		-t "$pkgdir"/usr/lib/apk/commit_hooks.d/
 	install -Dm644 "$srcdir"/apk-config \
-		"$pkgdir"/lib/apk/config
+		"$pkgdir"/usr/lib/apk/config
 }
 
 nag() {
 	install_if="alpine-baselayout=$pkgver-r$pkgrel"
-	amove lib/apk/commit_hooks.d
+	amove usr/lib/apk/commit_hooks.d
 }
 
 sha512sums="
