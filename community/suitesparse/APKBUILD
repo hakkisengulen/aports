@@ -23,13 +23,11 @@ subpackages="
 	$pkgname-dev
 	$pkgname-graphblas
 	"
-source="https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v$pkgver/$_pkgname-$pkgver.tar.gz"
+source="
+	https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v$pkgver/$_pkgname-$pkgver.tar.gz
+	fix-ppc64le-custom-semirings.patch
+	"
 builddir="$srcdir/$_pkgname-$pkgver"
-
-# FIXME: make tests pass on ppc64le
-case "$CARCH" in
-	ppc64le) options="$options !check";;
-esac
 
 _flags="BLAS=-lopenblas LAPACK=-lopenblas"
 
@@ -79,4 +77,5 @@ graphblas() {
 
 sha512sums="
 5e0ba719152cd47402a3a98fd6a0e29132feb8c00dc0146682edc770257c527ad8c052861f7c633fa092454f94a58bc0377d09b2dce2644e1dcf474dc8299fde  SuiteSparse-7.12.1.tar.gz
+002e75241ff17dcd4bd38423ba0e4a2d967be06dea4fd3c56dbd3358498d3e90dd1170c195437c3cbfcd795c6c9a220a702b81dcbcaacd2420479180928288aa  fix-ppc64le-custom-semirings.patch
 "

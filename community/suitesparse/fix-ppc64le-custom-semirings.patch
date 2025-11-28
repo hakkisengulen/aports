@@ -1,0 +1,165 @@
+diff --git a/LAGraph/experimental/algorithm/LAGr_PageRankGX.c b/LAGraph/experimental/algorithm/LAGr_PageRankGX.c
+index 87e744965..8924c8cbf 100644
+--- a/LAGraph/experimental/algorithm/LAGr_PageRankGX.c
++++ b/LAGraph/experimental/algorithm/LAGr_PageRankGX.c
+@@ -156,7 +156,7 @@ int LAGr_PageRankGX
+         GRB_TRY (GrB_assign (r, NULL, NULL, teleport + sink_value, GrB_ALL,
+             n, NULL)) ;
+         // r += A'*w
+-        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP64, LAGraph_plus_second_fp64,
++        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP64, GxB_PLUS_SECOND_FP64,
+             AT, w, NULL)) ;
+     }
+ 
+diff --git a/LAGraph/experimental/algorithm/LAGraph_AllKCore.c b/LAGraph/experimental/algorithm/LAGraph_AllKCore.c
+index 5ffbd66be..8c71d249f 100644
+--- a/LAGraph/experimental/algorithm/LAGraph_AllKCore.c
++++ b/LAGraph/experimental/algorithm/LAGraph_AllKCore.c
+@@ -116,7 +116,7 @@ int LAGraph_KCore_All
+     GrB_IndexUnaryOp valueEQ = (maxDeg > INT32_MAX) ? GrB_VALUEEQ_INT64 : GrB_VALUEEQ_INT32 ;
+     GrB_IndexUnaryOp valueLE = (maxDeg > INT32_MAX) ? GrB_VALUELE_INT64 : GrB_VALUELE_INT32 ;
+     GrB_BinaryOp minus_op = (maxDeg > INT32_MAX) ? GrB_MINUS_INT64 : GrB_MINUS_INT32 ;
+-    GrB_Semiring semiring = (maxDeg > INT32_MAX) ? LAGraph_plus_one_int64 : LAGraph_plus_one_int32 ;
++    GrB_Semiring semiring = (maxDeg > INT32_MAX) ? GxB_PLUS_PAIR_INT64 : GxB_PLUS_PAIR_INT32 ;
+ 
+     GRB_TRY (LG_SET_FORMAT_HINT (done, LG_BITMAP + LG_FULL)) ;
+ 
+diff --git a/LAGraph/experimental/algorithm/LAGraph_MaximalMatching.c b/LAGraph/experimental/algorithm/LAGraph_MaximalMatching.c
+index d65c18735..57e28b517 100644
+--- a/LAGraph/experimental/algorithm/LAGraph_MaximalMatching.c
++++ b/LAGraph/experimental/algorithm/LAGraph_MaximalMatching.c
+@@ -152,11 +152,11 @@ int LAGraph_MaximalMatching
+     GRB_TRY (GrB_Vector_nvals(&ncandidates, candidates)) ;
+ 
+     // for each node, counts incident edges
+-    GRB_TRY (GrB_mxv (node_degree, NULL, NULL, LAGraph_plus_one_uint64, E, candidates, NULL)) ;
++    GRB_TRY (GrB_mxv (node_degree, NULL, NULL, GxB_PLUS_PAIR_UINT64, E, candidates, NULL)) ;
+ 
+     // for each edge, sums incident edges for each node. Each edge has an excess of 2 degree, but it doesn't matter since
+     // we care about relative degree
+-    GRB_TRY (GrB_mxv (degree, NULL, NULL, LAGraph_plus_second_uint64, E_t, node_degree, NULL)) ;
++    GRB_TRY (GrB_mxv (degree, NULL, NULL, GxB_PLUS_SECOND_UINT64, E_t, node_degree, NULL)) ;
+ 
+     GRB_TRY (GrB_reduce (weight, NULL, NULL, GrB_MAX_MONOID_FP64, E_t, NULL)) ; // use ANY ?
+ 
+@@ -225,10 +225,10 @@ int LAGraph_MaximalMatching
+         // check if any node has > 1 edge touching it. 
+         if (new_members_nvals > sparsity_thresh * num_edges) {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members, LG_BITMAP)) ;
+-            GRB_TRY (GrB_mxv (new_members_node_degree, NULL, NULL, LAGraph_plus_one_uint64, E, new_members, NULL)) ;
++            GRB_TRY (GrB_mxv (new_members_node_degree, NULL, NULL, GxB_PLUS_PAIR_UINT64, E, new_members, NULL)) ;
+         } else {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members, LG_SPARSE)) ;
+-            GRB_TRY (GrB_vxm (new_members_node_degree, NULL, NULL, LAGraph_plus_one_uint64, new_members, E_t, NULL)) ;
++            GRB_TRY (GrB_vxm (new_members_node_degree, NULL, NULL, GxB_PLUS_PAIR_UINT64, new_members, E_t, NULL)) ;
+         }
+ 
+         GrB_Index max_degree ; 
+@@ -254,20 +254,20 @@ int LAGraph_MaximalMatching
+         // to do this, we need to compute the intermediate result new_members_nodes
+         if (new_members_nvals > sparsity_thresh * num_edges) {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members, LG_BITMAP)) ;
+-            GRB_TRY (GrB_mxv (new_members_nodes, NULL, NULL, LAGraph_any_one_bool, E, new_members, NULL)) ;
++            GRB_TRY (GrB_mxv (new_members_nodes, NULL, NULL, GxB_ANY_PAIR_BOOL, E, new_members, NULL)) ;
+         } else {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members, LG_SPARSE)) ;
+-            GRB_TRY (GrB_vxm (new_members_nodes, NULL, NULL, LAGraph_any_one_bool, new_members, E_t, NULL)) ;
++            GRB_TRY (GrB_vxm (new_members_nodes, NULL, NULL, GxB_ANY_PAIR_BOOL, new_members, E_t, NULL)) ;
+         }
+ 
+         GRB_TRY (GrB_Vector_nvals (&node_nvals, new_members_nodes)) ;
+ 
+         if (node_nvals > sparsity_thresh * num_nodes) {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members_nodes, LG_BITMAP)) ;
+-            GRB_TRY (GrB_mxv (new_neighbors, NULL, NULL, LAGraph_any_one_bool, E_t, new_members_nodes, NULL)) ;
++            GRB_TRY (GrB_mxv (new_neighbors, NULL, NULL, GxB_ANY_PAIR_BOOL, E_t, new_members_nodes, NULL)) ;
+         } else {
+             GRB_TRY (LG_SET_FORMAT_HINT (new_members_nodes, LG_SPARSE)) ;
+-            GRB_TRY (GrB_vxm (new_neighbors, NULL, NULL, LAGraph_any_one_bool, new_members_nodes, E, NULL)) ;
++            GRB_TRY (GrB_vxm (new_neighbors, NULL, NULL, GxB_ANY_PAIR_BOOL, new_members_nodes, E, NULL)) ;
+         }
+ 
+     #ifdef dbg
+diff --git a/LAGraph/experimental/test/test_MaximalMatching.c b/LAGraph/experimental/test/test_MaximalMatching.c
+index da5dd2913..e1849066c 100644
+--- a/LAGraph/experimental/test/test_MaximalMatching.c
++++ b/LAGraph/experimental/test/test_MaximalMatching.c
+@@ -163,7 +163,7 @@ void test_MaximalMatching (void)
+             // try random seeds
+             OK (LAGraph_MaximalMatching (&matching, E, E_t, tests [k].matching_type, seed, msg)) ;
+             // check correctness
+-            OK (GrB_mxv (node_degree, NULL, NULL, LAGraph_plus_one_uint64, E, matching, NULL)) ;
++            OK (GrB_mxv (node_degree, NULL, NULL, GxB_PLUS_PAIR_UINT64, E, matching, NULL)) ;
+             GrB_Index max_degree ;
+             OK (GrB_reduce (&max_degree, NULL, GrB_MAX_MONOID_UINT64, node_degree, NULL)) ;
+             TEST_CHECK (max_degree <= 1) ;
+@@ -171,8 +171,8 @@ void test_MaximalMatching (void)
+             // check maximality
+             // not maximal <-> there is an edge where neither node is matched
+             // we can do a 1-hop from the matched edges and see if every edge in the graph is covered
+-            OK (GrB_mxv (hop_nodes, NULL, NULL, LAGraph_any_one_bool, E, matching, NULL)) ;
+-            OK (GrB_mxv (hop_edges, NULL, NULL, LAGraph_any_one_bool, E_t, hop_nodes, NULL)) ;
++            OK (GrB_mxv (hop_nodes, NULL, NULL, GxB_ANY_PAIR_BOOL, E, matching, NULL)) ;
++            OK (GrB_mxv (hop_edges, NULL, NULL, GxB_ANY_PAIR_BOOL, E_t, hop_nodes, NULL)) ;
+             GrB_Index hop_edges_nvals ;
+             OK (GrB_Vector_nvals (&hop_edges_nvals, hop_edges)) ;
+             TEST_CHECK (hop_edges_nvals == num_edges) ;
+diff --git a/LAGraph/src/algorithm/LAGr_PageRank.c b/LAGraph/src/algorithm/LAGr_PageRank.c
+index c9eff55dc..71819cd5d 100644
+--- a/LAGraph/src/algorithm/LAGr_PageRank.c
++++ b/LAGraph/src/algorithm/LAGr_PageRank.c
+@@ -165,7 +165,7 @@ int LAGr_PageRank
+         // r = teleport
+         GRB_TRY (GrB_assign (r, NULL, NULL, teleport, GrB_ALL, n, NULL)) ;
+         // r += A'*w
+-        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP32, LAGraph_plus_second_fp32,
++        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP32, GxB_PLUS_SECOND_FP32,
+             AT, w, NULL)) ;
+         // t -= r
+         GRB_TRY (GrB_assign (t, NULL, GrB_MINUS_FP32, r, GrB_ALL, n, NULL)) ;
+diff --git a/LAGraph/src/algorithm/LAGr_PageRankGAP.c b/LAGraph/src/algorithm/LAGr_PageRankGAP.c
+index 7aea1aaa5..2dfa4be08 100644
+--- a/LAGraph/src/algorithm/LAGr_PageRankGAP.c
++++ b/LAGraph/src/algorithm/LAGr_PageRankGAP.c
+@@ -132,7 +132,7 @@ int LAGr_PageRankGAP
+         // r = teleport
+         GRB_TRY (GrB_assign (r, NULL, NULL, teleport, GrB_ALL, n, NULL)) ;
+         // r += A'*w
+-        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP32, LAGraph_plus_second_fp32,
++        GRB_TRY (GrB_mxv (r, NULL, GrB_PLUS_FP32, GxB_PLUS_SECOND_FP32,
+             AT, w, NULL)) ;
+         // t -= r
+         GRB_TRY (GrB_assign (t, NULL, GrB_MINUS_FP32, r, GrB_ALL, n, NULL)) ;
+diff --git a/LAGraph/src/utility/LAGraph_Cached_InDegree.c b/LAGraph/src/utility/LAGraph_Cached_InDegree.c
+index 69d81bc69..ee411d2a0 100644
+--- a/LAGraph/src/utility/LAGraph_Cached_InDegree.c
++++ b/LAGraph/src/utility/LAGraph_Cached_InDegree.c
+@@ -88,13 +88,13 @@ int LAGraph_Cached_InDegree
+     {
+         // G->in_degree = row degree of AT; this will be faster assuming
+         // AT is held in a row-oriented format.
+-        GRB_TRY (GrB_mxv (in_degree, NULL, NULL, LAGraph_plus_one_int64,
++        GRB_TRY (GrB_mxv (in_degree, NULL, NULL, GxB_PLUS_PAIR_INT64,
+             AT, x, NULL)) ;
+     }
+     else
+     {
+         // G->in_degree = column degree of A
+-        GRB_TRY (GrB_mxv (in_degree, NULL, NULL, LAGraph_plus_one_int64,
++        GRB_TRY (GrB_mxv (in_degree, NULL, NULL, GxB_PLUS_PAIR_INT64,
+             A, x, GrB_DESC_T0)) ;
+     }
+ 
+diff --git a/LAGraph/src/utility/LAGraph_Cached_OutDegree.c b/LAGraph/src/utility/LAGraph_Cached_OutDegree.c
+index 3437a98da..4fa9df153 100644
+--- a/LAGraph/src/utility/LAGraph_Cached_OutDegree.c
++++ b/LAGraph/src/utility/LAGraph_Cached_OutDegree.c
+@@ -72,7 +72,7 @@ int LAGraph_Cached_OutDegree
+     GRB_TRY (GrB_Vector_new (&x, GrB_INT64, ncols)) ;
+     GRB_TRY (GrB_assign (x, NULL, NULL, 0, GrB_ALL, ncols, NULL)) ;
+ 
+-    GRB_TRY (GrB_mxv (out_degree, NULL, NULL, LAGraph_plus_one_int64,
++    GRB_TRY (GrB_mxv (out_degree, NULL, NULL, GxB_PLUS_PAIR_INT64,
+         A, x, NULL)) ;
+ 
+     G->out_degree = out_degree ;
