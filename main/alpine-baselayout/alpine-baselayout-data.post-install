@@ -1,0 +1,8 @@
+#!/bin/sh
+
+if [ -d /bin -a ! -L /bin ] || \
+       [ -d /sbin -a ! -L /sbin ] || \
+       [ -d /lib -a ! -L /lib ]; then
+    merge-usr
+    exit $?
+fi
