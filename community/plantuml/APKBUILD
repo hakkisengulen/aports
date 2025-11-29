@@ -5,7 +5,8 @@ pkgver=1.2025.4
 pkgrel=0
 pkgdesc="Draw UML diagrams, using a simple and human readable text description"
 url="https://plantuml.com/"
-arch="noarch"
+# armhf armv7 x86: no java-jre >= 17
+arch="noarch !armhf !armv7 !x86"
 license="GPL-3.0-or-later"
 depends="
 	busybox
