@@ -21,6 +21,7 @@ makedepends="
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/plantuml/plantuml/archive/refs/tags/v$pkgver.tar.gz
 	plantuml.run
+	0001-Upgrade-gradle-to-9.1.0-to-support-java-25.patch
 	"
 
 # secfixes
@@ -36,7 +37,6 @@ build() {
 }
 
 check() {
-	# gradle test (will be seperate call with gradle v9)
 	./gradlew --no-daemon --parallel --stacktrace check
 }
 
@@ -50,4 +50,5 @@ package() {
 sha512sums="
 56fba53211d182fa91bbc1ccce3db33921825d37b91df3bcc716b3ca38c775ef4f23400e261e01d0e3f1b6d5c80e50c21cd02a42ed7870a40416bf77d40e8151  plantuml-1.2025.4.tar.gz
 4b2be5783dffd9aeb4e49c4c192f24e182cc55e39dae45a34f7cf42a0174c22aa0ada60230d6714e473f316ec230d0abec09cfdbeae27e3de0f26861a9814f8e  plantuml.run
+7fce2b56f70a28bb05534853c1f874ff224d1366d8799c195017bfe1503bd68c64d7da43f3702e32d2dde10d00f5aa40b1735e90951c219110af80466a95a87e  0001-Upgrade-gradle-to-9.1.0-to-support-java-25.patch
 "
