@@ -19,8 +19,7 @@ subpackages="
 source="https://archives.boost.io/release/${pkgver}/source/boost_${_pkgver}.tar.bz2
 	boost-1.57.0-python-abi_letters.patch
 	boost-1.57.0-python-libpython_dep.patch
-	boost-phoenix-uarg.patch
-    "
+	boost-phoenix-uarg.patch"
 
 builddir="${srcdir}/boost_${_pkgver}"
 
@@ -58,11 +57,12 @@ _libs="
 	nowide
 	"
 
-	# Add stacktrace libraries only for architectures that support them
-	case "$CARCH" in
-		x86|riscv64) ;;
-		*) _libs="$_libs stacktrace_basic stacktrace_noop" ;;
-	esac
+# Add stacktrace libraries only for architectures that support them
+case "$CARCH" in
+	x86|riscv64) ;;
+	*) _libs="$_libs stacktrace_basic stacktrace_noop" ;;
+esac
+
 for _lib in $_libs; do
 	subpackages="$subpackages $pkgname-$_lib:_boostlib"
 	depends_libs="$depends_libs $pkgname-$_lib"
@@ -139,6 +139,15 @@ build() {
 check() {
 	cd "$builddir"/tools/build/test
 
+	# Clear Python bytecode cache for all architectures to prevent caching issues
+	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
+	find . -name "*.pyc" -delete 2>/dev/null || true
+	find . -name "*.pyo" -delete 2>/dev/null || true
+
+	# Prevent Python from creating bytecode files during tests
+	export PYTHONDONTWRITEBYTECODE=1
+	
+	# Run tests with cache protection
 	PATH="$builddir:$PATH" python3 test_all.py --default-bjam
 }
 
