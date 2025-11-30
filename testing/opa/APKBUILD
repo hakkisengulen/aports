@@ -1,10 +1,10 @@
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=opa
-pkgver=1.6.0
-pkgrel=3
+pkgver=1.10.1
+pkgrel=0
 pkgdesc="Open source, general-purpose policy engine"
 url="https://www.openpolicyagent.org/"
-arch="x86_64 aarch64" # blocked by wasmtime
+arch="all !x86" # blocked by wasmtime
 license="Apache-2.0"
 makedepends="go wasmtime-dev"
 checkdepends="tzdata"
@@ -14,27 +14,12 @@ subpackages="
 	$pkgname-fish-completion
 	$pkgname-zsh-completion
 	"
-source="
-	$pkgname-$pkgver.tar.gz::https://github.com/open-policy-agent/opa/archive/refs/tags/v$pkgver.tar.gz
-	update-wasmtime-go.patch
-	fix-prometheus-test.patch
-	"
-options="net" # go mod vendor
+source="$pkgname-$pkgver.tar.gz::https://github.com/open-policy-agent/opa/archive/refs/tags/v$pkgver.tar.gz"
+options="net" # download Go modules
 
 # secfixes:
 #   1.4.2-r0:
 #     - CVE-2025-46569
-
-export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
-export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
-export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
-
-prepare() {
-	default_prepare
-
-	# Do this to keep our wasmtime patch small, until upstream resolves the issue
-	go mod vendor
-}
 
 build() {
 	# report.ExternalServiceURL is left blank to disable telemetry
@@ -80,7 +65,5 @@ package() {
 }
 
 sha512sums="
-303aa22aa10b009b3e10053576cfd9d8b3c8e129fa477773f41cafab8c8a8b851354261a7c9cac74d3f2d8b1d3604ac5d35329e545bbfd40ffd0ab962431d995  opa-1.6.0.tar.gz
-2cf0049bf56e17c112cbe0002f89129093d9fcaeaf41c591d9e9f9f1f365f693fc1ba16e4bd24578163f0106cc75be905ae6f4be7222226444a5b908e77d01aa  update-wasmtime-go.patch
-4e131d1cb38168610f4093030f5af304149e5f49e017654ed8e609177b225b40aee85781bfb4f5e47b62d6635cff025899ed138c41779791f401c893b4437b1a  fix-prometheus-test.patch
+36f5f80493f9a19f5b33c4f4ba86f5fd6519e4bb862000709f799625fe87ccc6d9bbca7cb24ea4c72357e152224df873a5db08254b91a33fcf060a919d0e017e  opa-1.10.1.tar.gz
 "
