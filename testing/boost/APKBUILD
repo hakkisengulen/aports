@@ -1,8 +1,8 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
-pkgname=boost1.89
+pkgname=boost
 pkgver=1.89.0
-_pkgver="${pkgver//./_}"
-pkgrel=1
+_pkgver=${pkgver//./_}
+pkgrel=0
 pkgdesc="Free peer-reviewed portable C++ source libraries"
 url="https://www.boost.org/"
 arch="all"
@@ -64,16 +64,10 @@ for _lib in $_libs; do
 done; unset -v _lib
 subpackages="$subpackages $pkgname-libs"
 
-# Claim the unversioned name, this must be removed once we switch our
-# boost to a new version
-_previousver=1.84
-provides="boost=$pkgver-r$pkgrel"
-replaces="boost$_previousver"
-
 _set_options() {
 	local _python="$(_pyversion python3)"
 	export PY3_VERSION="$_python"
-	export BOOST_ROOT="$builddir"
+	export BOOST_ROOT=$builddir
 
 	_options="
 		--user-config=\"$builddir/user-config.jam\"
@@ -138,11 +132,15 @@ package() {
 	install -Dm644 LICENSE_1_0.txt \
 		"$pkgdir"/usr/share/licenses/$pkgname/LICENSE_1_0.txt
 
+	echo "Installing boost libraries..."
+	echo "From package dir : $pkgdir"
+
 	./b2 $_options \
-		--includedir="$pkgdir"/usr/include \
-		--libdir="$pkgdir"/usr/lib \
+		--includedir="$pkgdir/usr/include" \
+		--libdir="$pkgdir/usr/lib" \
 		install
 
+	echo "Installing boost bcp and b2 binaries..."
 	install -Dm755 -t "$pkgdir"/usr/bin dist/bin/bcp b2
 	ln -s b2 "$pkgdir"/usr/bin/bjam # old name for b2 binary
 }
