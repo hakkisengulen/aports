@@ -59,7 +59,7 @@ package() {
 	if [ ! -f "$_binary" ]; then
 		echo "ERROR: doublecmd binary not found at $_binary"
 		echo "Available files in source root:"
-		ls -la "$_srcroot" | head -20
+		find "$_srcroot" -maxdepth 1 | head -20
 		return 1
 	fi
 	echo "Installing doublecmd binary from: $_binary"
