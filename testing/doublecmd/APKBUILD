@@ -1,0 +1,89 @@
+# Contributor: Kukuchai <kukuchai@mailbox.org>
+# Maintainer: Kukuchai <kukuchai@mailbox.org>
+pkgname=doublecmd
+_pkgver=1.1.30
+pkgver=$_pkgver
+pkgrel=21
+pkgdesc="A cross-platform open source file manager with two panels side by side."
+url="https://doublecmd.sourceforge.io/"
+arch="x86_64"
+license="GPL-2.0-or-later"
+makedepends="lazarus fpc gtk+2.0-dev git"
+depends="gtk+2.0"
+options="!check"
+source="doublecmd-$_pkgver-src.tar.gz::https://sourceforge.net/projects/doublecmd/files/Double%20Commander%20Source/doublecmd-1.1.30-src.tar.gz/download"
+
+prepare() {
+	default_prepare
+	local _srcroot="$srcdir"/doublecmd-$_pkgver
+
+	# --- Manual Component Merging ---
+	if [ ! -d "$srcdir"/doublecmd-components-git ]; then
+		git clone --depth 1 https://github.com/doublecmd/doublecmd.git "$srcdir"/doublecmd-components-git
+	fi
+	cp -a "$srcdir"/doublecmd-components-git/components/* "$_srcroot"/components/
+
+	# --- Source Code Patching ---
+	# 1. Fix the readdir64 issue for Alpine/musl
+	sed -i "s/'readdir64'/'readdir'/" "$_srcroot"/src/platform/ufindex.pas
+
+	# 2. Fix the specific type conversion errors
+	echo "=== Fixing TKASSeparatorStyle conversion errors ==="
+	# Fix fmain.pas line 3061 - Boolean to TKASSeparatorStyle assignment
+	local _fmainfile="$_srcroot"/src/fmain.pas
+	sed -i '3061s/SeparatorItem\.Style:= Style;/if Style then SeparatorItem.Style := kssDivider else SeparatorItem.Style := kssSeparator;/' "$_fmainfile"
+	# Fix foptionstoolbarbase.pas
+	local _toolbarfile="$_srcroot"/src/frames/foptionstoolbarbase.pas
+	sed -i '420s/if TKASSeparatorItem(ToolItem).Style then/if TKASSeparatorItem(ToolItem).Style = kssSeparator then/' "$_toolbarfile"
+	sed -i '649s/TKASSeparatorItem(ToolItem).Style:= rbSpace.Checked;/if rbSpace.Checked then TKASSeparatorItem(ToolItem).Style := kssDivider else TKASSeparatorItem(ToolItem).Style := kssSeparator;/' "$_toolbarfile"
+}
+
+build() {
+	local _srcroot="$srcdir"/doublecmd-$_pkgver
+	local _lazbuild="/usr/share/lazarus/lazbuild"
+	# Build essential components first
+	$_lazbuild "$_srcroot"/components/kascrypt/kascrypt.lpk
+	$_lazbuild "$_srcroot"/components/doublecmd/doublecmd_common.lpk
+	$_lazbuild "$_srcroot"/components/KASToolBar/kascomp.lpk
+	# Build main application
+	$_lazbuild "$_srcroot"/src/doublecmd.lpi --build-mode="NoDebug Full Optimizations"
+	# Verify the binary was created in the expected location
+	echo "=== Verifying binary location ==="
+	ls -la "$_srcroot"/doublecmd || echo "Binary not found at expected location"
+}
+
+package() {
+	local _srcroot="$srcdir"/doublecmd-$_pkgver
+	# The binary is in the source root directory
+	local _binary="$_srcroot/doublecmd"
+	if [ ! -f "$_binary" ]; then
+		echo "ERROR: doublecmd binary not found at $_binary"
+		echo "Available files in source root:"
+		ls -la "$_srcroot" | head -20
+		return 1
+	fi
+	echo "Installing doublecmd binary from: $_binary"
+	# Create wrapper script
+	install -d "$pkgdir"/usr/bin
+	cat > "$pkgdir"/usr/bin/doublecmd << 'EOF'
+#!/bin/sh
+exec /usr/lib/doublecmd/doublecmd "$@"
+EOF
+	chmod 755 "$pkgdir"/usr/bin/doublecmd
+	# Install binary
+	install -d "$pkgdir"/usr/lib/doublecmd
+	install -Dm755 "$_binary" "$pkgdir"/usr/lib/doublecmd/doublecmd
+	# Copy additional files
+	cp -a "$_srcroot"/language "$pkgdir"/usr/lib/doublecmd/
+	cp -a "$_srcroot"/pixmaps "$pkgdir"/usr/lib/doublecmd/
+	cp -a "$_srcroot"/plugins "$pkgdir"/usr/lib/doublecmd/
+	cp -a "$_srcroot"/highlighters "$pkgdir"/usr/lib/doublecmd/
+	# Install desktop file and icon
+	install -Dm644 "$_srcroot"/install/linux/doublecmd.desktop "$pkgdir"/usr/share/applications/doublecmd.desktop
+	install -Dm644 "$_srcroot"/doublecmd.png "$pkgdir"/usr/share/pixmaps/doublecmd.png
+	echo "=== Package contents ==="
+	find "$pkgdir" -type f | sort
+}
+sha512sums="
+43472f614e1dc5c6a1650fca667e1c1438db2afe3f58b921cb24295cb4cfe447664cf7de6697f38dbec6004a0c8f2a8dd50a2d06c7ebad1b99577bb26f2e9941  doublecmd-1.1.30-src.tar.gz
+"
