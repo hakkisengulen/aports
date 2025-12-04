@@ -1,0 +1,11 @@
+# Configuration for /etc/init.d/lwan
+
+# user to drop privileges to
+lwan_user=lwan
+
+# additional arguments to pass to the daemon
+command_args="-u $lwan_user -c /etc/lwan.conf"
+
+# log destination
+output_log=/var/log/lwan.log
+error_log=/var/log/lwan_error.log
