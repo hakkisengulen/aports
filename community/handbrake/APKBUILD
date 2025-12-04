@@ -2,7 +2,7 @@
 pkgname=handbrake
 _pkgname=HandBrake
 pkgver=1.10.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Handbrake video transcoder"
 url="https://handbrake.fr"
 # x86, armhf, armv7: no svt-av1
@@ -26,6 +26,7 @@ makedepends="
 	lame-dev
 	libass-dev
 	libbluray-dev
+	libdovi-dev
 	libdvdnav-dev
 	libdvdread-dev
 	libgudev-dev
@@ -56,6 +57,7 @@ source="https://github.com/HandBrake/HandBrake/releases/download/$pkgver/HandBra
 	handbrake-9999-remove-dvdnav-dup.patch
 	fix-missing-libva-link-flag.patch
 	fix-missing-x265-link-flag.patch
+	fix-missing-libdovi-link-flag.patch
 	"
 builddir="$srcdir/$_pkgname-$pkgver"
 options="!check"
@@ -97,6 +99,7 @@ build() {
 		--disable-nvenc \
 		--enable-numa \
 		--enable-x265 \
+		--enable-libdovi \
 		--disable-df-fetch \
 		$_conf_flags
 
@@ -119,4 +122,5 @@ a1166ffb1597179e1ca58519cb6a7865ffbdedd5f1feda789cdb17cee94a9bb62b120926462bbc34
 a3d57dd37d518286a62554cfcc4722d6fd588a0c3966d30785100edc4476febb2b48fc4f9b2a7eb5b5dc049043fabd4398e1e190e10cbd63c25b2936824977d3  handbrake-9999-remove-dvdnav-dup.patch
 26bc7d48436335d4d34ab5022a32d7bbff9d1bfab9f1398cb763cf27da71529a20784a00131825f2b140c2ce80a73e608ee4fb2f9736badb15e5d0a67dbbcf53  fix-missing-libva-link-flag.patch
 59dc985a3664849556890bd92abc7e652e47ace066f33894d518abe97439bedc00c7cc6832ec49e81aea509b51ff6b64888bfbf32d74a03634bd6578aecee3f0  fix-missing-x265-link-flag.patch
+7d456b111e5cc4be1efee87b006045c9cdace7b006c3d967b20ad7e24f6a614cb1618798cbd18b497fd45f1e6d50770036673ebe089b4e2753263b961dd884b0  fix-missing-libdovi-link-flag.patch
 "

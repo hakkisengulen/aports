@@ -1,0 +1,14 @@
+diff --git a/test/module.defs b/test/module.defs
+index 500233e..4a40e71 100644
+--- a/test/module.defs
++++ b/test/module.defs
+@@ -68,6 +68,9 @@ endif
+ ifeq (1, $(FEATURE.x265))
+     TEST.GCC.l += x265
+ endif
++ifeq (1, $(FEATURE.libdovi))
++    TEST.GCC.l += dovi
++endif
+ else ifeq ($(HOST.system),kfreebsd)
+     TEST.GCC.l += pthread dl m
+ else ifneq (,$(filter $(HOST.system),freebsd netbsd openbsd))
