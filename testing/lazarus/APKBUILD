@@ -1,0 +1,38 @@
+# Contributor: Kukuchai <kukuchai@example.com>
+# Maintainer: Kukuchai <kukuchai@example.com>
+pkgname=lazarus
+_pkgver_major=4.4
+_filename_ver=4.4-0
+pkgver=4.4.0
+pkgrel=2 # Incremented the release number for the fix
+pkgdesc="A professional Free Pascal RAD IDE"
+url="https://www.lazarus-ide.org/"
+arch="x86_64"
+license="GPL-2.0-or-later LGPL-2.1-or-later"
+makedepends="fpc fpc-src gtk+2.0-dev make gdb"
+depends="fpc gtk+2.0"
+options="!check"
+source="lazarus-$_filename_ver.tar.gz::https://download.lazarus-ide.org/Lazarus%20Zip%20_%20GZip/Lazarus%20$_pkgver_major/lazarus-$_filename_ver.tar.gz"
+
+# Do not change it.
+build() {
+cd "$srcdir"/lazarus
+make -j1 clean bigide
+}
+
+# This is manual package function. It does not use 'make install'.
+package() {
+# 1. Create the destination directory in the package.
+install -d "$pkgdir"/usr/share/
+
+# 2. Manually copy the entire compiled 'lazarus' directory
+#    from the source folder into the package.
+cp -a "$srcdir"/lazarus "$pkgdir"/usr/share/
+
+# 3. Create the symlink for the executable.
+install -d "$pkgdir"/usr/bin
+ln -s /usr/share/lazarus/lazarus "$pkgdir"/usr/bin/lazarus
+}
+sha512sums="
+e017872678fcb307dc72426fd91b822f0eb3db8869b6bf790165c87e87b74553d03e8074cb4c6bcd8653915bcfda57061ec64ef82b043e1ac3f10ecd9379eb94  lazarus-4.4-0.tar.gz
+"
