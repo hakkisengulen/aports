@@ -1,4 +1,5 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
+# Contributor: leso-kn <info@lesosoftware.com>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=dotnet10-stage0
 pkgver=10.0.100
@@ -17,6 +18,7 @@ _bootstrapver="10.0.100"
 _iltoolsver="10.0.0"
 _runtimever="10.0.0"
 _aspnetver="10.0.0"
+_riscv64_bootstraprel="r2"
 
 _patches="
 	aspnetcore_ignore-unsecure-packages.patch
@@ -36,10 +38,9 @@ _pkgver_name="${_pkgver_macro/.*}"
 pkgdesc="The .NET Core stage0 bits for dotnet build"
 # x86: blocked by https://github.com/dotnet/runtime/issues/83509
 # armhf: blocked by https://github.com/dotnet/runtime/issues/77663
-# riscv64: port WIP https://github.com/dotnet/runtime/issues/84834
 # s390x | ppc64le: mono-based builds are not yet stable on musl
 # loongarch64: upstream code supported, blocked by binary tarball
-arch="all !x86 !armhf !riscv64 !s390x !ppc64le !loongarch64"
+arch="all !x86 !armhf !s390x !ppc64le !loongarch64"
 _giturl=https://github.com/dotnet/dotnet
 url=https://dotnet.microsoft.com
 license="MIT"
@@ -56,6 +57,7 @@ source="
 	dotnet-sdk-$_bootstrapver-linux-musl-x64.noextract::https://dotnetcli.azureedge.net/dotnet/Sdk/$_bootstrapver/dotnet-sdk-$_bootstrapver-linux-musl-x64.tar.gz
 	dotnet-sdk-$_bootstrapver-linux-musl-arm64.noextract::https://dotnetcli.azureedge.net/dotnet/Sdk/$_bootstrapver/dotnet-sdk-$_bootstrapver-linux-musl-arm64.tar.gz
 	dotnet-sdk-$_bootstrapver-linux-musl-arm.noextract::https://dotnetcli.azureedge.net/dotnet/Sdk/$_bootstrapver/dotnet-sdk-$_bootstrapver-linux-musl-arm.tar.gz
+	dotnet-sdk-$_bootstrapver-linux-musl-riscv64.noextract::https://gitlab.alpinelinux.org/ayakael/dotnet-stage0/-/releases/$_bootstrapver-$_riscv64_bootstraprel/downloads/sdk/dotnet-sdk-$_bootstrapver-$_riscv64_bootstraprel-linux-musl-riscv64.tar.zstd
 	Private.SourceBuilt.Artifacts.$_artifactsver.noextract::https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.$_artifactsver.tar.gz
 	$_patches
 	"
@@ -258,6 +260,7 @@ _runtime() {
 	# build mono on s390x|ppc64le, build clr on rest
 	case $CARCH in
 		s390x|ppc64le) local args="$args /p:DefaultSubsets=mono+libs+tools+host+packs";;
+		riscv64) local args="$args /p:DefaultSubsets=clr+libs+tools+packs";;
 		*) local args="$args /p:DefaultSubsets=clr+libs+tools+host+packs";;
 	esac
 
@@ -493,6 +496,7 @@ sha512sums="
 2fb7ddc9b232a67f69262b8beebb5fa223da86c9314f074ed79b151a7bbd0b1b5c36be5480d363d82709ae69fd90f7a6a451ef68026e0406581434ed288b20ec  dotnet-sdk-10.0.100-linux-musl-x64.noextract
 5fb94421ce5896fb36b64bd0f975a83d1938641205d89f44722c8ea44a03fb5844d9fee6d72f92ac563d1040b76ee3f1e63e2f738467b4329d2eabed0c5b04ca  dotnet-sdk-10.0.100-linux-musl-arm64.noextract
 5a543758451019c29c9dc3220c3095be5234a9adc6fe5dccc367886b160a907b2d6a81be8fd3c0f527e9ec832703b2546dec81a8df2802d9f6ef5614082e13b0  dotnet-sdk-10.0.100-linux-musl-arm.noextract
+30eb6dc4a352983ed7813e50bc0d08e567abbb1ad6708088c77be38cee4a160e8106e871d82108df88e49a2714e01666e3e2b7e93f25173fe8a052be9ebd746d  dotnet-sdk-10.0.100-linux-musl-riscv64.noextract
 380985e850077b9b493bc5f16230db63a2f787699b83bf2fadf41463844f6259cc771431472bdeb535476999d7c555b1d1f50905a980ce2b43581e71132559d8  Private.SourceBuilt.Artifacts.10.0.100-rtm.25523.111.centos.10-x64.noextract
 a59bb976d4b4e80cd410f358a513609561cf28276fd3e1ea72af881c921f8e6403ff91d26afbfdb9ba364a7eb7cde8e9342bd79e2734cc7efa16179ca99f532e  aspnetcore_ignore-unsecure-packages.patch
 d732df247c721c9f677baabdd7f36dbf4b564814ff64164361065bb1c196b767494a1d39f634eadf01a23032c7b3e64102614b7213065c81096bbf3f8022e6a0  runtime_82269-mono-thread-coop-undefine-fortify-source.patch
