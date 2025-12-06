@@ -2,7 +2,7 @@
 # Maintainer: Matthias Ahouansou <matthias@ahouansou.cz>
 pkgname=turn-rs
 pkgver=3.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A pure rust implemented turn server"
 url="https://github.com/mycrl/turn-rs"
 arch="all"
@@ -19,6 +19,7 @@ subpackages="
 "
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/mycrl/turn-rs/archive/refs/tags/v$pkgver.tar.gz
+	fix-off-by-one.patch
 	turn-rs.initd
 	turn-rs.confd
 "
@@ -49,6 +50,7 @@ package() {
 
 sha512sums="
 bdb17990b8cf9c671d856f71029f58f71eae2441997aced36b3d78807c5542e6499839942ead2b2e325eafb89a83fa0d4468e1b312e9ed72ca7fb9fdec8239d9  turn-rs-3.4.0.tar.gz
+3e38d433388caaf25aac9cf930aeaabd55151d69cf9fd845e7a407565a8649a04f8b4e8b5254c77c2601adf3cd113dc66a888346a68a029d49260866a392adb4  fix-off-by-one.patch
 0be3a81c5c9c13e2ba36a867282b3cae90e311d314c6e3f05855ce743fb2457ca12c0b7540e800bfe48a8e2129eb3acc970bc85b9b22dac70648b1637ccfb80f  turn-rs.initd
 cc6b17c4efe13d0cc100e20c2d855cb5aa1cb4c7a65ccfa91757f0e667aac77ea020a17fdbcf67ef0de9a32c6133705e1bca2fe239d5ac19234d4de6f425e89e  turn-rs.confd
 "

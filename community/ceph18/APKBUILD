@@ -228,7 +228,7 @@ build() {
 	export CEPH_BUILD_VIRTUALENV="$builddir"
 	export CFLAGS="${CFLAGS/-fno-plt} -O2 -DNDEBUG"
 	# XXX: LARGEFILE64
-	export CXXFLAGS="${CXXFLAGS/-fno-plt} -D_LARGEFILE64_SOURCE -O2 -DNDEBUG -Wno-deprecated-declarations"
+	export CXXFLAGS="${CXXFLAGS/-fno-plt} -D_LARGEFILE64_SOURCE -O2 -DNDEBUG -Wno-deprecated-declarations  -std=c++20"
 
 	case "$CARCH" in
 	riscv64) local _dash="OFF" ;;
