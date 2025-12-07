@@ -1,0 +1,29 @@
+# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+pkgname=tcpping
+pkgver=1.0.8
+pkgrel=0
+pkgdesc="Utility for performing a TCP based ping"
+url="https://github.com/josephcolton/tcpping"
+arch="all"
+license="GPL-3.0"
+source="https://github.com/josephcolton/tcpping/archive/v$pkgver/tcpping-$pkgver.tar.gz
+	headers.patch
+	"
+
+build() {
+	make
+}
+
+check() {
+	./tcpping --version
+	./tcpping --count 1 localhost
+}
+
+package() {
+	install -Dm755 tcpping "$pkgdir"/usr/bin/tcpping
+}
+
+sha512sums="
+b608004dc336b3f53f41809df9e2b7b742252db63c6e17aa92bfa538fa777a6a769e44d4924f40d5c415436fdad3154ff9f20c533844d35e6b2fc222c4c8f34c  tcpping-1.0.8.tar.gz
+0ecf8995a1f084f3c0e49f64ddc1734e4248c9ae5df2ab252c39122500ae72b25bac9f6ae98feab640391091a50b1ca1ff85e5dda7aeed638192ed3da68de3fa  headers.patch
+"
