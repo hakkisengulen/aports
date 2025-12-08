@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=py3-cx_freeze
 _pkgname=cx_Freeze
-pkgver=8.4.1
+pkgver=8.5.0
 pkgrel=0
 pkgdesc="Set of utilities for freezing Python scripts into executables"
 url="https://github.com/marcelotduarte/cx_Freeze"
@@ -54,6 +54,6 @@ package() {
 }
 
 sha512sums="
-6efa67cc5b6fd20614bff4abb1e55e7cb3eaf8fc0334d7c643606f1a55898083e578f499432e71ad4dc7a16702e44c58aa743bcd034b5762b3a794fe1fad23d8  py3-cx_freeze-8.4.1.tar.gz
+59ea56a9ac306ad4732c2ca88a3eabd0eef9c7006c676040e9ae9cad30455dd94e8dba05d7e2ec8e0e885c8c08d6c840aca99a73295b51423ac7524a4704033c  py3-cx_freeze-8.5.0.tar.gz
 a827d6f838ace8dbfc4162977c29e23b09264327e3eb46f2e89db17e51138bd8d93f2a90ff332a95f6f2978d23f5f25484297d5d88d40273674aafdeb584c3e1  tests.patch
 "
