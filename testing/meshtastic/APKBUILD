@@ -1,0 +1,71 @@
+# Contributor: Oleg Titov <oleg.titov@gmail.com>
+# Maintainer: Oleg Titov <oleg.titov@gmail.com>
+pkgname=meshtastic
+pkgver=2.7.5
+pkgrel=0
+pkgdesc="Python API & client shell for talking to Meshtastic devices"
+url="https://github.com/meshtastic/python"
+arch="noarch"
+license="Apache-2.0"
+depends="
+	py3-bleak
+	py3-dotmap
+	py3-numpy
+	py3-packaging
+	py3-pexpect
+	py3-protobuf
+	py3-pypubsub
+	py3-pyqrcode
+	py3-pyserial
+	py3-pytap2
+	py3-requests
+	py3-tabulate
+	py3-yaml
+	"
+makedepends="py3-gpep517 py3-poetry-core"
+checkdepends="
+	py3-hypothesis
+	py3-parse
+	py3-platformdirs
+	py3-ppk2-api
+	py3-print-color
+	py3-pyarrow
+	py3-pytest
+	"
+
+case "$CARCH" in
+aarch64|x86_64)
+	checkdepends="$checkdepends py3-dash" ;;
+esac
+
+subpackages="$pkgname-doc $pkgname-pyc"
+source="meshtastic-$pkgver.tar.gz::https://github.com/meshtastic/python/archive/refs/tags/$pkgver.tar.gz"
+builddir="$srcdir/python-$pkgver"
+
+provides="py3-meshtastic=$pkgver-r$pkgrel"
+replaces="py3-meshtastic"
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+
+	rm -r "$pkgdir"/usr/lib/python3.*/site-packages/"$pkgname"/tests
+
+	install -Dm644 README.md -t "$pkgdir"/usr/share/doc/$pkgname
+}
+
+sha512sums="
+d82d501dcf1d5a32143745ff1775990f862c5da8435a7d5377304ae9030696323c1596934b90a116817112109789f990515d573dc12e02243bb4b43819ba490f  meshtastic-2.7.5.tar.gz
+"
