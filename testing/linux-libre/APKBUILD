@@ -1,0 +1,329 @@
+maintainer="ichigo <konpaku444@proton.me>"
+_flavor=libre
+pkgname=linux-$_flavor
+pkgver=6.17.11
+_kernver=${pkgver%.*}
+pkgrel=0
+pkgdesc="Linux-libre kernel"
+url="https://www.fsfla.org/ikiwiki/selibre/linux-libre/"
+depends="initramfs-generator"
+_depends_dev="perl gmp-dev mpc1-dev mpfr-dev elfutils-dev bash flex bison zstd"
+makedepends="$_depends_dev sed installkernel bc linux-headers openssl-dev>3 mawk
+	diffutils findutils zstd pahole python3 gcc>=13.1.1_git20230624 bpftool"
+#provides="linux-libre=$pkgver-r$pkgrel"
+options="!strip !check"
+_config=${config:-config-libre.${CARCH}}  # Optional: Update config naming convention
+source="https://linux-libre.fsfla.org/pub/linux-libre/releases/LATEST-${_kernver}.N/linux-libre-${pkgver}-gnu.tar.xz
+	0001-powerpc-boot-wrapper-Add-z-notext-flag-for-ppc64le.patch
+	0002-x86-Compress-vmlinux-with-zstd-19-instead-of-22.patch
+	0003-kexec-add-kexec_load_disabled-boot-option.patch
+	0004-objtool-respect-AWK-setting.patch
+	0005-powerpc-config-defang-gcc-check-for-stack-protector-.patch
+
+	libre.aarch64.config
+	libre.armv7.config
+	libre.loongarch64.config
+	libre.ppc64le.config
+	libre.riscv64.config
+	libre.s390x.config
+	libre.x86.config
+	libre.x86_64.config
+	"
+subpackages="$pkgname-dev:_dev:$CBUILD_ARCH $pkgname-doc"
+for _i in $source; do
+	case $_i in
+	*.$CARCH.config)
+		_f=${_i%."$CARCH".config}
+		_flavors="$_flavors $_f"
+		if [ "linux-$_f" != "$pkgname" ]; then
+			subpackages="$subpackages linux-$_f::$CBUILD_ARCH linux-$_f-dev:_dev:$CBUILD_ARCH"
+		fi
+		;;
+	esac
+done
+builddir="$srcdir/linux-${pkgver}"
+
+arch="all !armhf"
+license="GPL-2.0-only"
+
+prepare() {
+	default_prepare
+
+	# remove localversion from patch if any
+	rm -f localversion*
+}
+
+_kernelarch() {
+	local arch="$1"
+	case "$arch" in
+		aarch64*) arch="arm64" ;;
+		arm*) arch="arm" ;;
+		ppc*) arch="powerpc" ;;
+		s390*) arch="s390" ;;
+		riscv*) arch="riscv" ;;
+		loongarch64) arch="loongarch" ;;
+	esac
+	echo "$arch"
+}
+
+_prepareconfig() {
+	local _flavor="$1"
+	local _arch="$2"
+	local _config=$_flavor.$_arch.config
+	local _builddir="$srcdir"/build-$_flavor.$_arch
+	mkdir -p "$_builddir"
+	echo "-$pkgrel-$_flavor" > "$_builddir"/localversion-alpine
+
+	cp "$srcdir"/$_config "$_builddir"/.config
+	msg "Configuring $_flavor kernel ($_arch)"
+	make -C "$builddir" \
+		O="$_builddir" \
+		ARCH="$(_kernelarch $_arch)" \
+		olddefconfig
+
+	if grep "CONFIG_MODULE_SIG=y" "$_builddir"/.config >/dev/null; then
+		if [ -f "$KERNEL_SIGNING_KEY" ]; then
+			sed -i -e "s:^CONFIG_MODULE_SIG_KEY=.*:CONFIG_MODULE_SIG_KEY=\"$KERNEL_SIGNING_KEY\":" \
+				"$_builddir"/.config
+			msg "Using $KERNEL_SIGNING_KEY to sign $_flavor kernel ($_arch) modules"
+		else
+			warning "KERNEL_SIGNING_KEY was not set. A signing key will be generated, but 3rd"
+			warning "party modules can not be signed"
+		fi
+	fi
+}
+
+listconfigs() {
+	for i in $source; do
+		case "$i" in
+			*.config) echo $i;;
+		esac
+	done
+}
+
+prepareconfigs() {
+	for _config in $(listconfigs); do
+		local _flavor=${_config%%.*}
+		local _arch=${_config%.config}
+		_arch=${_arch#*.}
+		local _builddir="$srcdir"/build-$_flavor.$_arch
+		_prepareconfig "$_flavor" "$_arch"
+	done
+}
+
+# this is supposed to be run before version is bumped so we can compare
+# what new kernel config knobs are introduced
+prepareupdate() {
+	clean && fetch && unpack && prepare && deps
+	prepareconfigs
+	rm -r "$builddir"
+}
+
+updateconfigs() {
+	if ! [ -d "$builddir" ]; then
+		deps && fetch && unpack && prepare
+	fi
+	for _config in ${CONFIGS:-$(listconfigs)}; do
+		msg "updating $_config"
+		local _flavor=${_config%%.*}
+		local _arch=${_config%.config}
+		_arch=${_arch#*.}
+		local _builddir="$srcdir"/build-$_flavor.$_arch
+		mkdir -p "$_builddir"
+		echo "-$pkgrel-$_flavor" > "$_builddir"/localversion-alpine
+		local actions="listnewconfig oldconfig"
+		if ! [ -f "$_builddir"/.config ]; then
+			cp "$srcdir"/$_config "$_builddir"/.config
+			actions="olddefconfig"
+		fi
+		env | grep ^CONFIG_ >> "$_builddir"/.config || true
+		make -j1 -C "$builddir" \
+			O="$_builddir" \
+			ARCH="$(_kernelarch $_arch)" \
+			$actions savedefconfig
+
+		cp "$_builddir"/defconfig "$startdir"/$_config
+	done
+}
+
+set_kbuild_timestamp() {
+	# KBUILD_BUILD_TIMESTAMP needs to be parsable by busybox date
+	export KBUILD_BUILD_TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S' -u${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+}
+
+build() {
+	unset LDFLAGS
+	# for some reason these sometimes leak into the kernel build,
+	# -Werror=format-security breaks some stuff
+	unset CFLAGS CPPFLAGS CXXFLAGS
+	set_kbuild_timestamp
+	for i in $_flavors; do
+		_prepareconfig "$i" "$CARCH"
+	done
+	for i in $_flavors; do
+		msg "Building $i kernel"
+		cd "$srcdir"/build-$i.$CARCH
+
+		# set org in cert for modules signing
+		# https://www.kernel.org/doc/html/v6.1/admin-guide/module-signing.html#generating-signing-keys
+		mkdir -p certs
+		sed -e 's/#O = Unspecified company/O = alpinelinux.org/' \
+			"$builddir"/certs/default_x509.genkey \
+			> certs/x509.genkey
+
+		make ARCH="$(_kernelarch $CARCH)" \
+			CC="${CC:-gcc}" \
+			AWK="${AWK:-mawk}" \
+			KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Alpine"
+
+		# Generate vmlinux.h
+		bpftool btf dump file vmlinux format c > vmlinux.h
+	done
+}
+
+_package() {
+	local _buildflavor="$1" _outdir="$2"
+	set_kbuild_timestamp
+
+	cd "$srcdir"/build-$_buildflavor.$CARCH
+	local _abi_release="$(make -s kernelrelease)"
+	# modules_install seems to regenerate a defect Modules.symvers on s390x. Work
+	# around it by backing it up and restore it after modules_install
+	cp Module.symvers Module.symvers.backup
+
+	mkdir -p "$_outdir"/boot "$_outdir"/lib/modules
+
+	local _install
+	case "$CARCH" in
+		arm*|aarch64|riscv*) _install="zinstall dtbs_install";;
+		*) _install=install;;
+	esac
+
+	make modules_install $_install \
+		ARCH="$(_kernelarch $CARCH)" \
+		INSTALL_MOD_PATH="$_outdir" \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_PATH="$_outdir"/boot \
+		INSTALL_DTBS_PATH="$_outdir/boot/dtbs-$_buildflavor"
+
+	cp Module.symvers.backup Module.symvers
+
+	rm -f "$_outdir"/lib/modules/"$_abi_release"/build \
+		"$_outdir"/lib/modules/"$_abi_release"/source
+	rm -rf "$_outdir"/lib/firmware
+
+	install -D -m644 include/config/kernel.release \
+		"$_outdir"/usr/share/kernel/$_buildflavor/kernel.release
+
+	case "$CARCH" in
+	loongarch64)
+		mv  "$_outdir"/boot/config-$_abi_release \
+			"$_outdir"/boot/config-$_buildflavor
+
+		mv  "$_outdir"/boot/System.map-$_abi_release \
+			"$_outdir"/boot/System.map-$_buildflavor
+		;;
+	esac
+}
+
+# main flavor installs in $pkgdir
+package() {
+	depends="$depends"
+
+	_package "$_flavor" "$pkgdir"
+
+	# copy files for linux-libre-doc sub package
+	mkdir -p "$pkgdir"/usr/share/doc
+	cp -r "$builddir"/Documentation \
+		"$pkgdir"/usr/share/doc/linux-libre-doc-"$pkgver"/
+	# remove files that aren't part of the documentation itself
+	for nondoc in .gitignore conf.py docutils.conf Kconfig Makefile; do
+		rm "$pkgdir"/usr/share/doc/linux-libre-doc-"$pkgver"/"$nondoc"
+	done
+	# create /usr/share/doc/linux-libre-doc symlink
+	cd "$pkgdir"/usr/share/doc; ln -s linux-libre-doc-"$pkgver" linux-libre-doc
+}
+
+_dev() {
+	local _flavor=$(echo $subpkgname | sed -E 's/(^linux-|-dev$)//g')
+	local _builddir="$srcdir"/build-$_flavor.$CARCH
+	local _abi_release="$(make -C "$_builddir" -s kernelrelease)"
+	local _karch="$(_kernelarch $CARCH | sed 's/x86_64/x86/')"
+	# copy the only the parts that we really need for build 3rd party
+	# kernel modules and install those as /usr/src/linux-headers,
+	# similar to what ubuntu does
+	#
+	# this way you dont need to install the 300-400 kernel sources to
+	# build a tiny kernel module
+	#
+	pkgdesc="Headers and script for third party modules for $_flavor kernel"
+	depends="$_depends_dev"
+	local dir="$subpkgdir"/usr/src/linux-headers-"$_abi_release"
+	set_kbuild_timestamp
+
+	# first we import config, run prepare to set up for building
+	# external modules, and create the scripts
+	mkdir -p "$dir"
+	cp -a "$_builddir"/.config "$_builddir"/localversion-alpine \
+		"$dir"/
+
+	install -D -t "$dir"/certs "$_builddir"/certs/signing_key.x509 || :
+
+	# Install vmlinux.h
+	install -Dm644 "$_builddir"/vmlinux.h -t "$dir/"
+
+	make -C "$builddir" \
+		O="$dir" \
+		ARCH="$(_kernelarch $CARCH)" \
+		AWK="${AWK:-mawk}" \
+		prepare modules_prepare scripts
+
+	# remove the stuff that points to real sources. we want 3rd party
+	# modules to believe this is the sources
+	rm "$dir"/Makefile "$dir"/source
+
+	# copy the needed stuff from real sources
+	#
+	# this is taken from ubuntu kernel build script
+	# http://kernel.ubuntu.com/git/ubuntu/ubuntu-zesty.git/tree/debian/rules.d/3-binary-indep.mk
+	cd "$builddir"
+	find .  -path './include/*' -prune \
+		-o -path './scripts/*' -prune -o -type f \
+		\( -name 'Makefile*' -o -name 'Kconfig*' -o -name 'Kbuild*' -o \
+		   -name '*.sh' -o -name '*.pl' -o -name '*.lds' -o -name 'Platform' \) \
+		-print | cpio -pdm "$dir"
+
+	cp -a scripts include "$dir"
+
+	find "arch/$_karch" "tools/include" "tools/arch/$_karch" -type f -path '*/include/*' \
+		-print | cpio -pdm "$dir"
+
+	install -Dm644 "$srcdir"/build-$_flavor.$CARCH/Module.symvers \
+		"$dir"/Module.symvers
+
+	# remove unneeded things
+	msg "Removing documentation..."
+	rm -r "$dir"/Documentation
+	sed -i -e '/Documentation/d' "$dir"/Kconfig
+	find "$dir" -type f \( -name '*.o' -o -name '*.cmd' \) -exec rm -v -- {} +
+
+	mkdir -p "$subpkgdir"/lib/modules/"$_abi_release"
+	ln -sf /usr/src/linux-headers-"$_abi_release" \
+		"$subpkgdir"/lib/modules/"$_abi_release"/build
+}
+sha512sums="
+25e87069e98f4ff2775ff8b90ce7486770950297d4e33e4537dc7fe137b07b40fdf1c57b522daacbe9b0a441fb98573fbea3e4d6c20f80d9678f1cddb3420d81  linux-libre-6.17.11-gnu.tar.xz
+aa04e0f43a9fe8e6b4780fae1e4738a1b928c2ae86b5ce5d867b1ba91801a575de657b659bce6f56a8dfe4ba7f4f1025829dabe712f8c14dfb7824c56337834c  0001-powerpc-boot-wrapper-Add-z-notext-flag-for-ppc64le.patch
+9f9e6e58380449a018f72be3763907883ebc02bb3f40f54308b0d74dbfde447591ca3b6a856c79d6a1566db00ccbbc006ea686b1bce6c638a9ae1c4b94ca4f3f  0002-x86-Compress-vmlinux-with-zstd-19-instead-of-22.patch
+338f923a8ecd39c2b90feba744a20fe7855eb3f09f03a9d61b4ef4cece90a2364204e4a121283ef9ff313e4278ce39672ecaec3bdf27e38a6a736bfafc2b808c  0003-kexec-add-kexec_load_disabled-boot-option.patch
+70678b5e95d955933c6ff2617b6c5cc935edd6642523ba7fc06883add5fac3927a563832748834f472656de8c46deb046b8467d9743a98461eb660b3ad79b885  0004-objtool-respect-AWK-setting.patch
+c5992699312f72f367d555b1ca4bf6f6296cc688662c0eec14c33b2389b246ec7167d418023a517a436b145b887333d2ed051f650bd0b2f9e17073daf52e9ff6  0005-powerpc-config-defang-gcc-check-for-stack-protector-.patch
+cd489d7558b5806d53255b194335f691c3b02c35814317f180f9b76cd3214b0682d9e77d646e0fad8f43c5c4408d65619ccac26c1c9126054c61093d200a5855  libre.aarch64.config
+ce78af038c6d61a245035a3f54a18f3eaba639be176d9003d4d512cbe334ac6c9ec58467a936d40bb3005de248894c0b877b165bf1e62c1d78387f9d6b8fba2f  libre.armv7.config
+d5fc181450d68446d722b3d0011482c79215b6f9b536cc1700af628180847678cea4a1ba0a3733e14730920d5c76b9fc606348d91672ef1bfe77e2204cd1ecd9  libre.loongarch64.config
+bef61d913c0b55d53306b8b3b0db36c7bde839cd21b54c258990a8e7dea6184dffe251f0b876426f1c02bbd08d65d8927832898ba63ad7e17a3d3334f81749f8  libre.ppc64le.config
+9015519450ecdac15d76d374c19a95f2988247f8bf160e480aba635ed5dc36666bf5e76b90ce3261746db2a488832675f3d6ed1384adda7ac92bee8437ac6706  libre.riscv64.config
+d492e6f77d754a961fbffeb66aedf7a92a311b159b9ccc805f20a872203e11a37e5a27d35e569953c4f8bd199bd7413c7c0501d88ea886728d8ae22190f38562  libre.s390x.config
+4cad751ad5b3e482445fa793b54fb3b60f4a67be77fd5cad983cc763168a99b245ba9408322384388baf6b92ac28157b37333d666b2bc1212ee41bb23ad02792  libre.x86.config
+ee1bba9bb29f85a19f155310b10434f9a0f79cc7150482170a34a28e1f86f0fb8dd894f08eb6d83ec0ee78f70ba0fb9b6a4401f226c49821bfed20bc95938d9d  libre.x86_64.config
+"
