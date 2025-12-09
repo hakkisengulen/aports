@@ -4,7 +4,7 @@
 # Maintainer: Duncan Bellamy <dunk@denkimushi.com>
 _pkgname=ceph
 pkgver=19.2.3
-pkgrel=3
+pkgrel=4
 _majorver=${pkgver%%.*}
 pkgname=$_pkgname$_majorver
 pkgdesc="Ceph is a distributed object store and file system, version $_majorver"
@@ -242,7 +242,7 @@ prepare() {
 build() {
 	export CEPH_BUILD_VIRTUALENV="$builddir"
 	export CFLAGS="${CFLAGS/-fno-plt} -O2 -DNDEBUG"
-	export CXXFLAGS="${CXXFLAGS/-fno-plt} -O2 -DNDEBUG -Wno-deprecated-declarations -fno-permissive"
+	export CXXFLAGS="${CXXFLAGS/-fno-plt} -O2 -DNDEBUG -Wno-deprecated-declarations -fno-permissive -std=c++20"
 
 	case "$CARCH" in
 	riscv64) local _dash="OFF" ;;
@@ -278,7 +278,6 @@ build() {
 		-DWITH_SYSTEM_BOOST=ON \
 		-DWITH_SYSTEM_FMT=OFF \
 		-DWITH_SYSTEM_LIBURING=ON \
-		-DWITH_SYSTEM_LIBNBD=ON \
 		-DWITH_SYSTEM_NPM=ON \
 		-DWITH_SYSTEM_ROCKSDB=ON \
 		-DWITH_SYSTEM_ZSTD=ON \

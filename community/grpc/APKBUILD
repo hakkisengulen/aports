@@ -3,7 +3,7 @@
 # Maintainer: wener <wenermail@gmail.com>
 pkgname=grpc
 pkgver=1.76.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The C based gRPC"
 url="https://grpc.io/"
 arch="all"
@@ -63,7 +63,7 @@ subpackages="
 	libupb_message_lib:lib
 	libupb_textformat_lib:lib
 	"
-_googletest_rev=52204f78f94d7512df1f0f3bea1d47437a2c3a58
+_googletest_rev=52eb8108c5bdec04579160ae17225d66034bd723
 
 source="https://github.com/grpc/grpc/archive/v$pkgver/grpc-v$pkgver.tar.gz
 	googletest-$_googletest_rev.tar.gz::https://github.com/google/googletest/archive/$_googletest_rev.tar.gz
@@ -245,7 +245,7 @@ lib() {
 
 sha512sums="
 6338448d7c0fc78c38480f1fafd7605d031b600a702df3771a9d1b1236da7bf97a93dbdbc2d93d12d395411dc2f2ac57587ad1b697c4b2a5ac56fb8af1184501  grpc-v1.76.0.tar.gz
-a24d71b1f0a4a54e98da9b1fab80a4402f0dff508bc901bf75976ccc3fbe9fb4a022e5be91b96619bec27ddfb047ff44ff4b5b1c42bb7c79e2b1c48c18fd7436  googletest-52204f78f94d7512df1f0f3bea1d47437a2c3a58.tar.gz
+7382ec9f583939f482d9d684ebccee9e564a2f1b7f1af0fbe654bdd498ba3b3f70d96e94983e7fc1890f936c18a6803599ba629ed3518345730dabc2cd73f9a8  googletest-52eb8108c5bdec04579160ae17225d66034bd723.tar.gz
 b22c054cd826e1e5d5c4f985e34747afc46ebb35cef6351816f9bd7a049664f91af0f661686b809a98ef01a91b92ce96473aea1170e6f657338feaa36aaf7a63  01-chttp2-maybe-uninitialized.patch
 c9d31422887506037e8925c6e3de713c7e2962956facbd56b54ddb2f763404c2f7e890d7fb0ba3237c40ac7e8be031c0170ee96b43d285998afaba0453546106  02-warning-inline.patch
 36cad27e8d4aa8df7f6b7774c1f9b14eb2bd8f0263cc58f24300fcf853e0028d719bff7952b03cd8d3bc082df09388453865abb3d2e14c89c193f44d34166254  disable-sse2-on-arm.patch
