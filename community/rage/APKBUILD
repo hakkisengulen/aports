@@ -67,7 +67,7 @@ _age_compat() {
 	depends="$pkgname"
 	provider_priority=10 # lowest priority, users should get age by default
 	mkdir -p "$subpkgdir"/usr/bin
-	ln -sf /usr/bin/rage "$subpkgdir"/usr/bin/age
+	ln -sf rage "$subpkgdir"/usr/bin/age
 }
 
 sha512sums="
