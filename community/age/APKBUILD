@@ -14,6 +14,7 @@ source="https://github.com/FiloSottile/age/archive/v$pkgver/age-$pkgver.tar.gz
 	go-internal.patch
 	"
 options="net" # Go modules
+provider_priority=10 # highest priority
 
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
