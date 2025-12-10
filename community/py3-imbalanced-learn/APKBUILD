@@ -20,11 +20,12 @@ makedepends="
 	py3-wheel
 	"
 checkdepends="
+	py3-packaging
+	py3-pytest-cov
 	py3-pytest-xdist
 	"
 subpackages="$pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/i/imbalanced-learn/imbalanced-learn-$pkgver.tar.gz
-	exclude-tests.patch"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/i/imbalanced-learn/imbalanced-learn-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgorig-$pkgver"
 
 build() {
@@ -61,5 +62,4 @@ package() {
 
 sha512sums="
 599e7cd872b73bd2b2f86ba7550bade29e46595812d462468b1e255bf81f7da42fa41e3bbb76e7f33c75c6fb079b240128ff3f6948e2536ce2f5d2e1b22f3cee  py3-imbalanced-learn-0.14.0.tar.gz
-57a181476c728451b4c54ae535d0f236ac7228b525c8dcbe118bfc8837f1f270fd8185beef59dcbf8fe9c12a67af9c4064339de5df1caf18743c1a4c475db9b0  exclude-tests.patch
 "
