@@ -1,0 +1,41 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-saltext-test-salt-winrepo
+_pkgname=saltext_test_salt_winrepo
+pkgver=0.1.1
+pkgrel=0
+pkgdesc="Salt Extension for testing Salt Winrepo"
+url="https://pypi.org/project/saltext.test-salt-winrepo/"
+arch="noarch"
+license="Apache-2.0"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-setuptools_scm
+	py3-wheel
+	"
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+options="!check" # checks require a saltstack environment
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+c5d5190684a19f94bf381317dde761fa5e666d6a0977ee8bc34f3b91f1090f5795f309ceb7b1086b15f937039d3c5f501d988cc6a1d4455f90320eb7cc60ba2d  saltext_test_salt_winrepo-0.1.1.tar.gz
+"
