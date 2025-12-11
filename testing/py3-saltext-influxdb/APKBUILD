@@ -1,0 +1,42 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-saltext-influxdb
+_pkgname=saltext_influxdb
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="Salt Extension for interacting with InfluxDB"
+url="https://pypi.org/project/saltext.influxdb/"
+arch="noarch"
+license="Apache-2.0"
+depends="py3-influxdb"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-setuptools_scm
+	py3-wheel
+	"
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+options="!check" # checks require a saltstack environment
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+f71f279943bc91cb3945611b58a42ced4313f70fb0c029b76ed796199068d27fac58f7bb15d0d97950b8426e7fc881d34453209fbc010872274b84c598d5b87b  saltext_influxdb-1.0.0.tar.gz
+"
