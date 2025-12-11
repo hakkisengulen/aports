@@ -3,8 +3,8 @@
 
 # when changing _ver we *must* bump _rel
 _name=zfs
-_ver=2.2.5
-_rel=0
+_ver=2.2.9
+_rel=1
 # when changing _kver make sure _krel=0 & _rel=0
 _flavor=${FLAVOR:-lts}
 _kpkg=linux-$_flavor
@@ -112,6 +112,5 @@ dev() {
 }
 
 sha512sums="
-8e288620ce78fb235fa0c9929fc97150987a64091a8a5209209f1e0975d4d6213b8b307e32b3c89d934e83dc8468a1998b797fcdff5bbbbd023f07674877b0c6  zfs-2.2.5.tar.gz
-18966558e213b7516d3359884ced72618956db401cac32306662fa6304d3e31a28b030adcc8678704a30e6bbdee28120b2c6125e8285afacbb11a1645b39695a  aarch64-disable-neon.patch
+bed0f7794ff7898557a4854d8634a96f9be5368b0264558d980e70664fe1f02a35b05a96b5e92acd40e2b741373ca4a312e31ad4f69c4d639c817cce3988f382  zfs-2.2.9.tar.gz
 "
