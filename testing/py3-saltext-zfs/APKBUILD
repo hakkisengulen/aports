@@ -1,0 +1,41 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-saltext-zfs
+_pkgname=saltext_zfs
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="Salt Extension for interacting with ZFS"
+url="https://pypi.org/project/saltext.zfs/"
+arch="noarch"
+license="Apache-2.0"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-setuptools_scm
+	py3-wheel
+	"
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+options="!check" # checks require a saltstack environment
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+6cb3089fa2a3f116d38ec314fed551b4ef85959565660acf07a28e27e0d06b3df527af3b5824415053e1cd358fc970d88ecc73b8197ea1c67fd59a2126f732e7  saltext_zfs-1.0.0.tar.gz
+"
