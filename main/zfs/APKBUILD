@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=zfs
-pkgver=2.2.5
+pkgver=2.2.9
 pkgrel=0
 pkgdesc="Advanced filesystem and volume manager"
 url="https://openzfs.org"
@@ -40,7 +40,16 @@ subpackages="
 	"
 source="https://github.com/openzfs/zfs/releases/download/zfs-$pkgver/zfs-$pkgver.tar.gz
 	alpine-bash-completion-dir.patch
+	statx.patch
 	"
+
+# for statx.patch
+makedepends="$makedepends autoconf automake libtool"
+prepare() {
+	default_prepare
+
+	autoreconf -vfi
+}
 
 # secfixes:
 #   2.2.1-r1:
@@ -118,6 +127,7 @@ pyzfs() {
 }
 
 sha512sums="
-8e288620ce78fb235fa0c9929fc97150987a64091a8a5209209f1e0975d4d6213b8b307e32b3c89d934e83dc8468a1998b797fcdff5bbbbd023f07674877b0c6  zfs-2.2.5.tar.gz
-96610e902286b80d451a47c7d765e78891c3601b45def7ac83e17bea3f44727dcb8925b7e0be102e71690a20ffa6efe7dee32d11c2eda8f22c1b2d4e00422084  alpine-bash-completion-dir.patch
+bed0f7794ff7898557a4854d8634a96f9be5368b0264558d980e70664fe1f02a35b05a96b5e92acd40e2b741373ca4a312e31ad4f69c4d639c817cce3988f382  zfs-2.2.9.tar.gz
+f21d9153eb5366a9cb1aff75dbea810d61d6fc030f1723eb4852043ca9fa002526b011a317d11db953f030f6ac4af3aeaf8d2bd8b718b3af6a5b6b6d1fa04d6f  alpine-bash-completion-dir.patch
+fb3b6df27b3e2943b1fbc7bdbe7dc82b1e6ae3b3536b1885a6535457b386b913db8dde2a40c5d9929ae14b78ba3d1112f58a8e2f5b5c396f6a455ac06917cfe1  statx.patch
 "
