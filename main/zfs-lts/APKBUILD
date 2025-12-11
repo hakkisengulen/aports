@@ -3,8 +3,8 @@
 
 # when changing _ver we *must* bump _rel
 _name=zfs
-_ver=2.2.7
-_rel=0
+_ver=2.2.9
+_rel=1
 # when changing _kver make sure _krel=0 & _rel=0
 _flavor=${FLAVOR:-lts}
 _kpkg=linux-$_flavor
@@ -111,5 +111,5 @@ dev() {
 }
 
 sha512sums="
-6493faa8e31d9c042c4e8f748d32cb9243212fdf4e0341c19568b47bcf302e60beb89940b80374610b71e1dca1ca5813f3efaddbf1a2453ceabb38381165b271  zfs-2.2.7.tar.gz
+bed0f7794ff7898557a4854d8634a96f9be5368b0264558d980e70664fe1f02a35b05a96b5e92acd40e2b741373ca4a312e31ad4f69c4d639c817cce3988f382  zfs-2.2.9.tar.gz
 "
