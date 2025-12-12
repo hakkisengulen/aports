@@ -1,0 +1,43 @@
+# Contributor: Angelo Verlain <hey@vixalien.com>
+maintainer="Angelo Verlain <hey@vixalien.com>"
+pkgname=music-discord-rpc
+pkgver=0.6.2
+pkgrel=0
+pkgdesc="Linux Discord rich presence for music, using MPRIS with album cover and progress bar support"
+url="https://github.com/patryk-ku/music-discord-rpc"
+arch="all"
+license="MIT"
+makedepends="cargo cargo-auditable openssl-dev dbus-dev"
+subpackages="$pkgname-openrc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/patryk-ku/music-discord-rpc/archive/refs/tags/v$pkgver.tar.gz
+	music-discord-rpc.initd
+	"
+options="net"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	cargo auditable build --frozen --release
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	install -Dm755 target/release/music-discord-rpc "$pkgdir"/usr/bin/music-discord-rpc
+	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+
+	install -m755 -D "$srcdir"/$pkgname.initd \
+		"$pkgdir"/etc/user/init.d/$pkgname
+}
+
+sha512sums="
+50d388c5bc74a7b903da3bce74c2bdfe1949674b80bd26a06a1f1d205bf444ddfa81f708b9e7c9ba53e7d6f7828214d1bd780847c866a4782c39d7d289e717a4  music-discord-rpc-0.6.2.tar.gz
+17d3f88568d87d1ca360361a46810d5e213e82d5aa1a28f82b59236a50cf75dab249b71dad911bac65a49d4e98b86446d7a47e79e19b465431da9d8dde09c125  music-discord-rpc.initd
+"
