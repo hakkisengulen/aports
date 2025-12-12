@@ -1,6 +1,6 @@
 # Maintainer: Leon White <badfunkstripe@gmail.com>
 pkgname=bazel8
-pkgver=8.4.2
+pkgver=8.5.0
 pkgrel=0
 pkgdesc="Bazel is an open-source build and test tool"
 url="https://bazel.build/"
@@ -59,8 +59,8 @@ package() {
 }
 
 sha512sums="
-fc197eabfd25aa5204037f1ec744f8c3092551dd55e99751f6fa4ee6d687709a1b1df44c58646364737dd369917d2663e2a12d19ede19657f6e083871d02df65  bazel-8.4.2-dist.zip
-b3a9ee15b48c42325aad3d02d344d1628464b2f232257a3f13bc2e4205be1eae4191d3c2111c73d1adfe58da0648767912c2ff5f3458482cf8d11e145d2f4bfb  bazel-8.4.2-archive.tar.gz
+311b8e14a2f69af9649bec06c3e36fb7f89205935252f68c3b192cd6cb47f3994b54e71de428fa75f03709684905c8ba7e69bbfe4408ea50247ab27791e416f1  bazel-8.5.0-dist.zip
+550a56a783a46c2cb82af3ef19b633916435c97ed2e40c78b0a88738cbe49d9c4973486b4199d8e128756506792172968769a086d793ebdb0b2609d83d6a860a  bazel-8.5.0-archive.tar.gz
 0b24e000f081dfbe08c8e80ae0fe5ab06df53bb37b11e1422b8a207b515e78a0bc83e456150e0c5173be2fa5b2c8f2aca339d94e356a28c178c1cb222a3d7d28  0001-off64t-fix.patch
 b0bae27087f8d1da6a455500fc9fb4758ffdeaa27f0b11de720a0607aa3a4d682adfc1286b6385fe53e67296e7af1f61570b6b3093def1e8cee8531c7f4f5f82  0002-bash-completion-busybox.patch
 "
