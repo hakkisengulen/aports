@@ -1,0 +1,12 @@
+--- a/assets/linux/io.github.chatty.desktop
++++ b/assets/linux/io.github.chatty.desktop
+@@ -6,7 +6,7 @@ Name=Chatty
+ Comment=twitch.tv chat client
+ Categories=Network;InstantMessaging;Chat
+ 
+-Icon=chatty
+-Exec=chatty
++Icon=io.github.chatty
++Exec=twitch-chatty
+ Terminal=false
+ StartupWMClass=chatty-Chatty

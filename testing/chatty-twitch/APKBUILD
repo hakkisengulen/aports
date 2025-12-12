@@ -1,0 +1,52 @@
+maintainer="Achill Gilgenast <achill@achill.org>"
+pkgname=chatty-twitch
+pkgver=0.27
+pkgrel=0
+pkgdesc="Twitch Chat Client written in Java"
+url="https://chatty.github.io/"
+arch="noarch !armhf !armv7 !x86" # openjdk21
+license="GPL-3.0-or-later"
+depends="openjdk21-jdk"
+makedepends="gradle"
+source="$pkgname-$pkgver.tar.gz::https://github.com/chatty/chatty/archive/refs/tags/v$pkgver.tar.gz
+	chatty-twitch
+	no-version-check.patch
+	config-dir.patch
+	desktop-use-twitch-chatty.patch
+	"
+builddir="$srcdir/chatty-$pkgver"
+options="net !check" # gradle plugins, task already in gradle release
+
+build() {
+	GRADLE_USER_HOME="$srcdir/.gradle" \
+	gradle release
+}
+
+package() {
+	install -Dm644 build/libs/Chatty.jar \
+		-t "$pkgdir"/usr/share/chatty-twitch/
+	install -Dm755 "$srcdir"/chatty-twitch \
+		-t "$pkgdir"/usr/bin/
+
+	install -Dm644 assets/linux/io.github.chatty.desktop \
+		-t "$pkgdir"/usr/share/applications/
+	install -Dm644 assets/linux/io.github.chatty.metainfo.xml \
+		-t "$pkgdir"/usr/share/metainfo/
+	install -Dm644 assets/img/* \
+		-t "$pkgdir"/usr/share/chatty-twitch/img/
+	install -Dm644 assets/sounds/* \
+		-t "$pkgdir"/usr/share/chatty-twitch/sounds/
+
+	for i in 16 64 128; do
+		install -Dm644 src/chatty/gui/app_main_$i.png \
+			"$pkgdir"/usr/share/icons/hicolor/${i}x${i}/apps/io.github.chatty.png
+	done
+}
+
+sha512sums="
+3b207b9719abac63cfdcf1b705d490b6220490c9937926f20352943b4c148bf62076c3625c21e50740c1131c6ca5644df860e83cb0746cbb5eb33365a5f12e02  chatty-twitch-0.27.tar.gz
+54874ca64728031fe4e6803a55da343e31c4adab88daa0b36576886f12d72281b30358177f0d4e23a7eb17111ae7a9de39d88061de831e301e5d107e14f997ad  chatty-twitch
+2de6d827dada3532406626d06ae15c6b6963f2130c4436e327acef32ccf6b67cc512e3421acb0192343821f84a8bfbbab2a74d3de18d287ad5d0a1e8e951f3b1  no-version-check.patch
+fa1b33e3ab50de985578b26dffa4a308bd7eae166661a9386d0a7dd03bd0e19dbe92ffec0340ed175011b8395223b63a38a9d68c7afdde24f7b74ea9384ad96a  config-dir.patch
+420285ad5818c06acb7f22fd08eef65f10447bd744db9e0435ed4800b0cf66644c4d3db273997762c8737013fd371e49178cabd809fa452d4ea269f3b3c7d0a7  desktop-use-twitch-chatty.patch
+"
