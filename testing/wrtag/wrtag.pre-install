@@ -1,0 +1,4 @@
+addgroup -S wrtag 2>/dev/null
+adduser -S -D -h /var/lib/wrtag -s /bin/false -G wrtag -g wrtag wrtag 2>/dev/null
+
+exit 0

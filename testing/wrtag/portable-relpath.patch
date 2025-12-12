@@ -1,0 +1,14 @@
+diff --git a/cmd/wrtag/testdata/scripts/addon-subproc.txtar b/cmd/wrtag/testdata/scripts/addon-subproc.txtar
+index 4af598f..fd1f550 100644
+--- a/cmd/wrtag/testdata/scripts/addon-subproc.txtar
++++ b/cmd/wrtag/testdata/scripts/addon-subproc.txtar
+@@ -18,7 +18,7 @@ out="$1"
+ shift
+ echo "got $# files" >"$out"
+ for f in "$@"; do
+-    echo "$(realpath --relative-to="$PWD" "$f")" >>"$out"
++    echo "${f#$PWD/}" >>"$out"
+ done
+ -- exp-out --
+ got 3 files
+

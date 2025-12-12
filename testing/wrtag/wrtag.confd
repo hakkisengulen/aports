@@ -1,0 +1,1 @@
+WRTAGS_OPTS="-config-path /etc/wrtag/config"
