@@ -1,7 +1,7 @@
 maintainer="ichigo <konpaku444@proton.me>"
 _flavor=libre
 pkgname=linux-$_flavor
-pkgver=6.17.11
+pkgver=6.18.1
 _kernver=${pkgver%.*}
 pkgrel=0
 pkgdesc="Linux-libre kernel"
