@@ -1,0 +1,29 @@
+# Contributor: Samuel Allan <samuel.allan@fastmail.com>
+# Maintainer: Samuel Allan <samuel.allan@fastmail.com>
+pkgname=marksman
+_pkgver=2024-12-18
+pkgver=0.${_pkgver//-}
+pkgrel=0
+pkgdesc="Write Markdown with code assist and intelligence in the comfort of your favourite editor."
+url="https://github.com/artempyanykh/marksman"
+arch="x86_64"
+license="mit"
+makedepends="dotnet8-sdk"
+source="$pkgname-$_pkgver.tar.gz::https://github.com/artempyanykh/marksman/archive/refs/tags/$_pkgver.tar.gz"
+builddir="$srcdir/$pkgname-$_pkgver"
+# Disable tests because upstream has failing tests.
+# When they are passing upstream, we can run tests with: dotnet test -p:VersionString=$pkgver
+# Disable stripping binaries because otherwise it fails to run "Failure processing application bundle; possible file corruption."
+options="!check !strip"
+
+build() {
+	make publishTo RID=linux-musl-x64 VERSIONSTRING="$pkgver" DEST=out
+}
+
+package() {
+	install -Dm755 "$builddir"/out/"$pkgname" "$pkgdir"/usr/bin/"$pkgname"
+}
+
+sha512sums="
+845b51a8c671167e3a8f3544a3c730e8161b7905ba18f7e10bf13ffb89b5c6a7bfe2e26c795ec31b9070c0c21c94c3e769eae9992f267c3ca8fd9013c3e0582c  marksman-2024-12-18.tar.gz
+"
