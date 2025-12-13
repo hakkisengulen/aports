@@ -2,10 +2,10 @@
 # Maintainer: omni <omni+alpine@hack.org>
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=passt
-pkgver=2025.09.19
-_commit=623dbf6
+pkgver=2025.12.10
+_commit=d04c480
 _tag=${pkgver//./_}.$_commit
-pkgrel=0
+pkgrel=1
 pkgdesc="Plug A Simple Socket Transport"
 url="https://passt.top/"
 # ppc6le: may fail in CI with the message:
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-77ba4861052ff717978d449690cbc37772dfbf76a6f8ab2c3263c764c457e5d3eeda8e1eee2a7e3837a5611bdd1073403c84fdb2c8f79b4a1c20cf59a28468e9  passt-2025_09_19.623dbf6.tar.gz
+2d7dd1fcd745f89066524a93f2f783e72e1e9937800e00b896950d3369c8fb8f64ee9907896070e1828b2e2a53fe1bd002d1f2ce584d472a41be878f147b4a0b  passt-2025_12_10.d04c480.tar.gz
 "

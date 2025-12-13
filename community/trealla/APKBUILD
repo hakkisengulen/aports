@@ -1,7 +1,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=trealla
-pkgver=2.86.7
+pkgver=2.86.14
 pkgrel=0
 pkgdesc="Compact and efficient Prolog interpreter"
 url="https://github.com/trealla-prolog/trealla"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-f031578224ddcf2d10e8a7c9f9a77a6204736a68dbd8df649f1c3d4c7f7de865b964fbbe7460c389eb30f4d60fd66403c5f2a1dd8496a38e9f77a4e1c7d4c715  trealla-2.86.7.tar.gz
+166ab2900e9dafe948bcfb9b45804b1618b57e4df41dfa8f2f6d1e82a8f387c3acbffde2a2502067d1ab536d32661c8dc96cc3f05abdc417654dcd8cb4e4ec26  trealla-2.86.14.tar.gz
 "
