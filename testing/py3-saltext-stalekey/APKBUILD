@@ -1,0 +1,41 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-saltext-stalekey
+_pkgname=saltext_stalekey
+pkgver=1.0.2
+pkgrel=0
+pkgdesc="Salt engine that detects inactive minions and removes their keys"
+url="https://pypi.org/project/saltext.stalekey/"
+arch="noarch"
+license="Apache-2.0"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-setuptools_scm
+	py3-wheel
+	"
+subpackages="$pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+options="!check" # checks require a saltstack environment
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+a486866975c6741e987e58947c79b9d05cfc49337b14b238ecce5de57f9eb58bf90d9e7addfc18e275e3d76904e19a4f997d2042f847d756b1ebcd12b485a351  saltext_stalekey-1.0.2.tar.gz
+"
