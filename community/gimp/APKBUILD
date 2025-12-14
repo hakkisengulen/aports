@@ -1,8 +1,8 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=gimp
-pkgver=3.0.4
-pkgrel=1
+pkgver=3.1.4
+pkgrel=0
 pkgdesc="GNU Image Manipulation Program"
 url="https://www.gimp.org/"
 # nobody is using this on s390x
@@ -10,6 +10,7 @@ arch="all !s390x"
 license="GPL-3.0-or-later"
 depends="py3-gobject3"
 makedepends="
+	appstream-dev
 	appstream-glib-dev
 	babl-dev
 	desktop-file-utils
@@ -33,15 +34,14 @@ makedepends="
 	libxmu-dev
 	libxpm-dev
 	meson
-	mypaint-brushes
+	mypaint-brushes2-dev
 	poppler-data
 	poppler-dev
 	tiff-dev
 	xz-dev
 	"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://download.gimp.org/pub/gimp/v${pkgver%.*}/gimp-$pkgver.tar.xz
-	build-deps.patch"
+source="https://download.gimp.org/pub/gimp/v${pkgver%.*}/gimp-$pkgver.tar.xz"
 options="!check"
 
 # secfixes:
@@ -83,6 +83,5 @@ dev() {
 }
 
 sha512sums="
-7a83768caae458b75883522c87d5297e9642b64b0516c482804034b8b9acc6af6afc89d1b4a549fd26de3e33816136c31d440f554f66669c8ccd43536260916a  gimp-3.0.4.tar.xz
-42a975816cf946d4a9077aa14cde5d06ee4c9110c9e5e2e837bc5ef5264f0202487c41528cf4d9e8b4947d6a215d60423aa7ca9a70b014ddd562bf09e06473c1  build-deps.patch
+cfd9c80f2ccd6e3980b98cd764f15c4c84c10d341dcad0153df0f8559606f5eea5b931faf914f7ea9a4544095e123a8a8f986231362f11a50b5ec5f9752cadf7  gimp-3.1.4.tar.xz
 "
