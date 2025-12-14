@@ -1,0 +1,40 @@
+# Contributor: 7222e800 <aports@estrogen.zone>
+# Maintainer: 7222e800 <aports@estrogen.zone>
+pkgname=libbgcode
+pkgver=0.0.0_git20250220
+pkgrel=0
+_commit="5041c093b33e2748e76d6b326f2251310823f3df" # Currently the commit in https://github.com/prusa3d/PrusaSlicer/blob/69c8e569410efe82259e706cd09a05ea82da9359/deps/%2BLibBGCode/LibBGCode.cmake - should be bumped to bgcode's master at some point
+pkgdesc="Prusa Block & Binary GCode Reader/Writer/Converter"
+url="https://github.com/prusa3d/libbgcode"
+arch="all"
+license="AGPL-3.0-OR-LATER"
+depends="heatshrink"
+makedepends="cmake samurai heatshrink-dev zlib-dev boost-dev catch2-3"
+subpackages="$pkgname-dev"
+source="https://github.com/prusa3d/libbgcode/archive/$_commit/libbgcode-$_commit.tar.gz"
+builddir="$srcdir/libbgcode-$_commit"
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake -B build \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_BUILD_TYPE=None \
+		$crossopts
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+ab627d15788af3e3008c92d7d919da83629fc8b106398bab8214695c0a3332e9f9522ee30aca145d6de1722793e43e9a2c24a753bd1b8904d0d647f78adc90ce  libbgcode-5041c093b33e2748e76d6b326f2251310823f3df.tar.gz
+"
