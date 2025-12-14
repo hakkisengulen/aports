@@ -1,0 +1,61 @@
+diff --git a/monero/CMakeLists.txt b/monero/CMakeLists.txt
+index 970f5a9..109e887 100644
+--- a/monero/CMakeLists.txt
++++ b/monero/CMakeLists.txt
+@@ -337,6 +337,11 @@ set(RISCV   1)
+ set(RISCV32 1)
+ endif()
+ 
++if(ARCH_ID STREQUAL "loongarch64")
++set(LOONGARCH   1)
++set(LOONGARCH64 1)
++endif()
++
+ if(WIN32 OR ARM OR PPC64LE OR PPC64 OR PPC)
+   set(OPT_FLAGS_RELEASE "-O2")
+ else()
+@@ -748,7 +753,7 @@ else()
+     message(STATUS "AES support explicitly disabled")
+     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DNO_AES")
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DNO_AES")
+-  elseif(NOT ARM AND NOT PPC64LE AND NOT PPC64 AND NOT PPC AND NOT S390X AND NOT RISCV)
++  elseif(NOT ARM AND NOT PPC64LE AND NOT PPC64 AND NOT PPC AND NOT S390X AND NOT RISCV AND NOT LOONGARCH)
+     message(STATUS "AES support enabled")
+     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -maes")
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -maes")
+@@ -758,6 +763,8 @@ else()
+     message(STATUS "AES support not available on s390x")
+   elseif(RISCV)
+     message(STATUS "AES support not available on RISC-V")
++  elseif(LOONGARCH)
++    message(STATUS "AES support not available on LOONGARCH")
+   elseif(ARM6)
+     message(STATUS "AES support not available on ARMv6")
+   elseif(ARM7)
+diff --git a/monero/contrib/depends/packages/openssl.mk b/monero/contrib/depends/packages/openssl.mk
+index a157762..49bd782 100644
+--- a/monero/contrib/depends/packages/openssl.mk
++++ b/monero/contrib/depends/packages/openssl.mk
+@@ -38,6 +38,7 @@ $(package)_config_opts_arm_android=--static android-arm
+ $(package)_config_opts_aarch64_android=--static android-arm64
+ $(package)_config_opts_aarch64_darwin=darwin64-arm64-cc
+ $(package)_config_opts_riscv64_linux=linux-generic64
++$(package)_config_opts_loongarch64_linux=linux-generic64
+ $(package)_config_opts_mipsel_linux=linux-generic32
+ $(package)_config_opts_mips_linux=linux-generic32
+ $(package)_config_opts_powerpc_linux=linux-generic32
+diff --git a/monero/contrib/depends/toolchain.cmake.in b/monero/contrib/depends/toolchain.cmake.in
+index ab4cb72..1d6d93a 100644
+--- a/monero/contrib/depends/toolchain.cmake.in
++++ b/monero/contrib/depends/toolchain.cmake.in
+@@ -150,6 +150,10 @@ if(ARCHITECTURE STREQUAL "riscv64")
+   set(ARCH_ID "riscv64")
+   set(ARCH "rv64gc")
+ endif()
++if(ARCHITECTURE STREQUAL "loongarch64")
++    set(ARCH_ID "loongarch64")
++    set(ARCH "loongarch")
++endif()
+ 
+ if(ARCHITECTURE STREQUAL "i686")
+   SET(ARCH_ID "i386")

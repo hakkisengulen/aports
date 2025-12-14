@@ -1,0 +1,51 @@
+# Maintainer: Cowington Post <cowingtonpost@gmail.com>
+pkgname=feather-wallet
+pkgver=2.8.1
+pkgrel=0
+pkgdesc="Free and open-source Monero desktop wallet"
+url="https://featherwallet.org"
+# armhf: qt6-qtmultimedia
+arch="all !armhf"
+license="BSD-3-Clause"
+makedepends="
+	boost-dev
+	cmake
+	hidapi-dev
+	libqrencode-dev
+	libsodium-dev
+	libzip-dev
+	protobuf-dev
+	qt6-qtbase-dev
+	qt6-qtmultimedia-dev
+	qt6-qtsvg-dev
+	qt6-qtwebsockets-dev
+	samurai
+	unbound-dev
+	zbar-dev
+	zxing-cpp-dev
+	"
+source="https://featherwallet.org/files/releases/source/feather-$pkgver.tar.gz
+	0001-loongarch64.patch"
+builddir="$srcdir/feather-$pkgver"
+options="!check" # no tests
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake -B build \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DCMAKE_BUILD_TYPE=None \
+		$crossopts
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+3852e412e43abdce271a441c9ed2deb38f9c755b63e2caaf903e70c0291bfa1a9c8fa64a453f136c53fd16c35e5844d3d8884f917ea34feca4e0e3e3d844d6bb  feather-2.8.1.tar.gz
+e3e92377fd4e286cad099e9c13bb78a63bef60292af7ae1a772d33cede0f25b641ccd4d49e3623f3a3bc058dd966554815a0120144194e835f9cc909c6be9bd8  0001-loongarch64.patch
+"
