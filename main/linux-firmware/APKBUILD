@@ -34,13 +34,13 @@ _folders="3com acenic adaptec advansys aeonsemi airoha amd amd-ucode amdgpu
 	ttusb-budget ueagle-atm vicam vxge wfx xe yam yamaha"
 
 
-subpackages="$pkgname-other $pkgname-none"
+subpackages="$pkgname-other::noarch $pkgname-none::noarch"
 depends="linux-firmware-other=$pkgver-r$pkgrel"
 for i in $_folders; do
 	subpackages="$pkgname-$i:_folder $subpackages"
 	depends="$pkgname-$i=$pkgver-r$pkgrel $depends"
 done
-subpackages="amd-ucode $subpackages"
+subpackages="amd-ucode $pkgname-iwlwifi::noarch $subpackages"
 
 # Add S5P MFC subpackage separately (it doesn't have its own folder)
 subpackages="$pkgname-s5p-mfc:s5p_mfc $subpackages"
@@ -129,6 +129,15 @@ package() {
 	fi
 }
 
+iwlwifi() {
+	pkgdesc="firmware files for linux (intel iwlwifi)"
+	depends=""
+	provides="linux-firmware-any"
+	provider_priority=1
+	amove /lib/firmware/iwlwifi*
+	amove /lib/firmware/intel/iwlwifi/iwlwifi*
+}
+
 _folder() {
 	local folder=${subpkgname##linux-firmware-}
 	case "$folder" in
@@ -180,7 +189,7 @@ other() {
 
 	# Move /lib/firmware (which doesn't have subfolders now)
 	pkgdesc="firmware files for linux (uncategorized)"
-	depends=""
+	depends="linux-firmware-iwlwifi=$pkgver-r$pkgrel"
 	provides="linux-firmware-any"
 	provider_priority=1
 
