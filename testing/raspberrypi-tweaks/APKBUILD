@@ -1,0 +1,18 @@
+# Contributor: macmpi <spam@ipik.org>
+# Maintainer: macmpi <spam@ipik.org>
+pkgname=raspberrypi-tweaks
+pkgver=1.0
+pkgrel=0
+pkgdesc="Meta package to pull in Raspberry Pi-sourced customizations"
+url="https://alpinelinux.org/"
+arch="armhf armv7 aarch64"
+license="GPL-2.0-only"
+options="!check"
+
+package() {
+	depends="raspberrypi-sys-mods
+		raspberrypi-firmware-nonfree-brcmfmac-conf"
+
+	mkdir -p "$pkgdir"
+}
+
