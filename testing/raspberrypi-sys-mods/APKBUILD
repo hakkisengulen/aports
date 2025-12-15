@@ -1,0 +1,38 @@
+# Contributor: macmpi <spam@ipik.org>
+# Maintainer: macmpi <spam@ipik.org>
+pkgname=raspberrypi-sys-mods
+# set pkgver in reference to date of latest commit UTC date amongst sources files
+pkgver=0.20251119
+pkgrel=0
+_sys="063d092c528c09b9dad5d7ed187ebf110a53303b"
+pkgdesc="A collection of Raspberry Pi-sourced system configuration files and associated scripts"
+url="https://github.com/RPi-Distro/raspberrypi-sys-mods"
+arch="armhf armv7 aarch64"
+license="BSD-3-Clause"
+install="raspberrypi-sys-mods-udev.post-install"
+source="raspberrypi-sys-mods-$_sys.tar.gz::https://github.com/RPi-Distro/raspberrypi-sys-mods/archive/$_sys.tar.gz"
+subpackages="raspberrypi-sys-mods-udev:udev:noarch"
+_sysdir="$srcdir/raspberrypi-sys-mods-$_sys"
+
+# does not have any tests
+options="!check"
+
+package() {
+	mkdir -p "$pkgdir"
+}
+
+udev() {
+	pkgdesc="$pkgdesc (udev rules)"
+	provides="raspberrypi-userland-udev=$pkgver-r$pkgrel"  # for backward compatibility
+	install_if="udev $pkgname=$pkgver-r$pkgrel"
+
+	# before adding new rules, check constistency with mdev.conf (eventually enhance it)
+	# https://gitlab.alpinelinux.org/alpine/mdev-conf/-/blob/master/mdev.conf.in
+	for i in 10-vc 60-dma-heap; do
+		install -Dm644 "$_sysdir/usr/lib/udev/rules.d/$i.rules" "$subpkgdir/usr/lib/udev/rules.d/${i%%-*}-rpi-${i#*-}.rules"
+	done
+}
+
+sha512sums="
+a0c3c97542c7c631585c2e9083d72ee5124c927d0d78a3f870a14db5f34c50587a7c3cb31e1bd5d7fec71e714ac9c025ff569f3bab8f95a86b374a16e6e43979  raspberrypi-sys-mods-063d092c528c09b9dad5d7ed187ebf110a53303b.tar.gz
+"
