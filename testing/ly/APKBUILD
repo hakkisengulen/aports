@@ -14,10 +14,6 @@ builddir="$srcdir/$pkgname"
 subpackages="$pkgname-openrc"
 options="!check"
 
-prepare() {
-	default_prepare
-}
-
 build() {
 	zig build
 }
