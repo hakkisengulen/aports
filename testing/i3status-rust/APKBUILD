@@ -2,7 +2,7 @@
 # Contributor: Maxim Karasev <begs@disroot.org>
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=i3status-rust
-pkgver=0.34.0
+pkgver=0.35.0
 pkgrel=0
 pkgdesc="i3status replacement in Rust"
 url="https://github.com/greshake/i3status-rust"
@@ -64,6 +64,6 @@ package() {
 }
 
 sha512sums="
-d8c840bbdce63718eceeca5b8cefa21accfee8f44cc095bbe57eb92b0f49ab73b1fdcc4a09cceebe0ec75f0beaab630d35205f5e0bc39686a3dc3eb0e2a6cf6b  i3status-rust-v0.34.0.tar.gz
-1abc6afcd53dd3660e0e9bc5596c7edf04ac5c801b8e14d30e4756f73e4a814de47a98bcbb7d0578ee3b4d67f5b7e4abe920a533d852aa7e99dffb09b6edba5d  i3status-rs-0.34.0.1
+ffa0a9ff253b20a7a7a297bd4d6160024ab5b9e2af0692f74051da1878842bbfc74c731fcd402f7079abe6d3a4af849f19314e5a93ba5a5ba7cea5817412445e  i3status-rust-v0.35.0.tar.gz
+f1f1d9a41d0749e137c4015c217f37251dece46fd99e1f12ce7444b577dd24079ac0fe56cb68ad8dc42b5cc4d47e50ed44bdd72ae37198e46f091938603f7eee  i3status-rs-0.35.0.1
 "
