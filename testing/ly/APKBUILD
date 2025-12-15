@@ -26,11 +26,6 @@ package() {
 	zig build installexe -Dinit_system=openrc -Ddest_directory="$pkgdir"
 }
 
-openrc() {
-	pkgdesc="$pkgdesc (OpenRC init script)"
-	amove etc/init.d/ly
-}
-
 sha512sums="
 2121898e94e9d9f9aa6c30026becc92f1f42cf080c762ae8a7fc4c210d22e953402021d9642cc268d30505ab770a369aa4d80148c47f5c1fa74820e7e650cea0  ly-1.3.0.tar.gz
 ba080d74b4d8ceb133408b96a345e45e93ffb72b8e34548993a3b3c9bcfb5d99a4b34aae88ac52ac699aa32858a0edf1bf057e47bdd309615a79acd204f9299a  fix.patch
