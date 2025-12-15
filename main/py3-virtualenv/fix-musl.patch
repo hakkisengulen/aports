@@ -1,0 +1,22 @@
+diff --git a/tests/unit/test_file_limit.py b/tests/unit/test_file_limit.py
+index 0c66561f..0b7f2847 100644
+--- a/tests/unit/test_file_limit.py
++++ b/tests/unit/test_file_limit.py
+@@ -36,7 +36,7 @@ def test_too_many_open_files(tmp_path):
+             fds.extend(os.open(os.devnull, os.O_RDONLY) for _ in range(20))
+         except OSError as jit_exceptions:  # pypy, graalpy
+             assert jit_exceptions.errno == errno.EMFILE  # noqa: PT017
+-            assert "Too many open files" in str(jit_exceptions)  # noqa: PT017
++            assert "No file descriptors available" in str(jit_exceptions)  # noqa: PT017
+ 
+         expected_exceptions = SystemExit, OSError, RuntimeError
+         with pytest.raises(expected_exceptions) as too_many_open_files_exc:
+@@ -45,7 +45,7 @@ def test_too_many_open_files(tmp_path):
+         if isinstance(too_many_open_files_exc, SystemExit):
+             assert too_many_open_files_exc.code != 0
+         else:
+-            assert "Too many open files" in str(too_many_open_files_exc.value)
++            assert "No file descriptors available" in str(too_many_open_files_exc.value)
+ 
+     finally:
+         for fd in fds:
