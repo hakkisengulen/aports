@@ -4,8 +4,7 @@ pkgver=1.1.12
 pkgrel=1
 pkgdesc="A wrapper for the user, group and hosts NSS API"
 url="https://cwrap.org/nss_wrapper.html"
-# ppc64le: test case segfaults
-arch="all !ppc64le"
+arch="all"
 license="BSD-3-Clause"
 depends_dev="$pkgname=$pkgver-r$pkgrel"
 makedepends="cmake musl-nscd-dev samurai"
