@@ -1,0 +1,89 @@
+maintainer="jane400 <aports@j4ne.de>"
+pkgname=yubioath-flutter
+pkgver=7.3.0
+pkgrel=0
+pkgdesc="Manage your YubiKey and access one-time passwords"
+url="https://github.com/Yubico/yubioath-flutter"
+arch="aarch64 x86_64" # flutter
+license="Apache-2.0"
+depends="
+	py3-fido2
+	py3-mss
+	py3-pillow
+	py3-pyscard
+	py3-zxing-cpp
+	py3-zxing-cpp
+	yubikey-manager
+	"
+makedepends="
+	flutter-desktop
+	libayatana-appindicator-dev
+	patchelf
+	"
+source="https://github.com/Yubico/yubioath-flutter/archive/$pkgver/yubioath-flutter-$pkgver.tar.gz
+	system-flutter.patch
+	"
+
+case "$CARCH" in
+	aarch64) _flutter_arch="arm64" ;;
+	x86_64) _flutter_arch="x64" ;;
+esac
+
+export PUB_CACHE="$srcdir/pub_cache"
+export UV_BREAK_SYSTEM_PACKAGES=true
+
+export _pkgorg="com.yubico.yubioath"
+export _pkgexec="authenticator"
+
+prepare() {
+	default_prepare
+
+	flutter pub get --enforce-lockfile
+	flutter gen-l10n
+
+	# if there is a binary in the pub_cache, we sure did not build it.
+	for elf in $(scanelf -RA -F "%F" "$PUB_CACHE"); do
+		rm -f "$elf"
+	done
+}
+
+build() {
+	flutter build linux -v --release
+
+	patchelf --set-rpath '$ORIGIN/lib' build/linux/"$_flutter_arch"/release/bundle/$_pkgexec
+	for _elf in build/linux/"$_flutter_arch"/release/bundle/lib/lib*.so; do
+		# running patchelf on libapp (the AOT snapshot of the whole Dart codebase)
+		# breaks it with "[FATAL:flutter/runtime/dart_vm_initializer.cc(89)]
+		# Error while initializing the Dart VM: Invalid vm isolate snapshot seen".
+		#
+		# it has no rpath and only links to libc soname anyway. 🤷‍♀️
+		[ "$(basename "$_elf")" != "libapp.so" ] || continue
+
+		patchelf --set-rpath '$ORIGIN' "$_elf"
+	done
+}
+
+package() {
+	local bundle="$builddir"/build/linux/$_flutter_arch/release/bundle
+	sed -i \
+		-e 's|Exec="@EXEC_PATH/authenticator"|Exec=/usr/lib/'"$pkgname/$_pkgexec"'|' \
+		-e 's|Icon=@EXEC_PATH/linux_support/com.yubico.yubioath.png|Icon=com.yubico.yubioath|' \
+		"$bundle"/linux_support/$_pkgorg.desktop
+
+	install -Dm755 "$bundle"/$_pkgexec "$pkgdir"/usr/lib/$pkgname/$_pkgexec
+	cp -rv "$bundle"/lib "$pkgdir"/usr/lib/$pkgname/lib
+	cp -rv "$bundle"/data "$pkgdir"/usr/lib/$pkgname/data
+	install -Dm755 "$builddir"/helper/authenticator-helper.py "$pkgdir"/usr/lib/$pkgname/helper/authenticator-helper
+	cp -rv "$builddir"/helper/helper "$pkgdir"/usr/lib/$pkgname/helper/helper
+
+	mkdir -p "$pkgdir"/usr/bin
+	ln -sv /usr/lib/$pkgname/$_pkgexec "$pkgdir"/usr/bin/$_pkgexec
+
+	install -Dm644 "$bundle"/linux_support/$_pkgorg.desktop "$pkgdir"/usr/share/applications/$_pkgorg.desktop
+	install -Dm644 "$bundle"/linux_support/$_pkgorg.png "$pkgdir"/usr/share/icons/hicolor/scalable/apps/$_pkgorg.png
+}
+
+sha512sums="
+12bf1b3859c012fc364dbc0d08bbf1e2fa5ac3aa4d43d2884f9d4280d0ec0e29f133abd54f998f80af134550de554d7c2cc1b6a2b06c45179dec6de29cdf962b  yubioath-flutter-7.3.0.tar.gz
+9fab43869c8f6ce2889fbd2488ce12430e35a307ccd6a03c2f1c638e52b372601aa91303ba9a8d1e60e28e522d26d52c21397cef4f9216e121a4fd61865fce62  system-flutter.patch
+"
