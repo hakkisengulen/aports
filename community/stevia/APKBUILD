@@ -2,7 +2,7 @@
 # Maintainer: team/phosh <newbyte@postmarketos.org>
 pkgname=stevia
 pkgver=0.51.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Alternative OSK for phosh"
 arch="all"
 url="https://gitlab.gnome.org/World/Phosh/stevia"
@@ -12,6 +12,7 @@ makedepends="
 	cmd:rst2man
 	elogind-dev
 	feedbackd-dev
+	fzf
 	glib-dev
 	gmobile-dev
 	gnome-desktop-dev
@@ -20,13 +21,15 @@ makedepends="
 	json-glib-dev
 	libhandy1-dev
 	meson
+	presage-dev
 	wayland-dev
 	wayland-protocols
 	"
-checkdepends="xvfb-run"
+checkdepends="xvfb-run words-en"
 subpackages="$pkgname-doc $pkgname-lang $pkgname-systemd"
 source="https://gitlab.gnome.org/World/Phosh/stevia/-/archive/v$pkgver/stevia-v$pkgver.tar.gz
 	emoji-db.patch
+	wordlist-option.patch
 	"
 builddir="$srcdir/stevia-v$pkgver"
 
@@ -38,6 +41,7 @@ build() {
 	abuild-meson \
 		-Db_lto=true \
 		-Dman=true \
+		-Dwordlist=/usr/share/dict/american-english \
 		. output
 	meson compile -C output
 }
@@ -53,4 +57,5 @@ package() {
 sha512sums="
 a924300615861de063b8cd6c00cd8ecde65ddba7198765a1174b17f2d46e2816cbf91586a7d54fce00410b9a080a89e9adf518803cc8cfee60d3a7c66b01309b  stevia-v0.51.0.tar.gz
 a7c97f986a840c803239322f69dec6df6586a19b1e7d9ca11cff6a0b47861ab1d68263318b6ab93452d6526543428f6ced9617edbadd0c902c7e9767727c5c76  emoji-db.patch
+29ef9ba3c42d35ac1b1b04ce6dff75dedd9f71e301ece81969a1673a491b386eb28bff2e36e32c4f85d895b87c8b15bddeb0a1d888982f57b64bcb06ce4df943  wordlist-option.patch
 "
