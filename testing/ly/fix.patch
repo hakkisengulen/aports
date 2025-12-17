@@ -1,3 +1,4 @@
+# zig compiler patch for musl based distros. authored by siarie
 diff --git a/build.zig b/build.zig
 index bf23051..983e0a0 100644
 --- a/build.zig
