@@ -1,6 +1,6 @@
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=mold
-pkgver=2.39.1
+pkgver=2.40.4
 pkgrel=0
 pkgdesc="fast modern linker"
 url="https://github.com/rui314/mold"
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-2d6d3d892d0dc6b256fbb2a1bbe7519948c2cd683549d23727da9cbccf1dad80a3af2826bf96b9d02ed56a765fa46ffc8fcd23168bb5624a1fa4b9dd21606005  mold-2.39.1.tar.gz
+d28501d827eca861179218566521c14b0f76cecc501145b34b3fbf7739b125e4ccd411358c8871e788ddbd8b4c7229cb8839018dc671db76db1aaa8defae0abe  mold-2.40.4.tar.gz
 "
