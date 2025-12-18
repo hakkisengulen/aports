@@ -1,0 +1,11 @@
+#!/bin/sh
+
+echo ""
+echo "For KMS capture to work, you may need to run the following command:"
+echo ""
+echo "  # setcap cap_sys_admin+p $(readlink -f $(which sunshine))"
+echo ""
+echo "This may break X11 capture; if so, remove the capabilities with:"
+echo ""
+echo "  # setcap -r $(readlink -f $(which sunshine))"
+echo ""

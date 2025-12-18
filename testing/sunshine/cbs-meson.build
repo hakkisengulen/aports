@@ -1,0 +1,77 @@
+# Custom build script for Sunshine's cbs library
+# knuxify <knuxify@gmail.com>
+
+project('cbs', 'c')
+
+cbs_sources = [
+    'libavcodec/cbs.c',
+    'libavcodec/cbs_h2645.c',
+    'libavcodec/cbs_av1.c',
+    'libavcodec/cbs_vp8.c',
+    'libavcodec/cbs_vp9.c',
+    'libavcodec/cbs_mpeg2.c',
+    'libavcodec/cbs_jpeg.c',
+    'libavcodec/cbs_sei.c',
+    'libavcodec/h264_levels.c',
+    'libavcodec/h2645_parse.c',
+    'libavcodec/vp8data.c',
+    'libavutil/intmath.c',
+]
+
+cbs_headers = [
+    'config.h',
+]
+
+cbs_headers_libavcodec = [
+    'libavcodec/av1.h',
+    'libavcodec/cbs_av1.h',
+    'libavcodec/cbs_bsf.h',
+    'libavcodec/cbs.h',
+    'libavcodec/cbs_h2645.h',
+    'libavcodec/cbs_h264.h',
+    'libavcodec/cbs_h265.h',
+    'libavcodec/cbs_jpeg.h',
+    'libavcodec/cbs_mpeg2.h',
+    'libavcodec/cbs_sei.h',
+    'libavcodec/cbs_vp8.h',
+    'libavcodec/cbs_vp9.h',
+    'libavcodec/codec_desc.h',
+    'libavcodec/codec_id.h',
+    'libavcodec/codec_par.h',
+    'libavcodec/defs.h',
+    'libavcodec/get_bits.h',
+    'libavcodec/h264_levels.h',
+    'libavcodec/h2645_parse.h',
+    'libavcodec/h264.h',
+    'libavcodec/mathops.h',
+    'libavcodec/packet.h',
+    'libavcodec/sei.h',
+    'libavcodec/version_major.h',
+    'libavcodec/vlc.h',
+    'libavcodec/hevc/hevc.h',
+]
+
+cbs_headers_libavutil = [
+    'libavutil/attributes.h',
+    'libavutil/attributes_internal.h',
+    'libavutil/intmath.h',
+]
+
+install_headers(cbs_headers)
+install_headers(cbs_headers_libavcodec, subdir: 'libavcodec')
+install_headers(cbs_headers_libavutil, subdir: 'libavutil')
+
+install_headers(['libavcodec/x86/mathops.h'], subdir: 'libavcodec/x86')
+install_headers(['libavcodec/arm/mathops.h'], subdir: 'libavcodec/arm')
+install_headers(['libavcodec/ppc/mathops.h'], subdir: 'libavcodec/ppc')
+install_headers(['libavcodec/mips/mathops.h'], subdir: 'libavcodec/mips')
+install_headers(['libavcodec/hevc/hevc.h'], subdir: 'libavcodec/hevc')
+
+install_headers(['libavutil/x86/asm.h', 'libavutil/x86/intmath.h'], subdir: 'libavutil/x86')
+install_headers(['libavutil/arm/intmath.h'], subdir: 'libavutil/arm')
+install_headers(['libavutil/riscv/intmath.h'], subdir: 'libavutil/riscv')
+
+cbs_lib = static_library('cbs', cbs_sources, install: true, install_dir: get_option('libdir'))
+
+pkg = import('pkgconfig')
+pkg.generate(cbs_lib)

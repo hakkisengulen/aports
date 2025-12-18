@@ -1,0 +1,277 @@
+# Contributor: knuxify <knuxify@gmail.com>
+# Maintainer: knuxify <knuxify@gmail.com>
+pkgname=sunshine
+pkgver=2025.924.154138
+pkgrel=0
+pkgdesc="Self-hosted game stream host for Moonlight"
+url="https://app.lizardbyte.dev/Sunshine"
+arch="all !s390x"  # error during web UI build: "Unknown node type: 1207959552"
+license="GPL-3.0-only"
+depends="which"
+makedepends="appstream-glib-dev
+	avahi-dev
+	boost-dev
+	cmake
+	curl-dev
+	eudev-dev
+	ffmpeg-dev
+	jq
+	libayatana-appindicator-dev
+	libcap-dev
+	libdrm-dev
+	libevdev-dev
+	libnotify-dev
+	libva-dev
+	libx11-dev
+	libxcb-dev
+	libxfixes-dev
+	libxrandr-dev
+	libxtst-dev
+	meson
+	miniupnpc-dev
+	ninja
+	nodejs
+	npm
+	openssl-dev
+	opus-dev
+	pulseaudio-dev
+	wayland-dev
+	wayland-protocols
+	wlr-protocols
+"
+install="$pkgname.post-install $pkgname.post-upgrade"
+checkdepends="gtest-dev"
+subpackages="$pkgname-openrc $pkgname-udev"
+options="!check" # broken in CI, TODO?
+
+_simple_web_server_commit="546895a93a29062bb178367b46c7afb72da9881e"
+_moonlight_common_c_commit="2d984f4b0dfab5ea2cff0f262abe1a056946a7c1"
+_nanors_commit="19f07b513e924e471cadd141943c1ec4adc8d0e0"
+_libdisplaydevice_commit="f31e46d8736fa6932d34c1417111e60ca507b29f"
+_inputtino_commit="504f0abc7da8ebc351f8300fb2ed98db5438ee48"
+_tray_commit="0309a7cb84aad25079b60c40d1eae0bacd05b26d"
+_nvapi_sdk_commit="cce4e90b629f712ae6eebafac97739bd1196cdef"
+# weird fork of enet, not the same as the enet package
+_enet_commit="dea6fb5414b180908b58c0293c831105b5d124dd"
+# requires an older version than what Alpine packages
+_nv_codec_headers_commit="22441b505d9d9afc1e3002290820909846c24bdc"
+
+source="
+	https://github.com/LizardByte/Sunshine/archive/v$pkgver/Sunshine-$pkgver.tar.gz
+	Simple-Web-Server-$_simple_web_server_commit.tar.gz::https://github.com/LizardByte-infrastructure/Simple-Web-Server/archive/$_simple_web_server_commit.tar.gz
+	moonlight-common-c-$_moonlight_common_c_commit.tar.gz::https://github.com/moonlight-stream/moonlight-common-c/archive/$_moonlight_common_c_commit.tar.gz
+	nanors-$_nanors_commit.tar.gz::https://github.com/sleepybishop/nanors/archive/$_nanors_commit.tar.gz
+	libdisplaydevice-$_libdisplaydevice_commit.tar.gz::https://github.com/LizardByte/libdisplaydevice/archive/$_libdisplaydevice_commit.tar.gz
+	inputtino-$_inputtino_commit.tar.gz::https://github.com/games-on-whales/inputtino/archive/$_inputtino_commit.tar.gz
+	tray-$_tray_commit.tar.gz::https://github.com/LizardByte/tray/archive/$_tray_commit.tar.gz
+	nvapi-open-source-sdk-$_nvapi_sdk_commit.tar.gz::https://github.com/LizardByte/nvapi-open-source-sdk/archive/$_nvapi_sdk_commit.tar.gz
+	enet-$_enet_commit.tar.gz::https://github.com/cgutman/enet/archive/$_enet_commit.tar.gz
+	nv-codec-headers-$_nv_codec_headers_commit.tar.gz::https://github.com/FFmpeg/nv-codec-headers/archive/$_nv_codec_headers_commit.tar.gz
+	use-system-gtest.patch
+	use-shared-ffmpeg.patch
+	boost-1.84.0.patch
+	sunshine-user.initd
+"
+
+# Sunshine uses a bit of code extracted from FFmpeg and rebuilt as a
+# standalone library called libcbs. We need to build this manually;
+# for this, we fetch the FFmpeg patches from the build-deps repo,
+# the FFmpeg source code and use a custom Meson build script to do
+# the actual building.
+
+_build_deps_commit="ac6c660f7e4d740873592f056b46416c0fe9f069"
+_ffmpeg_commit="7eaa0f799ab30e723209cc64777f10063ae55a23"
+
+source="$source
+	build-deps-$_build_deps_commit.tar.gz::https://github.com/LizardByte/build-deps/archive/$_build_deps_commit.tar.gz
+	ffmpeg-$_ffmpeg_commit.tar.gz::https://github.com/FFmpeg/FFmpeg/archive/$_ffmpeg_commit.tar.gz
+	cbs-meson.build
+"
+
+makedepends="$makedepends nasm x264-dev x265-dev"
+
+case "$CARCH" in
+x86|armhf|armv7)
+	;;
+*)
+	makedepends="$makedepends svt-av1-dev"
+	_svt_av1="--enable-libsvtav1 --enable-encoder=libsvtav1"
+	;;
+esac
+
+builddir="$srcdir/Sunshine-$pkgver"
+
+_prepare_cbs() {
+	cd "$srcdir"/FFmpeg-$_ffmpeg_commit
+	mv "$srcdir"/cbs-meson.build meson.build
+
+	for i in "$srcdir"/build-deps-"$_build_deps_commit"/patches/FFmpeg/FFmpeg/cbs/*; do
+		patch -p1 -i $i
+	done
+
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+
+	# Generate FFmpeg config.h file
+	./configure \
+		--disable-all \
+		--disable-autodetect \
+		--disable-iconv \
+		--enable-gpl \
+		--enable-static \
+		--enable-avcodec \
+		--enable-avutil \
+		--enable-bsfs \
+		--enable-swscale \
+		--enable-vaapi \
+		--enable-encoder=h264_vaapi,hevc_vaapi,av1_vaapi \
+		--enable-libx264 \
+		--enable-encoder=libx264 \
+		--enable-libx265 \
+		--enable-encoder=libx265 \
+		$_svt_av1
+
+	# Use our custom meson script to build libcbs.a
+	abuild-meson \
+		--prefix="$srcdir"/_ffmpeg \
+		--libdir="$srcdir"/_ffmpeg/lib \
+		--includedir="$srcdir"/_ffmpeg/include \
+		--default-library=static \
+		--prefer-static \
+		. output
+
+	meson compile -C output
+	meson install --no-rebuild -C output
+
+	# Link the remaining ffmpeg libraries and includes
+	for lib in libavcodec libavutil libswscale; do
+		ln -s /usr/lib/$lib.so "$srcdir"/_ffmpeg/lib/$lib.so
+		for inc in /usr/include/"$lib"/*; do
+			if [ ! -e "$srcdir"/_ffmpeg/include/$lib ]; then
+				mkdir "$srcdir"/_ffmpeg/include/$lib
+			fi
+
+			if [ ! -e "$srcdir"/_ffmpeg/include/$lib/"$(basename $inc)" ]; then
+				ln -s "$inc" "$srcdir"/_ffmpeg/include/$lib/"$(basename $inc)"
+			fi
+		done
+	done
+}
+
+prepare() {
+	default_prepare
+
+	_prepare_cbs
+
+	for i in "Simple-Web-Server" \
+			"moonlight-common-c" \
+			"nanors" \
+			"libdisplaydevice" \
+			"inputtino" \
+			"tray" \
+			"googletest" \
+			"wayland-protocols" \
+			"wlr-protocols" \
+			"nv-codec-headers" \
+			"nvapi-open-source-sdk"
+	do
+		rm -r "$builddir"/third-party/"$i"
+	done
+
+	mv "$srcdir"/inputtino-$_inputtino_commit \
+		"$builddir"/third-party/inputtino
+	mv "$srcdir"/libdisplaydevice-$_libdisplaydevice_commit \
+		"$builddir"/third-party/libdisplaydevice
+	mv "$srcdir"/moonlight-common-c-$_moonlight_common_c_commit \
+		"$builddir"/third-party/moonlight-common-c
+	mv "$srcdir"/nanors-$_nanors_commit \
+		"$builddir"/third-party/nanors
+	mv "$srcdir"/nv-codec-headers-$_nv_codec_headers_commit \
+		"$builddir"/third-party/nv-codec-headers
+	mv "$srcdir"/nvapi-open-source-sdk-$_nvapi_sdk_commit \
+		"$builddir"/third-party/nvapi-open-source-sdk
+	mv "$srcdir"/Simple-Web-Server-$_simple_web_server_commit \
+		"$builddir"/third-party/Simple-Web-Server
+	mv "$srcdir"/tray-$_tray_commit \
+		"$builddir"/third-party/tray
+
+	rm -r "$builddir"/third-party/moonlight-common-c/enet
+	mv "$srcdir"/enet-$_enet_commit \
+		"$builddir"/third-party/moonlight-common-c/enet
+
+	ln -s /usr/share/wayland-protocols "$builddir"/third-party/wayland-protocols
+	ln -s /usr/share/wlr-protocols "$builddir"/third-party/wlr-protocols
+
+	# Use @rollup/wasm-node for architectures that don't support native rollup
+	case "$CARCH" in
+	x86_64|armhf|armv7|aarch64|riscv64)
+		;;
+	*)
+		jq '.overrides.rollup = "npm:@rollup/wasm-node"' "$builddir"/package.json > "$builddir"/package.json.tmp
+		mv "$builddir"/package.json.tmp "$builddir"/package.json
+		;;
+	esac
+
+}
+
+build() {
+	export BRANCH="master"
+	export BUILD_VERSION="$pkgver"
+
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+
+	# BUILD_SHARED_LIBS is off, sunshine does not provide any libs of its own and
+	# enabling this option causes some of the third-party deps to get built as
+	# shared libraries, then not get installed in the cmake --install step.
+	cmake -B build \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=OFF \
+		-DCMAKE_BUILD_TYPE=None \
+		-DSUNSHINE_EXECUTABLE_PATH=/usr/bin/sunshine \
+		-DSUNSHINE_ASSETS_DIR="share/sunshine" \
+		-DSUNSHINE_ENABLE_CUDA=OFF \
+		-DSUNSHINE_PUBLISHER_NAME='Alpine Linux' \
+		-DSUNSHINE_PUBLISHER_WEBSITE='https://alpinelinux.org' \
+		-DSUNSHINE_PUBLISHER_ISSUE_URL='https://gitlab.alpinelinux.org/alpine/aports/-/issues' \
+		-DBOOST_USE_STATIC=OFF \
+		-DFFMPEG_PREPARED_BINARIES="$srcdir"/_ffmpeg \
+		-DBUILD_TESTS="$(want_check && echo ON || echo OFF)" \
+		-DBUILD_DOCS=OFF \
+		$crossopts
+	cmake --build build
+}
+
+check() {
+	cd "$builddir"/build/tests
+	./test_sunshine --gtest_color=yes
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+
+	install -Dm755 "$srcdir"/sunshine-user.initd "$pkgdir"/etc/user/init.d/sunshine
+}
+
+sha512sums="
+0f6bc9af04c0435cf6128212381e6a592f3f7558da38494147fdf92c9ee26d67e17e99dc93c77d4614ba80e3bfdc2b04c890799634dd227cf5f9ebcf6ec9fea2  Sunshine-2025.924.154138.tar.gz
+6b3b1dd12f828c6858a1f1612795cd8aaa17880e2f27732b007cb71c5e9be1d572b5a8dec8d84e60a7a170a0f712225efc295bbc2de304ba6490bf04701ebf92  Simple-Web-Server-546895a93a29062bb178367b46c7afb72da9881e.tar.gz
+fc243d14ad46d01f6973e54cddc5df53d4b28bb946b8cf3ce542f4cb5e001e4c47935a446698d335dbc69d75587f1f1a898e4ec209da495cee4e66b1894890d8  moonlight-common-c-2d984f4b0dfab5ea2cff0f262abe1a056946a7c1.tar.gz
+3b6999babc3db7981ffc7db4655cf15d66fcdb12c2b553f6db1b4e8705a16b689997b2038cfa634f979f55370a26f8ff1c36a0d8ace08e3e4192e7f369748c82  nanors-19f07b513e924e471cadd141943c1ec4adc8d0e0.tar.gz
+4f40e0af3e49a2f0babaf773b6043fc6bc71a1db1e46216fe58eade0da19bc4204edd8b0b15056014214dd4526829d0d51bd71b7a35660012927f2dadc6db736  libdisplaydevice-f31e46d8736fa6932d34c1417111e60ca507b29f.tar.gz
+5db9d4d0adac9996e3d4c02c7170e6bb90b9424b3ab4da4158458ae114508ecee989865eaa1963bb5003ff3ff4ecd3d76dfad63de7e9e1e578fde4c66ca492ba  inputtino-504f0abc7da8ebc351f8300fb2ed98db5438ee48.tar.gz
+fcb28e7269bf66c243f2a923d46efb391222d5eed46043cbfc0a45c70a57ce2f0f90db1aaeea7c296942a2074f26e0f2420a3734a778ed9d982ef3cfebf63921  tray-0309a7cb84aad25079b60c40d1eae0bacd05b26d.tar.gz
+713035fe0e45f76486732d1cbcfd9772355ccd7dfb2f3412e4601c35e8ce9e86a9476d113b0438e5908823118f632e78732b6d084dee817e3940ffa2df47f3f4  nvapi-open-source-sdk-cce4e90b629f712ae6eebafac97739bd1196cdef.tar.gz
+c072acff252e495032ddf2f2a414a3644d7d4ca3abf6b01204021a61dfc19cf9a621ab1dface47ebb337f0454cacb8fee877a564b782b49fb868b5b95e7f36ae  enet-dea6fb5414b180908b58c0293c831105b5d124dd.tar.gz
+3fa66cc36a982db24b3f57925dd4cef99ead58f5e01ad2764638d16749b35c41f1ae5ad0cf7c73e4e62ad5391065ba2345e309ebf339b274532560d2c4820153  nv-codec-headers-22441b505d9d9afc1e3002290820909846c24bdc.tar.gz
+3fa051bde0da41bd98337e6380df77679ec482ef1cb78b5bc110bbd10b6931ef88430f2f8fc1a327226c30c561cd7d45d0dbe36f489a850853438643f8430488  use-system-gtest.patch
+8524c9f866292bca224d918e045a6735244ee79c1df43ea47408f78bcbfbff23842e6141f7740dec7676f2f61866fcc0ef92a0a001191a3f1a1767dfa55455a1  use-shared-ffmpeg.patch
+977900013429f874464c21c79e4914cfafd89fee6e2433c90b30ceaf270ef7a21e275722fa04de31bcec0aa542401d939df251804ddab7d8d0fac3f3b4bbb94b  boost-1.84.0.patch
+9edc52bbe1569326bfc394124ea1f578dac20e6cdc1d9cf7d2386d0d5772a3a0ae3b4b090a412e219d816aff74bd1cfa99587d667cc8d4892135dd2353daa447  sunshine-user.initd
+e046e6c66aa2e62e30b0efc31736f627a3e51c7bf32fdb08089ce9df83bbcb6a2de4593aad77bc0d14c2d631e0472cc3006f198530b13580bf9d008fa81e0ac7  build-deps-ac6c660f7e4d740873592f056b46416c0fe9f069.tar.gz
+44a8ff8743d4b1242271bc69433b803225f9a608828bb8c5e1a459a5c7290ce4652b59e8b774f9a92ac288695ba835d629674543a708f3ccfca2d875bcde3759  ffmpeg-7eaa0f799ab30e723209cc64777f10063ae55a23.tar.gz
+c137be1a8581bd6812bec8dcafbe06d543261f91d6b5b63330d513fa58cc4752eac82146645fe1885e02bb091e833dc9dba8a2c7c2a5d364ebe09e48ed7d50c7  cbs-meson.build
+"

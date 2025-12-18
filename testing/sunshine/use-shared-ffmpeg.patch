@@ -1,0 +1,30 @@
+From c376d070171c6257834c5507371181991c4317c1 Mon Sep 17 00:00:00 2001
+From: knuxify <knuxify@gmail.com>
+Date: Sun, 16 Nov 2025 15:23:19 +0100
+Subject: [PATCH] use shared ffmpeg libraries
+
+---
+ cmake/dependencies/common.cmake | 8 ++++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/cmake/dependencies/common.cmake b/cmake/dependencies/common.cmake
+index 64087b8..b7cd22e 100644
+--- a/cmake/dependencies/common.cmake
++++ b/cmake/dependencies/common.cmake
+@@ -68,9 +68,9 @@ if(NOT DEFINED FFMPEG_PREPARED_BINARIES)
+             ${FFMPEG_PLATFORM_LIBRARIES})
+ else()
+     set(FFMPEG_LIBRARIES
+-        "${FFMPEG_PREPARED_BINARIES}/lib/libavcodec.a"
+-        "${FFMPEG_PREPARED_BINARIES}/lib/libswscale.a"
+-        "${FFMPEG_PREPARED_BINARIES}/lib/libavutil.a"
++        "${FFMPEG_PREPARED_BINARIES}/lib/libavcodec.so"
++        "${FFMPEG_PREPARED_BINARIES}/lib/libswscale.so"
++        "${FFMPEG_PREPARED_BINARIES}/lib/libavutil.so"
+         "${FFMPEG_PREPARED_BINARIES}/lib/libcbs.a"
+         ${FFMPEG_PLATFORM_LIBRARIES})
+ endif()
+ 
+-- 
+2.50.1
+
