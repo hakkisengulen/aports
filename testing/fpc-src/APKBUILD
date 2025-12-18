@@ -1,0 +1,26 @@
+# Contributor: Kukuchai <kukuchai@example.com>
+# Maintainer: Kukuchai <kukuchai@example.com>
+pkgname=fpc-src
+_fpcver=3.2.2
+pkgver=$_fpcver
+pkgrel=0
+pkgdesc="Source code for the Free Pascal Compiler"
+url="https://www.freepascal.org/"
+arch="x86_64"
+license="GPL-2.0-or-later LGPL-2.1-or-later"
+options="!check"
+source="fpc-$pkgver.source.tar.gz::https://sourceforge.net/projects/freepascal/files/Source/$pkgver/fpc-$pkgver.source.tar.gz"
+
+# Nothing to compile
+build() {
+:
+}
+
+# This function just copies the source files to the correct location.
+package() {
+install -d "$pkgdir"/usr/share/fpcsrc/$pkgver
+cp -r "$srcdir"/fpc-$pkgver/* "$pkgdir"/usr/share/fpcsrc/$pkgver/
+}
+sha512sums="
+6d320b4e0805d63c40d3037f9d2078068c2c9fcdeb6ac073a6fcc19249bd6325dc542fcc7fc6dbb7e69507dcd84cf9e720e7d73925afe955e2a24e8c7d92606a  fpc-3.2.2.source.tar.gz
+"
