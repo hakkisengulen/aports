@@ -2,15 +2,15 @@
 # Maintainer: jahway603 <jahway603@tutanota.de>
 pkgname=py3-rns
 pkgver=1.0.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Self-configuring, encrypted and resilient mesh networking stack for LoRa, packet radio, WiFi and everything in between"
-url="https://github.com/markqvist/Reticulum"
+url="https://codeberg.org/jahway603/Reticulum"
 arch="all"
-license="custom"
+license="MIT"
 depends="python3 py3-cryptography py3-pyserial"
 makedepends="py3-gpep517 py3-setuptools py3-wheel wget"
 subpackages="$pkgname-pyc"
-source="rns-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
+source="rns-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz"
 builddir="$srcdir/Reticulum-$pkgver"
 options="!check" # no tests
 
@@ -25,4 +25,4 @@ package() {
 		.dist/*.whl
 }
 
-sha512sums="421dcac859a832ff643549d3d83f5fd0b97669adcbfaea25f7da574949d7f130bf2e1e4c118dbd2a7c4311ba03e892e75b740979d65e075e8a2c5dcea40f2883  rns-1.0.0.tar.gz"
+sha512sums="27dd600695fa23b1abcc99083bed33e350c3ecec96d91a71f0cc1c97a673d69ca47879690dcf445f4b4d522738ea4fb311a85d9774a10a5adfbaa0bb687c194d  rns-1.0.0.tar.gz"
