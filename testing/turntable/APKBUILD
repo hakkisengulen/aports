@@ -1,7 +1,7 @@
 # Contributor: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
 # Maintainer: Saijin-Naib <Saijin-Naib_package-maintenance@outlook.com>
 pkgname=turntable
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=0
 pkgdesc="MPRIS scrobble to last.fm, ListenBrainz, Libre.fm, and Maloja"
 url="https://turntable.geopjr.dev/"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-5c2a80d65893d5003eae71de02679ea1d3410278b19150f9fd8d55b9bc64c7f0e55d3266e144e8315f82859bcbfc69ee2337d5d196af8ff1926937c7c23e2e0c  turntable-0.3.3.tar.gz
+51d59e6d238634629c8487e39dc09b375887a728cf0f9490f19b73eb18527e632ce0529cce7f57d757b230f0bb66be39abec908b7bd5b33b0b62d572c2d88996  turntable-0.4.0.tar.gz
 "
