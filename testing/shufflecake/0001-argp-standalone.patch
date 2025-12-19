@@ -1,0 +1,13 @@
+diff --git a/shufflecake-userland/Makefile b/shufflecake-userland/Makefile
+index 1a3b483..c9c0f27 100644
+--- a/shufflecake-userland/Makefile
++++ b/shufflecake-userland/Makefile
+@@ -43,7 +43,7 @@ override CFLAGS += -Wall $(addprefix -I,$(INCLUDE))
+ PROJ_DEPFLAGS = -MT $@ -MMD -MP -MF $(PROJ_DEP_DIR)/$*.d
+ TEST_DEPFLAGS = -MT $@ -MMD -MP -MF $(TEST_DEP_DIR)/$*.d
+ # Linker flags
+-LDFLAGS := -lgcrypt -ldevmapper
++LDFLAGS := -lgcrypt -ldevmapper -largp
+ 
+ # The variables PROJ_SRCS (and PROJ_ROOT) and TEST_SRCS (and TEST_ROOT) are defined in this Makefile
+ include Makefile.sources
