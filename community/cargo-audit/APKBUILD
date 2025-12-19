@@ -1,7 +1,7 @@
 # Contributor: kpcyrd <git@rxv.cc>
 # Maintainer: kpcyrd <git@rxv.cc>
 pkgname=cargo-audit
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=0
 pkgdesc="Audit Cargo.lock for crates with security vulnerabilities"
 url="https://github.com/RustSec/rustsec"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-63ef59d04e0dce11431f23892e93679f33c63e11556fb106845cd7dc1b34cf46a967b01e9dabc30942c83f300be028fc5129a6765523a8bef2462992b5a95c1f  cargo-audit-0.21.0.tar.gz
+9d0190b33095699f30f83d12b1d3fb41698830c977ba5f130541c7da975af0b5b30ed9d8e50d526930a06f6274a3df2c0da3af5a0cd14bffbaf4b30f8ee7e4ad  cargo-audit-0.22.0.tar.gz
 "
