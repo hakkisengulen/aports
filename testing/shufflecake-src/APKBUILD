@@ -1,0 +1,32 @@
+# Contributor: Cowington Post <cowingtonpost@gmail.com>
+# Maintainer: Cowington Post <cowingtonpost@gmail.com>
+pkgname=shufflecake-src
+pkgver=0.5.6
+pkgrel=0
+pkgdesc="Plausible deniability (hidden storage) layer for Linux (AKMS kernel module)"
+url="https://shufflecake.net/"
+arch="noarch"
+license="GPL-2.0-or-later"
+depends="akms"
+source="$pkgname-$pkgver.tar.gz::https://codeberg.org/shufflecake/shufflecake-c/archive/v$pkgver.tar.gz"
+builddir="$srcdir/shufflecake-c"
+options="!check" # no tests
+
+package() {
+	mkdir -p "$pkgdir"/usr/src
+	cp -r "$builddir" "$pkgdir"/usr/src/shufflecake-"$pkgver"
+
+	cat > "$pkgdir"/usr/src/shufflecake-"$pkgver"/AKMBUILD <<-EOF
+	modname=shufflecake
+	modver=$pkgver-r$pkgrel
+	makedepends="linux-headers"
+	built_modules="dm-sflc/bin/dm-sflc.ko"
+	build() {
+		make -C dm-sflc
+	}
+	EOF
+}
+
+sha512sums="
+7e018eb8797ecd34893d28154db520fa220df99741d43cd92b4acbc2db1b436012c756fcf2722355c908662d0e4924ba40a1100aba3dc8a0e561791b038a295c  shufflecake-src-0.5.6.tar.gz
+"
