@@ -1,0 +1,36 @@
+# Contributor: Marco Schröder <marco.schroeder96@gmail.com>
+# Maintainer: Marco Schröder <marco.schroeder96@gmail.com>
+pkgname=ultrastardx
+pkgver=2025.10.1
+pkgrel=0
+pkgdesc="free and open source karaoke singing game"
+url="https://usdx.eu"
+# No fpc package availavle on some architectures
+arch="all !ppc64le !loongarch64 !s390x !riscv64"
+license="GPL-2.0-only"
+makedepends="fpc ffmpeg-dev freetype-dev lua-dev sdl2_image-dev sqlite-dev automake autoconf"
+source="usdx-$pkgver.tar.gz::https://github.com/UltraStar-Deluxe/USDX/archive/refs/tags/v$pkgver.tar.gz"
+builddir="$srcdir/USDX-$pkgver"
+options="!check" # No Tests
+
+prepare() {
+	default_prepare
+	./autogen.sh
+}
+
+build() {
+	./configure --prefix=/usr
+	# define srcdir again, as the variable is used in the Makefile and reset by rootbld
+	make LDFLAGS="-O1 --sort-common --as-needed -z relro" srcdir=.
+}
+
+package() {
+	# define srcdir again, as the variable is used in the Makefile and reset by rootbld
+	make DESTDIR="$pkgdir/" srcdir=. install
+	install -Dm644 dists/ultrastardx.desktop "$pkgdir/usr/share/applications/$pkgname.desktop"
+	install -Dm644 game/resources/icons/ultrastardx-icon.png "$pkgdir/usr/share/pixmaps/ultrastardx.png"
+}
+
+sha512sums="
+46b35c8b16de9655d2ceac25d117fee4caf0074ae7d0953f36b3119dc3e29615f72e08bea23aa72674771529698270ab4bdc0611269c27375f338aed6c875d24  usdx-2025.10.1.tar.gz
+"
