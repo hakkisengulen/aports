@@ -1,0 +1,25 @@
+# Contributor: macmpi <spam@ipik.org>
+# Maintainer: macmpi <spam@ipik.org>
+pkgname=raspberrypi-firmware-nonfree-brcmfmac-conf
+# set pkgver in reference to date of latest commit UTC date amongst sources files
+pkgver=0.20251112
+pkgrel=0
+_brcm="40dea60e27078fac57a3fed51010e2c26865d49b"
+pkgdesc="Raspberry Pi-sourced brcmfmac driver options"
+url="https://github.com/RPi-Distro/firmware-nonfree/blob/trixie/debian/rpi-brcmfmac.conf"
+license="GPL-2.0-or-later"
+arch="armhf armv7 aarch64"
+
+install="raspberrypi-firmware-nonfree-brcmfmac-conf.post-install"
+source="rpi-brcmfmac-conf-$_brcm::https://raw.githubusercontent.com/RPi-Distro/firmware-nonfree/$_brcm/debian/rpi-brcmfmac.conf"
+
+# does not have any tests
+options="!check"
+
+package() {
+	install -Dm644 "$srcdir/rpi-brcmfmac-conf-$_brcm" "$pkgdir/etc/modprobe.d/rpi-brcmfmac.conf"
+}
+
+sha512sums="
+2d0ea50819a7a04a46c4e84de2a283d74dfd9c4748b79419f2c45ca23c091779e98cbfb8469eddaae2d08a656099c2ec5b6ffeb76b516d431f32afde2706fe12  rpi-brcmfmac-conf-40dea60e27078fac57a3fed51010e2c26865d49b
+"
