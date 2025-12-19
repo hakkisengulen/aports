@@ -1,0 +1,6 @@
+#!/bin/sh
+
+install -g heimdall -o heimdall "${pkgdir}/var/www/heimdall-dashboard/.env.example" \
+        "${pkgdir}/var/www/heimdall-dashboard/.env"
+
+su -s /bin/sh heimdall -c "/usr/bin/php84 ${pkgdir}/var/www/heimdall-dashboard/artisan key:generate"

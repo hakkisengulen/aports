@@ -1,0 +1,139 @@
+# Introduction
+
+Heimdall Application Dashboard is a centralized dashboard for all your web
+applications. It supports a wide variety of apps, can display basic status
+information by fetching data from their REST APIs, and allows you to organize
+static links in a clean, user-friendly layout.
+
+Heimdall can serve as a convenient homepage for your server.
+
+This file provides information about the APK packages used to install Heimdall
+on Alpine Linux.
+
+Note: these packages are unofficial and not maintained by the owners of
+Heimdall.
+
+For more information about Heimdall please see: https://heimdall.site/
+
+# Concepts
+
+Heimdall is split into multiple Alpine packages, giving the system administrator
+control over which components to install. These packages are designed for
+running Heimdall with PHP-FPM behind an Nginx web server. Other web servers or
+FastCGI process managers may also work, but they are not supported out of the
+box.
+
+## heimdall-dashboard.apk
+
+The PHP source code. Will install Heimdall under `/var/www/heimdall-dashboard`. Files and
+directories will be owned by `heimdall:heimdall`. The install script will create
+the new user and group, and will prime the application key in .env.
+
+## heimdall-dashboard-doc.apk
+
+Alpine specific documentation for Heimdall, and example configuration files.
+Files are installed under `/usr/share/heimdall-dashboard`.
+
+## heimdall-dashboard-nginx.apk
+Configures nginx to run Heimdall as a virtual host side by the current
+configuration. Please edit the server_name variable in
+`/etc/nginx/http.d/heimdall.conf` to to match your requirements. The default
+value assumes the vhost will be accessible under "heimdall.local".
+
+## heimdall-dashboard-php-fpm.apk
+
+PHP-FPM config for Heimdall. This will install a configuration file under
+`/etc/php84/php-fpm.d/heimdall.conf`. The config file will define a dedicated
+pool for Heimdall executed by the user heimdall. php-fpm will listen at a unix
+socket under `/var/run/php-fpm84/heimdall.sock`
+
+# Installation
+
+Note: the instructions below do not enable HTTPS. Please see the nginx
+documentation for instructions if you need this feature. Consider running
+Heimdall behind a reverse proxy which takes care of HTTPS.
+
+## Installing Heimdall
+
+Run the following commands:
+```
+apk add heimdall-dashboard
+```
+
+## Hosting with nginx + php-fpm as a vhost
+
+After installing Heimdall (see above), execute the below steps:
+```
+apk add heimdall-dashboard-nginx heimdall-dashboard-php-fpm nginx-openrc
+```
+
+Edit /etc/nginx/http.d/heimdall.conf and correct the virtual host by changing
+the `server_name` line.
+
+Restart php-fpm:
+```
+rc-service php-fpm84 stop
+rc-service php-fpm84 start
+```
+
+Restart nginx:
+```
+rc-service nginx stop
+rc-service nginx start
+```
+
+## Hosting with nginx + php-fpm as the default host
+
+After installing Heimdall (see above), execute the below steps:
+```
+apk add heimdall-dashboard-doc heimdall-dashboard-php-fpm nginx-openrc nginx
+```
+Overwrite the default  nginx host config:
+
+```
+mv /etc/nginx/http.d/default.conf /etc/nginx/http.d/default.conf.bak
+cp /usr/share/heimdall-dashboard/nginx/nginx-default.conf /etc/nginx/http.d/default.conf
+
+```
+
+Restart php-fpm:
+```
+rc-service php-fpm84 stop
+rc-service php-fpm84 start
+```
+
+Restart nginx:
+```
+rc-service nginx stop
+rc-service nginx start
+```
+
+## Hosting with nginx + php-fpm at http sub-path
+
+After installing Heimdall (see above), execute these extra steps:
+```
+apk add heimdall-dashboard-doc heimdall-dashboard-php-fpm nginx-openrc nginx
+
+cp /usr/share/heimdall-dashboard/nginx/nginx-subpath.loc /etc/nginx/http.d/heimdall.loc
+```
+
+Open the vhost configuration file where you wish to host Heimdall (e.g.
+`/etc/nginx/http.d/default.conf`) and include `/etc/nginx/http.d/heimdall.loc`.
+
+Restart php-fpm:
+```
+rc-service php-fpm84 stop
+rc-service php-fpm84 start
+```
+
+Restart nginx:
+```
+rc-service nginx stop
+rc-service nginx start
+```
+
+## Other hosting configurations
+
+No out-of-the box configuration is provided. Please install the base package +
+the documentation, and craft your configuration based on the nginx and php-fpm
+examples.
