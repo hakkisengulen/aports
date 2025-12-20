@@ -2,7 +2,7 @@
 # Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 pkgname=kicad
 pkgver=9.0.6
-pkgrel=0
+pkgrel=1
 pkgdesc="Cross Platform and Open Source Electronics Design Automation Suite"
 url="https://www.kicad.org/"
 # No support for s390x/riscv64 in libcontext (shipped with kicad)
@@ -44,6 +44,8 @@ subpackages="
 	"
 source="
 	https://gitlab.com/kicad/code/kicad/-/archive/$pkgver/kicad-$pkgver.tar.gz
+	014a4d040cbb8e24ea50b8d8cc8d73bd86eb40da.patch
+	fdb333ca8b2b237223722f53633efe8432ef4ae0.patch
 	"
 
 provides="$pkgname-opencascade=$pkgver-r$pkgrel"
@@ -93,4 +95,6 @@ demos() {
 
 sha512sums="
 828eb07786673a770de47298108bdb248561d10bab00908ba0415afebe0fc0f6595d5ee7ad2f0d6afe8dc30228d4a8f72223b6999b2534e69c556cb84f702f36  kicad-9.0.6.tar.gz
+ec9986f9c0e216e9f50e6385c10a7c16254d9d42913a91b802730a148e709e9b3aa85455ce09b174fa404dd357fb8f417043353650eccf6c4d7bcd6876f71676  014a4d040cbb8e24ea50b8d8cc8d73bd86eb40da.patch
+bb46748d99a026ab21353d821e389c9666915b4b5f63343878c90aba3313c40de2a57bbec500700fa5ed8f011088f664e894dba960901811f8d14b8a8843d90d  fdb333ca8b2b237223722f53633efe8432ef4ae0.patch
 "
