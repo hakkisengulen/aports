@@ -1,0 +1,83 @@
+From 60dd34eaf56b2514f8fe60426b0277e5008a7af0 Mon Sep 17 00:00:00 2001
+From: Victor Gomes <victorgomes@chromium.org>
+Date: Tue, 9 Dec 2025 15:16:44 +0100
+Subject: [PATCH] Merged: [maglev][arm64] Ensure we zero-extend in
+ Int32Multiply
+
+Bug: 466786677
+(cherry picked from commit e0052e7af9c98557d2e65431a9c070c7469c7b06)
+
+Change-Id: I21aca92f851d01809668ce1b1e3ba25fd0deafec
+Reviewed-on: https://chromium-review.googlesource.com/c/v8/v8/+/7252674
+Commit-Queue: Michael Achenbach <machenbach@chromium.org>
+Auto-Submit: Darius Mercadier <dmercadier@chromium.org>
+Reviewed-by: Michael Achenbach <machenbach@chromium.org>
+Reviewed-by: Leszek Swirski <leszeks@chromium.org>
+Cr-Commit-Position: refs/branch-heads/14.3@{#32}
+Cr-Branched-From: 13c7e3135187c1b0c7344e42529fbc27ba0e47f1-refs/heads/14.3.127@{#1}
+Cr-Branched-From: 01af089bd89645143fc60f0da72267f95645afb3-refs/heads/main@{#103352}
+---
+ src/maglev/arm64/maglev-ir-arm64.cc      |  6 +++---
+ test/mjsunit/maglev/regress-466786677.js | 22 ++++++++++++++++++++++
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+ create mode 100644 test/mjsunit/maglev/regress-466786677.js
+
+diff --git a/v8/src/maglev/arm64/maglev-ir-arm64.cc b/v8/src/maglev/arm64/maglev-ir-arm64.cc
+index b71a0c7b314..29c7ec26726 100644
+--- a/v8/src/maglev/arm64/maglev-ir-arm64.cc
++++ b/v8/src/maglev/arm64/maglev-ir-arm64.cc
+@@ -323,7 +323,7 @@ void Int32Multiply::GenerateCode(MaglevAssembler* masm,
+   __ Smull(out, left, right);
+ 
+   // Making sure that the 32-bit output is zero-extended.
+-  __ Move(out.W(), out.W());
++  __ Mov(out.W(), out.W());
+ }
+ 
+ void Int32MultiplyOverflownBits::SetValueLocationConstraints() {
+@@ -468,7 +468,7 @@ void Int32MultiplyWithOverflow::GenerateCode(MaglevAssembler* masm,
+ 
+   // Making sure that the 32-bit output is zero-extended (and moving it to the
+   // right register if {out_alias_input} is true).
+-  __ Move(out, res.W());
++  __ Mov(out, res.W());
+ }
+ 
+ void Int32DivideWithOverflow::SetValueLocationConstraints() {
+@@ -536,7 +536,7 @@ void Int32DivideWithOverflow::GenerateCode(MaglevAssembler* masm,
+   __ CompareAndBranch(temp, Immediate(0), ne,
+                       __ GetDeoptLabel(this, DeoptimizeReason::kNotInt32));
+ 
+-  __ Move(out, res);
++  __ Mov(out, res);
+ }
+ 
+ void Int32ModulusWithOverflow::SetValueLocationConstraints() {
+diff --git a/v8/test/mjsunit/maglev/regress-466786677.js b/v8/test/mjsunit/maglev/regress-466786677.js
+new file mode 100644
+index 00000000000..5b58f1104c0
+--- /dev/null
++++ b/v8/test/mjsunit/maglev/regress-466786677.js
+@@ -0,0 +1,22 @@
++// Copyright 2025 the V8 project authors. All rights reserved.
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++// Flags: --allow-natives-syntax
++
++function trigger(cond) {
++  let o = {};
++  let mul = (cond ? 1 : 0x80000000) | 0;
++  print(mul);
++  let idx = (mul * 2) | 0;
++  print(idx);
++  o[0] = 1.1;
++  if (cond) o[1] = 2.2;
++  return o[idx];
++}
++
++%PrepareFunctionForOptimization(trigger);
++trigger(true);
++trigger(false);
++%OptimizeMaglevOnNextCall(trigger);
++trigger(false);
