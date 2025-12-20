@@ -1,0 +1,59 @@
+# Contributor: Zach DeCook <zachdecook@librem.one>
+maintainer="Leon White <badfunkstripe@gmail.com>"
+pkgname=kms++
+pkgver=0_git20250912
+pkgrel=0
+_commit="2efdd2583da9575242091bb53c57a311c3eacbc6"
+pkgdesc="C++ library for Linux kernel mode setting"
+url="https://github.com/tomba/kmsxx"
+arch="all"
+license="MPL-2.0"
+source="https://github.com/tomba/kmsxx/archive/$_commit.tar.gz"
+options="!check" # No tests defined
+makedepends="
+	fmt-dev
+	libdrm-dev
+	libevdev-dev
+	libx11-dev
+	libxcb-dev
+	mesa-dev
+	meson
+	py3-pybind11-dev
+	python3-dev
+	wayland-dev
+	"
+builddir="$srcdir/kmsxx-$_commit"
+subpackages="py3-pykms:py3 $pkgname-dev $pkgname-utils"
+build() {
+	abuild-meson . output
+	meson compile -C output
+}
+
+check() {
+	meson test --no-rebuild -C output
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+}
+
+py3() {
+	pkgdesc="Python library for Linux kernel mode setting"
+	mkdir -p "$subpkgdir"/usr/lib
+	mv "$pkgdir"/usr/lib/python* "$subpkgdir"/usr/lib/
+}
+
+utils() {
+	pkgdesc="Utilities for Linux kernel mode setting"
+	amove usr/bin/fbtest
+	amove usr/bin/kmsblank
+	amove usr/bin/kmsprint
+	amove usr/bin/kmstest
+	# Utilities which are not (yet?) installed by meson
+	# amove usr/bin/kmscapture
+	# amove usr/bin/kmsview
+	# amove usr/bin/kmstouch
+}
+sha512sums="
+1a88a56e88cec67eacb8eedf26d4117aa34b4aa94c2d1569459bf72e168874b68d005d3f0118db21bb483b390a48c33f9f58db4cd4a81b0f9600330113ed9ac8  2efdd2583da9575242091bb53c57a311c3eacbc6.tar.gz
+"
