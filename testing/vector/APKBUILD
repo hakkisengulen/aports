@@ -1,6 +1,6 @@
 maintainer="Leon White <badfunkstripe@gmail.com>"
 pkgname=vector
-pkgver=0.50.0
+pkgver=0.52.0
 pkgrel=0
 pkgdesc="High-performance observability data pipeline"
 url="https://vector.dev/"
@@ -12,6 +12,7 @@ license="MPL-2.0"
 makedepends="
 	cargo
 	cargo-auditable
+	clang-dev
 	cmake
 	librdkafka-dev
 	openssl-dev
@@ -27,10 +28,11 @@ subpackages="$pkgname-doc $pkgname-openrc"
 install="$pkgname.pre-install"
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/vectordotdev/vector/archive/refs/tags/v$pkgver.tar.gz
-	fix-lint.patch
+	unused-import.patch
 	use-system-libs.patch
 	vector.initd
 	vector.confd
+	test_oldest_first-check.patch
 	logrotate
 	"
 options="net"
@@ -68,6 +70,7 @@ check() {
 		--fail-fast \
 		--frozen \
 		--no-default-features \
+		--features default-musl,component-validation-runner \
 		--offline \
 		--release \
 		--workspace \
@@ -87,10 +90,11 @@ package() {
 }
 
 sha512sums="
-c0896558c627d85d8205e08892c67fae59fc67d99e7f322bc1e4b323f9a76ed41fc24a08adece914b35801fabefa85dae6b25860c75b100f23b85ad7081cf5b6  vector-0.50.0.tar.gz
-2694aa8f248fad98275d637a30ba7e79122b0c5774724536025a135ab05624f26b95a3c01d353e94a50cba8e8986de3e4497a3aa1ad5ac16fe03184de6072b2f  fix-lint.patch
-ff7b621a13134de842455c38612058c41160b70041dd6697e2985d26de07960b0ac339936defebfb5a05e1322b4c2f567ae1622a30079833b9d0e339c5b4e5cb  use-system-libs.patch
+51102651e0d77be0ba19b834eeb9322a95aec8699ee1d0cf9e8cb8e112a1a2150895291c63d157252d940b6c9a6723521cab83f01e79a6897fc833f4b2257642  vector-0.52.0.tar.gz
+c562c71120b05b9e1fafc1b15f8f65901e6a33136c0c2a2f0f672c554b20e587eccb0e3151255e4d52d53b4f4ee8078fdd4a7d212dfae4de231e7cad1b4c16a0  unused-import.patch
+83ccff143cd5cafeacc1f887abf992f46c3cc6ec0379f00a71b58d8d775480b3cd1a23b0274972d9d93183aaf187412bb81445519561b4d594f39c81523ac8e7  use-system-libs.patch
 806c2594d9d7b4bf1c24436a3982801a37ec3d8784acb97266eb7111fe35d8d05a64ef981100bd8aa35a71ad9c7c98de634428f696bded31993143ca572b6757  vector.initd
 313f79e65e61754e8a611f8221d7c0cf36ee5af6f30aeff720924e64bb03d7f44c54fc31ae20926c354905f61df347830a7cba0c37afd41c1f59a25c52fa6f06  vector.confd
+471c0e617931be443f804584893d24f20ab167fbf628cfa2c05f79f0835809fed38e27e99dd9e549b1aa0768389782beb8d0e0fec044e35c7f0321b6409f90c6  test_oldest_first-check.patch
 62db792de321655558bdb23ab9b3a7b35b84de445657011d88e8205cce4a926ff7b20f5304ec48fa646f1f259ad2136eceb5a377c4520071799da502eeff7592  logrotate
 "

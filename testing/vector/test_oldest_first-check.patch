@@ -1,0 +1,15 @@
+diff --git a/lib/file-source/src/file_server.rs b/lib/file-source/src/file_server.rs
+index 79f7273e3..f849ffec4 100644
+--- a/lib/file-source/src/file_server.rs
++++ b/lib/file-source/src/file_server.rs
+@@ -126,7 +126,9 @@ where
+         let created = metadata.into_iter().map(|m| {
+             m.and_then(|m| m.created())
+                 .map(DateTime::<Utc>::from)
+-                .unwrap_or_else(|_| Utc::now())
++                .unwrap_or_else(|e| {
++                    panic!("Failed to get file creation time, defaulting to Utc::now(). Error: {:?}", e);
++                })
+         });
+ 
+         let mut existing_files: Vec<(DateTime<Utc>, PathBuf, FileFingerprint)> = existing_files
