@@ -1,0 +1,53 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=pepper
+pkgver=0.7.6
+pkgrel=0
+pkgdesc="A CLI front-end to a running salt-api system"
+url="https://github.com/saltstack/pepper"
+arch="noarch"
+license="Apache-2.0"
+depends="python3 py3-requests"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-setuptools_scm
+	py3-wheel
+	salt
+	"
+checkdepends="
+	py3-pytest
+	py3-pytest-mock
+	py3-pytest-salt
+	py3-pytest-tempdir
+"
+subpackages="$pkgname-pyc"
+source="$pkgname-$pkgver.tar.gz::https://github.com/saltstack/pepper/archive/refs/tags/$pkgver.tar.gz
+	remove_pytest_flag.patch
+	fix-imp-module.patch
+	fix-pytest-config.patch"
+
+build() {
+	export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	# integration tests require a salt deployment
+	.testenv/bin/python3 -m pytest --ignore=tests/integration/
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+sha512sums="
+20836537f7063e7bd334f24d2c5bef607a6a1fe50d7a8f14baeb58e0e1f91d22ce2fbde03100e045a2aa969b06abef07b16fefe877cad8ae2901e2e29fee5ca8  pepper-0.7.6.tar.gz
+97547e1e32343a9786031c5e81341255938247c8098ff939416c99d244ab166e05af316b7693e316b2c3b1de9f1ff02ff21a356ce187049ae2e26bed79e8276e  remove_pytest_flag.patch
+998fe2b4c1137284bb621c8fda748f7514b29049babed9faadac51858629c3a0f149c737ef71797a19d76807db741831aa7769125610ae6d5e6afbae24cce658  fix-imp-module.patch
+6fc82786ea500f32b9593ccd2989ef43bfe512c81e56467a8af88baf093205997639a173c29d384f68e4ec70e1b9b6c488a5e8e7b9e940d4899a1ce8a6ac594c  fix-pytest-config.patch
+"
