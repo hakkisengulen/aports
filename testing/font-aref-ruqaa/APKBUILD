@@ -1,20 +1,36 @@
 # Contributor: Amelia Clarke <selene@perilune.dev>
 # Maintainer: Amelia Clarke <selene@perilune.dev>
 pkgname=font-aref-ruqaa
+_fontname=${pkgname#font-}
 pkgver=1.006
-pkgrel=0
+pkgrel=1
 pkgdesc="An Arabic typeface in the classical Ruqaa calligraphic style"
 url="https://github.com/aliftype/aref-ruqaa"
 arch="noarch"
 license="OFL-1.1-RFN"
+subpackages="$pkgname-base $pkgname-ink"
 source="https://github.com/aliftype/aref-ruqaa/releases/download/v$pkgver/ArefRuqaa-v$pkgver.zip"
+builddir="$srcdir/ArefRuqaa-v$pkgver"
 options="!check" # no test suite
 
-builddir="$srcdir/ArefRuqaa-v$pkgver"
-
 package() {
-	install -Dm644 "$builddir"/ttf/*.ttf \
-		-t "$pkgdir"/usr/share/fonts/${pkgname#font-}
+	depends="
+		$pkgname-base=$pkgver-r$pkgrel
+		$pkgname-ink=$pkgver-r$pkgrel
+		"
+
+	install -Dm644 -t "$pkgdir"/usr/share/fonts/"$_fontname" \
+		"$builddir"/ttf/*.ttf
+}
+
+base() {
+	pkgdesc="$pkgdesc (Aref Ruqaa)"
+	amove usr/share/fonts/"$_fontname"/ArefRuqaa-*.ttf
+}
+
+ink() {
+	pkgdesc="$pkgdesc (Aref Ruqaa Ink)"
+	amove usr/share/fonts/"$_fontname"/ArefRuqaaInk-*.ttf
 }
 
 sha512sums="
