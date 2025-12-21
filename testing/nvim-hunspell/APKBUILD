@@ -1,0 +1,16 @@
+# Maintainer: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
+pkgname=nvim-hunspell
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="Compile Neovim spell files from local hunspell dictionaries"
+url="https://neovim.io"
+arch="noarch"
+license="MIT"
+depends="neovim hunspell"
+triggers="$pkgname.trigger=/usr/share/hunspell"
+options="!check"
+
+package() {
+	mkdir -p "$pkgdir"/usr/share/nvim/site/spell
+	# The trigger will populate this directory
+}
