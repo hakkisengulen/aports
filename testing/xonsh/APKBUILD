@@ -1,6 +1,6 @@
-# Maintainer: Donoban <donoban@riseup.net>
+maintainer="Piero Mantovani La Terza <piero@laterza.dev>"
 pkgname=xonsh
-pkgver=0.19.9
+pkgver=0.21.2
 pkgrel=0
 pkgdesc="Python-powered, full-featured and cross-platform shell"
 url="https://xon.sh"
@@ -8,23 +8,25 @@ arch="noarch"
 license="BSD-2-Clause"
 depends="
 	py3-distro
-	py3-prompt_toolkit>=3.0
-	py3-pygments>=2.2
+	py3-prompt_toolkit
+	py3-pygments
 	py3-pyperclip
-	py3-ujson
 	py3-setproctitle
+	py3-ujson
 	"
-makedepends="py3-setuptools py3-gpep517 py3-installer py3-wheel"
-# man-db with groff-1.23.0 breaks "test_man.py" due to escape codes in output
+makedepends="
+	py3-gpep517
+	py3-installer
+	py3-setuptools
+	py3-wheel
+	"
 checkdepends="
-	mandoc
 	py3-pip
 	py3-pyte
 	py3-pytest
 	py3-pytest-mock
 	py3-pytest-rerunfailures
 	py3-pytest-subprocess
-	py3-pytest-timeout
 	py3-requests
 	py3-virtualenv
 	"
@@ -35,35 +37,46 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/xonsh/xonsh/archive/$pkgver.
 	"
 
 build() {
-	gpep517 build-wheel \
-		--wheel-dir .dist \
-		--output-fd 3 3>&1 >&2
+	gpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1 >&2
 }
 
 check() {
+	# TODO: Audit and document all checkdepends; upstream docs are incomplete and
+	# missing dependencies cause test failures.
 	python3 -m venv --clear --without-pip --system-site-packages .testenv
 	.testenv/bin/python3 -m installer .dist/*.whl
 	.testenv/bin/python3 -m pytest \
-		--ignore=tests/test_integrations.py \
-		--ignore=tests/test_pipelines.py \
-		--ignore=tests/test_ptk_shell.py \
-		--ignore=tests/completers/test_bash_completer.py \
-		--ignore=tests/procs/test_specs.py \
-		--ignore=tests/history/test_history_json.py \
+		--deselect tests/built_ins/test_tracer.py::test_trace_in_script \
+		--deselect tests/completers/test_bash_completer.py::test_bash_completer \
+		--deselect tests/completers/test_bash_completer.py::test_bash_completer_empty_prefix \
+		--deselect tests/completers/test_bash_completer.py::test_equal_sign_arg \
+		--deselect tests/completers/test_bash_completer.py::test_quote_handling \
+		--deselect tests/history/test_history_json.py::test_hist_pull \
+		--deselect tests/test_environ.py::test_deregister_custom_var \
+		--deselect tests/test_integrations.py::test_alias_stability \
+		--deselect tests/test_integrations.py::test_alias_stability_exception \
+		--deselect tests/test_integrations.py::test_aliases_print \
+		--deselect tests/test_integrations.py::test_callable_alias_no_bad_file_descriptor \
+		--deselect tests/test_integrations.py::test_captured_subproc_is_not_affected_next_command \
+		--deselect tests/test_integrations.py::test_catching_exit_signal \
+		--deselect tests/test_integrations.py::test_catching_system_exit \
+		--deselect tests/test_integrations.py::test_forwarding_sighup \
+		--deselect tests/test_integrations.py::test_loading_correctly \
+		--deselect tests/test_integrations.py::test_main_d \
+		--deselect tests/test_integrations.py::test_on_postcommand_waiting \
+		--deselect tests/test_integrations.py::test_raise_subproc_error_with_show_traceback \
+		--deselect tests/test_integrations.py::test_script \
+		--deselect tests/test_integrations.py::test_spec_decorator_alias \
+		--deselect tests/test_integrations.py::test_suspended_captured_process_pipeline \
+		--deselect tests/test_integrations.py::test_xonshrc \
 		--deselect tests/test_man.py::test_man_completion
 }
 
 package() {
-	python3 -m installer -d "$pkgdir" \
-		.dist/*.whl
-
-	# The build process appends dirty bit into the version string
-	# if a git repo is detected
-	sed -i "s/^\(__version__ =\).*/\1 \"$pkgver\"/" \
-		"$pkgdir"/usr/lib/python*/site-packages/xonsh/__init__.py
+	python3 -m installer -d "$pkgdir" .dist/*.whl
 }
 
 sha512sums="
-66f1d6bab646db378844ba768b689136b2a4c37ecbe250ebc2e251b5448f27b52c18e71ead31a560855ea6ba1b9c8955def1977912f014ffb1563d8ecfdfd913  xonsh-0.19.9.tar.gz
+1591dc287391d80446e9b46ee4063178f8bf25f0d7d980ccf3bf3d1b343160fe963f2399a3a54283bbf9aee541c35f203389d3e9d408776e0eecd259d8210620  xonsh-0.21.2.tar.gz
 56e6548dde6faaa70e000f0d49a260ca0fe5297b0ec0abb1ab2cb0c22154479a957155f06037b91d9fda3736f3c7935d019a6c45adf506334e5940dfd8ac37d1  no-col.patch
 "
