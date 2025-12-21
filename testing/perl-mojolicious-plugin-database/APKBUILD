@@ -1,0 +1,38 @@
+# Contributor: Wen Heping <wenhepingalpine@sohu.com>
+# Maintainer: Wen Heping <wenhepingalpine@sohu.com>
+pkgname=perl-mojolicious-plugin-database
+pkgver=1.10
+pkgrel=0
+# _pkgreal is used by apkbuild-cpan to find modules at MetaCpan
+_pkgreal=Mojolicious-Plugin-Database
+pkgdesc="Handling of DBI based connections in Mojolicious"
+url="https://metacpan.org/release/Mojolicious-Plugin-Database/"
+arch="noarch"
+license="GPL-1.0-or-later OR Artistic-1.0-Perl"
+depends="perl perl-dbi perl-mojolicious"
+checkdepends="perl-dbd-sqlite perl-mojolicious perl-try-tiny"
+subpackages="$pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/M/MA/MADCAT/Mojolicious-Plugin-Database-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
+
+build() {
+	export CFLAGS=$(perl -MConfig -E 'say $Config{ccflags}')
+	PERL_MM_USE_DEFAULT=1 perl -I. Makefile.PL \
+		INSTALLDIRS=vendor \
+		NO_PACKLIST=1 \
+		NO_PERLLOCAL=1
+	make
+}
+
+check() {
+	export CFLAGS=$(perl -MConfig -E 'say $Config{ccflags}')
+	make test
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="
+8d9e948471f88b08ac756da44a1a9cb8ee9f8870f690f41102c3fb12366f6e86d1a72f497d947b3867d664521521a54e40ee3a817ab8b1f24bc77fa3ae6734da  Mojolicious-Plugin-Database-1.10.tar.gz
+"
