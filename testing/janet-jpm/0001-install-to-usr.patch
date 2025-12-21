@@ -1,0 +1,8 @@
+--- jpm-1.1.0-old/configs/linux_config.janet
++++ jpm-1.1.0-new/configs/linux_config.janet
+@@ -1,4 +1,4 @@
+-(def prefix "/usr/local")
++(def prefix "/usr")
+ 
+ (def config 
+   {:ar "ar"
