@@ -1,0 +1,44 @@
+# Contributor: Will Sinatra <wpsinatra@gmail.com>
+# Maintainer: Will Sinatra <wpsinatra@gmail.com>
+pkgname=py3-python-magic
+_pkgname=python-magic
+pkgver=0.4.27
+pkgrel=0
+pkgdesc="Python interface to the libmagic file type identification library"
+url="https://github.com/ahupp/python-magic"
+arch="noarch"
+license="MIT"
+depends="libmagic"
+makedepends="
+	py3-gpep517
+	py3-setuptools
+	py3-wheel
+	"
+checkdepends="py3-pytest"
+subpackages="$pkgname-doc $pkgname-pyc"
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/python-magic-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+options="!check" # Tests require test data files
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+	.testenv/bin/python3 -m pytest
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+
+	install -Dm644 "$builddir"/LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+
+sha512sums="
+2aea0a87f010b4624bdf6de18e4effd23282265089aea3d666abd8d74742d7f89c7abd1146e17a405653278d777663b2cb59afd812d6c8885ea034c318088b1f  python-magic-0.4.27.tar.gz
+"
