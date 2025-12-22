@@ -1,0 +1,13 @@
+diff --git a/lib/vector-stream/src/partitioned_batcher.rs b/lib/vector-stream/src/partitioned_batcher.rs
+index 42541b381..30cf039ec 100644
+--- a/lib/vector-stream/src/partitioned_batcher.rs
++++ b/lib/vector-stream/src/partitioned_batcher.rs
+@@ -359,7 +359,7 @@ mod test {
+     use futures::{Stream, stream};
+     use pin_project::pin_project;
+     use proptest::prelude::*;
+-    use tokio::{pin, time::advance};
++    use tokio::time::advance;
+     use vector_core::{partition::Partitioner, time::KeyedTimer};
+ 
+     use crate::{
