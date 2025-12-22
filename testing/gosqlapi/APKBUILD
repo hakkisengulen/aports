@@ -1,0 +1,32 @@
+# Contributor: Qian Chen <qc@az.ht>
+# Maintainer: Qian Chen <qc@az.ht>
+pkgname=gosqlapi
+pkgver=0.0.47
+pkgrel=0
+pkgdesc="Turns any SQL database into a RESTful API"
+url="https://github.com/elgs/gosqlapi"
+arch="all"
+license="MIT"
+subpackages="$pkgname-doc"
+makedepends="go"
+source="$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+options="net"
+
+build() {
+	go build -o gosqlapi
+}
+
+package() {
+	install -Dm755 gosqlapi "$pkgdir/usr/bin/$pkgname"
+	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+check() {
+	go test -v -run TestExtractSQLParameter
+	go test -v -run TestSplitSqlLabel
+}
+
+sha512sums="
+d0e9bf411d50982bbf6fb9377f5a3386d88eea1146a6b162eda33da2ec79782d1e6aa87b38cdda31973881d34857ee44473b53ae4884d1093f7f9264ba001f1a  gosqlapi-0.0.47.tar.gz
+"
