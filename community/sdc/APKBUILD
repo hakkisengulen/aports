@@ -1,9 +1,9 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=sdc
-pkgver=0.0.15_git20250829
-pkgrel=1
-_gitrev=d2dbea1b898da85266f0cbf20fbc9d73b7f7f7fc
+pkgver=0.0.15_git20251214
+pkgrel=0
+_gitrev=25a390355a9105ca9da05c40314c7568b135975d
 pkgdesc="Snazzy D Compiler"
 url="https://github.com/snazzy-d/sdc"
 arch="x86_64" # limited by dmd
@@ -68,6 +68,6 @@ package() {
 }
 
 sha512sums="
-6ccbdb87963787c146ab139e258d1654d4273bac4d9779c0cf7e9917d8cbb7d616c1c4bb035baedf34010818a990ed964aa86a7321d41203314b0f6348701a86  sdc-d2dbea1b898da85266f0cbf20fbc9d73b7f7f7fc.tar.gz
+3fb06ed36d135e4b72c7698b45637e9ba2a00d8ee82f82397417f030961a7fd08ec1fde34e48370133dc97dd84d4e00cbde50628f94bf2b8c89a59fbda13517f  sdc-25a390355a9105ca9da05c40314c7568b135975d.tar.gz
 aadae92a1aff4631796e5beb0f05a48ebdaf4eaf91837e3bc5202689eb8b661aaefcb3d531625d08c995b408e1651ee3387990c64ba9a66d16ba3c355940189b  avoid-builder-specific-cpu-features.patch
 "

@@ -2,8 +2,8 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=layer-shell-qt
-pkgver=6.5.2
-pkgrel=1
+pkgver=6.5.4
+pkgrel=0
 pkgdesc="Qt component to allow applications to make use of the Wayland wl-layer-shell protocol"
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-4294853aedcb17a4b0e77eafeab257b2f74986ab2d45e4ed8c61d0493c1f5de614eeb2f4be2a93f5c6b950b7db1d18b81cb0a1a3c40f31d91a6484c1ad738d16  layer-shell-qt-6.5.2.tar.xz
+b9cc6a07d1266bdee2a63856400ba4f6bd8ac850a6df0736d35c85a80bafcfa12602a972d189d7222f74b44e02cb5c96582178ff5e078e5314ec48abb325483b  layer-shell-qt-6.5.4.tar.xz
 "

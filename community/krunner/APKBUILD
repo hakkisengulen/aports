@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=krunner
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Framework for providing different actions given a string query"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -60,5 +60,5 @@ package() {
 }
 
 sha512sums="
-2bef1ae7247d6f3503de5d82086b2b69e1a4c25f9cb30317c673973c631253039a6d537e0f1c21bf21269539f6810d8387af9bc575e1b425eaa7b0fc433eff95  krunner-6.19.0.tar.xz
+34a0ce0e6f88fda900e424c25fa704faafcb4036e9460350a6136670df4def7333154d58586e08c282c398d3cdf95898ed5e777db88f599aefb0776402219d57  krunner-6.21.0.tar.xz
 "

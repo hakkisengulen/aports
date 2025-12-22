@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwayland
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="Qt-style Client and Server library wrapper for the Wayland libraries"
 arch="all"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-7018521560120d7216badc7c36ceba5ff9ed367400be1e729223946231a77c69a74ac86fe7e3a6c11950e6ceeb98fdb0ab653ea11623b8d9964532c1a13da5c5  kwayland-6.5.2.tar.xz
+f53d0243682cb7d780eae66001ec4fcfce69453e0b137fc0e243ecc0dd302b16d172d5c8cf4964d8ee7da3bdc0d500abc9bce66dc302b02b50a9009457f4ef75  kwayland-6.5.4.tar.xz
 "

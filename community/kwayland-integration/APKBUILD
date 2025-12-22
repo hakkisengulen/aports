@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwayland-integration
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="KWayland integration"
 url="https://kde.org/plasma-desktop/"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-ac4b9d9ac4de81ca25633bc90d475a67878f9273223f700c0391e917143c5a6013e5dfed8fb0c5fa2c8d1aa36a3001dc7c9963be5f74490394ff5d2806095736  kwayland-integration-6.5.2.tar.xz
+ea46374bccb7dc9cb8bea5b09373ddb0004301ee10593cae03d71c45be1c8d40dd985995cf731adebf1ebaa5437a4067b51c481375214402bcc26d7e7a70e0dc  kwayland-integration-6.5.4.tar.xz
 "

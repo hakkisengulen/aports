@@ -1,8 +1,8 @@
 # Contributor: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
 # Maintainer: Jonas <3426-spameier@users.gitlab.alpinelinux.org>
 pkgname=nuclei
-pkgver=3.4.10
-pkgrel=2
+pkgver=3.6.1
+pkgrel=0
 pkgdesc="Vulnerability scanner built on a simple YAML-based DSL"
 url="https://docs.projectdiscovery.io/tools/nuclei"
 # go test -race is not supported on armv7
@@ -12,15 +12,18 @@ license="MIT"
 makedepends="go"
 checkdepends="chromium"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/projectdiscovery/nuclei/archive/refs/tags/v$pkgver.tar.gz"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/projectdiscovery/nuclei/archive/refs/tags/v$pkgver.tar.gz
+	10-set-GOFLAGS.patch
+	"
 options="net"
 
 build() {
-	make build
+	make GOFLAGS="$GOFLAGS" build
 }
 
 check() {
-	make test
+	make GOFLAGS="$GOFLAGS" test
 }
 
 package() {
@@ -29,5 +32,6 @@ package() {
 }
 
 sha512sums="
-44635f1f5397c1bd9261c507a2f8f2e28854d8ae17bda512bcb34b8bf676efa55e5d26cf42e21c72f1b8c725b95c1292475149a57eb290059a0ad285411301ae  nuclei-3.4.10.tar.gz
+023471cc23e647556e7b17e6c61633823aa991e9c3ca7714668845edec7028fc13e58485aa1f80ac65c172070c6a99664b0e8fdab9f3f5859b96c01af0af6078  nuclei-3.6.1.tar.gz
+745ebfd4e1dbca4a8e9604c41dea6638db647272d8447b6a7db9fa9b5a2c2356668eb28be0d955a858a01cc1db6aa1d659cd865d7b4594ed37864889fa4f4dc5  10-set-GOFLAGS.patch
 "

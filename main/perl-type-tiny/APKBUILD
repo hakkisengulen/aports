@@ -2,7 +2,7 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=perl-type-tiny
-pkgver=2.008003
+pkgver=2.008006
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=Type-Tiny
@@ -42,5 +42,5 @@ doc() {
 }
 
 sha512sums="
-dcb67373d0fa6d44c6df68207ca5ab67abfe32fb733196468316dea3b806965bfc745a82cba5b31c3033a005eb6e7f6c5c5892f9397b6d970f9e170314430ab9  Type-Tiny-2.008003.tar.gz
+9c9a7fbda25fb467354aa104eddf3e084c5d29d6ff5edcbcfb7742be838a0d30285cbd49e70591f3c6a1f1f33b2db1039260b40fc04921f81adf2a39d2d86b10  Type-Tiny-2.008006.tar.gz
 "

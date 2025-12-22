@@ -1,7 +1,7 @@
 # Contributor: Siva Mahadevan <me@svmhdvn.name>
 # Maintainer: Willow Barraco <contact@willowbarraco.fr>
 pkgname=kakoune-lsp
-pkgver=18.2.0
+pkgver=19.0.1
 pkgrel=0
 pkgdesc="Kakoune Language Server Protocol Client"
 url="https://github.com/kakoune-lsp/kakoune-lsp"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-215b87033bc8a5a94cafee2068c83757550ee4cce43567cce694fa185b27f752a2cc9479fc04c6e5441b7329c8e14e805ce026fd52fc78687897216847add0b6  kakoune-lsp-18.2.0.tar.gz
+41e24de32a79d5433ba28a8da6932574409d5a174ec48a0f6d33511642647834de4550fa183290e9ef0fcf01b1abef10d7fbf03c0079c7da2a536c15d4f74ee4  kakoune-lsp-19.0.1.tar.gz
 "

@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcrash
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Support for application crash analysis and bug report from apps"
 # armhf blocked by qt6-qtdeclarative -> kcoreaddons
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-cbaea41a0265f2c20e361fe0ff82fcc2501b53542f03860ff947918ad2954f9704c6887deef854151cf88da008eb349c0684b670012a0eb1def72ae289d26ca1  kcrash-6.19.0.tar.xz
+208a4fb1fcf9c1d496d152c10049e2b7924af8592db2d29f67a2ebcf9a5ad5cf6362f3bc97b4dfc0d6a5700de1737ce85f0d8d22c7d26fa8ee0fb3e70b870984  kcrash-6.21.0.tar.xz
 "

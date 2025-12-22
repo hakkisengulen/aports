@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ki18n
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Advanced internationalization framework"
 # armhf blocked by qt6-qtdeclarative
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-14270aefaa2f7ea9265613cd9d6ef8ff5f2bb5467de6befe0faea7cf6e3963618de4814ed0b7afb22c4dbcaf3bb6d06c5f8ee9916e42586ad88636e78cf48865  ki18n-6.19.0.tar.xz
+8c3af1f8d51183cb8f0eb0214130f75035dbea021eef3d443ee4694a3b41887dfe50752ee7e335c55642c90bc0e41ea0eca7dcb54fa07e375f1c4d0f93b44b2a  ki18n-6.21.0.tar.xz
 "

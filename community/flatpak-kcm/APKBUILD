@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=flatpak-kcm
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="Flatpak Permissions Management KCM"
 # armhf blocked by qt6-qtdeclarative
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-cf1df784a7b4d46e041ea51ca95287932b07000d3436762c32c16656810f1933c0d323d23d8c19e45405ef8d3c59df6455ff1b62611175a1cb0f522d813b3330  flatpak-kcm-6.5.2.tar.xz
+91817c323aeaa49359b243d8503fd58fa86c19d586623f1d7aafaaeb029639245ae07b8df7cfae8930be0eabc0ff0fbcb12b3a75114e0460bf379ac818cba925  flatpak-kcm-6.5.4.tar.xz
 "

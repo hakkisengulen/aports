@@ -1,7 +1,7 @@
 # Contributor: Guy Godfroy <guy.godfroy@gugod.fr>
 # Maintainer: Guy Godfroy <guy.godfroy@gugod.fr>
 pkgname=oha
-pkgver=1.11.0
+pkgver=1.12.1
 pkgrel=0
 pkgdesc="HTTP load generator with TUI animation"
 url="https://github.com/hatoo/oha/tree/master"
@@ -23,6 +23,8 @@ build() {
 }
 
 check() {
+	# Avoid running out of file descriptors
+	ulimit -n 4096
 	cargo test --frozen
 }
 
@@ -32,5 +34,5 @@ package() {
 }
 
 sha512sums="
-5507ea38c27b87e2589d0260c27a444d7e0f6f0fd406b07eda1ec5376d2ed0c567e23977069a8c071d012ec14b7ffafd7edf94f06170aebb8b7a8b0d3dfccabf  oha-1.11.0.tar.gz
+41d7c16ac46f8fe92da472a61187d0013f9746569404a689a2e34c828a8eec0d430be9a76fc0cecef4cbd36c8928ce1d1c775bb7adf73e12c023c93db8879b92  oha-1.12.1.tar.gz
 "

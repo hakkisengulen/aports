@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-pa
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="Plasma applet for audio volume management using PulseAudio"
 # armhf blocked by qt6-qtdeclarative
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-f0ecb55e3d8bcc181ae147f45d345112be09444d5b1df0c0459ad8dc4c04e28dc29a8ede1148c97519650225ba9099fc8540e77288a59ddbf07d937ed9811782  plasma-pa-6.5.2.tar.xz
+6984304a2829f711c6245da7ef68cb634ec444e73d067176795611995c8cb08183081cfdfe446ae33b5bc8e1c40ee9db8c40f5b5537fce6e1249505ced163572  plasma-pa-6.5.4.tar.xz
 "

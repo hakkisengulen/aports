@@ -1,8 +1,8 @@
 # Contributor: Fabian Affolter <fabian@affolter-engineering.ch>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-pytest
-pkgver=8.4.2
-pkgrel=1
+pkgver=9.0.2
+pkgrel=0
 pkgdesc="Python3 testing library"
 url="https://docs.pytest.org/en/latest/"
 arch="noarch"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-a6732666e7b59b2c28b47b1020a8381d31073cf9113086c562295429fddfa6b4ef2afda3cdcce0ec60bf60d038ad2bf8e921a2a409f3d56e31d94ca39e5ea81b  pytest-8.4.2.tar.gz
+4f8177b30e39a644763d3e37a78d28d2e8b40e47a834862096571255279adfde22278d27801e36e366cc49e7ab59c38a0f4597b9f5b4c3e45912bd046ef214c9  pytest-9.0.2.tar.gz
 "

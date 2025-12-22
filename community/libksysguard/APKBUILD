@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=libksysguard
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="KDE system monitor library"
 # armhf blocked by qt6-qtdeclarative
@@ -67,5 +67,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-07a82e5d62d0d7f196da28014344b46d42c9f7dee2ae994ee9f02d6d9d940f1ebe50156c95f5a5b805c43f19e39f4bd388b8bf58e5a555928ec2bb341b5cde3d  libksysguard-6.5.2.tar.xz
+bf328d5416ddccd7dedb72c06b6b565a485e407e80fc570f84aadfa2d17cc4968c031d43913af18e7e558067df05426f986a6adc9c6e98e62ce65142f745e3f5  libksysguard-6.5.4.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Oleg Titov <oleg.titov@gmail.com>
 # Maintainer: Oleg Titov <oleg.titov@gmail.com>
 pkgname=singularity
-pkgver=4.3.4
+pkgver=4.3.6
 pkgrel=0
 pkgdesc="Application containers focused on reproducibility for scientific computing and HPC world."
 url="https://www.sylabs.io/singularity/"
@@ -29,6 +29,10 @@ source="https://github.com/sylabs/singularity/releases/download/v$pkgver/singula
 builddir="$srcdir/singularity-ce-$pkgver"
 
 # secfixes:
+#   4.3.6-r0:
+#     - CVE-2025-67499
+#   4.3.5-r0:
+#     - CVE-2025-64750
 #   4.1.1-r0:
 #     - CVE-2024-23650
 #     - CVE-2024-23651
@@ -84,5 +88,5 @@ package() {
 }
 
 sha512sums="
-15edde7822f2cf68ea3d4d0a0ec322250c53561d5523b78a681d0200429ad5a72fa5f9f4fbcff039e41e51668367c12745352392ce49838bdbe9f7268cb13b59  singularity-ce-4.3.4.tar.gz
+08b5fa7184e0c2361890b32b55fd5981cf6f5cf0b3010efd0dd00883651bda26a211dc1316aeb8f1cdbe79ea4c87a9de5eed03c50bdaeb3649dd58de1f44b17f  singularity-ce-4.3.6.tar.gz
 "

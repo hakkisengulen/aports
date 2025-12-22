@@ -1,0 +1,34 @@
+# Contributor: Siva Mahadevan <me@svmhdvn.name>
+# Maintainer: Siva Mahadevan <me@svmhdvn.name>
+pkgname=zmx
+pkgver=0.1.1
+pkgrel=0
+pkgdesc="Session persistence for terminal processes"
+url="https://zmx.sh"
+arch="x86_64 aarch64" # Limited by zig aport
+license="MIT"
+makedepends="linux-headers zig"
+source="https://github.com/neurosnap/zmx/archive/v$pkgver/zmx-v$pkgver.tar.gz"
+subpackages="$pkgname-doc"
+
+# We may want other than "baseline" for other targets, when enabled by zig
+case "$CARCH" in
+	aarch64|x86_64) _cputarget=baseline ;;
+esac
+
+build() {
+	zig build -Doptimize=ReleaseSafe ${_cputarget:+-Dcpu="$_cputarget"}
+}
+
+check() {
+	zig build test
+}
+
+package() {
+	install -Dm755 -t "$pkgdir"/usr/bin ./zig-out/bin/zmx
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+c9810e9d9b47063dc5cabc85e2b4af93cdc66f8b4dd17f99bf48f7a0245308714cac5c504c9ac6cf1b17d125ace2d5e44aaeba4a46375613b02f7f5a740ebfff  zmx-v0.1.1.tar.gz
+"

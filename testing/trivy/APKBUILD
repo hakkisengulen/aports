@@ -1,7 +1,7 @@
 # Contributor: TBK <alpine@jjtc.eu>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=trivy
-pkgver=0.67.2
+pkgver=0.68.2
 pkgrel=0
 pkgdesc="Simple and comprehensive vulnerability scanner for containers"
 url="https://github.com/aquasecurity/trivy"
@@ -25,5 +25,5 @@ package() {
 }
 
 sha512sums="
-27c035192b505037319b62090edef5718ce1ccbf39a3e4829f471116f77c839f8553d0f51baeba6d3ae4dc71c5a701ec877fc5b81d620c5d5d76f8d114b49a6a  trivy-0.67.2.tar.gz
+ce2d59921e0cc7563d95d22790c4b18bf39db498da6ca6f85d9efad547fe82271d1b868f69983be247aadcf544950ba4168fe4a2ce61cc686c599005fbdd4263  trivy-0.68.2.tar.gz
 "

@@ -6,16 +6,12 @@ pkgname=telegram-desktop
 # NOTE: Keep in mind that seemingly normal releases may be pre-releases.
 # Check GitHub to make sure:
 # https://github.com/telegramdesktop/tdesktop/releases
-pkgver=6.3.1
+pkgver=6.3.6
 pkgrel=0
 pkgdesc="Telegram Desktop messaging app"
 options="!check" # no test suite
 url="https://desktop.telegram.org/"
-# armhf blocked by qt5-qtwayland
-# ppc64le and s390x blocked by tg_owt
-# x86: textrels
-# riscv64: doesn't compile
-arch="all !x86 !ppc64le !s390x !armhf !riscv64"
+arch="all !s390x" # tg_owt
 license="GPL-3.0-or-later WITH OpenSSL"
 _commitid=369ee922b45bfa7e8da357e4d62e93925862d86d
 depends="qt6-qtimageformats font-opensans"
@@ -111,7 +107,7 @@ package() {
 }
 
 sha512sums="
-4cb0ff1c4f9a3d7d0782d0c76d8c1be2a4c5ad306e9bd39384e94f9efe9c98f948525c0bc8435c270e7d3804efd8fad869755d2369a542a2f3b23ece3d9e727a  tdesktop-6.3.1-full.tar.gz
+739df5d0e3951df7883ba1db5fcf3ae1e084e9c5b8b67c4b55e46b3d132938f196a3e4e99f974d2109dd6d6edc9966aa15ba42b35b2cf4176191b7a8050dfb54  tdesktop-6.3.6-full.tar.gz
 0985b70d2ba873d41347a276118d434936ee5359aaa70afc7442381972d6a36ad379fff56d659315974c97c5c6c5a141b8fede531c9607186e0a26008f761016  tdlib-369ee922b45bfa7e8da357e4d62e93925862d86d.tar.gz
 396b5577bdeb852be3659fcbf09a1ebdc33432baea49296869e2f968d61343679187ed4b923c51c8f417b8d4679aedd7ac863abed255b5b6b1b589029fdc34f6  small-sizes.patch
 "

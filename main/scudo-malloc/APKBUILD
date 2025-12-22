@@ -1,8 +1,8 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=scudo-malloc
-# tied to llvm version
-pkgver=21.1.2
+pkgver=21.1.8
 pkgrel=0
+# NOTE: Upgrade together with the whole LLVM suite.
 pkgdesc="Standalone scudo malloc from compiler-rt"
 url="https://llvm.org"
 arch="all"
@@ -55,6 +55,6 @@ package() {
 }
 
 sha512sums="
-789d3cb814c1f232bcaf6e0d9bcc764f3967583805cf6769978982d1b28675e0268711d849581d1b7a03ce96f6b776193c1301a490cf8419383fc672e519456b  compiler-rt-21.1.2.src.tar.xz
+6ab1c2f4875270542e8db05daf1a5cd8135c62cc3e93eba78295786accf42c84bb2a2f413d51b511d99eef8b93517b1b32700ae3987d9cceb38d9d9a7821fe54  compiler-rt-21.1.8.src.tar.xz
 1102a512adde2ef31aafa6011a4293d5fa361aa920f88ac20599aab84711e973315e6f6719631be11007aea869ae700e34ed57c7dc7724e8aacbc5b493632849  0001-Add-makefile.patch
 "

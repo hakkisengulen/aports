@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=attica
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Freedesktop OCS binding for Qt"
 url="https://www.kde.org/"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-a8cefa6ded817d58c2eae41ea54f2d526610ab6d8196a14d448a2b1b9fdd52cab01c8443795d1f6403734298ca3b987967d2592b3f4a7b10d3c9c5bc3e6b051b  attica-6.19.0.tar.xz
+839c895cf6eef8fc21b093d599efaacfc361a71240d84d62203b0f5da42d7da5dc9321c82bb493059a3ba52ade37eb5c34a9da817f183d6196b236eb1dbd88c9  attica-6.21.0.tar.xz
 "

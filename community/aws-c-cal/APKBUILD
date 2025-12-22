@@ -1,7 +1,7 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=aws-c-cal
-pkgver=0.9.11
+pkgver=0.9.13
 pkgrel=0
 pkgdesc="AWS Crypto Abstraction Layer: Cross-Platform, C99 wrapper for cryptography primitives"
 url="https://github.com/awslabs/aws-c-cal"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-918b0afd2b955c32b34c92e1cf253c5dcf74db16eeb30bdda011fca4901b270b3d788fb3daf7051f2197918501dbc104a900f12582dbff1f0d6a8ed29f44df82  aws-c-cal-0.9.11.tar.gz
+62b84c3bbe9deb1618c66e29f2211c4462fdd85a1a71d63cc815f57cdbde653e659435630471c067688bf0975825717ee1148ab4e1c25e764e37917fb59dff11  aws-c-cal-0.9.13.tar.gz
 "

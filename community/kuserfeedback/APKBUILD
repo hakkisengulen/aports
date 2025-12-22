@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kuserfeedback
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Framework for collecting user feedback for applications via telemetry and surveys"
 url="https://kde.org/products/frameworks/"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-2ce5d261c893e678da2a90f1c5beb64448084e6c6c27e2fbe0ac46e8ccccdf44c34684e8183198014265755c81b87682fe7e4351a456bbaf79e657ee5a87fd38  kuserfeedback-6.19.0.tar.xz
+029d8f26850dca066da9d5003fc3b96525352ac96eb720c39a5b7e3033e40080e6b562d2df9f940316af5479f16a52d69c6603b75acf709d7e1ac9221eda9666  kuserfeedback-6.21.0.tar.xz
 "

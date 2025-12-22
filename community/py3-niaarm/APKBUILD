@@ -2,7 +2,7 @@
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-niaarm
 _pkgorig=niaarm
-pkgver=0.4.3
+pkgver=0.4.5
 pkgrel=0
 pkgdesc="A minimalistic framework for numerical association rule mining"
 url="https://github.com/firefly-cpp/NiaARM"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-5562637788225185743c516a50cd3fff5a61744b61ef7cc5dc34bdba592939bd17f9d564a4e895e5d9761d984951d865604b643cbb3737608d4a7103c4df3e9a  niaarm-0.4.3.tar.gz
+6f1661fa5e80d322b2bc93ed6acbf0b04d3b1b886117dd3eec411613f2c892587952e9568e7c5656149ef9478c5c400fdb070f693bc61341bf3e1bd74b100a36  niaarm-0.4.5.tar.gz
 "

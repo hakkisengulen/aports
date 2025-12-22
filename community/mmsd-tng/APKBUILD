@@ -2,7 +2,7 @@
 # Maintainer: Clayton Craft <clayton@craftyguy.net>
 pkgname=mmsd-tng
 pkgver=2.6.4
-pkgrel=9
+pkgrel=14
 pkgdesc="daemon for receiving and managing GSM MMS messages"
 url="https://gitlab.com/kop316/mmsd"
 arch="all"
@@ -24,8 +24,9 @@ makedepends="
 source="
 	$pkgname-$pkgver.tar.gz::https://gitlab.com/kop316/mmsd/-/archive/$pkgver/mmsd-$pkgver.tar.gz
 	mmsd.desktop
+	systemd-service.patch
 	"
-subpackages="$pkgname-tools"
+subpackages="$pkgname-tools $pkgname-systemd"
 builddir="$srcdir/${pkgname%%-tng}-$pkgver"
 
 build() {
@@ -61,4 +62,5 @@ tools() {
 sha512sums="
 8733e85ddd1d182a495f38663693c7a76d8a25cf6cf826a1cc80dd34078a5887ca1093ab86a6e52e81837787ec9b85b3b1297547587a7088bab3439093b724c2  mmsd-tng-2.6.4.tar.gz
 5d558e14baf0324ba1d7ddd7b89a558cc4570dd44cfba964bddcd03d6e68c514aaf8a25be927ff4e095f6e08b592307ebd333f41c8747ce1a13793420a6086d8  mmsd.desktop
+282f440748a882c2ddb3f508c50cea4f16ec29b0c4ead824d17584f9436c0d7ca115a5208f7daf9c9e815800e5649ae2863f232843bf7ab3e3ef7ce6e857e9b3  systemd-service.patch
 "

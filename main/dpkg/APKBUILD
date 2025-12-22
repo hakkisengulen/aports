@@ -1,9 +1,9 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=dpkg
-pkgver=1.22.21
+pkgver=1.23.3
 pkgrel=0
-pkgdesc="The Debian Package Manager"
+pkgdesc="Debian Package Manager"
 url="https://wiki.debian.org/Teams/Dpkg"
 arch="all"
 license="GPL-2.0-or-later AND BSD-2-Clause"
@@ -111,6 +111,6 @@ dev() {
 }
 
 sha512sums="
-e41814fa47b51b97f6b92bf452de5d4e77deec51d8cd1b2f50366a6802893b04fcdb568266ca27014a84ab278186515f93ac35b87691aaa56c3e3f52352e4861  dpkg-1.22.21.tar.bz2
+9de76914a513b90c5ec2e11b3356f8330cec077197b5cedbf1c2bbfcbd9014c9cd5bd22a3fb6e9a748e7a117df8a47a87a8a923789856d61b40384449bdc27d0  dpkg-1.23.3.tar.bz2
 dabb7e18ab353c2f62022df3c4b6c5a43ae62dee0d3e745a01dbbfd7de57c5fe965028a2c3f0e3bd10da52c5a31fbbc39b43252e779d97e78b0cb1242ad073ef  musl-realpath.patch
 "

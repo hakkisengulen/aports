@@ -1,7 +1,7 @@
 # Contributor: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 # Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 pkgname=py3-rapidjson
-pkgver=1.21
+pkgver=1.23
 pkgrel=0
 pkgdesc="Python3 wrapper around RapidJSON"
 url="https://github.com/python-rapidjson/python-rapidjson"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-3336240a9765a0c8f77469807bebcaceac3b92c97c795ea6255733de03a2a6b56f2c5dc99886ace3110d8b8e148b8494217f0344d5bf042b78495b13a5ec201c  py3-rapidjson-1.21.tar.gz
+6ba47fbbd5511f9e982e3e16f12a6282a4555a6af2cb75df5fc9eb0fcaa6855f9322393f08a6bdd3e39aa7f8be7fcdf51b9e2c41619bb7cae0d4f074c946f77d  py3-rapidjson-1.23.tar.gz
 "

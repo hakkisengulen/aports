@@ -1,8 +1,8 @@
 # Contributor: Thomas Kienlen <kommander@laposte.net>
 # Maintainer: Thomas Kienlen <kommander@laposte.net>
 pkgname=libkiwix
-pkgver=14.0.0
-pkgrel=1
+pkgver=14.1.1
+pkgrel=0
 pkgdesc="Common code base for all Kiwix ports"
 url="https://github.com/kiwix/libkiwix"
 license="GPL-3.0-or-later"
@@ -21,8 +21,7 @@ makedepends="
 	samurai
 	xapian-core-dev
 	"
-source="$pkgname-$pkgver.tar.gz::https://github.com/kiwix/libkiwix/archive/$pkgver.tar.gz
-	icu76.patch"
+source="$pkgname-$pkgver.tar.gz::https://github.com/kiwix/libkiwix/archive/$pkgver.tar.gz"
 subpackages="$pkgname-dev $pkgname-doc"
 replaces="kiwix-lib" # for backward compatibility
 provides="kiwix-lib=$pkgver-r$pkgrel" # for backward compatibility
@@ -41,6 +40,5 @@ package() {
 }
 
 sha512sums="
-c0a6675e5add7221b812cdc91bd6212169922be6aea9cdcce34ec10328ae72ce5bc4eb218533172e6e926e58e9c683151b8ef13a489af0712f4c4c067d806e63  libkiwix-14.0.0.tar.gz
-cb27ce24428e75e1a81f110ef65025ea3ab1a6af26b72327ab29bab5087436fe2067349874812a28024f2f9da8c157ccd81d4f374d6f946abda9f4ee476c73a6  icu76.patch
+921797af389476f24e755f8f64ed400c7ddb114832788ef6d05c427e444aee01298a8c7a33b8b818cce3f2e541ff86de53880cb1c8d4e3e4c21f13e7ac7f0d2a  libkiwix-14.1.1.tar.gz
 "

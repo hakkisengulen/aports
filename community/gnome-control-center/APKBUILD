@@ -1,9 +1,9 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Contributor: Pablo Correa Gomez <pabloyoyoista@postmarketos.org>
-# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
+# Maintainer: team/gnome <achill@achill.org>
 pkgname=gnome-control-center
-pkgver=49.1
-pkgrel=0
+pkgver=49.2.2
+pkgrel=2
 pkgdesc="GNOME control center"
 url="https://gitlab.gnome.org/GNOME/gnome-control-center"
 arch="all"
@@ -87,6 +87,6 @@ package() {
 }
 
 sha512sums="
-b32c0c93275b36d52ff899f84a7abccf61b44c3ecd617f49063f5a139bfe3d75b8750e1f83a8431df7c7f6b6988cb8ef22725cb8e81a54c863d7252a78d244bd  gnome-control-center-49.1.tar.xz
+1f4c5db95d401c295361b03d73b44fdd4569fd013daafab7a0aa8c3f8a7e8d8fed1ab814b70a67e337d1a352dc6d99ab3f41de669b318a6b93309fdcd9eaf715  gnome-control-center-49.2.2.tar.xz
 350aa443149c71851ad4de0976c7fc5cb626ba0c57a8d41e6ef80da1c65ed84a4dfa2483ae92630a3b611c4bfa9360ded82b55e8cd0e3907294c025e4f6b1671  README.alpine
 "

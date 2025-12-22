@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdeplasma-addons
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="All kind of addons to improve your Plasma experience"
 # armhf blocked by qt6-qtdeclarative
@@ -35,7 +35,7 @@ depends_dev="
 	sonnet-dev
 	"
 case "$CARCH" in
-	x86_64|armhf|armv7|aarch64)
+	x86_64|armhf|armv7|aarch64|ppc64le)
 		depends_dev="$depends_dev qt6-qtwebengine-dev"
 		;;
 esac
@@ -73,5 +73,5 @@ package() {
 }
 
 sha512sums="
-8b0ac040b4afdf1c350c8450b143edf5026449d989867327bdb773082b474e68ea8b1ed8aefd8abce7709af4053b3109dce7690f0742661ca251e5a078100644  kdeplasma-addons-6.5.2.tar.xz
+6dc26debe0a08a35fb2f5f8f4b2e468aceca6b2a77af6b8bd35ecbf0c5f3871367690f63182b27166fe0467545d59c084da588b84e9908ceaa6e208e9b604ab7  kdeplasma-addons-6.5.4.tar.xz
 "

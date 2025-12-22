@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwin
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=1
 pkgdesc="An easy to use, but flexible, composited Window Manager"
 # armhf blocked by qt6-qtdeclarative
@@ -81,7 +81,12 @@ makedepends="$depends_dev
 	"
 checkdepends="xwayland-run"
 
-subpackages="$pkgname-dbg $pkgname-dev $pkgname-lang"
+subpackages="
+	$pkgname-systemd
+	$pkgname-dbg
+	$pkgname-dev
+	$pkgname-lang
+	"
 
 case "$CARCH" in
 	x86|armv7) ;;
@@ -103,7 +108,9 @@ case "$pkgver" in
 esac
 
 _repo_url="https://invent.kde.org/plasma/kwin.git"
-source="https://download.kde.org/$_rel/plasma/$_pkgver/kwin-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$_pkgver/kwin-$pkgver.tar.xz
+	0001-kwin-dont-take-ownership-of-an-fd-that-Qt-will-close.patch::https://invent.kde.org/plasma/kwin/-/commit/ef4504320de2c3a7c7aebcf083d75db361f802ae.patch
+	"
 # Broken, fails to setup due to missing or invalid XDG_RUNTIME_DIR?
 options="!check"
 
@@ -125,10 +132,8 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" cmake --install build
-
-	# We don't ship systemd
-	rm -r "$pkgdir"/usr/lib/systemd
 }
 sha512sums="
-547a276c0f2d4e5d806bd6917f490a576c975fbd08e4dd59f78697c5903332eef51a46be7454f56025c5a9e8faa3766323beb19a9970f265f27651e9f19d8cce  kwin-6.5.2.tar.xz
+d46125345d66fd2708b237b96419eda80f8cc8d4d953377bdc205a6cfd20c4c5e3114185a1de5e261315f5014cde7c0a0f5d097a48a23f9b8994da97155f825c  kwin-6.5.4.tar.xz
+4164ff3e4187577296816e88e7b66873df1a4fdc2a7b3c50a0042714134dfcf27d317b726a9411aad32b8d70f4070cf2bc4c98b7a5cdbcb470c9f60b2b8835d3  0001-kwin-dont-take-ownership-of-an-fd-that-Qt-will-close.patch
 "

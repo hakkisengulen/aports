@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kauth
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Abstraction to system policy and authentication features"
 # armhf blocked by qt6-qtdeclarative -> kwindowsystem
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-1587e4180bcd9b55c16a3060fb62678521e0c17c5514e4e15d7d1ddb63d235245e28c0772c9edc494f3cddd0f890ceede743cd4b23837648ff1cef71668c5fe6  kauth-6.19.0.tar.xz
+b183919b34d983fad85b3f07013f71b93b3ecc0442d7fb29f589990ccc151f84c58d17a94433a597bd7319dfce96a9b39c9453f836916cfedf61038ca9a6e518  kauth-6.21.0.tar.xz
 "

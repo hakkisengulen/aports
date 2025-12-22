@@ -1,7 +1,7 @@
 # Contributor: knuxify <knuxify@gmail.com>
 # Maintainer: knuxify <knuxify@gmail.com>
 pkgname=strawberry
-pkgver=1.2.14
+pkgver=1.2.16
 pkgrel=0
 pkgdesc="Strawberry Music Player"
 url="https://strawberrymusicplayer.org"
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-6ba7af9a9e3818a54ac2c340e358b90a6906f03945db1b068e7d236ec256a412d2c41a73db5c0f5d32aeb987b15f752440941b77cf3ad15ccf75c0756a584abf  strawberry-1.2.14.tar.xz
+8b8d6ed9e5ea37627b40a126d1b653d166bbb1e3a8f1ce0dfa2a71fec47f0d95b370b0b1e2b6ede2bdb5d8b0767956338aaecf4491a2eaca5b83bb9e45666a57  strawberry-1.2.16.tar.xz
 "

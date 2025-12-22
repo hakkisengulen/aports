@@ -1,7 +1,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=php84-pecl-swoole
 _extname=swoole
-pkgver=6.1.2
+pkgver=6.1.5
 pkgrel=0
 pkgdesc="Event-driven asynchronous and concurrent networking engine with high performance for PHP 8.4 - PECL"
 url="https://pecl.php.net/package/swoole"
@@ -71,5 +71,5 @@ package() {
 }
 
 sha512sums="
-b8fff86c69ec7f77a93f7d5ae2980287e933d6835a77ea8acc3abd7e95c869e81bf3d503539b3c562d53ad4f0e05c6063120b471d201482ce8c60e5d4fa0b8cf  php-pecl-swoole-6.1.2.tgz
+245753b8ba78992d763e7dce58cc98a1c10a6a5be1c8750ce869b6c6c593a52cb7e4276e4a73d0e528149fe481c414f1396b565240b962d90ded58e5e2b42df6  php-pecl-swoole-6.1.5.tgz
 "

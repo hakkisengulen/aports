@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=knewstuff
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Framework for downloading and sharing additional application data"
 # armhf blocked by qt6-qtdeclarative
@@ -77,5 +77,5 @@ package() {
 }
 
 sha512sums="
-afd9a15b5d04646271ff98d5d68ccd0ebc280467899671277d0e62c81681a773f59d35538fd07eb9bc5f21feab242a947103cf8831fd0aaa2fa5a97f7856d06a  knewstuff-6.19.0.tar.xz
+c0b2fd769666181066a8bcd73a96887e35091d472656f692567464baf5aab64ea939b20ee001221c86d33d1a7f6a322a5e6f9ae8a1171b61bc4a6003fb1c4e22  knewstuff-6.21.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=qqc2-breeze-style
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="Breeze inspired QQC2 style"
 # armhf blocked by qt6-qtdeclarative
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-769bea91f5a843eba8b47d27d17aa1d334b3cf4c8d4cb10364509da90873cf49b3a5b42035d5d2e14bf66ed3b79ef696a2ce470e19a59abceb79180981d4f586  qqc2-breeze-style-6.5.2.tar.xz
+e38375d8f524e1df80e2ae7e5eee3f66c332d8c0a4d7d8981bc922c5384c359cdf1edc2cb3995f25df3eed579837ae5b38c6dcc5c5d86a845dbcf250f2da8fe4  qqc2-breeze-style-6.5.4.tar.xz
 "

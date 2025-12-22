@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-thunderbolt
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-9c914ccd5ab6aa7fd9eb886aaf7ef42b1a4811b021a82cf3e3723cc0e7c3707ec89888126bcf7f16f23e08534affe68ababe2a7141c8914557133aae4a9e4430  plasma-thunderbolt-6.5.2.tar.xz
+e507e86847eb4a2fa1d0651bebdda9089cf0e8624321dc2de2dbc1df4bb1f349d82b3f5a70cdc642c414178a9513f930296eab7f37661ceb902c8779f998bb71  plasma-thunderbolt-6.5.4.tar.xz
 "

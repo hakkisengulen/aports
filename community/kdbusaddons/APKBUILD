@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdbusaddons
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Addons to QtDBus"
 # armhf blocked qt6-qtdeclarative
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-503f6716f7d27a5312825a80f734ebc4b7df5507a9920990635da65205d7eae9fa7402404bbd8087bb58a6113d5305debc777294b477de8ed19d1fc8539e38e3  kdbusaddons-6.19.0.tar.xz
+f7f03f754070f0ba641c4970024811bd2d25c10406dc125698bb4ca1cff12118e38f64e878efd57c9ef8b97738f3c58f8521cb18660ebbab42d696b8b0c66a9e  kdbusaddons-6.21.0.tar.xz
 "

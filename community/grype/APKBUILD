@@ -1,6 +1,6 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=grype
-pkgver=0.103.0
+pkgver=0.104.2
 pkgrel=0
 pkgdesc="Vulnerability scanner for container images, filesystems, and SBOMs"
 url="https://github.com/anchore/grype"
@@ -15,6 +15,10 @@ subpackages="
 	"
 source="https://github.com/anchore/grype/archive/v$pkgver/grype-$pkgver.tar.gz"
 options="!check" # tests need docker
+
+# secfixes:
+#   0.104.1-r0:
+#     - CVE-2025-65965
 
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
@@ -44,5 +48,5 @@ package() {
 }
 
 sha512sums="
-7273fc281d5cc0230fcea0d6e134d3214ae365b8aa9103f862b62fadae874a91321f9f8407a8ee217c8c9582dad6c53e33ec29dd212d8f586dc26cbe3792a64c  grype-0.103.0.tar.gz
+dc595cedbfff3d6fc451230f9e3ad9365809cd05f9df2b094f8fbc8e66da872701708d531a767552cb43b2515439a92c70afc533fd9a9121b14297553ef47d4d  grype-0.104.2.tar.gz
 "

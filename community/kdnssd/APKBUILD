@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdnssd
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 arch="all"
 pkgdesc="Network service discovery using Zeroconf"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-04c227649e775f02a5cd83cede6d2709502523a650099d1e42321b5fa59de8c048c055862d7d238cc28c12a1e1905b48259510951064f42ac89462186a3a8b82  kdnssd-6.19.0.tar.xz
+a4525ac484d95780c852c1efa83af2d6674948ccade49329e7e65dd4bd9a433c8758683a30827f8b7312aaf555454faaee67a0bc304b6e62ada894b2157bbdd7  kdnssd-6.21.0.tar.xz
 "

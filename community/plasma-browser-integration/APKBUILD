@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-browser-integration
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="Components necessary to integrate browsers into the Plasma Desktop"
 # armhf blocked by qt6-qtdeclarative -> kirigami -> purpose
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-f1d771502609a9ce37fa0b07595a1d08576d0c41a076c7b6473b745285ea7f4929e3c79fdad61d6a3904a480e32236ba8a159da293cfc8b6a07f6bf5138809aa  plasma-browser-integration-6.5.2.tar.xz
+001b99d86e6e1eddffb0ae6943585c752e658d33a2b0e747aeeb53e9da9a46c4a044f89e133b2a14672381fe2c80204d2b1b1dba35706bdb9f8268814c939809  plasma-browser-integration-6.5.4.tar.xz
 "

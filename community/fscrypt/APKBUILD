@@ -3,11 +3,11 @@
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=fscrypt
 pkgver=0.3.6
-pkgrel=0
+pkgrel=1
 pkgdesc="Manage Linux native filesystem encryption"
 url="https://github.com/google/fscrypt"
 # Tests fail on ppc64le with SIGSEGV and memory lock errors
-arch="all !ppc64le"
+arch="all"
 license="Apache-2.0"
 makedepends="
 	findutils

@@ -1,6 +1,6 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=melange
-pkgver=0.33.2
+pkgver=0.37.0
 pkgrel=0
 pkgdesc="Build apk packages using declarative pipelines"
 url="https://github.com/chainguard-dev/melange"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-866bba550365818198974ff6d2f1cc137ee283a71164ea3299ae6b31dfb618b05391efb25507fcb7c3d31de4e3a7278f3243e707b92a586b347d8e10ecc931ec  melange-0.33.2.tar.gz
+d17c29c2e67bcb6bc21f8c34f9cd74fc6b9aa41b3f636578f2497ac9c0b1919a984627d6962597b0bb8a5f83abcc862a7565c18754a13d843ecddcb3f660225f  melange-0.37.0.tar.gz
 "

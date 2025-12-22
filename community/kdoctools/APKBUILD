@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdoctools
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Documentation generation from docbook"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-71a148c4851f63870ba2cf6486bf01fbb75e5d132180ab29f38429b314bf360129cb77adaf3401e0ac063f2d04d57d64b531665ea8e5a69f08fa7365f80582ac  kdoctools-6.19.0.tar.xz
+d68ad42a2fb5fdce9b79382b4771dfd95ef2cedcfc0ff0b343c358b411c5625ab2f8dfd64bb3fd4d5c3a019085430fd783b7c551008b83c8986ca4a15b2bc8a5  kdoctools-6.21.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=solid
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Hardware integration and detection"
 arch="all"
@@ -60,5 +60,5 @@ package() {
 }
 
 sha512sums="
-905a73d21919dc1bd895f1c92ff847e2dc93df2915e8e6793f2276b05dd1afd566f0df59fd5b97563411f3f3d54798c2f9b40b27c4822d9d473eaca49646fa52  solid-6.19.0.tar.xz
+f1bf7768cf5c7717c1fec42ff51443509582275fd0f70e09952f708b008a8a0a128c9409ecef9762793302ff732e0654005f2fc981b34ebfba31830c07cff8d5  solid-6.21.0.tar.xz
 "

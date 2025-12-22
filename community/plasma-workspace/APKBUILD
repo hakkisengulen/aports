@@ -2,8 +2,8 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-workspace
-pkgver=6.5.2
-pkgrel=1
+pkgver=6.5.4
+pkgrel=0
 pkgdesc="KDE Plasma Workspace"
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -110,6 +110,7 @@ subpackages="
 	$pkgname-libs
 	$pkgname-doc
 	$pkgname-lang
+	$pkgname-systemd
 	$pkgname-zsh-completion
 	"
 
@@ -125,9 +126,7 @@ case "$pkgver" in
 esac
 
 _repo_url="https://invent.kde.org/plasma/plasma-workspace.git"
-source="https://download.kde.org/$_rel/plasma/$_pkgver/plasma-workspace-$pkgver.tar.xz
-	0001-plasma-workspace-bitap-allocate-patternMask-on-heap-instead-of-stack.patch
-	"
+source="https://download.kde.org/$_rel/plasma/$_pkgver/plasma-workspace-$pkgver.tar.xz"
 
 replaces="xdg-desktop-portal-kde<=6.1.5-r0 plasma-desktop<=6.3.5-r0"
 
@@ -206,9 +205,6 @@ check() {
 package() {
 	DESTDIR="$pkgdir" cmake --install build
 
-	# We don't ship systemd
-	rm -r "$pkgdir"/usr/lib/systemd
-
 	if [ -d "$pkgdir"/home ]; then
 		rm -r "${pkgdir:?}"/home
 	fi
@@ -226,6 +222,5 @@ lang() {
 }
 
 sha512sums="
-53d23c0b9e98a23c7189b9a83bc9a21290e94d741a5e8f8f793b5a4742d8c46b2e1fdd9e0b143e153440a26219d0edc46e55acabe93cac07b988e323f2829ecc  plasma-workspace-6.5.2.tar.xz
-0bfa5b5331fbc9365726d80a289cbecc691a6ddb43cff6f32f18bec7d3d019af1fab08cf80f246ced092c4c12405d4f2083f438619712f3c85d868d2aa5117c9  0001-plasma-workspace-bitap-allocate-patternMask-on-heap-instead-of-stack.patch
+080402878a4163e349e6709e627bf5b0a3798e97dbd55b967c1bc68d4e677986987748e54b5bbf4b76590abde6440ec13a6d9cfcfda8ff6dc7027e3778a5a031  plasma-workspace-6.5.4.tar.xz
 "

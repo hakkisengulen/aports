@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ktextwidgets
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Advanced text editing widgets"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-65b6297f8dce0c89400ac2724a6463c3212ad62fcaf469ba8f13858fc5082789513e79c9005e1101000d91c0d79dfaaf8a6a1efe841eaf9fb2e960c7a255bc7f  ktextwidgets-6.19.0.tar.xz
+aed9bb88091b3fae6ff84c6ad7ab0568d26bdf56179d03dbb49eaea0a6b14f9f58b7073577bb6d4cb1199668b1a4690451d4ae7e0f7bd84ee8288a017c31fa1c  ktextwidgets-6.21.0.tar.xz
 "

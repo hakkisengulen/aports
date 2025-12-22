@@ -1,7 +1,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=lastversion
-pkgver=3.5.8
+pkgver=3.6.3
 pkgrel=0
 pkgdesc="CLI tool to find the latest stable version of a project"
 url="https://lastversion.getpagespeed.com/"
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-5c60bc33eb3e98c44efbc11fcc0cb77e51df2418c3d2c763b135b3389f5c398920f183bc9439f17dfefc20a8a8b9e18e2da7633adb8e747839d2e4234ae06df7  lastversion-3.5.8.tar.gz
+bd05ded694608c5ea5ddbf74b34061937a189abc0e8864a5a94705f2e3bb523b91c95dc6f458a9f78c7163641571aceb468726ef401e536157b95feaf8374917  lastversion-3.6.3.tar.gz
 "

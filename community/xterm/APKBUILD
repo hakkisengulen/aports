@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Simon Rupf <simon@rupf.net>
 pkgname=xterm
-pkgver=403
+pkgver=405
 pkgrel=0
 pkgdesc="X Terminal Emulator"
 options="!check" # Requires vttest
@@ -67,5 +67,5 @@ package() {
 }
 
 sha512sums="
-02847566386c469a303bd523ad2d6c0d785612f327485e28ec78d17ca730475ec74f8e6feebd4e8d29745dbcf62a009983d7dcf3c573bc4998b29cd79c663265  xterm-403.tgz
+6078fe6056d18dfd65406a4d7ff678c2e4f04fa2ae6c89f2492e314862067cbf5bfe626ac675b61d7582f0db8b55bd7cc37e6e466d36daf2a994d979b827e448  xterm-405.tgz
 "

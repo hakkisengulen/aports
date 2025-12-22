@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ktexttemplate
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Library to allow application developers to separate the structure of documents from the data they contain"
 # armhf blocked by qt6-qtdeclarative
@@ -57,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --build build --target install_qch_docs
 }
 sha512sums="
-829059d7d6a8150febed8ec3dfb1a9a756c908ffc9d0ceb14250773a34a9f3f6c1df1bb92105319e26c8dcc8327cbb00c16252f025db440c7b1dfc11596cb701  ktexttemplate-6.19.0.tar.xz
+ec9c62e4f3596fb722223d00d5c89353545c0ec07cd158133abc302046026e297085146bc50670a0bc1082b81e060188cb7ed31f48c8dd077323131223b31653  ktexttemplate-6.21.0.tar.xz
 "

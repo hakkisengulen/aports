@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcodecs
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Provide a collection of methods to manipulate strings using various encodings"
 arch="all"
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-07c4a5c0da78553128a90c28c1e5a30bc61ca5931c8ed53debfc23486fc8ea09d3f0c201c24ebef5f78dc39774e81ff25eefaac4fc8bca5cd7c7aa94f9a1ad66  kcodecs-6.19.0.tar.xz
+3ee76202db569aad02610ece6698d1028856b0fcf1ac3b5dabd9cf1c80cb70ec8aa321bea9388dab8de48097404b8c16ea533213225a97b792a8ddef2ad805e1  kcodecs-6.21.0.tar.xz
 "

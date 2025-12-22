@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcalendarcore
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="The KDE calendar access library"
 # armhf blocked by qt6-qtdeclarative -> qt6-qttools
@@ -77,5 +77,5 @@ package() {
 }
 
 sha512sums="
-afedfee0367145d96493d1a3b7df1f86379dbc2db3ffc569cb82bfb997edf85336a7b97a8d3d9a8b2158ab8ea186aac47a22e358dd34d21e957e042014918638  kcalendarcore-6.19.0.tar.xz
+dffdae2186f0357a13077ec1538c69fdb59798331d250a5398d801ad8756daba6c9e05e9926e663d45b3cb86a870b1fe3c6f1c732cdb11893e3f9e688b61b587  kcalendarcore-6.21.0.tar.xz
 "

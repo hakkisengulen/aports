@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=arturo
-pkgver=0.9.84_alpha3407
-_gitrev=2209559bab62954afe70007b0fd5ab2722397a0e
+pkgver=0.9.84_alpha3417
+_gitrev=cbcb427071afe2f17761d6326d96fa6ca71b5327
 pkgrel=0
 pkgdesc="Simple, expressive & portable programming language for efficient scripting"
 url="https://arturo-lang.io/"
@@ -21,7 +21,7 @@ makedepends="
 	"
 subpackages="$pkgname-doc $pkgname-full"
 source="https://github.com/arturo-lang/arturo/archive/$_gitrev/arturo-$_gitrev.tar.gz
-	openssl.patch
+	system-libs.patch
 	"
 builddir="$srcdir/$pkgname-$_gitrev"
 
@@ -59,6 +59,6 @@ full() {
 }
 
 sha512sums="
-a64db71e7615844f9f956ac3c0d5cd788631180685148a79e981a1efa50c51852d88f8fd056949af13b285a355cceeb1e3dd7d54b42255fe757e5906411555e3  arturo-2209559bab62954afe70007b0fd5ab2722397a0e.tar.gz
-88308eb11045184d0312f8e4ae3eea9167c6be118ee0d86e747b0a96e4bcae05e6b1234f899c2f11b6df97967bece96218dcc92b4a733d8826f1548da37b6685  openssl.patch
+e3ec9f71d2471d324f6bde4ada15a7531ab473be68217e2ee87a03b4ac3c759642d0d00b4424361178c17525a97c02c03bf392664cc2caea7eb9c363dc74591a  arturo-cbcb427071afe2f17761d6326d96fa6ca71b5327.tar.gz
+940ea926520f9d994d4b5b3ff38a210fca7eddbe0b34fa23aa491e0dd29376367409600b7782ef575b32733494f7d4bbd5d2387e7ac0ceeea613cd1ffa610dfb  system-libs.patch
 "

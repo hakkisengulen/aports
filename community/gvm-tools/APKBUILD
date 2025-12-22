@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=gvm-tools
 # follow the same version of py3-gvm
-pkgver=25.4.2
+pkgver=25.4.4
 pkgrel=0
 pkgdesc="Collection of tools for remote controlling a OpenVAS / Greenbone"
 url="https://github.com/greenbone/gvm-tools"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-eca175611c485bd052478737bd875a7a5bf96a0fc3778bac524040dcb9a1f752696050d6455e27dacb279ae255acc649669eefdde3ea61ad02eeee5b64212075  gvm-tools-25.4.2.tar.gz
+a32ee6b08765c31171632e95ddf96f6a2b034118b989fa4c7891e948681951f441fd212f61828f1d28e846347f2f35bdd8f1c479efee518d2c8362965efd74fe  gvm-tools-25.4.4.tar.gz
 "

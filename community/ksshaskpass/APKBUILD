@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ksshaskpass
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 pkgdesc="ssh-add helper that uses kwallet and kpassworddialog"
 # armhf blocked by qt6-qtdeclarative
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-27a51d743a8e99d7dee1ebe4560e57e18b4079df07267390ceff623498b32bf1b336672073b266a55bbe090d25db8b0dc1618a185cb7c3afbd15cb250e5640e9  ksshaskpass-6.5.2.tar.xz
+663eca3d4d0a4403c3a04d77dca2230cba071f96e5ec240607c964f79df02ff64239917b9ac0fc79009041c42e0872b75db39afa833e96c55864da98fa83fc6b  ksshaskpass-6.5.4.tar.xz
 "

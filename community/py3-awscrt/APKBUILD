@@ -1,6 +1,6 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-awscrt
-pkgver=0.28.4
+pkgver=0.30.0
 pkgrel=0
 pkgdesc="Python bindings for the AWS Common Runtime"
 url="https://github.com/awslabs/aws-crt-python"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-46fef12a996843c178fcb0c34b670315b75c64b40e698f354544487be22a479cacfcffdda549c4d1951f1d344e0eec33689f9e6f258cbbd4602512930b5897c9  py3-awscrt-0.28.4.tar.gz
+9048dae234b3ed80cd6326979b22d8feab1dadc2698ab3b7b2d8901be594b45f024f417f108915abfa88035b5a90d44182e419b9325615cdd0d4dfff60e520e8  py3-awscrt-0.30.0.tar.gz
 "

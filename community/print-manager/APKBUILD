@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=print-manager
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-169f568d8eaa0e543956acb8e3509c990f208d4ce6c4c9d51073e64f08f02d900bd9bcf85bebe2a398b947f879a40470fc2c98aee9d5a0b7377693c357f10f90  print-manager-6.5.2.tar.xz
+71d290f2084cb5c8116cd72005afd6faeff922147e582483947e151856a0a522ad37b2d1eda93bde31192ded17d4676b4a012d5ae6cadbf2b682e92fd7b1333b  print-manager-6.5.4.tar.xz
 "

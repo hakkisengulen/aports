@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=syntax-highlighting
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Syntax highlighting engine for structured text and code"
 # armhf blocked by qt6-qtdeclarative
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-dc3bc547cfedc0ba683cec68a034dd63dde250e208130905dce5ec3630efd192d6ca4c43cb7ebb1ecd82d781f01f1cc9f3efe63decabd841cf91100558b28d76  syntax-highlighting-6.19.0-0.tar.xz
+8ea309c0a71d0ce97e7ad2e4d0e7b89484c7912c4dc97cb8286b9470abd10f96326606e7e5d155e71b38dd7fb31d6efa090de17b980adf7bd5a2def8174dfdf9  syntax-highlighting-6.21.0-0.tar.xz
 "

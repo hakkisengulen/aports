@@ -2,7 +2,7 @@
 # Contributor: crapStone <crapstone01@gmail.com>
 # Maintainer: Sean McAvoy <seanmcavoy@gmail.com>
 pkgname=topgrade
-pkgver=16.2.1
+pkgver=16.6.1
 pkgrel=0
 pkgdesc="run upgrades of packages in OS and other package managers"
 url="https://github.com/topgrade-rs/topgrade"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-e2ec04591eb10a2d93cc9762119e570dbcc7b57b50080bb2440651c34470b902914b256a5c899354063eb1a09d85ceda5c38792bc8588f9b4ecafcc14c904fa9  topgrade-16.2.1.tar.gz
+3bd666668265d24029158dab76f596d2e2934613e8597e55eec6ddc7cef03ead45f35a10415d9d95e4d0e8bafe9efa1a9bc2b9980628684f43a73e86ee41ae3a  topgrade-16.6.1.tar.gz
 "

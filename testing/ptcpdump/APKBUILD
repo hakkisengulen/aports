@@ -2,7 +2,7 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=ptcpdump
 pkgver=0.37.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Process-aware, eBPF-based tcpdump"
 url="https://github.com/mozillazg/ptcpdump"
 arch="x86_64"
@@ -16,10 +16,6 @@ build() {
 	export LDFLAGS="$LDFLAGS -X github.com/mozillazg/ptcpdump/internal.Version=$pkgver"
 	TARGET=amd64 go generate ./...
 	CGO_ENABLED=1 go build -ldflags "$LDFLAGS"
-}
-
-check() {
-	return 0
 }
 
 package() {

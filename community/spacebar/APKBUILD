@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=spacebar
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=1
 pkgdesc="Collection of stuff for running IM on Plasma Mobile"
 url="https://invent.kde.org/plasma-mobile/spacebar"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-e9949a3a4680048a737836f66df4e4e022cdcd1584940286928f454ff72d42bf0ede520088d1dfd69b3d66e6fd7dcc019dc4956ca622c7a07aafcb97ae1daf8d  spacebar-6.5.2.tar.xz
+cef2b7a4aac2dd0f3712e23e518fa73587b970e79677aac67212639f45b840f325fad049dd1731efeeb63ee6d999ae9f982664cb8e3ddf9ef81f5c9cb1f63857  spacebar-6.5.4.tar.xz
 "

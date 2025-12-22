@@ -3,7 +3,7 @@
 maintainer="Kevin Daudt <kdaudt@alpinelinux.org>"
 pkgname=yq-go
 _projname=yq
-pkgver=4.48.1
+pkgver=4.50.1
 pkgrel=0
 pkgdesc="Portable command-line YAML processor written in Go"
 url="https://github.com/mikefarah/yq"
@@ -60,5 +60,5 @@ package() {
 }
 
 sha512sums="
-de61ff342e49a915ebd542d7b5edeabd6757ae945159199b87fc47133094163b13fda99126f1e71de4cb7012c8199512cba6202a6637448c13b8b53d2f91b90e  yq-go-4.48.1.tar.gz
+1030b28d78fbe24bb421a05a70c7138960fac8c9e6a3419bc4afe0d9f07fcc9c0363fb2449657696acdc91af2ac2640555bd61394abbb4e72441060570aca322  yq-go-4.50.1.tar.gz
 "

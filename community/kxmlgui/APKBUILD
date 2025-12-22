@@ -2,8 +2,8 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kxmlgui
-pkgver=6.19.0
-pkgrel=1
+pkgver=6.21.0
+pkgrel=0
 pkgdesc="User configurable main windows"
 # armhf blocked by qt6-qtdeclarative -> ki18n, qt6-qtmultimedia -> ktextwidgets
 arch="all !armhf"
@@ -77,5 +77,5 @@ _py3() {
 }
 
 sha512sums="
-67c0a9ffb61f8e4a9dda85d82056177206a440e240c620ed4413eb2b794fa8da098bfa36895568a3bbb783189a80e457d78d604dd51dc9402ca6a67b5d8370a3  kxmlgui-6.19.0.tar.xz
+3087632740e5c0313706cfd70083ae72272e93e0a04f17d0c98f3b0ff99e2b78fe3438336df8853aeb8bc1eba4d6e52fdcaa6ac384950f0ddf120f884f9f2b41  kxmlgui-6.21.0.tar.xz
 "

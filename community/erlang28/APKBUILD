@@ -1,8 +1,8 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 _pkgname=erlang
-pkgver=28.1.1
-pkgrel=1
+pkgver=28.3
+pkgrel=0
 _pkgver=${pkgver/_rc/-rc}
 _majorver=${pkgver%%.*}
 _prevmajorver=$((_majorver - 1))
@@ -10,7 +10,7 @@ pkgname=$_pkgname$_majorver
 pkgdesc="General-purpose programming language and runtime environment, version $_majorver"
 url="https://www.erlang.org/"
 license="Apache-2.0"
-arch="all"
+arch="all !riscv64"
 depends_dev="$pkgname=$pkgver-r$pkgrel"
 makedepends="
 	autoconf
@@ -68,10 +68,6 @@ riscv64)
 	export PATH="/usr/lib/jvm/java-1.8-openjdk/bin:$PATH"
 	;;
 esac
-
-fetch() {
-	DISTFILES_MIRROR= default_fetch
-}
 
 build() {
 	# it's a whole language runtime
@@ -166,5 +162,5 @@ _default_provide() {
 }
 
 sha512sums="
-4599d76ddcc7de0d8d9b50a036146fa89cfa575357a3f4549af4a2bb13aeece74fb933793a01ac99bc6afbe3228507d89d65c01fea5fe9776cace8a3882eee68  otp_src_28.1.1.tar.gz
+cd1906f8ad49e6ea603c55383682559a0a3cde91cc152a6bb9805805a32c14b1c2231f76d9d42ac389366652fe45408dead32ee93fda724505e6bd2cad302940  otp_src_28.3.tar.gz
 "

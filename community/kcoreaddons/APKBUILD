@@ -2,8 +2,8 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kcoreaddons
-pkgver=6.19.0
-pkgrel=1
+pkgver=6.21.0
+pkgrel=0
 pkgdesc="Addons to QtCore"
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -84,5 +84,5 @@ icons() {
 }
 
 sha512sums="
-b34c0124847cd8e65378ebd3768f37e96c0f4d15e424966e0b0a18746a93ba1d38cee38cf7475744e319dfd18c5cf12d5fe788cce50d9a64b88287b405af59bc  kcoreaddons-6.19.0.tar.xz
+5e9116c1ab3fbd044b6905850988b1faf573d7c8560652faefd45b8c0dfb547e1b4b5d856165bbfb7034284efad6c38457663d224e21a4d5c3c1ae44f28416a4  kcoreaddons-6.21.0.tar.xz
 "

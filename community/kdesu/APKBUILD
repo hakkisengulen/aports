@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kdesu
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Integration with su for elevated privileges"
 # armhf blocked by qt6-qtdeclarative -> ki18n
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-2b03e0ad3f791de745a0db03767f6c94c59e1e1d423b65fce7c60384be526b338108bdc8f26b40f9c189842ca9b3fc0a1bc9400e0c49d167cb14810be0006e5d  kdesu-6.19.0.tar.xz
+892d43a2ce910d9608a325f7e1929aa34369ee6e13d1c37d9b6f76f039fc0aaaf043fa112dc332df3c9e89e3f23e95ce60a41b8fbe5f17602fb68564d2ca5bd1  kdesu-6.21.0.tar.xz
 "

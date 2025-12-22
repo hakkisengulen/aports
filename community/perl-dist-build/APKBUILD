@@ -2,7 +2,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=perl-dist-build
-pkgver=0.021
+pkgver=0.024
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=Dist-Build
@@ -12,17 +12,14 @@ arch="noarch"
 license="GPL-1.0-or-later OR Artistic-1.0-Perl"
 depends="
 	perl
-	perl-cpan-requirements-dynamic
 	perl-extutils-builder
 	perl-extutils-builder-compiler
 	perl-extutils-config
 	perl-extutils-helpers
 	perl-extutils-installpaths
-	perl-file-sharedir-tiny
 	"
 checkdepends="
 	perl-dev
-	perl-extutils-hascompiler
 	"
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/L/LE/LEONT/Dist-Build-$pkgver.tar.gz"
@@ -45,5 +42,5 @@ package() {
 }
 
 sha512sums="
-407251cfd76eea475202fd937754f8828808805fcf5244477403c9397ac05b26b2d470e3a24d4983a225f541ddde0cdc447aee62e79bcb86fa0d34c4c635afc7  Dist-Build-0.021.tar.gz
+425809725d753ab8fa3e03a2a70f887693c79c16b82ac3fe8f4f7a3059a459c655bb621e12702bfec9effbf12412e8294d23f00f63c9b92753a472bdeaa7515a  Dist-Build-0.024.tar.gz
 "

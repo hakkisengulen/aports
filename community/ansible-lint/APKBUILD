@@ -1,7 +1,7 @@
 # Contributor: Fabian Affolter <fabian@affolter-engineering.ch>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=ansible-lint
-pkgver=25.11.0
+pkgver=25.12.0
 pkgrel=0
 pkgdesc="check ansible playbooks"
 url="https://github.com/ansible/ansible-lint"
@@ -95,6 +95,6 @@ package() {
 }
 
 sha512sums="
-37df3fea6c43034d98cbf68d15468e95156a1d2139e9379351e268d12a7e46627a45420999f778ca72788eedeb924f7fe8d9f393f75a130d7a1b063b669434a0  ansible_lint-25.11.0.tar.gz
+c41f97a1d4c473680165bfc4b87d3d7051dc84533922ee83eed7eb775088bb3cf9bd7872314b8cce35c183a254f4b95941c33de2570c9d532cecfaa063e21a5d  ansible_lint-25.12.0.tar.gz
 314fa02e0b30db8a8886824b0cce825ae4ffe227e2c5be434bc96e1c3ab8a6239548574d9ed0869def67b94c684a67abbf594f78aadbc64286fe8187502ba275  no-version-check.patch
 "

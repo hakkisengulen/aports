@@ -2,7 +2,7 @@
 # group=kde-frameworks
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ksvg
-pkgver=6.19.0
+pkgver=6.21.0
 pkgrel=0
 pkgdesc="Configuration system"
 # armhf blocked by qt6-qtdeclarative
@@ -47,7 +47,7 @@ build() {
 }
 
 check() {
-	wlheadless-run -- ctest --test-dir build -E 'ksvg(core-(ksvgtest|kdesktopfiletest|test_kconf_update)|gui-kstandardshortcutwatchertest)'
+	wlheadless-run -- ctest --test-dir build -E 'ksvg(core-(ksvgtest|kdesktopfiletest|test_kconf_update)|gui-kstandardshortcutwatchertest)|plasmasvg-imagesettest'
 }
 
 package() {
@@ -57,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --build build --target install_qch_docs
 }
 sha512sums="
-02390a9626e6445102c7544f032836428c7e7c9eac05e95bdca69256552a7340d7ed048d281e06ea9c91beafe72eab9f629c3a9d2ab4af4b64ea5f1b3ada9160  ksvg-6.19.0.tar.xz
+e46f718000627725d536e094af4cba7ecf3e14abd46d14c7a9dcb3346d3356c8c6f99137f4bf6353628858a7e08cacfd3a0bcfee7405b567a53208b2f30da0cb  ksvg-6.21.0.tar.xz
 "

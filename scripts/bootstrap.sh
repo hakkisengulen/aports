@@ -17,7 +17,7 @@ shift
 #: ${KERNEL_PKG=linux-firmware linux-lts}
 #: ${COMPILER_PKG=libffi brotli libev c-ares cunit nghttp2 libidn2 libunistring libpsl curl libssh2 libxml2 llvm15 community/ghc llvm21 rust community/go}
 # FIXME: Maybe subdivide into ghc, rust, and go stuff
-: ${MKINITFS=libcap-ng ncurses readline sqlite util-linux libaio lvm2 popt xz json-c argon2 cryptsetup kmod lddtree mkinitfs pax-utils}
+: ${MKINITFS=libcap-ng ncurses readline sqlite util-linux libaio lvm2 popt xz json-c argon2 cryptsetup kmod lddtree mkinitfs}
 #: ${OPENSSH=openssh}
 #: ${LUA_APORTS=ncurses readline lua5.4 lua-cjson lua-filesystem lua-optarg lua-aports}
 
@@ -112,11 +112,11 @@ fi
 
 # Build libucontext without docs and pkgconfig file as a dependency for gcc-gdc
 EXTRADEPENDS_BUILD="gcc-pass2-$TARGET_ARCH" \
-EXTRADEPENDS_TARGET="musl musl-dev" \
+EXTRADEPENDS_TARGET="musl-dev" \
 CHOST=$TARGET_ARCH BOOTSTRAP=nobase APKBUILD=$(apkbuildname libucontext) abuild $abuild_opts
 
 # Full cross GCC
-EXTRADEPENDS_TARGET="musl musl-dev libucontext-dev" \
+EXTRADEPENDS_TARGET="musl-dev libucontext-dev" \
 CTARGET=$TARGET_ARCH BOOTSTRAP=nobase APKBUILD=$(apkbuildname gcc) abuild $abuild_opts
 
 # Cross build-base
@@ -125,10 +125,10 @@ CTARGET=$TARGET_ARCH BOOTSTRAP=nobase APKBUILD=$(apkbuildname build-base) abuild
 msg "Cross building base system"
 
 # Implicit dependencies for early targets
-EXTRADEPENDS_TARGET="libgcc libstdc++ musl-dev"
+export EXTRADEPENDS_TARGET="libgcc libstdc++ musl-dev"
 
 # On a few architectures like riscv64 we need to account for
-# gcc requiring -ltomic to be set explicitly if a C[++]11 program
+# gcc requiring -latomic to be set explicitly if a C[++]11 program
 # uses atomics (e.g. #include <atomic>):
 # https://github.com/riscv/riscv-gnu-toolchain/issues/183#issuecomment-253721765
 # The reason gcc itself is needed is because .so is in that package,
@@ -138,14 +138,11 @@ if [ "$TARGET_ARCH" = "riscv64" ]; then
 fi
 
 if [ $# -eq 0 ]; then
-	set -- fortify-headers linux-headers musl pkgconf zlib \
-	   openssl ca-certificates libmd \
-	   gmp mpfr4 mpc1 isl26 libucontext zstd binutils gcc \
-	   bsd-compat-headers libbsd busybox make \
-	   apk-tools file \
-	   libcap openrc alpine-conf alpine-baselayout alpine-keys alpine-base patch build-base \
-	   attr acl fakeroot tar \
-	   lzip abuild \
+	set -- fortify-headers linux-headers musl zlib pkgconf gmp mpfr4 \
+	   mpc1 isl26 libucontext zstd binutils gcc make file patch openssl \
+	   busybox build-base ca-certificates libmd bsd-compat-headers libbsd \
+	   apk-tools libcap openrc alpine-conf alpine-baselayout alpine-keys \
+	   alpine-base attr acl fakeroot tar pax-utils lzip abuild \
 	   $OPENSSH \
 	   $MKINITFS \
 	   $COMPILER_PKG \
@@ -154,11 +151,6 @@ if [ $# -eq 0 ]; then
 fi
 
 for PKG; do
-
-	if [ "$NEEDS_LIBATOMIC" = "yes" ]; then
-		EXTRADEPENDS_BUILD="libatomic gcc-$TARGET_ARCH g++-$TARGET_ARCH"
-	fi
-	EXTRADEPENDS_TARGET="$EXTRADEPENDS_TARGET"  EXTRADEPENDS_BUILD="$EXTRADEPENDS_BUILD" \
 	CHOST=$TARGET_ARCH BOOTSTRAP=bootimage APKBUILD=$(apkbuildname $PKG) abuild $abuild_opts
 
 	case "$PKG" in
@@ -168,7 +160,7 @@ for PKG; do
 		;;
 	gcc)
 		if [ "$NEEDS_LIBATOMIC" = "yes" ]; then
-			EXTRADEPENDS_TARGET="libatomic gcc $EXTRADEPENDS_TARGET"
+			EXTRADEPENDS_TARGET="$EXTRADEPENDS_TARGET $PKG"
 		fi
 		;;
 	build-base)

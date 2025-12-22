@@ -1,7 +1,7 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=debian-devscripts
-pkgver=2.25.25
+pkgver=2.25.31
 pkgrel=0
 pkgdesc="Debian developer scripts"
 url="https://tracker.debian.org/pkg/devscripts"
@@ -65,5 +65,5 @@ harden() {
 }
 
 sha512sums="
-e530832f1397e1e9f3c536e59957d0515ad91d7ce9b327159ef5b57bf36620bcb56700db068b040d909e46dc88e1647a23415b4f4039643b657542f874093894  debian-devscripts-2.25.25.tar.gz
+50857f8cb9a05c5a21417bddf1d37896c2992e0fd9e90f9169536ff0479d8a9b362f99fe1a2aab3f48566fbb39ebe03ac636f541a5a5efb020275554f72cd3cb  debian-devscripts-2.25.31.tar.gz
 "

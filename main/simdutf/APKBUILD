@@ -1,7 +1,7 @@
 # Contributor: lauren n. liberda <lauren@selfisekai.rocks>
 # Maintainer: lauren n. liberda <lauren@selfisekai.rocks>
 pkgname=simdutf
-pkgver=7.5.0
+pkgver=7.7.1
 pkgrel=0
 pkgdesc="Unicode validation and transcoding at billions of characters per second"
 url="https://simdutf.github.io/simdutf/"
@@ -57,5 +57,5 @@ sutf() {
 }
 
 sha512sums="
-c64e048258787624c2afa0619c4b2a89c4a7f1992e56b4cd72f956dc41023bd0c423fd476a8dfeeacc48e131c19d771a1189cce29e2dc2256170f72a3c356fc4  simdutf-7.5.0.tar.gz
+90d366d6e7f866d9e9bb92f7d40b40d9ca8353b93d2c221ad9333ed87579ba888f54dffd73b27d3ecd2357de8be502c6c2a58c6e64e343246e957d487b872113  simdutf-7.7.1.tar.gz
 "

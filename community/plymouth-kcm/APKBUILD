@@ -2,7 +2,7 @@
 # group=kde-plasma
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plymouth-kcm
-pkgver=6.5.2
+pkgver=6.5.4
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative -> ki18n
 arch="all !armhf"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-5db7ba58e1f8d8cd1cf86cf8f1b66d040b5917f852a14b2be20fd2c50ec438a60781816295d13c08e8967f060683e617a2235556fa413fb7588079b8fce87802  plymouth-kcm-6.5.2.tar.xz
+6b195358b470a51a9397ea479c75f4ac53b79835d12aa97f4ee4a0260a1f93a75b0b00b00b18c5fbaa624191f3ce43e532aca7f0dadb1254314500b0e687d317  plymouth-kcm-6.5.4.tar.xz
 "

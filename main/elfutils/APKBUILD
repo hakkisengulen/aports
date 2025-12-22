@@ -1,7 +1,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=elfutils
 pkgver=0.194
-pkgrel=0
+pkgrel=2
 pkgdesc="Utilities and DSOs to handle ELF files and DWARF data"
 url="https://sourceware.org/elfutils/"
 arch="all"
@@ -16,13 +16,18 @@ makedepends="
 	bison
 	bsd-compat-headers
 	bzip2-dev
+	curl-dev
 	flex-dev
+	json-c-dev
+	libarchive-dev
+	libmicrohttpd-dev
 	libtool
 	linux-headers
 	musl-fts-dev
 	musl-libintl
 	musl-legacy-error
 	musl-obstack-dev
+	sqlite-dev
 	xz-dev
 	zlib-dev
 	zstd-dev
@@ -31,6 +36,8 @@ subpackages="
 	libasm
 	libdw
 	libelf
+	libdebuginfod
+	debuginfod
 	$pkgname-dev
 	$pkgname-doc
 	"
@@ -75,8 +82,8 @@ build() {
 		--program-prefix=eu- \
 		--enable-deterministic-archives \
 		--disable-nls \
-		--disable-libdebuginfod \
-		--disable-debuginfod \
+		--enable-libdebuginfod \
+		--enable-debuginfod \
 		--with-zstd
 	make
 }
@@ -112,9 +119,29 @@ libelf() {
 	amove usr/lib/libelf.so.*
 }
 
+libdebuginfod() {
+	pkgdesc="Library to retrieve debug infos"
+	depends=""
+
+	amove usr/lib/libdebuginfod-*.so
+	amove usr/lib/libdebuginfod.so.*
+
+	amove etc/debuginfod
+	amove etc/profile.d
+	amove usr/bin/debuginfod-find
+	amove usr/share/fish
+}
+
+debuginfod() {
+	pkgdesc="Debuginfo server"
+	depends=""
+
+	amove usr/bin/debuginfod
+}
+
 dev() {
 	default_dev
-	provides="libelf-static=$pkgver-r$pkgrel"  # for backward compatibility (Alpine <3.19)
+	provides="libelf-static=$pkgver-r$pkgrel"  # for backward compatibility (Alpine <3.19)
 }
 
 sha512sums="
