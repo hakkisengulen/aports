@@ -1,0 +1,29 @@
+maintainer="Leon White <badfunkstripe@gmail.com>"
+pkgname=protoc-gen-grpc-gateway
+pkgver=2.27.3
+pkgrel=0
+pkgdesc="gRPC to JSON proxy generator following the gRPC HTTP spec"
+url="https://github.com/grpc-ecosystem/grpc-gateway"
+arch="all"
+license="BSD-3-Clause"
+depends="protoc"
+makedepends="go"
+source="$pkgname-$pkgver.tar.gz::https://github.com/grpc-ecosystem/grpc-gateway/archive/refs/tags/v$pkgver.tar.gz"
+builddir="$srcdir/grpc-gateway-$pkgver/protoc-gen-grpc-gateway/"
+options="net" # download Go modules
+
+build() {
+	go build -v .
+}
+
+check() {
+	go test ./...
+}
+
+package() {
+	install -Dm755 protoc-gen-grpc-gateway -t "$pkgdir"/usr/bin/
+}
+
+sha512sums="
+62fd8c6408ad6a1fad007f25669fbf2a5904557e8315259879098109cf0fbfa138ab4e025dca14bd46de745f20252afa47aa697c4ac69bf97319e66567e6b197  protoc-gen-grpc-gateway-2.27.3.tar.gz
+"
