@@ -1,8 +1,7 @@
 diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-index c2bd0b4316..f6dfa20c1f 100644
 --- a/qga/commands-posix.c
 +++ b/qga/commands-posix.c
-@@ -219,43 +219,21 @@ void qmp_guest_shutdown(const char *mode, Error **errp)
+@@ -218,43 +218,21 @@ void qmp_guest_shutdown(const char *mode, Error **errp)
      const char *shutdown_flag;
      Error *local_err = NULL;
  
