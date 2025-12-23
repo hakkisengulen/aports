@@ -1,0 +1,11 @@
+--- a/pkg/passive/sources_wo_auth_test.go
++++ b/pkg/passive/sources_wo_auth_test.go
+@@ -34,6 +34,8 @@
+ 		"dnsdumpster",    // failing with "unexpected status code 403 received"
+ 		"anubis",         // failing with "too many redirects"
+ 		"threatcrowd",    // failing with "randomly failing with unmarshal error when hit multiple times"
++		"sitedossier",    // failing in CI/CD due to rate limiting
++		"rapiddns",       // failing in CI/CD due to Cloudflare protection
+ 	}
+ 
+ 	domain := "hackerone.com"
