@@ -3,6 +3,8 @@ modprobe tun
 
 if [ ! -e "/etc/yggdrasil.conf" ]; then
 	(umask 077; yggdrasil -genconf > /etc/yggdrasil.conf)
+	chmod a=,u=r /etc/yggdrasil.conf
+	chown yggdrasil:yggdrasil /etc/yggdrasil.conf
 fi
 
 exit 0
