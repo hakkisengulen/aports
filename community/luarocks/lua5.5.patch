@@ -1,0 +1,381 @@
+From 6c4a7db416c941bc416c6366f135f8d513a68ea5 Mon Sep 17 00:00:00 2001
+From: Pierre Chapuis <git@catwell.info>
+Date: Mon, 1 Dec 2025 22:25:11 +0100
+Subject: [PATCH] support Lua 5.5
+
+---
+ GNUmakefile                         |  2 +-
+ binary/luaposix-35.1-1.rockspec     |  2 +-
+ configure                           | 18 +++++++++++++-----
+ spec/init_spec.lua                  |  4 ++--
+ src/luarocks/cmd/write_rockspec.lua | 10 ++++++++++
+ src/luarocks/cmd/write_rockspec.tl  | 12 +++++++++++-
+ src/luarocks/core/util.lua          |  2 +-
+ src/luarocks/core/util.tl           |  2 +-
+ src/luarocks/deps.lua               |  6 +++++-
+ src/luarocks/deps.tl                |  6 +++++-
+ src/luarocks/fs.lua                 |  3 +++
+ src/luarocks/fs/lua.lua             |  1 +
+ src/luarocks/tools/patch.lua        |  1 +
+ src/luarocks/tools/patch.tl         |  1 +
+ src/luarocks/util.lua               |  6 +++---
+ src/luarocks/util.tl                |  6 +++---
+ 16 files changed, 62 insertions(+), 20 deletions(-)
+
+diff --git a/GNUmakefile b/GNUmakefile
+index 46be0cc64..37cfdf7d0 100644
+--- a/GNUmakefile
++++ b/GNUmakefile
+@@ -16,7 +16,7 @@ buildbinarydir = ./build-binary
+ 
+ LUAROCKS_FILES = $(shell find src/luarocks/ -type f -name '*.lua')
+ 
+-LUA_ENV_VARS = LUA_PATH LUA_PATH_5_2 LUA_PATH_5_3 LUA_PATH_5_4 LUA_CPATH LUA_CPATH_5_2 LUA_CPATH_5_3 LUA_CPATH_5_4
++LUA_ENV_VARS = LUA_PATH LUA_PATH_5_2 LUA_PATH_5_3 LUA_PATH_5_4 LUA_PATH_5_5 LUA_CPATH LUA_CPATH_5_2 LUA_CPATH_5_3 LUA_CPATH_5_4 LUA_CPATH_5_5
+ 
+ all: build
+ 
+diff --git a/binary/luaposix-35.1-1.rockspec b/binary/luaposix-35.1-1.rockspec
+index 1940c7555..0f23d39d2 100644
+--- a/binary/luaposix-35.1-1.rockspec
++++ b/binary/luaposix-35.1-1.rockspec
+@@ -14,7 +14,7 @@ description = {
+ }
+ 
+ dependencies = {
+-   'lua >= 5.1, < 5.5',
++   'lua >= 5.1, < 5.6',
+ }
+ 
+ do
+diff --git a/configure b/configure
+index cc3e9dabc..230cb38b0 100755
+--- a/configure
++++ b/configure
+@@ -120,7 +120,7 @@ Where to install files provided by rocks:
+                                - Default is [PREFIX]
+ 
+ Where is your Lua interpreter:
+-  --lua-version=VERSION        Use specific Lua version: 5.1, 5.2, 5.3, or 5.4
++  --lua-version=VERSION        Use specific Lua version: 5.1, 5.2, 5.3, 5,4 or 5.5
+                                - Default is auto-detected.
+   --with-lua-bin=LUA_BINDIR    Location of your Lua binar(y/ies).
+                                - Default is the directory of the
+@@ -151,7 +151,7 @@ EOF
+ # -------------
+ 
+ detect_lua_version() {
+-   detected_lua=$($1 -e 'print(_VERSION:match(" (5%.[1234])$"))' 2> /dev/null)
++   detected_lua=$($1 -e 'print(_VERSION:match(" (5%.[12345])$"))' 2> /dev/null)
+    if [ "$detected_lua" != "nil" ]
+    then
+       if [ "$LUA_VERSION_SET" != "yes" ]
+@@ -258,7 +258,7 @@ do
+       [ -n "$value" ] || die "Missing value in flag $key."
+       LUA_VERSION="$value"
+       case "$LUA_VERSION" in
+-      5.1|5.2|5.3|5.4) ;;
++      5.1|5.2|5.3|5.4|5.5) ;;
+       *) die "Invalid Lua version in flag $key."
+       esac
+       LUA_VERSION_SET=yes
+@@ -362,8 +362,11 @@ case "$LUA_VERSION" in
+ 5.4)
+    names="lua5.4 lua54 lua-5.4 lua-54 lua"
+    ;;
++5.5)
++   names="lua5.5 lua55 lua-5.5 lua-55 lua"
++   ;;
+ *)
+-   names="lua5.4 lua54 lua-5.4 lua-54 lua5.3 lua53 lua-5.3 lua-53 lua5.2 lua52 lua-5.2 lua-52 lua5.1 lua51 lua-5.1 lua-51 luajit lua"
++   names="lua5.5 lua55 lua-5.5 lua-55 lua5.4 lua54 lua-5.4 lua-54 lua5.3 lua53 lua-5.3 lua-53 lua5.2 lua52 lua-5.2 lua-52 lua5.1 lua51 lua-5.1 lua-51 luajit lua"
+    ;;
+ esac
+ 
+@@ -438,7 +441,12 @@ check_incdir() {
+    do
+       if [ -f "$lua_h" ]
+       then
+-         grep "LUA_VERSION_NUM.*$LUA_VERSION" "$lua_h" > /dev/null 2> /dev/null && return
++         if [ "$LUA_VERSION" = "5.5" ]
++         then
++            grep "LUA_VERSION_MINOR_N.*5" "$lua_h" > /dev/null 2> /dev/null && return
++         else
++            grep "LUA_VERSION_NUM.*$LUA_VERSION" "$lua_h" > /dev/null 2> /dev/null && return
++         fi
+       fi
+       tried="$tried $lua_h"
+    done
+diff --git a/spec/init_spec.lua b/spec/init_spec.lua
+index 88bd23a55..6cc0dd909 100644
+--- a/spec/init_spec.lua
++++ b/spec/init_spec.lua
+@@ -153,13 +153,13 @@ describe("luarocks init #integration", function()
+          lfs.mkdir(myproject)
+          lfs.chdir(myproject)
+ 
+-         assert(run.luarocks("init --lua-versions=5.1,5.2,5.3,5.4"))
++         assert(run.luarocks("init --lua-versions=5.1,5.2,5.3,5.4,5.5"))
+          local rockspec_name = myproject .. "/myproject-dev-1.rockspec"
+          assert.truthy(lfs.attributes(rockspec_name))
+          local fd = assert(io.open(rockspec_name, "rb"))
+          local data = fd:read("*a")
+          fd:close()
+-         assert.truthy(data:find("lua >= 5.1, < 5.5", 1, true))
++         assert.truthy(data:find("lua >= 5.1, < 5.6", 1, true))
+       end, finally)
+    end)
+ 
+diff --git a/src/luarocks/cmd/write_rockspec.lua b/src/luarocks/cmd/write_rockspec.lua
+index b84c28037..efcb59b4f 100644
+--- a/src/luarocks/cmd/write_rockspec.lua
++++ b/src/luarocks/cmd/write_rockspec.lua
+@@ -28,12 +28,17 @@ local lua_versions = {
+    "5.2",
+    "5.3",
+    "5.4",
++   "5.5",
+    "5.1,5.2",
+    "5.2,5.3",
+    "5.3,5.4",
++   "5.4,5.5",
+    "5.1,5.2,5.3",
+    "5.2,5.3,5.4",
++   "5.3,5.4,5,5",
+    "5.1,5.2,5.3,5.4",
++   "5.2,5.3,5.4,5.5",
++   "5.1,5.2,5.3,5.4,5.5",
+ }
+ 
+ function write_rockspec.cmd_options(parser)
+@@ -110,12 +115,17 @@ local lua_version_dep = {
+    ["5.2"] = "lua ~> 5.2",
+    ["5.3"] = "lua ~> 5.3",
+    ["5.4"] = "lua ~> 5.4",
++   ["5.5"] = "lua ~> 5.5",
+    ["5.1,5.2"] = "lua >= 5.1, < 5.3",
+    ["5.2,5.3"] = "lua >= 5.2, < 5.4",
+    ["5.3,5.4"] = "lua >= 5.3, < 5.5",
++   ["5.4,5.5"] = "lua >= 5.4, < 5.6",
+    ["5.1,5.2,5.3"] = "lua >= 5.1, < 5.4",
+    ["5.2,5.3,5.4"] = "lua >= 5.2, < 5.5",
++   ["5.3,5.4,5.5"] = "lua >= 5.3, < 5.6",
+    ["5.1,5.2,5.3,5.4"] = "lua >= 5.1, < 5.5",
++   ["5.2,5.3,5.4,5.5"] = "lua >= 5.2, < 5.6",
++   ["5.1,5.2,5.3,5.4,5,5"] = "lua >= 5.1, < 5.6",
+ }
+ 
+ local simple_scm_protocols = {
+diff --git a/src/luarocks/cmd/write_rockspec.tl b/src/luarocks/cmd/write_rockspec.tl
+index 7354a6833..3a20adc27 100644
+--- a/src/luarocks/cmd/write_rockspec.tl
++++ b/src/luarocks/cmd/write_rockspec.tl
+@@ -28,12 +28,17 @@ local lua_versions = {
+    "5.2",
+    "5.3",
+    "5.4",
++   "5.5",
+    "5.1,5.2",
+    "5.2,5.3",
+    "5.3,5.4",
++   "5.4,5.5",
+    "5.1,5.2,5.3",
+    "5.2,5.3,5.4",
+-   "5.1,5.2,5.3,5.4"
++   "5.3,5.4,5,5",
++   "5.1,5.2,5.3,5.4",
++   "5.2,5.3,5.4,5.5",
++   "5.1,5.2,5.3,5.4,5.5",
+ }
+ 
+ function write_rockspec.cmd_options(parser: Parser)
+@@ -110,12 +115,17 @@ local lua_version_dep = {
+    ["5.2"] = "lua ~> 5.2",
+    ["5.3"] = "lua ~> 5.3",
+    ["5.4"] = "lua ~> 5.4",
++   ["5.5"] = "lua ~> 5.5",
+    ["5.1,5.2"] = "lua >= 5.1, < 5.3",
+    ["5.2,5.3"] = "lua >= 5.2, < 5.4",
+    ["5.3,5.4"] = "lua >= 5.3, < 5.5",
++   ["5.4,5.5"] = "lua >= 5.4, < 5.6",
+    ["5.1,5.2,5.3"] = "lua >= 5.1, < 5.4",
+    ["5.2,5.3,5.4"] = "lua >= 5.2, < 5.5",
++   ["5.3,5.4,5.5"] = "lua >= 5.3, < 5.6",
+    ["5.1,5.2,5.3,5.4"] = "lua >= 5.1, < 5.5",
++   ["5.2,5.3,5.4,5.5"] = "lua >= 5.2, < 5.6",
++   ["5.1,5.2,5.3,5.4,5,5"] = "lua >= 5.1, < 5.6",
+ }
+ 
+ local simple_scm_protocols = {
+diff --git a/src/luarocks/core/util.lua b/src/luarocks/core/util.lua
+index a6ff0fcb6..40ba213d5 100644
+--- a/src/luarocks/core/util.lua
++++ b/src/luarocks/core/util.lua
+@@ -96,7 +96,7 @@ function util.show_table(t, tname, top_indent)
+             else
+                cart = cart .. " = {\n"
+                for k, v in pairs(value) do
+-                  k = basic_serialize(k)
++                  local k = basic_serialize(k)
+                   local fname = ("%s[%s]"):format(name, k)
+                   field = ("[%s]"):format(k)
+ 
+diff --git a/src/luarocks/core/util.tl b/src/luarocks/core/util.tl
+index b1bbea058..1a6fefcaa 100644
+--- a/src/luarocks/core/util.tl
++++ b/src/luarocks/core/util.tl
+@@ -96,7 +96,7 @@ function util.show_table(t: {any:any}, tname: string, top_indent: string): strin
+             else
+                cart = cart .. " = {\n"
+                for k, v in pairs(value) do
+-                  k = basic_serialize(k)
++                  local k = basic_serialize(k)
+                   local fname = ("%s[%s]"):format(name, k)
+                   field = ("[%s]"):format(k)
+                   -- three spaces between levels
+diff --git a/src/luarocks/deps.lua b/src/luarocks/deps.lua
+index 13b531f60..3eded47a1 100644
+--- a/src/luarocks/deps.lua
++++ b/src/luarocks/deps.lua
+@@ -713,7 +713,11 @@ local function lua_h_exists(d, luaver)
+    if fd then
+       local data = fd:read("*a")
+       fd:close()
+-      if data:match("LUA_VERSION_NUM%s*" .. tostring(luanum)) then
++      if major == "5" and minor == "5" then
++         if data:match("LUA_VERSION_MINOR_N%s5") and data:match("LUA_VERSION_MAJOR_N%s5") then
++            return d ~= nil
++         end
++      elseif data:match("LUA_VERSION_NUM%s*" .. tostring(luanum)) then
+          return d ~= nil
+       end
+       return nil, "Lua header lua.h found at " .. d .. " does not match Lua version " .. luaver .. ". You can use `luarocks config variables.LUA_INCDIR <path>` to set the correct location.", "dependency", 2
+diff --git a/src/luarocks/deps.tl b/src/luarocks/deps.tl
+index 98fad54de..859803478 100644
+--- a/src/luarocks/deps.tl
++++ b/src/luarocks/deps.tl
+@@ -713,7 +713,11 @@ local function lua_h_exists(d: string, luaver: string): boolean, string, string,
+    if fd then
+       local data = fd:read("*a")
+       fd:close()
+-      if data:match("LUA_VERSION_NUM%s*" .. tostring(luanum)) then
++      if major == "5" and minor == "5" then
++         if data:match("LUA_VERSION_MINOR_N%s5") and data:match("LUA_VERSION_MAJOR_N%s5") then
++            return d ~= nil
++         end
++      elseif data:match("LUA_VERSION_NUM%s*" .. tostring(luanum)) then
+          return d ~= nil
+       end
+       return nil, "Lua header lua.h found at " .. d .. " does not match Lua version " .. luaver .. ". You can use `luarocks config variables.LUA_INCDIR <path>` to set the correct location.", "dependency", 2
+diff --git a/src/luarocks/fs.lua b/src/luarocks/fs.lua
+index 8785e0813..e1cdcb48b 100644
+--- a/src/luarocks/fs.lua
++++ b/src/luarocks/fs.lua
+@@ -62,6 +62,9 @@ do
+    local function load_fns(module_name, inits)
+       local ok, fs_table = pcall(require, module_name)
+       if not ok or not type(fs_table) == "table" then
++         if module_name == "luarocks.fs.lua" then
++            require(module_name) -- do not ignore error
++         end
+          return
+       end
+ 
+diff --git a/src/luarocks/fs/lua.lua b/src/luarocks/fs/lua.lua
+index 0f1ee55e7..45324c77e 100644
+--- a/src/luarocks/fs/lua.lua
++++ b/src/luarocks/fs/lua.lua
+@@ -213,6 +213,7 @@ function fs_lua.modules(at)
+    local path = package.path:sub(-1, -1) == ";" and package.path or package.path .. ";"
+    local paths = {}
+    for location in path:gmatch("(.-);") do
++      local location = location
+       if location:lower() == "?.lua" then
+          location = "./?.lua"
+       end
+diff --git a/src/luarocks/tools/patch.lua b/src/luarocks/tools/patch.lua
+index d1575cb01..5b00e9b1c 100644
+--- a/src/luarocks/tools/patch.lua
++++ b/src/luarocks/tools/patch.lua
+@@ -188,6 +188,7 @@ function patch.read_patch(filename, data)
+    local lineno = 0
+ 
+    for line in file_lines(fp) do
++      local line = line
+       lineno = lineno + 1
+       if state == 'header' then
+          if startswith(line, "--- ") then
+diff --git a/src/luarocks/tools/patch.tl b/src/luarocks/tools/patch.tl
+index 553964e31..2cfd38410 100644
+--- a/src/luarocks/tools/patch.tl
++++ b/src/luarocks/tools/patch.tl
+@@ -188,6 +188,7 @@ function patch.read_patch(filename: string, data: string): Files, boolean
+   local lineno = 0
+ 
+   for line in file_lines(fp) do
++    local line = line
+     lineno = lineno + 1
+     if state == 'header' then
+       if startswith(line, "--- ") then
+diff --git a/src/luarocks/util.lua b/src/luarocks/util.lua
+index ffa53b09d..b35c63ce2 100644
+--- a/src/luarocks/util.lua
++++ b/src/luarocks/util.lua
+@@ -160,7 +160,7 @@ function util.variable_substitutions(tbl, vars)
+ end
+ 
+ function util.lua_versions(sort)
+-   local versions = { "5.1", "5.2", "5.3", "5.4" }
++   local versions = { "5.1", "5.2", "5.3", "5.4", "5.5" }
+    local i = 0
+    if sort == "descending" then
+       i = #versions + 1
+@@ -286,7 +286,7 @@ local function collect_rockspecs(versions, paths, unnamed_paths, subdir)
+    local vers = require("luarocks.core.vers")
+    if fs.is_dir(subdir) then
+       for file in fs.dir(subdir) do
+-         file = dir.path(subdir, file)
++         local file = dir.path(subdir, file)
+ 
+          if file:match("rockspec$") and fs.is_file(file) then
+             local rock, version = path.parse_name(file)
+@@ -550,7 +550,7 @@ function util.get_rocks_provided(rockspec)
+       rocks_provided["bit32"] = lv .. "-1"
+    end
+ 
+-   if lv == "5.3" or lv == "5.4" then
++   if lv == "5.3" or lv == "5.4" or lv == "5.5" then
+       rocks_provided["utf8"] = lv .. "-1"
+    end
+ 
+diff --git a/src/luarocks/util.tl b/src/luarocks/util.tl
+index b68883e53..f2fb5a5ae 100644
+--- a/src/luarocks/util.tl
++++ b/src/luarocks/util.tl
+@@ -160,7 +160,7 @@ function util.variable_substitutions<K>(tbl: {K: string}, vars: {string: string}
+ end
+ 
+ function util.lua_versions(sort?: string): function(): string
+-   local versions = { "5.1", "5.2", "5.3", "5.4" }
++   local versions = { "5.1", "5.2", "5.3", "5.4", "5.5" }
+    local i = 0
+    if sort == "descending" then
+       i = #versions + 1
+@@ -286,7 +286,7 @@ local function collect_rockspecs(versions: {string: string}, paths: {string: str
+    local vers = require("luarocks.core.vers")
+    if fs.is_dir(subdir) then
+       for file in fs.dir(subdir) do
+-         file = dir.path(subdir, file)
++         local file = dir.path(subdir, file)
+ 
+          if file:match("rockspec$") and fs.is_file(file) then
+             local rock, version = path.parse_name(file)
+@@ -550,7 +550,7 @@ function util.get_rocks_provided(rockspec?: Rockspec): {string: string}
+       rocks_provided["bit32"] = lv.."-1"
+    end
+ 
+-   if lv == "5.3" or lv == "5.4" then
++   if lv == "5.3" or lv == "5.4" or lv == "5.5" then
+       rocks_provided["utf8"] = lv.."-1"
+    end
+ 
