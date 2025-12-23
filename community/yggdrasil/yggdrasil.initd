@@ -15,3 +15,8 @@ depend() {
 	after firewall
 	before radvd
 }
+
+start_pre() {
+	mkdir -p "$yggdrasil_dir"
+	chown yggdrasil:yggdrasil "$yggdrasil_dir"
+}
