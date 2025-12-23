@@ -1,10 +1,10 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
-_luaversions="5.1 5.2 5.3"
+_luaversions="5.1 5.2 5.3 5.4 5.5"
 pkgname=lua-lunix
 _pkgname=lunix
 pkgver=20190403
-pkgrel=0
+pkgrel=1
 pkgdesc="Comprehensive Unix API Module for Lua"
 url="https://github.com/wahern/lunix"
 arch="all"

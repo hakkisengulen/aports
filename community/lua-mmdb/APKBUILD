@@ -5,7 +5,7 @@ _rockname=mmdblua
 # Keep in sync with project's submodule.
 _maxmind_gitrev=f4149c9fb5897f8dd40946ed5f70768033b4f571
 pkgver=0.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Maxmind database parser for lua"
 url="https://github.com/daurnimator/mmdblua"
 arch="noarch"
@@ -17,7 +17,7 @@ source="https://github.com/daurnimator/mmdblua/archive/v$pkgver/lua-mmdb-$pkgver
 	"
 builddir="$srcdir/$_rockname-$pkgver"
 
-_luaversions="5.1 5.2 5.3"
+_luaversions="5.1 5.2 5.3 5.4 5.5"
 for _v in $_luaversions; do
 	subpackages="$subpackages lua$_v-${pkgname#lua-}:_subpackage"
 	checkdepends="$checkdepends lua$_v lua$_v-busted"

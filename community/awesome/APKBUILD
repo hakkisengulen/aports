@@ -2,9 +2,9 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=awesome
 pkgver=4.3_git20250517
-pkgrel=0
+pkgrel=1
 _commitid=f009815cb75139acf4d8ba3c1090bf2844d13f4c
-_luaver="5.4"
+_luaver="5.5"
 pkgdesc="lua-configurable window manager framework"
 url="https://awesomewm.org/"
 arch="all"
