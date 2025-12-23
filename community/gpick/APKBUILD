@@ -3,12 +3,12 @@
 maintainer="mio <miyopan@e.email>"
 pkgname=gpick
 pkgver=0.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Advanced color picker written in C++ using GTK+ toolkit"
 url="https://gpick.org"
 arch="all"
 license="BSD-3-Clause"
-_luaver=5.4
+_luaver=5.5
 makedepends="
 	boost1.84-dev
 	cmake

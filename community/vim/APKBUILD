@@ -5,13 +5,13 @@
 maintainer="Celeste <cielesti@protonmail.com>"
 pkgname=vim
 pkgver=9.1.2006
-pkgrel=0
+pkgrel=1
 pkgdesc="Improved vi-style text editor"
 url="https://www.vim.org/"
 arch="all"
 license="Vim"
 options="!check"  # some tests are failing
-_luaver=5.4
+_luaver=5.5
 makedepends="
 	lua$_luaver-dev
 	ncurses-dev

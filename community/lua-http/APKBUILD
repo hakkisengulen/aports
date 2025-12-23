@@ -2,7 +2,7 @@
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=lua-http
 pkgver=0.4
-pkgrel=2
+pkgrel=3
 pkgdesc="HTTP Library for Lua that supports HTTP(S) 1.0, 1.1 and 2.0"
 url="https://github.com/daurnimator/lua-http"
 arch="noarch"
@@ -28,7 +28,7 @@ case "$CARCH" in
 	aarch64|arm*|ppc64le|riscv64|loongarch64) options="!check";;
 esac
 
-_luaversions="5.1 5.2 5.3"
+_luaversions="5.1 5.2 5.3 5.4 5.5"
 for _v in $_luaversions; do
 	checkdepends="$checkdepends lua$_v lua$_v-busted"
 	subpackages="$subpackages lua$_v-${pkgname#lua-}:_subpackage"

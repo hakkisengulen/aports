@@ -3,14 +3,14 @@
 maintainer="mio <miyopan@e.email>"
 pkgname=xournalpp
 pkgver=1.3.1
-pkgrel=0
+pkgrel=1
 pkgdesc="Handwriting notetaking software with PDF annotation support"
 url="https://github.com/xournalpp/xournalpp"
 arch="all"
 license="GPL-2.0-or-later"
 depends="adwaita-icon-theme"
 _gtestver=1.16.0
-_luaver=5.4
+_luaver=5.5
 makedepends="
 	cmake
 	glib-dev
