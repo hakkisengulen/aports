@@ -1,0 +1,15 @@
+--- a/libr/arch/p/java/plugin.c
++++ b/libr/arch/p/java/plugin.c
+@@ -2,9 +2,9 @@
+ 
+ #include <r_arch.h>
+ 
+-#include "../../../shlr/java/ops.h"
+-#include "../../../shlr/java/code.h"
+-#include "../../../shlr/java/class.h"
++#include "../../../../shlr/java/ops.h"
++#include "../../../../shlr/java/code.h"
++#include "../../../../shlr/java/class.h"
+ 
+ #define DO_THE_DBG 0
+ #define IFDBG  if (DO_THE_DBG)

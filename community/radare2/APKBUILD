@@ -6,9 +6,7 @@
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=radare2
 pkgver=6.0.7
-pkgrel=0
-_sdbver=2.2.4 # subprojects/sdb.mk
-_qjsgit=6a9fe9af5ca0bf7c49ae697edef44864272317d1 # subprojects/qjs.mk
+pkgrel=1
 pkgdesc="Opensource, crossplatform reverse engineering framework"
 url="https://www.radare.org/"
 arch="all"
@@ -21,6 +19,9 @@ makedepends="
 	linux-headers
 	lz4-dev
 	meson
+	quickjs-ng-dev
+	sdb
+	sdb-dev
 	xxhash-dev
 	zlib-dev
 	"
@@ -32,8 +33,9 @@ subpackages="
 	$pkgname-zsh-completion:zshcomp:noarch
 	"
 source="$pkgname-$pkgver.tar.gz::https://github.com/radareorg/radare2/archive/$pkgver.tar.gz
-	radare-sdb-$_sdbver.tar.gz::https://github.com/radareorg/sdb/archive/$_sdbver.tar.gz
-	https://github.com/quickjs-ng/quickjs/archive/$_qjsgit/quickjs-$_qjsgit.tar.gz
+	fix-include-path.patch
+	use-system-quickjs-ng.patch
+	use-system-sdb.patch
 	"
 
 # secfixes:
@@ -116,15 +118,6 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/radareorg/radare2/archive/$p
 #     - CVE-2019-12802
 #     - CVE-2019-12790
 
-prepare() {
-	default_prepare
-
-	mv "$srcdir"/sdb-"$_sdbver" "$builddir"/subprojects/sdb
-	mv "$srcdir"/quickjs-"$_qjsgit" "$builddir"/subprojects/qjs
-	mv "$builddir"/subprojects/packagefiles/qjs/meson.build \
-		"$builddir"/subprojects/qjs/meson.build
-}
-
 build() {
 	local _disable_debugger=
 	if [ "$CARCH" = "s390x" ]; then
@@ -166,6 +159,7 @@ package() {
 
 sha512sums="
 6919c91a2324a74ea086dd846c646ad4cb5f61f408965edee6f5f4d9930f8f1c66322aac8aa32add65cc38ee42c37a967062fb80577214a1d1ee1794badff8c1  radare2-6.0.7.tar.gz
-388bf72385f1f4dcf61b3157f2fb0905375204b542b357935324e33ca045e804a3a438724eec55fc077857f2f7a5736229925fbf93ae68c1d5003070a6c3291b  radare-sdb-2.2.4.tar.gz
-f3a2c20a4b380365f5ec2a038959df5c46f11ef3f33cd3f8aea4fc7a3281603248b3a25b4c2200f52af0ff24f2045124c1f3169dffdfb1c96ce64e62f62e5fe4  quickjs-6a9fe9af5ca0bf7c49ae697edef44864272317d1.tar.gz
+091b66be5c4738f879a7f17a0b394bcd96fb737327ad902537659be3a9d9a74c88eafea728d9c6814238695151360ba278e18d76c91c9dbb493e14c4a24a3d89  fix-include-path.patch
+b54257f281aee75789d22f8cfe152ac337c0f573ee823536c52cc45aac8fcb5c5b0a778d1c5b683c7f42ed463e0deaa802ce8e14d83ff7f64d41665de0789873  use-system-quickjs-ng.patch
+7ab2bd14a49b4e1dc1e0382356f6d464a936cb6b173e91d10b8f8bf19e67b684b944486152fa5f256a0a797c6ce8c829be53e2fe5a531b18c0484aa1c9614779  use-system-sdb.patch
 "
