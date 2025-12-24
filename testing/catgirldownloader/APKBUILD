@@ -1,0 +1,29 @@
+# Maintainer: Zloxtera <loxetra@duck.com>
+pkgname=catgirldownloader
+pkgver=0.3.0
+pkgrel=0
+pkgdesc="A very useful program to download catgirl images"
+url="https://github.com/NyarchLinux/catgirldownloader"
+arch="noarch"
+license="GPL-3.0-or-later"
+depends="py3-gobject3 py3-requests libadwaita gtk4.0"
+makedepends="meson"
+builddir="./CatgirlDownloader-$pkgver"
+source="$pkgname-$pkgver.tar.gz::https://github.com/NyarchLinux/catgirldownloader/archive/refs/tags/$pkgver.tar.gz"
+sha512sums="
+2ae071e862c055cd813afa6666d233c603b70e11cafae250ccdd293926bb086254f61c40ba9a6bb445379865e601fd7c0145224b26b81a657b72b72b0e8973e0  $pkgname-$pkgver.tar.gz
+"
+
+build() {
+   	abuild-meson \
+		. build
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir="$pkgdir"
+}
+
+check() {
+	meson test -C build
+}
