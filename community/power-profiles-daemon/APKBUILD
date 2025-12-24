@@ -13,6 +13,7 @@ depends="
 	glib
 	py3-gobject3
 	"
+subpackages="$pkgname-openrc"
 makedepends="
 	glib-dev
 	libgudev-dev
@@ -27,6 +28,7 @@ checkdepends="
 subpackages="$pkgname-systemd"
 source="https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/archive/$pkgver/power-profiles-daemon-$pkgver.tar.gz
 	0001-dbus-no-systemd.patch
+	power-profiles-daemon.initd
 	"
 
 build() {
@@ -44,9 +46,11 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+	install -Dm755 "$srcdir"/power-profiles-daemon.initd "$pkgdir"/etc/init.d/power-profiles-daemon
 }
 
 sha512sums="
 5ed70c5db9ee7337564594603635927e9bb78102f706c38db4960d28633a95abab15bf321703b7891243669736455259b7ab5b7d4d323265970dc29217434b6a  power-profiles-daemon-0.30.tar.gz
 62dcec5d54b9014d16ec74448782beee656d4736c24e69c6a2111c92f895ee6869311e4f7e72a679226485374db14274d6e2ad54e62103b29c3301d6840d8891  0001-dbus-no-systemd.patch
+d0ba7b872f7d5357c46e628b3ca1fdd3620427ae5534537edf618fefa1ef39ab579ff2436b26660b27810a8a45a9675fc7019623daa9fbfaa7abe6b4811a55aa  power-profiles-daemon.initd
 "
