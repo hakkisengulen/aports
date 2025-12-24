@@ -4,7 +4,7 @@ pkgname=cosmic-session
 pkgver=1.0.0
 _upstreamver="${pkgver/_beta/-beta.}"
 _upstreamver="${_upstreamver/_p/.}"
-pkgrel=0
+pkgrel=1
 pkgdesc="Session manager for the COSMIC Desktop Environment"
 url="https://github.com/pop-os/cosmic-session"
 # riscv64: too slow to build
@@ -52,6 +52,7 @@ prepare() {
 }
 
 build() {
+	export CARGO_FEATURE_AUTOSTART=1
 	just build
 }
 
