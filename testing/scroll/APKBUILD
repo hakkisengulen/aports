@@ -1,0 +1,137 @@
+# Maintainer: Roadroller01 <RoadRolle01@proton.me>
+pkgname=scroll
+pkgver=1.12.4
+pkgrel=0
+pkgdesc="Sway fork with a PaperWM layout like niri or hyprscroller"
+url="https://github.com/dawsers/scroll/"
+license="MIT"
+arch="all"
+# The second block is for the included wlroots.
+makedepends="
+	basu-dev
+	cairo-dev
+	eudev-dev
+	gdk-pixbuf-dev
+	json-c-dev
+	libcap-utils
+	libevdev-dev
+	libinput-dev
+	libxkbcommon-dev
+	linux-pam-dev
+	lua5.4-dev
+	meson
+	ninja
+	pango-dev
+	pcre2-dev
+	scdoc
+	wayland-dev
+	wayland-protocols
+
+
+	eudev-dev
+	glslang-dev
+	hwdata-dev
+	libcap-dev
+	libdisplay-info-dev
+	libinput-dev
+	libseat-dev
+	libliftoff-dev
+	libxcb-dev
+	libxkbcommon-dev
+	lcms2-dev
+	mesa-dev
+	meson
+	ninja
+	pixman-dev
+	vulkan-loader-dev
+	wayland-dev
+	wayland-protocols
+	xcb-util-image-dev
+	xcb-util-renderutil-dev
+	xcb-util-wm-dev
+	xkeyboard-config-dev
+	xwayland-dev
+	"
+subpackages="
+	$pkgname-dbg
+	$pkgname-doc
+	$pkgname-openrc
+	$pkgname-wallpapers::noarch
+	$pkgname-bash-completion
+	$pkgname-zsh-completion
+	$pkgname-fish-completion
+	$pkgname-portalsconf::noarch
+	scrollbar
+	scrollnag
+	"
+source="https://github.com/dawsers/scroll/archive/$pkgver/scroll-$pkgver.tar.gz
+	scroll-portals.conf
+	scroll.desktop
+	remove-aports-git-version.patch
+	scroll.initd
+	"
+install="$pkgname-portalsconf.pre-install $pkgname-portalsconf.pre-upgrade"
+options="setcap !check" # no test suite
+
+build() {
+	export PKG_CONFIG_PATH="$PWD/pkgconfig:$PKG_CONFIG_PATH"
+	mkdir -p pkgconfig
+	ln -s /usr/lib/pkgconfig/lua5.4.pc pkgconfig/lua.pc
+
+	abuild-meson \
+		-Db_lto=true \
+		-Dsd-bus-provider=basu \
+		. output
+	meson compile -C output
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+
+	# for setting SCHED_RR scheduling policy
+	# before starting the Wayland server
+	setcap cap_sys_nice=+ep "$pkgdir"/usr/bin/scroll
+
+	install -D -m644 "$srcdir"/scroll.desktop \
+		-t "$pkgdir"/usr/share/wayland-sessions/
+
+	install -Dm755 "$srcdir"/scroll.initd "$pkgdir"/etc/user/init.d/scroll
+}
+
+portalsconf() {
+	pkgdesc="xdg-desktop-portal configuration of compatible portals for Sway/Scroll"
+	install_if="$pkgname=$pkgver-r$pkgrel xdg-desktop-portal>=1.17.0"
+
+	install -Dm644 "$srcdir"/scroll-portals.conf \
+		-t "$subpkgdir"/usr/share/xdg-desktop-portal/
+}
+
+wallpapers() {
+	pkgdesc="Wallpapers for Scroll"
+	license="CC0-1.0"
+	install_if="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/share/backgrounds
+}
+
+scrollbar() {
+	pkgdesc="Standard bar for Scroll"
+	install_if="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/bin/scrollbar
+}
+
+scrollnag() {
+	pkgdesc="CLI to show a warning or error message with buttons in Scroll"
+	install_if="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/bin/scrollnag
+}
+
+sha512sums="
+f380129cef6de980b0bda7961cf13683edfee07fdc87d9c28be95fa75811f6a8b709017d95df4ddbd3e98da9bef39d4a4136120f386bfb43af53b6449504c8fa  scroll-1.12.4.tar.gz
+c10862928d839a5a8a3a8c235ab9df58b0ffb111b7a0b11e9110b39169ac37de6e7eb1d945ec3611fb213ba159f0e47afd97085faa6ee8238e4d06fed0d74d70  scroll-portals.conf
+0484467f536f385625134a0fb675b59eafc7ff35251c6129fd6df07010187cf88bd6cb0db0fbb6675b538d737bb235eb00e549e624796d86e9505b2cd467273b  scroll.desktop
+7f7358beb6b77a933c6c38dc45bdea447a151dc59dfb5ac7c12219240363f8334cc6a9200845a4612f241e05833e76d71a69db7df64e600a893bca46ddd37e64  remove-aports-git-version.patch
+d76f9ac5308d9c900832d14f5143ea3d3c30a76fe8dcda1c79013824211830c70a11609b5d25ce741d05cca76e5f81a7c4e3dc6687f610d23de7b6ef3aeb68d5  scroll.initd
+"
