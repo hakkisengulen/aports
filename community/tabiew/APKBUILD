@@ -1,6 +1,6 @@
 # Maintainer: Maarten van Gompel <proycon@anaproy.nl>
 pkgname=tabiew
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=0
 pkgdesc="A lightweight TUI application to view and query tabular data files, such as CSV, TSV, or parquet."
 url="https://github.com/shshemi/tabiew"
@@ -27,5 +27,5 @@ package() {
 }
 
 sha512sums="
-1838f4cef328987bdd4879ef0815e7771c35b4a94f337a5b7670a2d080f05e24021edaea3921fc378984a6f395ad4e8bd1084c42a049224a97276507fe7f5b99  tabiew-0.11.0.tar.gz
+dc54cfd71317892812bfdda508f6f4cc7e688d00a1e896bc6e6bd462d69856bab22b17a32c87edc1e5401f8d2a3e5e6d77a6c4f1109130676b3654061ea0b661  tabiew-0.11.1.tar.gz
 "
