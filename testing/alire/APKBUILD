@@ -1,0 +1,52 @@
+# Maintainer: Daniel Aloor <dannialoor@proton.me>
+maintainer="Daniel Aloor <dannialoor@proton.me>"
+pkgname=alire
+pkgver=2.1.0
+pkgrel=0
+pkgdesc="A sandbox package manager for the Ada language"
+url="https://github.com/alire-project/alire"
+license="GPL-3.0"
+arch="x86_64"
+makedepends="gcc-gnat git gprbuild python3-dev tar"
+checkdepends="gcc-gnat gprbuild linux-headers python3 py3-pip"
+giturl="https://github.com/alire-project/alire.git"
+source="fix-distribution-unknown-string.patch"
+
+prepare() {
+	mkdir -p "$srcdir"
+	cd "$srcdir"
+
+	if ! [ -d "$pkgname-$pkgver" ]; then
+		git clone "$giturl" "$pkgname-$pkgver"
+		cd "$pkgname-$pkgver"
+	else
+		cd "$pkgname-$pkgver"
+		git fetch
+	fi
+
+	git checkout "v$pkgver"
+	git submodule update --init --recursive
+
+	default_prepare
+}
+
+build() {
+	ALIRE_OS=linux gprbuild -j0 -p -P alr_env
+}
+
+check() {
+	cd testsuite
+	python3 -m venv alire_test
+	. alire_test/bin/activate
+	pip3 install -r requirements.txt
+	PATH="$PATH:$builddir/bin" ./run.py
+	deactivate
+}
+
+package() {
+	install -Dm755 bin/alr "$pkgdir/usr/bin/alr"
+}
+
+sha512sums="
+f131951c7b5d0d7bd65298cb0becc30044c60da1957fd9807febbcf0981a51de8b21054592a1ab8c4898ddfd9cc6baf34b79c9744e82a0c50d2e8e82d3416977  fix-distribution-unknown-string.patch
+"
