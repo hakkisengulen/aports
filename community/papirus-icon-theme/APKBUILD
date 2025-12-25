@@ -1,7 +1,7 @@
 # Contributor: David Demelier <markand@malikania.fr>
 # Maintainer: David Demelier <markand@malikania.fr>
 pkgname=papirus-icon-theme
-pkgver=20250201
+pkgver=20250501
 pkgrel=0
 pkgdesc="papirus icon theme"
 options="!check"
