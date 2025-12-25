@@ -3,7 +3,7 @@
 # Maintainer: wener <wenermail@gmail.com>
 pkgname=grpc
 pkgver=1.76.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The C based gRPC"
 url="https://grpc.io/"
 arch="all"
@@ -21,6 +21,7 @@ _pythondepends="
 	py3-gpep517
 	py3-setuptools
 	py3-protobuf
+	py3-typing-extensions
 	"
 makedepends="
 	abseil-cpp-dev
