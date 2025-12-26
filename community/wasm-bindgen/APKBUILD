@@ -1,23 +1,21 @@
 # Maintainer: kpcyrd <git@rxv.cc>
 pkgname=wasm-bindgen
-pkgver=0.2.104
+pkgver=0.2.105
 pkgrel=0
 pkgdesc="Interoperating JS and Rust code"
 url="https://github.com/rustwasm/wasm-bindgen"
 arch="all"
 license="Apache-2.0"
 depends="cargo nodejs rust-wasm"
-makedepends="
-	cargo-auditable
-	"
+makedepends="cargo-auditable"
 source="https://github.com/rustwasm/wasm-bindgen/archive/refs/tags/$pkgver/wasm-bindgen-$pkgver.tar.gz
-	Cargo-$pkgver.lock::https://gitlab.archlinux.org/archlinux/packaging/packages/wasm-bindgen/-/raw/$pkgver-1/Cargo.lock
+	Cargo.lock
 	"
-options="net !check" # most tests fail outside of x86_64
+options="net"
 
 prepare() {
 	# https://github.com/rustwasm/wasm-bindgen/issues/1819
-	cp "$srcdir/Cargo-$pkgver.lock" Cargo.lock
+	cp "$srcdir"/Cargo.lock .
 
 	default_prepare
 
@@ -42,6 +40,6 @@ package() {
 }
 
 sha512sums="
-d83608330f83aa86b5525627af8a8dd0fe25b8340301790ba0cb1af250a025ad16cd1d633922f0c7cbd1c35baa54abd3a5cda5512c8d8bdaadbc96d0334854c2  wasm-bindgen-0.2.104.tar.gz
-73764ed1f090a22eb3a8305ec315f43f1525a53747d843fe44c908c500c2218a8cded65429ab0ed9fca42f9373bf36b35ac80de49afb2683ddf032b485853d0a  Cargo-0.2.104.lock
+7b90d69d5255816f3651cbd6181d64f9edb2e26d013df9879927942b7f398b32d59eb760058c8a3db41844f856bff5c89d9cee39481366541b53336c7b830a85  wasm-bindgen-0.2.105.tar.gz
+2c96d2f4aa8a17668ab3952e8258a39c3c2d9934de1c85228aaa6951d900d7804c9d52e3619c70d4b8185df809bd6b2a03b883cb9692a024e8828d5b961ee824  Cargo.lock
 "
