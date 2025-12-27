@@ -2,7 +2,7 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=py3-pytest
 pkgver=9.0.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Python3 testing library"
 url="https://docs.pytest.org/en/latest/"
 arch="noarch"
@@ -11,13 +11,13 @@ depends="
 	py3-iniconfig
 	py3-packaging
 	py3-pluggy
-	py3-py
 	py3-pygments
 	"
 makedepends="py3-gpep517 py3-setuptools_scm py3-wheel"
-checkdepends="bash py3-hypothesis py3-virtualenv py3-xmlschema"
+checkdepends="bash py3-hypothesis py3-attrs py3-xmlschema"
 subpackages="$pkgname-pyc"
 source="https://files.pythonhosted.org/packages/source/p/pytest/pytest-$pkgver.tar.gz
+	py-optional.patch
 	"
 builddir="$srcdir/pytest-$pkgver"
 options="!check" # causes bootstrapping issues because of checkdepends
@@ -48,11 +48,9 @@ package() {
 
 	python3 -m installer -d "$pkgdir" \
 		.dist/pytest*.whl
-
-	# remove shim for pylib, since we depend on py3-py anyway
-	rm -f "$pkgdir"/usr/lib/python3*/site-packages/py.py
 }
 
 sha512sums="
 4f8177b30e39a644763d3e37a78d28d2e8b40e47a834862096571255279adfde22278d27801e36e366cc49e7ab59c38a0f4597b9f5b4c3e45912bd046ef214c9  pytest-9.0.2.tar.gz
+4bf914641fc73a709117c3336161fa7abf9e4c314d0bb4ae7b98784fe5115e912ef6db037fd5a38fe32d5f76feeb093b910181a5ba737d09c72b166fce18918d  py-optional.patch
 "
