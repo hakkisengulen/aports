@@ -1,0 +1,28 @@
+# Contributor:
+# Maintainer: Pedro Lucas Porcellis <porcellis@eletrotupi.com>
+pkgname=asciinema-agg
+pkgver=1.7.0
+pkgrel=0
+pkgdesc="asciinema gif generator"
+url="https://github.com/asciinema/agg"
+arch="x86_64" # Limited by cargo
+license="GPLv3"
+makedepends="cargo cargo-auditable"
+source="agg-$pkgver.tar.gz::https://github.com/asciinema/agg/archive/v$pkgver/agg-v$pkgver.tar.gz"
+options="!check" # fail on 'home'
+builddir="$srcdir/agg-$pkgver"
+
+build() {
+	cargo auditable build --release --locked
+}
+
+check() {
+	cargo test --release --locked
+}
+
+package() {
+	install -Dt "$pkgdir"/usr/bin target/release/agg
+}
+sha512sums="
+9451acfe634c8384c5bdbbd2445f4ebb355540e17c2491bf4f015ffcecac7a3ade3def0c61902c0b5fef7ddfb47ed1de01affdee61d2dd4edbd738ceb18e4650  agg-1.7.0.tar.gz
+"
