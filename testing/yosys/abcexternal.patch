@@ -1,0 +1,29 @@
+From 4e7ef97ae6bd1999b293af85b4646a8493a67536 Mon Sep 17 00:00:00 2001
+From: Mohamed Gaber <me@donn.website>
+Date: Fri, 12 Dec 2025 14:44:18 +0200
+Subject: [PATCH] pyosys: fix install failure when ABCEXTERNAL is set
+
+While pyosys technically supports an external abc in installation, the attempt to always copy yosys-abc regardless would cause `make install` to crash.
+
+`__init__.py` already handles yosys-abc not existing, so this just skips the install.
+---
+ Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index 958007e7b95..aab69c9502d 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1052,10 +1052,12 @@ ifeq ($(ENABLE_PYOSYS),1)
+ 	$(INSTALL_SUDO) cp libyosys.so $(DESTDIR)$(PYTHON_DESTDIR)/$(subst -,_,$(PROGRAM_PREFIX))pyosys/libyosys.so
+ 	$(INSTALL_SUDO) cp -r share $(DESTDIR)$(PYTHON_DESTDIR)/$(subst -,_,$(PROGRAM_PREFIX))pyosys
+ ifeq ($(ENABLE_ABC),1)
++ifeq ($(ABCEXTERNAL),)
+ 	$(INSTALL_SUDO) cp yosys-abc $(DESTDIR)$(PYTHON_DESTDIR)/$(subst -,_,$(PROGRAM_PREFIX))pyosys/yosys-abc
+ endif
+ endif
+ endif
++endif
+ ifeq ($(ENABLE_PLUGINS),1)
+ ifeq ($(OS), MINGW)
+ 	$(INSTALL_SUDO) mkdir -p $(DESTDIR)$(LIBDIR)
