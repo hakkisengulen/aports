@@ -1,7 +1,7 @@
 # Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
 # Maintainer: Thomas Kienlen <kommander@laposte.net>
 pkgname=flightgear
-pkgver=2024.1.1
+pkgver=2024.1.2
 pkgrel=0
 pkgdesc="Flight Gear Flight Simulator"
 url="http://flightgear.org"
@@ -39,7 +39,7 @@ subpackages="
 	"
 options="!check" # FIXME test suite does not get built
 source="
-	https://gitlab.com/flightgear/flightgear/-/archive/v$pkgver/flightgear-v$pkgver.tar.bz2
+	https://gitlab.com/flightgear/flightgear/-/archive/$pkgver/flightgear-$pkgver.tar.bz2
 	no-execinfo.patch
 	musl-fenv.patch
 	musl-fix_error_h.patch
@@ -49,7 +49,6 @@ source="
 	musl-include-fcntl.patch
 	flightgear-data-downloader.sh
 	"
-builddir="$srcdir/$pkgname-v$pkgver"
 
 build() {
 	# reduce size of debug syms
@@ -76,7 +75,7 @@ package() {
 }
 
 sha512sums="
-796b174bf95b4044591ca3d7fb349de6d72d3f469f94677dd368a7a8ea3d420cda270ce9ae7b834aece181274a98a48e8ef08380213a8f6be19b102896978de8  flightgear-v2024.1.1.tar.bz2
+861d5dee172e14f418047bd9e31f267c2829fc38b73cdad176a39ad31f95aedbd341c5a12d83cb7fe1fc28fc9b9b75075334c5e34a23c7648bcf281d8bc20219  flightgear-2024.1.2.tar.bz2
 321ff17ec98889356de0f91a9f6c14f05ccae7ffcf6e35b9a97ce396ec436b791717e7d3fa4c0e80a530c595c68b362e5dce2e94d746a5451bcacae512ad7a82  no-execinfo.patch
 2d747fcd1357c15c9af3efad5e5f909525618422c31c67b7f7bcec6b08716df8be5e83352bae2f1ad16731ef80e4f06a54ad5d7e64c2135c19213113b9130917  musl-fenv.patch
 4acf15e345d86cf55cde08841e9a3414458786e12409356f245f4d3a178063be72abf14510879876e03d0c4e2bad9f326ebf01eb7cff560d450f51abbeda7e9f  musl-fix_error_h.patch
