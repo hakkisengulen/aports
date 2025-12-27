@@ -1,0 +1,41 @@
+# Contributor: Alistair Francis <alistair@alistair23.me>
+# Maintainer: Alistair Francis <alistair@alistair23.me>
+pkgname=watchd
+pkgver=0.1.2
+pkgrel=0
+pkgdesc="A Linux service to support Garmin watches"
+url="https://github.com/alistair23/watchd"
+arch="all"
+license="AGPL-3.0-or-later"
+depends="
+	bluez
+	dbus
+"
+makedepends="
+	cargo
+	cargo-auditable
+	dbus-dev
+	openssl-dev
+"
+source="$pkgname-$pkgver.tar.gz::https://github.com/alistair23/watchd/archive/refs/tags/$pkgver.tar.gz"
+
+prepare() {
+	default_prepare
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	cargo test --release --frozen
+}
+
+package() {
+	cargo install --path . --root="$pkgdir"/usr
+}
+
+sha512sums="
+a97bc58e537dd07a3aacc147369ce036bf99161029d668f2bcd879a03d055b88f7fdd3b8c1e6c016fdbf30e113e6c5c397e9d6cf3b2ac8d310ae71ac22cf95d9  watchd-0.1.2.tar.gz
+"
