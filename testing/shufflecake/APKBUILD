@@ -1,0 +1,32 @@
+# Contributor: Cowington Post <cow@cowingtonpost.com>
+# Maintainer: Cowington Post <cow@cowingtonpost.com>
+pkgname=shufflecake
+pkgver=0.5.6
+pkgrel=0
+pkgdesc="Plausible deniability (hidden storage) layer for Linux (userspace tools)"
+url="https://shufflecake.net"
+arch="all"
+license="GPL-2.0-or-later"
+makedepends="libgcrypt-dev lvm2-dev argp-standalone"
+source="$pkgname-$pkgver.tar.gz::https://codeberg.org/shufflecake/shufflecake-c/archive/v0.5.6.tar.gz
+	0001-argp-standalone.patch"
+builddir="$srcdir/shufflecake-c"
+
+build() {
+	export LDFLAGS="$LDFLAGS -largp"
+	make -C shufflecake-userland
+}
+
+check() {
+	make -C shufflecake-userland test
+}
+
+package() {
+	install -Dm755 "shufflecake-userland/bin/proj_build/shufflecake" \
+		"$pkgdir/usr/bin/shufflecake"
+}
+
+sha512sums="
+7e018eb8797ecd34893d28154db520fa220df99741d43cd92b4acbc2db1b436012c756fcf2722355c908662d0e4924ba40a1100aba3dc8a0e561791b038a295c  shufflecake-0.5.6.tar.gz
+01d1213444f0f2269fd2d98a4196c30224f504f75ea428761929fd8d89e5f49d5cb8952e3f0426ffc341e1d0bea48dae111a2de09008c2edabd672c41c36c6cc  0001-argp-standalone.patch
+"
