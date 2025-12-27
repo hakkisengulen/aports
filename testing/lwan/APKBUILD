@@ -1,58 +1,84 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=lwan
-pkgver=0.1
-pkgrel=2
+pkgver=0.7
+pkgrel=0
 pkgdesc="Experimental, scalable, high performance HTTP server"
 url="https://lwan.ws"
-arch="x86_64"
+# 32-bit platforms: unknown type name '__uint128_t'
+# ppc64le, loongarch64: libucontext build errors
+arch="x86_64 aarch64 riscv64 s390x"
 license="GPL-2.0-or-later"
-checkdepends="python3 py3-requests"
-makedepends="cmake bsd-compat-headers lua5.1-dev samurai zlib-dev"
-subpackages="$pkgname-dev $pkgname-libs $pkgname-dbg"
-source="$pkgname-$pkgver.tar.gz::https://github.com/lpereira/lwan/archive/v$pkgver.tar.gz
-	fix-pthread-stack-min.patch
-	fix-libdir.patch
-	fix-pkgconfig-version.patch
-	gettid.patch
+checkdepends="
+	mariadb-dev
+	python3
+	py3-requests
+	sqlite-dev
+	"
+install="lwan.pre-install"
+makedepends="
+	brotli-dev
+	bsd-compat-headers
+	cmake
+	libucontext-dev
+	linux-headers
+	lua5.1-dev
+	mbedtls-dev
+	samurai
+	zlib-dev
+	zstd-dev
+	"
+subpackages="
+	$pkgname-static
+	$pkgname-libs
+	$pkgname-dev
+	$pkgname-dbg
+	$pkgname-openrc
+	"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/lpereira/lwan/archive/v$pkgver.tar.gz
+	lwan.initd
+	lwan.confd
+	lwan.conf
 	"
 
+# riscv64, s390x: tests hang indefinitely in CI, but pass in local emulator without issues
+case "$CARCH" in
+	riscv64|s390x) options="$options !check";;
+esac
+
 build() {
-	CFLAGS="$CFLAGS -DHAS_SECURE_GETENV=1"
-	VERSION="$pkgver" \
 	cmake -B build -G Ninja \
+		-DBUILD_SHARED_LIBS=ON \
 		-DCMAKE_BUILD_TYPE=None \
-		-DCMAKE_VERBOSE_MAKEFILE=ON \
+		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DBUILD_SHARED_LIBS=ON
+		-DCMAKE_VERBOSE_MAKEFILE=ON \
+		-DGITVERSIONDETECT_VERSION="$pkgver"
 	cmake --build build
 }
 
 check() {
-	cmake --build build --target testsuite -j1
+	USER=$(whoami) cmake --build build --target testsuite -j1
 }
 
 package() {
 	DESTDIR="$pkgdir" cmake --install build
-	rm -f "$pkgdir"/usr/lib/*.a
+
+	install -Dm755 "$srcdir"/lwan.initd "$pkgdir"/etc/init.d/lwan
+	install -Dm644 "$srcdir"/lwan.confd "$pkgdir"/etc/conf.d/lwan
+	install -Dm644 "$srcdir"/lwan.conf "$pkgdir"/etc/lwan.conf
 }
 
 libs() {
 	default_libs
 
-	mkdir -p "$subpkgdir"/usr/lib
-	mv "$pkgdir"/usr/lib/*.so "$subpkgdir"/usr/lib/
-}
-
-dev() {
-	depends_dev="$pkgname=$pkgver-r$pkgrel"
-	default_dev
+	amove usr/lib/*.so
 }
 
 sha512sums="
-6cd42b81402f98c13f905149e515758994b15d9bda6179112c5b2ce59f63c1ce6299234ffcdd64fbc8c37e5f4fd45cfe125c80a05a09ba599158ecf26f5c511c  lwan-0.1.tar.gz
-e0db0c8c580543399893a86374cc2597cd8f8b358bc79334401948f0729e6da69d719388f023fd696e71d4cca3d9312d26b62b5d8aa0d44196754f8707b0bbcb  fix-pthread-stack-min.patch
-43e3cdbfa55357a35ea3980d18dcd1962bb850b52592f8c5d270f5f4860cde3ab1e4e371136cb59b7b3d1fa98d81c0f5de447630b40d2300953ff6b62ab1bb4a  fix-libdir.patch
-b1107bcca58a6243a1e297ec86af7a5fddde856ef718425903abb6163295f6f861c7c55ec961118f087e175b23d2772cf3ce25b998bca8da3129c289ab10ad65  fix-pkgconfig-version.patch
-d1bda2e3e385fc5f9722ae37b2fe7a6f41ab9bc6bb158cc7ba68eed7dfed429b54c0fa8cd2927be4f91ed3de11209f03dd8b7bbaf203d7cc18176e2a9efe7a4e  gettid.patch
+decda43250cad8443e87926d5c7437430767271baf53472d85a0c89dbbe68d282257a7abd44d26f8ec05f14ad7322ae563480ba11b7c780a38c28efed345bc36  lwan-0.7.tar.gz
+632209a32640638069fd50a52ccd4f2dcb6c40f3e31b327619b6263484d8349111d19254a7a730d1bd0ea289747d5f83203756d3f1120c8d4a63c166231b7d01  lwan.initd
+fd3eaf1a2959b5c2655d44a10bfbc44481ae69c774f5a75d936175b15de8ca2cd90d9c6cdc4741be796ba05b38db51e0f7316e1edfa6e6b13df75b4c64d6d3e4  lwan.confd
+69ca1348ebf2fdc4c12be4bf487a9621823bbe88a3e395ded2c65726849055a74cf27229be701dc8f082fbe1176c9bad6e98113296efd69341fac65fa70d9abb  lwan.conf
 "

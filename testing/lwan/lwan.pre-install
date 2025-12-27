@@ -1,0 +1,6 @@
+#!/bin/sh
+
+addgroup -S lwan 2>/dev/null
+adduser -S -D -h /var/lib/lwan -s /sbin/nologin -G lwan lwan 2>/dev/null
+
+exit 0

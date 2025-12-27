@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+
+name="lwan"
+description="Experimental, scalable, high performance HTTP server"
+
+command="/usr/bin/lwan"
+command_background=true
+pidfile="/run/lwan.pid"
+
+depend() {
+	after net firewall
+}
+
+start_pre() {
+	[ -n "$output_log" ] && checkpath -f -o $lwan_user:$lwan_user "$output_log"
+	[ -n "$error_log" ] && checkpath -f -o $lwan_user:$lwan_user "$error_log"
+}
