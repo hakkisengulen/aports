@@ -1,0 +1,2 @@
+#!/bin/sh
+exec ${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk}/bin/java -jar /usr/share/chatty-twitch/Chatty.jar "$@"
