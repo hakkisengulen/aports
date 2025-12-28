@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+
+description="LazyDNS service"
+pidfile="${pidfile:-/run/${SVCNAME}.pid}"
+command_user="lazydns"
+
+supervisor="supervise-daemon"
+command="/usr/sbin/lazydns"
+command_args="-c ${LAZYDNS_CONFIG} ${LAZYDNS_EXTRA_ARGS}"
+capabilities="^cap_net_bind_service"
+
+depend() {
+    need net
+}
+
+start_pre() {
+	checkpath --directory --owner $command_user:$command_user --mode 0775 \
+		/run/$RC_SVCNAME /var/log/$RC_SVCNAME /etc/$RC_SVCNAME
+}
+
+if [[ -n "${LAZYDNS_HEALTHCHECK_URI}" ]]; then
+	healthcheck_delay=20
+	healthcheck_timer=30
+	
+	healthcheck() {
+		command -v wget || return 0
+		wget -q -O - "${LAZYDNS_HEALTHCHECK_URI}"
+	}
+fi
