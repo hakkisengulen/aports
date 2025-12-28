@@ -1,12 +1,14 @@
-# Maintainer: Miles Alan <m@milesalan.com>
 # Contributor: Oleg Titov <oleg.titov@gmail.com>
+# Contributor: Martin Kjær Jørgensen <me@lagy.org>
+# Maintainer: Miles Alan <m@milesalan.com>
 pkgname=ollama
 pkgver=0.13.5
-pkgrel=0
-pkgdesc="Download and run large language models locally (CPU)"
+pkgrel=1
+pkgdesc="Download and run large language models locally (CPU) and Vulkan (GPU)"
 options="chmod-clean net"
 url="https://github.com/ollama/ollama"
 ldpath="/usr/lib/$pkgname"
+install="$pkgname.pre-install"
 license="MIT"
 # armhf: undefined reference to `ggml_vec_dot_q4_0_q8_0'
 # armv7: undefined reference to `ggml_vec_dot_q4_0_q8_0'
@@ -16,11 +18,20 @@ license="MIT"
 # s390x: mxfp4_test.go:116 test fails
 # x86: ggml-cpu-quants.c:11865:42: error: implicit declaration of function '_pdep_u64'
 arch="all !armhf !armv7 !loongarch64 !ppc64le !riscv64 !s390x !x86"
-makedepends="go>=1.24.0 cmake ninja patchelf"
+makedepends="go>=1.24.0 cmake ninja patchelf vulkan-loader-dev shaderc"
 subpackages="
 	$pkgname-doc
+	$pkgname-openrc
 	"
-source="$pkgname-$pkgver.tar.gz::https://github.com/ollama/ollama/archive/refs/tags/v$pkgver.tar.gz"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/ollama/ollama/archive/refs/tags/v$pkgver.tar.gz
+	ollama.confd
+	ollama.initd
+"
+pkgusers="ollama"
+pkggroups="ollama"
+
+export GOROOT="/usr/lib/go"
 
 case $CARCH in
 	armv7|armhf) options="$options !check";;
@@ -30,7 +41,8 @@ build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
-	cmake -B build -G Ninja \
+	cmake --preset 'Vulkan'
+	cmake -B build --preset 'Vulkan' -G Ninja \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=ON \
@@ -46,17 +58,27 @@ check() {
 
 package() {
 	mkdir -p "$pkgdir"/usr/lib/ollama
-	install -Dm0644 build/lib/ollama/*.so "$pkgdir"/usr/lib/ollama/
+	install -Dm0644 build/lib/ollama/libggml-base.so.0.0.0 "$pkgdir"/usr/lib/ollama/
+	# should include both CPU and Vulkan so's. these are linked
+	# against libggml-base.so
+	install -Dm0644 build/lib/ollama/libggml-*.so "$pkgdir"/usr/lib/ollama/
 	for lib in "$pkgdir"/usr/lib/ollama/*.so; do
 		patchelf --set-rpath '$ORIGIN' "$lib"
 	done
+	# these should be so links
+	cp build/lib/ollama/libggml-base.so build/lib/ollama/libggml-base.so.0 "$pkgdir"/usr/lib/ollama/
 	install -Dm0755 $pkgname -t "$pkgdir"/usr/bin
 	patchelf --set-rpath '$ORIGIN/../lib/ollama' "$pkgdir/usr/bin/ollama"
 	mkdir -p "$pkgdir"/usr/share/doc/"$pkgname"
 	cp -r docs/* "$pkgdir"/usr/share/doc/"$pkgname"
+
 	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
+	install -Dm755 "$srcdir"/ollama.initd "$pkgdir"/etc/init.d/ollama
+	install -Dm644 "$srcdir"/ollama.confd "$pkgdir"/etc/conf.d/ollama
 }
 
 sha512sums="
 c9d26a7993f3b63da9d734f45245118793ed8746052e33cf86bec24da9ec5811a969a079e8885537dce38f56042d9fbaccb524d417817cddd0372c1f3c68eab5  ollama-0.13.5.tar.gz
+692119b7b9263d1d7e091becb751e7d50bd8b1ebf79715cbc99a382c9122962e0834f021469edb304e432a65b0ef555f4a3eb8c6880083bc1ca759395ce16aa7  ollama.confd
+c8f5acd6737c583876c15c8d4b1dfbaf9762f5ad854855dd01031f9e9b331cafc2f4ff9ed99e4ee498ada9c33bc685a5c8a95cda0726d5166e2843de04e3a943  ollama.initd
 "
