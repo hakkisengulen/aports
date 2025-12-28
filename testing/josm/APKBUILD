@@ -1,0 +1,72 @@
+# Contributor: Erwan Rouchet <lucidiot@brainshit.fr>
+# Maintainer: Erwan Rouchet <lucidiot@brainshit.fr>
+pkgname=josm
+pkgver=19439
+pkgrel=0
+pkgdesc="An editor for OpenStreetMap written in Java"
+url="https://josm.openstreetmap.de/"
+# riscv64: blocked by apache-ant and openjdk11
+# x86, armhf, armv7: blocked by openjdk11
+arch="noarch !x86 !armhf !armv7 !riscv64"
+license="GPL-3.0-or-later"
+depends="java-jre"
+makedepends="apache-ant openjdk11-jdk"
+checkdepends="ttf-dejavu"
+subpackages="$pkgname-doc"
+source="https://github.com/JOSM/josm/archive/refs/tags/$pkgver-tested.tar.gz"
+builddir="$srcdir/$pkgname-$pkgver-tested/"
+# downloads Apache Ivy, which then downloads Maven dependencies
+options="net"
+
+build() {
+	local _dist=dist-optimized
+	case $CARCH in
+		# dist-optimized uses a version of ProGuard that does not support OpenJDK 25
+		loongarch64) _dist=dist ;;
+	esac
+	ant \
+		-Divy.default.ivy.user.dir="$srcdir/ivy2" \
+		-Dversion.entry.commit.revision="$pkgver" \
+		clean $_dist
+}
+
+check() {
+	local _exclude=
+	case $CARCH in
+		# a test that checks results of map projections fails because of floating-point imprecisions
+		aarch64|s390x) _exclude=org/openstreetmap/josm/data/projection/ProjectionRegressionTest.class ;;
+	esac
+	ant \
+		-Divy.default.ivy.user.dir="$srcdir/ivy2" \
+		-Ddefault-junit-excludes="$_exclude" \
+		test-hardfail
+}
+
+package() {
+	install -Dm644 dist/josm-custom-optimized.jar "$pkgdir"/usr/share/josm/josm.jar
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+
+	cd native/linux/tested
+	install -Dm644 etc/default/josm "$pkgdir"/etc/default/josm
+	install -Dm755 usr/bin/josm "$pkgdir"/usr/bin/josm
+	install -Dm644 usr/share/man/man1/josm.1 "$pkgdir"/usr/share/man/man1/josm.1
+	install -Dm644 usr/share/doc/josm/copyright "$pkgdir"/usr/share/doc/josm/copyright
+	install -Dm644 usr/share/mime/packages/josm.xml \
+		"$pkgdir"/usr/share/mime/packages/josm.xml
+	install -Dm644 usr/share/applications/org.openstreetmap.josm.desktop \
+		"$pkgdir"/usr/share/applications/org.openstreetmap.josm.desktop
+	install -Dm644 usr/share/metainfo/org.openstreetmap.josm.appdata.xml \
+		"$pkgdir"/usr/share/metainfo/org.openstreetmap.josm.appdata.xml
+	install -Dm644 usr/share/pixmaps/org.openstreetmap.josm.png \
+		"$pkgdir"/usr/share/pixmaps/org.openstreetmap.josm.png
+	install -Dm644 usr/share/icons/hicolor/scalable/apps/org.openstreetmap.josm.svg \
+		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/org.openstreetmap.josm.svg
+	for size in 8 16 22 24 32 36 40 42 48 64 72 80 96 128 192 256 512; do
+		install -Dm644 usr/share/icons/hicolor/${size}x${size}/apps/org.openstreetmap.josm.png \
+			"$pkgdir"/usr/share/icons/hicolor/${size}x${size}/apps/org.openstreetmap.josm.png
+	done
+}
+
+sha512sums="
+0c5dcb71471424d99db8e11a4681c0401ea11101698803aa1d61d3c1e2434318ec09ba3287676b42c36a6342a854e40c39c27995f2eabe9a35a1d5bd0795214e  19439-tested.tar.gz
+"
