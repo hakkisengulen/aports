@@ -2,7 +2,7 @@
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=suitesparse
 _pkgname=SuiteSparse
-pkgver=7.8.2
+pkgver=7.12.1
 pkgrel=0
 pkgdesc="A collection of sparse matrix libraries"
 url="http://faculty.cse.tamu.edu/davis/suitesparse.html"
@@ -23,13 +23,11 @@ subpackages="
 	$pkgname-dev
 	$pkgname-graphblas
 	"
-source="https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v$pkgver/$_pkgname-$pkgver.tar.gz"
+source="
+	https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v$pkgver/$_pkgname-$pkgver.tar.gz
+	fix-ppc64le-custom-semirings.patch
+	"
 builddir="$srcdir/$_pkgname-$pkgver"
-
-# FIXME: make tests pass on ppc64le
-case "$CARCH" in
-	ppc64le) options="$options !check";;
-esac
 
 _flags="BLAS=-lopenblas LAPACK=-lopenblas"
 
@@ -78,5 +76,6 @@ graphblas() {
 }
 
 sha512sums="
-beb9ea85b47e46785a91913d0b52ef86a59f797f3a3a6df4fced31c4f990277ef627b6baae52256dea10e60e4eff5e82e8b5a3d6e20a63de47953674cf34f921  SuiteSparse-7.8.2.tar.gz
+5e0ba719152cd47402a3a98fd6a0e29132feb8c00dc0146682edc770257c527ad8c052861f7c633fa092454f94a58bc0377d09b2dce2644e1dcf474dc8299fde  SuiteSparse-7.12.1.tar.gz
+002e75241ff17dcd4bd38423ba0e4a2d967be06dea4fd3c56dbd3358498d3e90dd1170c195437c3cbfcd795c6c9a220a702b81dcbcaacd2420479180928288aa  fix-ppc64le-custom-semirings.patch
 "
