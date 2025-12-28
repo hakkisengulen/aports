@@ -1,7 +1,7 @@
 # Maintainer: team/gnome <achill@achill.org>
-pkgname=glycin-loaders
+pkgname=glycin
 pkgver=2.0.7
-pkgrel=0
+pkgrel=1
 pkgdesc="Sandboxed and extendable image decoding"
 url="https://gitlab.gnome.org/GNOME/glycin"
 arch="all"
@@ -21,17 +21,23 @@ makedepends="
 	meson
 	vala
 	"
-subpackages="$pkgname-dev"
+subpackages="
+	$pkgname-dev
+	$pkgname-heif:loader
+	$pkgname-image-rs:loader
+	$pkgname-jxl:loader
+	$pkgname-svg:loader
+	$pkgname-thumbnailer
+	"
 source="https://gitlab.gnome.org/GNOME/glycin/-/archive/$pkgver/glycin-$pkgver.tar.gz
 	bump-rustix-crate.patch
 	"
-builddir="$srcdir/glycin-$pkgver"
 # !check: tests hang
 # net: cargo crates
 options="!check net"
 
-provides="glycin=$pkgver-r$pkgrel" # for backward compatibility
-replaces="glycin" # for backward compatibility
+provides="glycin-loaders=$pkgver-r$pkgrel" # for backward compatibility
+replaces="glycin-loaders" # for backward compatibility
 
 build() {
 	abuild-meson \
@@ -46,6 +52,32 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+}
+
+dev() {
+	default_dev
+	amove usr/lib/girepository-1.0
+
+	provides="glycin-loaders-dev=$pkgver-r$pkgrel" # for backward compatibility
+	replaces="glycin-loaders-dev" # for backward compatibility
+}
+
+loader() {
+	pkgdesc="$pkgdesc ($subpkgname loader)"
+	install_if="$pkgname=$pkgver-r$pkgrel"
+	depends=
+
+	amove usr/libexec/glycin-loaders/2+/$subpkgname
+	amove usr/share/glycin-loaders/2+/conf.d/$subpkgname.conf
+	amove usr/share/thumbnailers/$subpkgname.thumbnailer
+}
+
+thumbnailer() {
+	pkgdesc="$pkgdesc (thumbnailer)"
+	install_if="$pkgname=$pkgver-r$pkgrel"
+	depends=
+
+	amove usr/bin/glycin-thumbnailer
 }
 
 sha512sums="
