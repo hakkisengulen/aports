@@ -1,8 +1,8 @@
 # Contributor: mio <miyopan@e.email>
 # Maintainer: Will Sinatra <wpsinatra@gmail.com>
 pkgname=nomacs
-pkgver=3.21.1
-pkgrel=2
+pkgver=3.22.0
+pkgrel=0
 _pluginsver=3.21.1
 pkgdesc="Cross platform image viewer"
 url="https://nomacs.org/"
@@ -66,6 +66,6 @@ lang() {
 }
 
 sha512sums="
-127c2c04403d8a731e76db4182c33d0b005ed1484e6d00ee5cf59f55c319b836d38d877673f1d9a82f98dbcc1fe83674001eb8379814657a4b9b3d68ed82037b  nomacs-3.21.1.tar.gz
+f86b2738b35b30ac06c598ff86d00ef14bb7c1ab71f6c2b035af8258761cdb4b2e70280bbe5ba4e20bd264a7674d715ce3138357325ba2be7b43ec3214f24c64  nomacs-3.22.0.tar.gz
 c1a802e327a7ef6b06ddc4cb8e3127c655d5c5ef01a0540ea7d8d9b42a1372e88ce69b8d33425f49df5e96444d381fb7268f81ca9d41e86f0b39aea13a081106  nomacs-plugins-3.21.1.tar.gz
 "
