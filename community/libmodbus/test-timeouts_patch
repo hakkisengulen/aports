@@ -1,0 +1,21 @@
+https://github.com/stephane/libmodbus/issues/815
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=935923
+
+--- a/tests/unit-test-client.c
++++ b/tests/unit-test-client.c
+@@ -697,11 +697,12 @@ int main(int argc, char *argv[])
+         usleep(11 * 5000);
+         modbus_flush(ctx);
+ 
+-        /* Timeout of 7ms between bytes */
+-        modbus_set_byte_timeout(ctx, 0, 7000);
++        /* Timeout of 15ms between bytes (allow slow machines or machines
++	   with unreliable SMP timers to succeed) */
++        modbus_set_byte_timeout(ctx, 0, 15000);
+         rc = modbus_read_registers(
+             ctx, UT_REGISTERS_ADDRESS_BYTE_SLEEP_5_MS, 1, tab_rp_registers);
+-        printf("2/2 Adapted byte timeout (7ms > 5ms): ");
++        printf("2/2 Adapted byte timeout (15ms > 5ms): ");
+         ASSERT_TRUE(rc == 1, "");
+     }
+ 
