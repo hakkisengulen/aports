@@ -8,7 +8,7 @@ pkgdesc="Machine-readable files for the SPIR-V Registry"
 options="!check" # No testsuite
 url="https://github.com/KhronosGroup/SPIRV-Headers"
 arch="noarch"
-license="GPL-3.0-or-later"
+license="MIT"
 makedepends="cmake samurai"
 source="$pkgname-$pkgver.tar.gz::https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-$pkgver.tar.gz
 	spv_intel_function_variants.patch
