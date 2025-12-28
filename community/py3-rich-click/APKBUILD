@@ -1,8 +1,8 @@
 # Contributor: Bart Ribbers <bribbers@disroot.org>
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=py3-rich-click
-pkgver=1.7.3
-pkgrel=1
+pkgver=1.9.1
+pkgrel=0
 pkgdesc="Format click help output nicely with rich"
 url="https://github.com/ewels/rich-click"
 arch="noarch"
@@ -17,7 +17,12 @@ makedepends="
 	py3-setuptools
 	py3-wheel
 	"
-checkdepends="py3-pytest"
+checkdepends="
+	py3-pytest
+	py3-typer
+	py3-pytest-cov
+	py3-inline-snapshot
+	"
 subpackages="$pkgname-pyc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/ewels/rich-click/archive/refs/tags/v$pkgver.tar.gz"
 builddir="$srcdir/rich-click-$pkgver"
@@ -40,5 +45,5 @@ package() {
 }
 
 sha512sums="
-f3e967142fcf5ba042265b4bd4a1f3f90df38f07996dd981f537bb226d144aa7c74c1bdbcb945d3048c5cdae02a06a1aaffce1633bbcfd568bc3ea466b08767d  py3-rich-click-1.7.3.tar.gz
+f1de1dadc261aa38b017752a77d8bd63fb2c74ef01d744d3557a6fae9372731e51b7c5805a34cb4f323fffaa7a990ed19ac035d1c5e3c4984c3a2e8b6c9e6e7c  py3-rich-click-1.9.1.tar.gz
 "
