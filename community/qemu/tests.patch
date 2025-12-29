@@ -9,5 +9,5 @@ Ref https://gitlab.com/qemu-project/qemu/-/commit/d2b3e32bf7395c710ba44585520d83
 -    du --block-size=1 "$1" | awk '{print $1}'
 +    echo $(($(stat -c '%b * %B' "$TEST_IMG_FILE")))
  }
- 
+
  # Set the variables to the empty string to turn Valgrind off

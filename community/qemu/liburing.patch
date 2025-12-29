@@ -4,7 +4,7 @@ detection of this fails without gnusource
 --
 --- a/meson.build
 +++ b/meson.build
-@@ -1004,7 +1004,7 @@
+@@ -1165,7 +1165,7 @@ if not get_option('linux_io_uring').auto
    linux_io_uring = dependency('liburing', version: '>=0.3',
                                required: get_option('linux_io_uring'),
                                method: 'pkg-config')
