@@ -1,7 +1,7 @@
 # Maintainer: Steven Guikal <void@fluix.one>
 pkgname=imv
-pkgver=4.5.0
-pkgrel=2
+pkgver=5.0.1
+pkgrel=0
 pkgdesc="Image viewer for X11/Wayland"
 url="https://sr.ht/~exec64/imv"
 arch="all"
@@ -9,7 +9,6 @@ license="MIT"
 makedepends="
 	asciidoc
 	fontconfig-dev
-	freeimage-dev
 	glu-dev
 	inih-dev
 	libheif-dev
@@ -18,8 +17,11 @@ makedepends="
 	meson
 	pango-dev
 	librsvg-dev
+	libjxl-dev
 	sdl2_ttf-dev
 	wayland-dev
+	wayland-protocols
+	xxd
 	"
 checkdepends="
 	cmocka
@@ -27,9 +29,8 @@ checkdepends="
 	"
 subpackages="$pkgname-doc $pkgname-wayland $pkgname-x11"
 source="$pkgname-$pkgver.tar.gz::https://git.sr.ht/~exec64/imv/archive/v$pkgver.tar.gz
-	move-wayland-and-x11-to-libexec.patch
+	0001-Move-imv-wayland-and-imv-x11-to-usr-libexec.patch
 	version.patch
-	imv-4.5.0-Link-to-the-common-ICU-library.patch
 	"
 builddir="$srcdir/$pkgname-v$pkgver"
 
@@ -42,12 +43,12 @@ build() {
 		-Dwindows=all \
 		-Dtest=$_test \
 		-Dman=enabled \
-		-Dfreeimage=enabled \
-		-Dlibtiff=disabled \
-		-Dlibpng=disabled \
-		-Dlibjpeg=disabled \
+		-Dlibtiff=enabled \
+		-Dlibpng=enabled \
+		-Dlibjpeg=enabled \
 		-Dlibnsgif=disabled \
 		-Dlibrsvg=enabled \
+		-Dlibjxl=enabled \
 		. output
 	meson compile -C output
 }
@@ -77,8 +78,7 @@ x11() {
 }
 
 sha512sums="
-5a192e1721b4752ba98de23e4a709904f43cce6954d1bc4a8feb5fb4921b46d497915fb7b2885cf87a65983fe2727c856d6c0c8b0cca2906e4b069e4a4f9c417  imv-4.5.0.tar.gz
-e14260a79083393a5e81933adafe654892d6fc9e33f18eb906e9bcccc4227a9862851e234a0f14b457e87b8a9a7de71168d8b4fa18677b83105ab24bf3dcc60f  move-wayland-and-x11-to-libexec.patch
-910880051a25d3dfe6a9dd6fc1db620f09e5bdcef90fff17509d3fc8252cbde3797c52848857d6dbfc47c4231a8152e55bd87bec846dbbdc9e9429091c27fb5c  version.patch
-32ec93776fccfc333cfa3c2f49c850a7300effa2ac38487d27659b523f0feb63e6edff02ea82fc40e8a3f9bfcc83f31d54933c0682ade3ab566a1519f372cfd0  imv-4.5.0-Link-to-the-common-ICU-library.patch
+9a53119b4bdb2c4b848ac5d7138f98948973bfa52ef3da111ca3c9eff5e11daf90529cd8c4898643bc7bde712b9c0e62fee9770a55f4e220abd4587ce651bba7  imv-5.0.1.tar.gz
+feb2b6e4c88b4f1aafc201826e84e5727b764ac7a31099d143fd9112d7e29e9692fd41244c8a37a95f4c4f262d3f4e233fce090cc072311e67e9ae42e440911e  0001-Move-imv-wayland-and-imv-x11-to-usr-libexec.patch
+8b674b19b022820a35c85c851ab67474ca39dda556fc99b490db60391d6f77f49c8c805ae359efab595b400a0907cbe41c3bc8b3a15655a8127ce6cb94c686a9  version.patch
 "
