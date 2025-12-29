@@ -1,0 +1,43 @@
+#!/sbin/openrc-run
+supervisor=supervise-daemon
+
+name="Dagu"
+description="Lightweight, powerful workflow engine with Web UI"
+
+: ${command_user:="dagu:dagu"}
+
+: ${dagu_config_file:="/etc/dagu/dagu.yaml"}
+: ${dagu_dags_dir:="/etc/dags.d"}
+
+: ${dagu_base_config:="/etc/dagu/base.yaml"}
+: ${dagu_data_dir:="/var/lib/dagu/data"}
+: ${dagu_work_dir:="/var/lib/dagu/work"}
+: ${dagu_suspend_flags_dir:="/var/lib/dagu/suspend"}
+: ${dagu_log_dir:="/var/log/dagu"}
+: ${dagu_admin_log_dir:="/var/log/dagu/admin"}
+: ${dagu_skip_examples:="true"}
+
+export DAGU_BASE_CONFIG=$dagu_base_config
+export DAGU_DATA_DIR=$dagu_data_dir
+export DAGU_WORK_DIR=$dagu_work_dir
+export DAGU_SUSPEND_FLAGS_DIR=$dagu_suspend_flags_dir
+export DAGU_LOG_DIR=$dagu_log_dir
+export DAGU_ADMIN_LOG_DIR=$dagu_admin_log_dir
+export DAGU_SKIP_EXAMPLES=$dagu_skip_examples
+
+command="/usr/bin/dagu"
+command_args="start-all --config $dagu_config_file --dags $dagu_dags_dir"
+
+depend() {
+	need net
+	after firewall
+}
+
+start_pre() {
+	checkpath -d -m 0755 -o $command_user $dagu_dags_dir
+	checkpath -d -m 0755 -o $command_user $dagu_data_dir
+	checkpath -d -m 0755 -o $command_user $dagu_work_dir
+	checkpath -d -m 0755 -o $command_user $dagu_suspend_flags_dir
+	checkpath -d -m 0755 -o $command_user $dagu_log_dir
+	checkpath -d -m 0755 -o $command_user $dagu_admin_log_dir
+}

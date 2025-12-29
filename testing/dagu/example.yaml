@@ -1,0 +1,4 @@
+schedule: "0 * * * *"
+steps:
+  - echo "Hello from Dagu!"
+  - echo "Running step 2"

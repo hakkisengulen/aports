@@ -1,0 +1,57 @@
+# Contributor: Kévin Guignard <alpinelinux@melua.fr>
+# Maintainer: Kévin Guignard <alpinelinux@melua.fr>
+pkgname=dagu
+pkgver=1.22.2
+pkgrel=0
+pkgdesc="Lightweight, powerful workflow engine with Web UI"
+url="https://dagu.cloud"
+arch="aarch64 x86_64"
+license="GPL-3.0-only"
+makedepends="go pnpm"
+install="$pkgname.pre-install"
+subpackages="$pkgname-openrc"
+options="net"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/dagu-org/dagu/archive/v$pkgver.tar.gz
+	dagu.initd
+	dagu.confd
+	dagu.yaml
+	base.yaml
+	example.yaml
+	README.txt
+	"
+
+build() {
+	sed -i "s/BUILD_VERSION=.*/BUILD_VERSION=$pkgver/" Makefile
+	sed -i "s/DATE=.*/DATE=r$pkgrel/" Makefile
+	make build-ui
+	make cp-assets
+	make bin
+}
+
+check() {
+	if [ "$(./.local/bin/$pkgname version 2>&1)" != "$pkgver-r$pkgrel" ]; then
+		error "$pkgname built with invalid version"
+		return 1
+	fi
+}
+
+package() {
+	install -m755 -D .local/bin/$pkgname "$pkgdir"/usr/bin/$pkgname
+	install -m755 -D "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -m644 -D "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
+	install -m644 -D "$srcdir"/example.yaml "$pkgdir"/etc/dags.d/example.yaml.disabled
+	install -m644 -D "$srcdir"/README.txt "$pkgdir"/etc/dags.d/README
+	install -m644 -D "$srcdir"/$pkgname.yaml "$pkgdir"/etc/$pkgname/$pkgname.yaml
+	install -m644 -D "$srcdir"/base.yaml "$pkgdir"/etc/$pkgname/base.yaml
+}
+
+sha512sums="
+872458688f09e14a796642983a6ae2eca21f8916a94120706f77876198e2a7a71c66e4741b9f88f559643a10412de953b3aa1dc16633e811c0b01a4c682573ea  dagu-1.22.2.tar.gz
+b5dc865492808f674b31dc7a0d423d8869643461888e33f394d5125b79de37c15af565b4d1145700b68375ab9123a956ffb868c96721c12c3a27cf87d3c1f29e  dagu.initd
+10e911fbfc094f0d527f979d59939a35b004f9b6db8d370dfad9ffb20b14a76bf47e127015b8655fd887c41593c90a16fbb89d207bcbd8d8b2761820c19addeb  dagu.confd
+c6eb7b35ec2cf57edea9da2af8c6eaf630d024ac33a0c91a9e883be99f9a6e848780e101eb495e82ce47ed15ed2029cd737d116fdd92a4f43cf829354dd609bb  dagu.yaml
+51f568adf6d0ec820654cd19ef6bfa63a71e209ae55b7d00d326b473dac6c2d2813a43f392f102de51a26ac45ed8f5bf6b5f608c05f93ee82633974e772c461b  base.yaml
+b42f80ada341bd83db5727841d8b4f29c8e741f37dd76ada414f3742a5db82adf0d4fbfb97a1a90c886600883a308d4475956ce4291ce887279308c288b74825  example.yaml
+78f509a82dd47a0583fd8c4a581d2d8b7de47820796b827f104b5d46c0fcd1697cd333a76f579a613e15349b67311e672f461fccc14dca39620fd32759b45b0a  README.txt
+"
