@@ -4,9 +4,8 @@ pkgver=1.14.0
 pkgrel=0
 pkgdesc="Generic configuration language for less"
 url="https://nickel-lang.org/"
-# s390x: nix crate fails to build
 # riscv64: apply_client_options test hangs indefinitely
-arch="all !s390x !riscv64"
+arch="all !riscv64"
 license="MIT"
 makedepends="
 	cargo
