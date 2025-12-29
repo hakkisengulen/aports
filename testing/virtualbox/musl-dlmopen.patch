@@ -1,0 +1,13 @@
+--- a/src/VBox/HostDrivers/Support/Makefile.kmk
++++ b/src/VBox/HostDrivers/Support/Makefile.kmk
+@@ -524,10 +524,6 @@
+  	DIS_CORE_ONLY \
+  	VBOX_DIS_WITH_X86_AMD64 \
+  	LOG_DISABLED
+- SUPR3HardenedStatic_DEFS.linux += \
+- 	SUP_HARDENED_WITH_DLMOPEN
+- SUPR3HardenedStatic_DEFS.solaris += \
+- 	SUP_HARDENED_WITH_DLMOPEN
+  SUPR3HardenedStatic_DEFS.asan    += SUP_HARDENED_WITHOUT_DLOPEN_PATCHING
+ 
+  SUPR3HardenedStatic_INCS += $(VBOX_PATH_RUNTIME_SRC)/include

@@ -1,0 +1,511 @@
+--- a/src/VBox/Devices/testcase/tstDeviceStructSize.cpp
++++ b/src/VBox/Devices/testcase/tstDeviceStructSize.cpp
+@@ -33,6 +33,7 @@
+ *********************************************************************************************************************************/
+ #include <VBox/types.h>
+ #include <iprt/x86.h>
++#include <stdio.h>
+ 
+ #define VBOX_WITH_HGCM                  /* grumble */
+ #define VBOX_DEVICE_STRUCT_TESTCASE
+@@ -184,12 +185,12 @@
+     do { \
+         if (off != RT_OFFSETOF(type, m)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: Error! %#010x %s  Member offset wrong by %d (should be %d -- but is %d)\n", \
++            printf("tstDeviceStructSize: Error! %#010x %s  Member offset wrong by %d (should be %d -- but is %d)\n", \
+                      RT_OFFSETOF(type, m), #type "." #m, off - RT_OFFSETOF(type, m), off, RT_OFFSETOF(type, m)); \
+             rc++; \
+         } \
+         else  \
+-            RTPrintf("%#08x (%d) %s\n", RT_OFFSETOF(type, m), RT_OFFSETOF(type, m), #type "." #m); \
++            printf("%#08x (%d) %s\n", RT_OFFSETOF(type, m), RT_OFFSETOF(type, m), #type "." #m); \
+     } while (0)
+ 
+ /**
+@@ -201,12 +202,12 @@
+     do { \
+         if (size != sizeof(type)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: Error! sizeof(%s): %#x (%d)  Size wrong by %d (should be %d -- but is %d)\n", \
++            printf("tstDeviceStructSize: Error! sizeof(%s): %#x (%d)  Size wrong by %d (should be %d -- but is %d)\n", \
+                      #type, (int)sizeof(type), (int)sizeof(type), (int)sizeof(type) - (int)size, (int)size, (int)sizeof(type)); \
+             rc++; \
+         } \
+         else \
+-            RTPrintf("tstDeviceStructSize: info: sizeof(%s): %#x (%d)\n", #type, (int)sizeof(type), (int)sizeof(type)); \
++            printf("tstDeviceStructSize: info: sizeof(%s): %#x (%d)\n", #type, (int)sizeof(type), (int)sizeof(type)); \
+     } while (0)
+ 
+ /**
+@@ -217,7 +218,7 @@
+     { \
+         if (RT_OFFSETOF(strct, member) & ((align) - 1) ) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! %s::%s offset=%#x (%u) expected alignment %#x, meaning %#x (%u) off\n", \
++            printf("tstDeviceStructSize: error! %s::%s offset=%#x (%u) expected alignment %#x, meaning %#x (%u) off\n", \
+                      #strct, #member, \
+                      (unsigned)RT_OFFSETOF(strct, member), \
+                      (unsigned)RT_OFFSETOF(strct, member), \
+@@ -235,7 +236,7 @@
+     do { \
+         if (RT_ALIGN_Z(sizeof(type), (align)) != sizeof(type)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! %s size=%#x (%u), align=%#x %#x (%u) bytes off\n", \
++            printf("tstDeviceStructSize: error! %s size=%#x (%u), align=%#x %#x (%u) bytes off\n", \
+                      #type, \
+                      (unsigned)sizeof(type), \
+                      (unsigned)sizeof(type), \
+@@ -255,13 +256,13 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->member.s) > sizeof(p->member.padding)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! padding of %s::%s is too small, padding=%d struct=%d correct=%d\n", #strct, #member, \
++            printf("tstDeviceStructSize: error! padding of %s::%s is too small, padding=%d struct=%d correct=%d\n", #strct, #member, \
+                      (int)sizeof(p->member.padding), (int)sizeof(p->member.s), (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+             rc++; \
+         } \
+         else if (RT_ALIGN_Z(sizeof(p->member.padding), (align)) != sizeof(p->member.padding)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! padding of %s::%s is misaligned, padding=%d correct=%d\n", #strct, #member, \
++            printf("tstDeviceStructSize: error! padding of %s::%s is misaligned, padding=%d correct=%d\n", #strct, #member, \
+                      (int)sizeof(p->member.padding), (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+             rc++; \
+         } \
+@@ -276,7 +277,7 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->s) > sizeof(p->padding)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! padding of %s is too small, padding=%d struct=%d correct=%d\n", #strct, \
++            printf("tstDeviceStructSize: error! padding of %s is too small, padding=%d struct=%d correct=%d\n", #strct, \
+                      (int)sizeof(p->padding), (int)sizeof(p->s), (int)RT_ALIGN_Z(sizeof(p->s), 32)); \
+             rc++; \
+         } \
+@@ -291,7 +292,7 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->member) > sizeof(p->pad_member)) \
+         { \
+-            RTPrintf("tstDeviceStructSize: error! padding of %s::%s is too small, padding=%d struct=%d\n", #strct, #member, \
++            printf("tstDeviceStructSize: error! padding of %s::%s is too small, padding=%d struct=%d\n", #strct, #member, \
+                      (int)sizeof(p->pad_member), (int)sizeof(p->member)); \
+             rc++; \
+         } \
+@@ -303,14 +304,14 @@
+ #define PRINT_OFFSET(strct, member) \
+     do \
+     { \
+-        RTPrintf("tstDeviceStructSize: info: %s::%s offset %d sizeof %d\n",  #strct, #member, (int)RT_OFFSETOF(strct, member), (int)RT_SIZEOFMEMB(strct, member)); \
++        printf("tstDeviceStructSize: info: %s::%s offset %d sizeof %d\n",  #strct, #member, (int)RT_OFFSETOF(strct, member), (int)RT_SIZEOFMEMB(strct, member)); \
+     } while (0)
+ 
+ 
+ int main()
+ {
+     int rc = 0;
+-    RTPrintf("tstDeviceStructSize: TESTING\n");
++    printf("tstDeviceStructSize: TESTING\n");
+ 
+     /* Assert sanity */
+     CHECK_SIZE(uint128_t, 128/8);
+@@ -439,7 +440,7 @@
+     /*
+      * Compare HC and RC.
+      */
+-    RTPrintf("tstDeviceStructSize: Comparing HC and RC...\n");
++    printf("tstDeviceStructSize: Comparing HC and RC...\n");
+ # include "tstDeviceStructSizeRC.h"
+ #endif
+ 
+@@ -447,8 +448,8 @@
+      * Report result.
+      */
+     if (rc)
+-        RTPrintf("tstDeviceStructSize: FAILURE - %d errors\n", rc);
++        printf("tstDeviceStructSize: FAILURE - %d errors\n", rc);
+     else
+-        RTPrintf("tstDeviceStructSize: SUCCESS\n");
++        printf("tstDeviceStructSize: SUCCESS\n");
+     return rc;
+ }
+--- a/src/VBox/HostServices/SharedFolders/testcase/tstShflSizes.cpp
++++ b/src/VBox/HostServices/SharedFolders/testcase/tstShflSizes.cpp
+@@ -32,18 +32,19 @@
+ #include <VBox/shflsvc.h>
+ #include <iprt/string.h>
+ #include <iprt/stream.h>
++#include <stdio.h>
+ 
+ #define STRUCT(t, size)   \
+     do { \
+         if (fPrintChecks) \
+-            RTPrintf("    STRUCT(" #t ", %d);\n", (int)sizeof(t)); \
++            printf("    STRUCT(" #t ", %d);\n", (int)sizeof(t)); \
+         else if ((size) != sizeof(t)) \
+         { \
+-            RTPrintf("%30s: %d expected %d!\n", #t, (int)sizeof(t), (size)); \
++            printf("%30s: %d expected %d!\n", #t, (int)sizeof(t), (size)); \
+             cErrors++; \
+         } \
+         else if (!fQuiet)\
+-            RTPrintf("%30s: %d\n", #t, (int)sizeof(t)); \
++            printf("%30s: %d\n", #t, (int)sizeof(t)); \
+     } while (0)
+ 
+ 
+@@ -57,7 +58,7 @@
+     bool fQuiet = argc == 2 && !strcmp(argv[1], "quiet");
+     bool fPrintChecks = !fQuiet && argc != 1;
+ 
+-    RTPrintf("tstShflSizes: TESTING\n");
++    printf("tstShflSizes: TESTING\n");
+ 
+     /*
+      * The checks.
+@@ -136,9 +137,9 @@
+      * The summary.
+      */
+     if (!cErrors)
+-        RTPrintf("tstShflSizes: SUCCESS\n");
++        printf("tstShflSizes: SUCCESS\n");
+     else
+-        RTPrintf("tstShflSizes: FAILURE - %d errors\n", cErrors);
++        printf("tstShflSizes: FAILURE - %d errors\n", cErrors);
+     return !!cErrors;
+ }
+ 
+--- a/src/VBox/Runtime/r3/posix/thread-posix.cpp
++++ b/src/VBox/Runtime/r3/posix/thread-posix.cpp
+@@ -666,7 +666,6 @@
+ RTDECL(RTTHREAD) RTThreadSelf(void)
+ {
+     /** @todo import alien threads? */
+-#if defined(RT_OS_DARWIN)
+     /* On darwin, there seems to be input checking with pthread_getspecific.
+        So, we must prevent using g_SelfKey before rtThreadNativeInit has run,
+        otherwise we might crash or starting working with total garbage pointer
+@@ -677,9 +676,6 @@
+     if (RT_LIKELY((intptr_t)g_SelfKey >= 0))
+         return (PRTTHREADINT)pthread_getspecific(g_SelfKey);
+     return NIL_RTTHREAD;
+-#else
+-    return (PRTTHREADINT)pthread_getspecific(g_SelfKey);
+-#endif
+ }
+ 
+ 
+--- a/src/VBox/VMM/testcase/tstAsmStructs.cpp
++++ b/src/VBox/VMM/testcase/tstAsmStructs.cpp
+@@ -42,6 +42,7 @@
+ 
+ #include "tstHelp.h"
+ #include <iprt/stream.h>
++#include <stdio.h>
+ 
+ /* Hack for validating nested HMCPU structures. */
+ typedef HMCPU::HMCPUVMX HMCPUVMX;
+@@ -57,7 +58,7 @@
+ int main()
+ {
+     int rc = 0;
+-    RTPrintf("tstAsmStructs: TESTING\n");
++    printf("tstAsmStructs: TESTING\n");
+ 
+ #ifdef IN_RING3
+ # include "tstAsmStructsHC.h"
+@@ -66,9 +67,9 @@
+ #endif
+ 
+     if (rc)
+-        RTPrintf("tstAsmStructs: FAILURE - %d errors \n", rc);
++        printf("tstAsmStructs: FAILURE - %d errors \n", rc);
+     else
+-        RTPrintf("tstAsmStructs: SUCCESS\n");
++        printf("tstAsmStructs: SUCCESS\n");
+     return rc;
+ }
+ 
+--- a/src/VBox/VMM/testcase/tstHelp.h
++++ b/src/VBox/VMM/testcase/tstHelp.h
+@@ -33,6 +33,7 @@
+ 
+ #include <VBox/cdefs.h>
+ #include <VBox/vmm/cpum.h>
++#include <stdio.h>
+ 
+ RT_C_DECLS_BEGIN
+ void tstDumpCtx(PCPUMCTX pCtx, const char *pszComment);
+@@ -49,12 +50,12 @@
+     do { \
+         if (off != RT_OFFSETOF(type, m)) \
+         { \
+-            RTPrintf("error! %#010x %s  Off by %d!! (expected off=%#x)\n", \
++            printf("error! %#010x %s  Off by %d!! (expected off=%#x)\n", \
+                      RT_OFFSETOF(type, m), #type "." #m, off - RT_OFFSETOF(type, m), (int)off); \
+             rc++; \
+         } \
+         /*else */ \
+-            /*RTPrintf("%#08x %s\n", RT_OFFSETOF(type, m), #m);*/ \
++            /*printf("%#08x %s\n", RT_OFFSETOF(type, m), #m);*/ \
+     } while (0)
+ 
+ /**
+@@ -66,12 +67,12 @@
+     do { \
+         if (size != sizeof(type)) \
+         { \
+-            RTPrintf("error! sizeof(%s): %#x (%d)  Off by %d!! (expected %#x)\n", \
++            printf("error! sizeof(%s): %#x (%d)  Off by %d!! (expected %#x)\n", \
+                      #type, (int)sizeof(type), (int)sizeof(type), (int)sizeof(type) - (int)size, (int)size); \
+             rc++; \
+         } \
+         else \
+-            RTPrintf("info: sizeof(%s): %#x (%d)\n", #type, (int)sizeof(type), (int)sizeof(type)); \
++            printf("info: sizeof(%s): %#x (%d)\n", #type, (int)sizeof(type), (int)sizeof(type)); \
+     } while (0)
+ 
+ /**
+@@ -82,7 +83,7 @@
+     { \
+         if (RT_UOFFSETOF(strct, member) & ((align) - 1) ) \
+         { \
+-            RTPrintf("error! %s::%s offset=%#x (%u) expected alignment %#x, meaning %#x (%u) off\n", \
++            printf("error! %s::%s offset=%#x (%u) expected alignment %#x, meaning %#x (%u) off\n", \
+                      #strct, #member, \
+                      (unsigned)RT_OFFSETOF(strct, member), \
+                      (unsigned)RT_OFFSETOF(strct, member), \
+@@ -100,7 +101,7 @@
+     do { \
+         if (RT_ALIGN_Z(sizeof(type), (align)) != sizeof(type)) \
+         { \
+-            RTPrintf("error! %s size=%#x (%u), align=%#x %#x (%u) bytes off\n", \
++            printf("error! %s size=%#x (%u), align=%#x %#x (%u) bytes off\n", \
+                      #type, \
+                      (unsigned)sizeof(type), \
+                      (unsigned)sizeof(type), \
+@@ -120,13 +121,13 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->member.s) > sizeof(p->member.padding)) \
+         { \
+-            RTPrintf("error! padding of %s::%s is too small, padding=%d struct=%d correct=%d\n", #strct, #member, \
++            printf("error! padding of %s::%s is too small, padding=%d struct=%d correct=%d\n", #strct, #member, \
+                      (int)sizeof(p->member.padding), (int)sizeof(p->member.s), (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+             rc++; \
+         } \
+         else if (RT_ALIGN_Z(sizeof(p->member.padding), (align)) != sizeof(p->member.padding)) \
+         { \
+-            RTPrintf("error! padding of %s::%s is misaligned, padding=%d correct=%d\n", #strct, #member, \
++            printf("error! padding of %s::%s is misaligned, padding=%d correct=%d\n", #strct, #member, \
+                      (int)sizeof(p->member.padding), (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+             rc++; \
+         } \
+@@ -141,7 +142,7 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->s) > sizeof(p->padding)) \
+         { \
+-            RTPrintf("error! padding of %s is too small, padding=%d struct=%d correct=%d\n", #strct, \
++            printf("error! padding of %s is too small, padding=%d struct=%d correct=%d\n", #strct, \
+                      (int)sizeof(p->padding), (int)sizeof(p->s), (int)RT_ALIGN_Z(sizeof(p->s), 64)); \
+             rc++; \
+         } \
+@@ -156,7 +157,7 @@
+         strct *p = NULL; NOREF(p); \
+         if (sizeof(p->member) > sizeof(p->pad_member)) \
+         { \
+-            RTPrintf("error! padding of %s::%s is too small, padding=%d struct=%d\n", #strct, #member, \
++            printf("error! padding of %s::%s is too small, padding=%d struct=%d\n", #strct, #member, \
+                      (int)sizeof(p->pad_member), (int)sizeof(p->member)); \
+             rc++; \
+         } \
+@@ -170,7 +171,7 @@
+     { \
+         if (!(expr)) \
+         { \
+-            RTPrintf("error! '%s' failed! (line %d)\n", #expr, __LINE__); \
++            printf("error! '%s' failed! (line %d)\n", #expr, __LINE__); \
+             rc++; \
+         } \
+     } while (0)
+--- a/src/VBox/VMM/testcase/tstVMStructDTrace.cpp
++++ b/src/VBox/VMM/testcase/tstVMStructDTrace.cpp
+@@ -69,6 +69,7 @@
+ #include <iprt/x86.h>
+ #include <iprt/assert.h>
+ #include <iprt/stream.h>
++#include <stdio.h>
+ 
+ 
+ int main()
+@@ -76,13 +77,13 @@
+     /*
+      * File header and pragmas.
+      */
+-    RTPrintf("#pragma D option quiet\n");
+-//    RTPrintf("#pragma D depends_on library x86.d\n");
+-//    RTPrintf("#pragma D depends_on library cpumctx.d\n");
+-//    RTPrintf("#pragma D depends_on library CPUMInternal.d\n");
+-//    RTPrintf("#pragma D depends_on library vm.d\n");
++    printf("#pragma D option quiet\n");
++//    printf("#pragma D depends_on library x86.d\n");
++//    printf("#pragma D depends_on library cpumctx.d\n");
++//    printf("#pragma D depends_on library CPUMInternal.d\n");
++//    printf("#pragma D depends_on library vm.d\n");
+ 
+-    RTPrintf("int g_cErrors;\n"
++    printf("int g_cErrors;\n"
+              "\n"
+              "dtrace:::BEGIN\n"
+              "{\n"
+@@ -95,7 +96,7 @@
+      * Test generator macros.
+      */
+ #define GEN_CHECK_SIZE(s) \
+-    RTPrintf("dtrace:::BEGIN\n" \
++    printf("dtrace:::BEGIN\n" \
+              "/sizeof(" #s ") != %u/\n" \
+              "{\n" \
+              "    printf(\"error: sizeof(" #s ") should be %u, not %%u\\n\", sizeof(" #s "));\n" \
+@@ -106,7 +107,7 @@
+ 
+ #if 1
+ # define GEN_CHECK_OFF(s, m) \
+-   RTPrintf("dtrace:::BEGIN\n" \
++   printf("dtrace:::BEGIN\n" \
+             "/offsetof(" #s ", " #m ") != %u/\n" \
+             "{\n" \
+             "    printf(\"error: offsetof(" #s ", " #m ") should be %u, not %%u\\n\", offsetof(" #s ", " #m "));\n" \
+@@ -131,7 +132,7 @@
+     /*
+      * Footer.
+      */
+-    RTPrintf("dtrace:::BEGIN\n"
++    printf("dtrace:::BEGIN\n"
+              "/g_cErrors != 0/\n"
+              "{\n"
+              "    printf(\"%%u errors!\\n\", g_cErrors);\n"
+--- a/src/VBox/VMM/testcase/tstVMStructSize.cpp
++++ b/src/VBox/VMM/testcase/tstVMStructSize.cpp
+@@ -72,15 +72,16 @@
+ 
+ #include "tstHelp.h"
+ #include <iprt/stream.h>
++#include <stdio.h>
+ 
+ 
+ 
+ int main()
+ {
+     int rc = 0;
+-    RTPrintf("tstVMStructSize: TESTING\n");
++    printf("tstVMStructSize: TESTING\n");
+ 
+-    RTPrintf("info: struct VM: %d bytes\n", (int)sizeof(VM));
++    printf("info: struct VM: %d bytes\n", (int)sizeof(VM));
+ 
+ #define CHECK_PADDING_VM(align, member) \
+     do \
+@@ -89,7 +90,7 @@
+         CHECK_MEMBER_ALIGNMENT(VM, member, align); \
+         VM *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: VM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: VM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -103,7 +104,7 @@
+         CHECK_MEMBER_ALIGNMENT(VMCPU, member, align); \
+         VMCPU *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: VMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: VMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -116,7 +117,7 @@
+         CHECK_MEMBER_ALIGNMENT(UVM, member, align); \
+         UVM *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: UVM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: UVM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -129,7 +130,7 @@
+         CHECK_MEMBER_ALIGNMENT(UVMCPU, member, align); \
+         UVMCPU *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: UVMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: UVMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -142,7 +143,7 @@
+         CHECK_MEMBER_ALIGNMENT(GVM, member, align); \
+         GVM *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: GVM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: GVM::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -155,7 +156,7 @@
+         CHECK_MEMBER_ALIGNMENT(GVMCPU, member, align); \
+         GVMCPU *p = NULL; NOREF(p); \
+         if (sizeof(p->member.padding) >= (ssize_t)sizeof(p->member.s) + 128 + sizeof(p->member.s) / 20) \
+-            RTPrintf("warning: GVMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
++            printf("warning: GVMCPU::%-8s: padding=%-5d s=%-5d -> %-4d  suggest=%-5u\n", \
+                      #member, (int)sizeof(p->member.padding), (int)sizeof(p->member.s), \
+                      (int)sizeof(p->member.padding) - (int)sizeof(p->member.s), \
+                      (int)RT_ALIGN_Z(sizeof(p->member.s), (align))); \
+@@ -164,7 +165,7 @@
+ #define PRINT_OFFSET(strct, member) \
+     do \
+     { \
+-        RTPrintf("info: %10s::%-24s offset %#6x (%6d) sizeof %4d\n",  #strct, #member, (int)RT_OFFSETOF(strct, member), (int)RT_OFFSETOF(strct, member), (int)RT_SIZEOFMEMB(strct, member)); \
++        printf("info: %10s::%-24s offset %#6x (%6d) sizeof %4d\n",  #strct, #member, (int)RT_OFFSETOF(strct, member), (int)RT_OFFSETOF(strct, member), (int)RT_SIZEOFMEMB(strct, member)); \
+     } while (0)
+ 
+ 
+@@ -277,7 +278,7 @@
+     /* CPUMHOSTCTX - lss pair */
+     if (RT_UOFFSETOF(CPUMHOSTCTX, esp) + 4 != RT_UOFFSETOF(CPUMHOSTCTX, ss))
+     {
+-        RTPrintf("error! CPUMHOSTCTX lss has been split up!\n");
++        printf("error! CPUMHOSTCTX lss has been split up!\n");
+         rc++;
+     }
+ #endif
+@@ -376,18 +377,18 @@
+     CHECK_SIZE(VMCPUSET, 32);
+     if (sizeof(VMCPUSET) * 8 < VMM_MAX_CPU_COUNT)
+     {
+-        RTPrintf("error! VMCPUSET is too small for VMM_MAX_CPU_COUNT=%u!\n", VMM_MAX_CPU_COUNT);
++        printf("error! VMCPUSET is too small for VMM_MAX_CPU_COUNT=%u!\n", VMM_MAX_CPU_COUNT);
+         rc++;
+     }
+ 
+-    RTPrintf("info: struct UVM: %d bytes\n", (int)sizeof(UVM));
++    printf("info: struct UVM: %d bytes\n", (int)sizeof(UVM));
+ 
+     CHECK_PADDING_UVM(32, vm);
+     CHECK_PADDING_UVM(32, mm);
+     CHECK_PADDING_UVM(32, pdm);
+     CHECK_PADDING_UVM(32, stam);
+ 
+-    RTPrintf("info: struct UVMCPU: %d bytes\n", (int)sizeof(UVMCPU));
++    printf("info: struct UVMCPU: %d bytes\n", (int)sizeof(UVMCPU));
+     CHECK_PADDING_UVMCPU(32, vm);
+ 
+     CHECK_PADDING_GVM(4, gvmm);
+@@ -457,9 +458,9 @@
+      * Report result.
+      */
+     if (rc)
+-        RTPrintf("tstVMStructSize: FAILURE - %d errors\n", rc);
++        printf("tstVMStructSize: FAILURE - %d errors\n", rc);
+     else
+-        RTPrintf("tstVMStructSize: SUCCESS\n");
++        printf("tstVMStructSize: SUCCESS\n");
+     return rc;
+ }
+ 

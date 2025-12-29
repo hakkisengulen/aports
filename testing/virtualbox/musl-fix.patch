@@ -1,0 +1,78 @@
+--- a/src/VBox/ExtPacks/VBoxDTrace/include/VBoxDTraceLibCWrappers.h
++++ b/src/VBox/ExtPacks/VBoxDTrace/include/VBoxDTraceLibCWrappers.h
+@@ -32,11 +32,6 @@
+ #else
+ # include <sys/types.h>
+ # include <limits.h>        /* Workaround for syslimit.h bug in gcc 4.8.3 on gentoo. */
+-# ifdef RT_OS_DARWIN
+-#  include <sys/syslimits.h> /* PATH_MAX */
+-# elif !defined(RT_OS_SOLARIS) && !defined(RT_OS_FREEBSD)
+-#  include <syslimits.h>    /* PATH_MAX */
+-# endif
+ # include <libgen.h>        /* basename */
+ # include <unistd.h>
+ # include <strings.h>       /* bzero & bcopy.*/
+--- a/src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
++++ b/src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
+@@ -56,9 +56,9 @@
+ # include <linux/types.h>
+ /* Older versions of ethtool.h rely on these: */
+ typedef unsigned long long u64;
+-typedef __uint32_t u32;
+-typedef __uint16_t u16;
+-typedef __uint8_t u8;
++typedef uint32_t u32;
++typedef uint16_t u16;
++typedef uint8_t u8;
+ # include <limits.h> /* for INT_MAX */
+ # include <linux/ethtool.h>
+ # include <linux/sockios.h>
+@@ -648,7 +648,7 @@
+     snprintf(IfReq.ifr_name, sizeof(IfReq.ifr_name), "%s", pszName);
+ 
+     EthToolVal.cmd = ETHTOOL_GLINK;
+-    IfReq.ifr_data = (caddr_t)&EthToolVal;
++    IfReq.ifr_data = (char*)&EthToolVal;
+     int rc = ioctl(fd, SIOCETHTOOL, &IfReq);
+     if (rc == 0)
+     {
+@@ -657,7 +657,7 @@
+             memset(&IfReq, 0, sizeof(IfReq));
+             snprintf(IfReq.ifr_name, sizeof(IfReq.ifr_name), "%s", pszName);
+             EthToolReq.cmd = ETHTOOL_GSET;
+-            IfReq.ifr_data = (caddr_t)&EthToolReq;
++            IfReq.ifr_data = (char*)&EthToolReq;
+             rc = ioctl(fd, SIOCETHTOOL, &IfReq);
+             if (rc == 0)
+             {
+--- a/src/VBox/Runtime/include/internal/fs.h
++++ b/src/VBox/Runtime/include/internal/fs.h
+@@ -72,8 +72,6 @@
+ #ifdef RT_OS_LINUX
+ # ifdef __USE_MISC
+ #  define HAVE_STAT_TIMESPEC_BRIEF
+-# else
+-#  define HAVE_STAT_NSEC
+ # endif
+ #endif
+
+--- a/src/VBox/Runtime/r3/posix/RTFsMountpointsEnum-posix.cpp
++++ b/src/VBox/Runtime/r3/posix/RTFsMountpointsEnum-posix.cpp
+@@ -44,6 +44,7 @@
+ #include <stdio.h>
+ #ifdef RT_OS_LINUX
+ # include <mntent.h>
++# define _PATH_MOUNTED   "/etc/mtab"
+ #endif
+ #if defined(RT_OS_DARWIN) || defined(RT_OS_FREEBSD)
+ # include <sys/mount.h>
+--- a/src/VBox/Main/src-helper-apps/VBoxVolInfo/VBoxVolInfo.cpp
++++ n/src/VBox/Main/src-helper-apps/VBoxVolInfo/VBoxVolInfo.cpp
+@@ -35,6 +35,7 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
++#include <linux/limits.h>
+ 
+ #include <iprt/errcore.h>
+ 
