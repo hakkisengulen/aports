@@ -1,0 +1,64 @@
+# Contributor: Zach DeCook <zachdecook@librem.one>
+maintainer="Zach DeCook <zachdecook@librem.one>"
+pkgname=hyprtoolkit
+pkgver=0.5.1
+pkgrel=0
+pkgdesc="Modern C++ Wayland-native GUI toolkit"
+url="https://github.com/hyprwm/hyprtoolkit"
+arch="all"
+license="BSD-3-Clause"
+source="
+	https://github.com/hyprwm/hyprtoolkit/archive/v$pkgver/hyprtoolkit-v$pkgver.tar.gz
+	"
+makedepends="
+	aquamarine-dev
+	cairo-dev
+	cmake
+	hyprgraphics-dev
+	hyprlang-dev
+	hyprutils-dev
+	hyprwayland-scanner
+	iniparser-dev
+	libdrm-dev
+	libxkbcommon-dev
+	mesa-dev
+	ninja
+	pango-dev
+	pixman-dev
+	wayland-dev
+	wayland-protocols
+	xkeyboard-config-dev
+	"
+subpackages="
+	$pkgname-doc
+	$pkgname-dev
+	"
+# needs to be built in debug mode for tests
+options="!check"
+
+prepare() {
+	default_prepare
+	find . -name CMakeLists.txt -exec sed -i -e "s/OpenGL::OpenGL/OpenGL::GL/" {} +
+}
+
+build() {
+	cmake -B build -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DCMAKE_BUILD_TYPE=None
+	cmake --build build
+}
+
+check() {
+	cd build
+	ctest
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+8bea6f3630dae9c2460b42114cf0657902f9d5533b879126107b53bc6e84378cbb24fa79d538b3badc329be839f45fd4603342026457f5212082fdf838be7fb3  hyprtoolkit-v0.5.1.tar.gz
+"
