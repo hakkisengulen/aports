@@ -16,6 +16,15 @@ source="https://ftp.gnu.org/gnu/binutils/binutils-$pkgver.tar.xz
 	binutils-ld-fix-static-linking.patch
 	s390x-pie.patch
 	"
+if [ "$BOOTSTRAP" = bootimage ]; then
+	# https://www.linuxfromscratch.org/lfs/view/stable/chapter06/binutils-pass2.html
+	# https://sourceware.org/bugzilla/show_bug.cgi?id=28545
+	# https://sourceware.org/bugzilla/show_bug.cgi?id=28905
+	source="$source
+	0002-bootstrap-fix.patch
+	"
+fi
+
 options="!check"
 builddir="$srcdir/$pkgname-$pkgver"
 
@@ -207,3 +216,8 @@ ea030419eba387579ab717be7e3223fc99e93b586860b06003c12489f93441640d4082736f76aa5e
 ecee33b0e435aa704af1c334e560f201638ff79e199aa11ed78a72f7c9b46f85fbb227af5748e735fd681d1965fcc42ac81b0c8824e540430ce0c706c81e8b49  binutils-ld-fix-static-linking.patch
 762ee44a847d56467294adad113562ba0bafbb90828530f93e7e2ee383bf7d52be58c5def6a2ff0e1ae7d24ab6682f220f7c6fe2fecab2b55fd4d31ef55e0e58  s390x-pie.patch
 "
+if [ "$BOOTSTRAP" = bootimage ]; then
+	sha512sums="$sha512sums
+	521fc98e4c826d1d764c2ebc21d345c889bc7c6acff9db7ca055dc0d0e4a0bc8a0f49e003f1e84f8ad3851e655ecd6b99d8b81e247cf079aadc3e3aacda3ab69  0002-bootstrap-fix.patch
+	"
+fi
