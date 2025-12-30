@@ -16,6 +16,7 @@ makedepends="
 	openssl-dev
 	lua5.1-dev
 	bzip2-dev
+	samurai
 	zstd-dev
 	"
 subpackages="$pkgname-doc"
