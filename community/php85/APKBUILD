@@ -27,7 +27,7 @@
 maintainer="Andy Postnikov <apostnikov@gmail.com>"
 pkgname=php85
 pkgver=8.5.1
-pkgrel=0
+pkgrel=1
 _apiver=20250925
 _suffix=${pkgname#php}
 # Is this package the default (latest) PHP version?
@@ -112,6 +112,7 @@ source="https://www.php.net/distributions/php-$pkgver.tar.xz
 	sharedir.patch
 	$pkgname-fpm-version-suffix.patch
 	phpinfo-avif.patch
+	fix-dsig.patch
 	"
 builddir="$srcdir/php-$pkgver"
 
@@ -615,4 +616,5 @@ b4f802ec3e69190cfa6f2b00bfc9c7741e8300aba479728a00345cbde1c4f20b9ce46b08b861f8d4
 61b007983c56dabbd1841255b209c0b9f2ddb83c8ade0dbd97a0ef59157c90bc785fe2b9f11e43e9d0db540fd96802dbca4adaeea72da8780f2a1a2d9895c37f  sharedir.patch
 73ae19d2b02873f560c4a25ed79a7436857fc405298a0b1e271638bf5dcc00f0bca403085517a59ab65739f03a12e77a838a22f90800ce8a8550c60ca6e7cf84  php85-fpm-version-suffix.patch
 6eb4d3272b7030611c0654133d380c01d1cae9faae52e8b5972df2f867d02a7d0b023699cb838594908c25601856ad69adf086fe3927c4d81a36861cdd56fce2  phpinfo-avif.patch
+08de098af224f226ace0e92658b1123ab7348b4864f3090dde5cd9fbed8bc6dc88a97a4d5e6b209cbd9b9f3824d1d40329fa115dcf6a0f760e8eb0ed059f7fde  fix-dsig.patch
 "
