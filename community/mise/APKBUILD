@@ -11,6 +11,7 @@ license="MIT"
 makedepends="
 	cargo
 	cargo-auditable
+	clang-libclang
 	cmake
 	direnv
 	openssl-dev
