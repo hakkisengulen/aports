@@ -1,0 +1,70 @@
+# Contributor: Marian Buschsieweke <marian.buschsieweke@posteo.net>
+# Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
+pkgname=llama.cpp
+pkgver=7585
+pkgrel=0
+pkgdesc="LLM inference in C/C++"
+url="https://github.com/ggml-org/llama.cpp"
+# s390x:    Unit test fails with: "failed to load model: this GGUF file version
+#           50331648 is extremely large, is there a mismatch between the host
+#           and model endianness?" Test might pass if there were big endian
+#           models.
+# riscv64:  Limited by libggml
+arch="all !s390x !riscv64"
+license="MIT"
+checkdepends="
+	bash
+	"
+makedepends="
+	cmake
+	curl-dev
+	libggml-dev
+	linux-headers
+	samurai
+	shaderc
+	vulkan-headers
+	vulkan-loader-dev
+	"
+subpackages="
+	$pkgname-dev
+	$pkgname-libs
+	$pkgname-tests:_tests
+	"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/b$pkgver.tar.gz
+	"
+builddir="$srcdir/$pkgname-b$pkgver"
+
+build() {
+	cmake \
+		-G Ninja \
+		-B build \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DLLAMA_USE_SYSTEM_GGML=1 \
+		.
+
+	cmake --build build
+}
+
+check() {
+	# test-thread-safety: fails when no GPU detected (e.g. in CI)
+	# test-backend-ops: fails when run with GPU present
+	# test-tokenizers-ggml-vocabs: fails in the CI, passes locally
+	ctest --test-dir build -E 'test-thread-safety|test-backend-ops|test-tokenizers-ggml-vocabs'
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --build "$builddir"/build --target install
+	install -Dm644 "$builddir"/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
+
+_tests() {
+	pkgdesc="test apps from llama.cpp"
+	amove usr/bin/test-*
+}
+
+sha512sums="
+ec7536b3d429df9046d140fe630e8482239f879bc715ae7d7ce0da7a03bd9384d0a06b5af30524d118462b6f54693db252c0ac01cde2c4f13f4fbc125318d47b  llama.cpp-7585.tar.gz
+"
