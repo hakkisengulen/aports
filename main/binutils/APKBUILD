@@ -37,13 +37,17 @@ if [ -z "$BOOTSTRAP" ]; then
 	makedepends_host="$makedepends_host jansson-dev zstd-dev"
 	_noboot_configure="--enable-jansson --with-zstd"
 
-	for _target_arch in $_alpine_archs; do
-		if [ "$_target_arch" != "$CARCH" ]; then
-			_cross_targets="$_cross_targets $_target_arch"
-			subpackages="
-				$subpackages
-				$pkgname-$_target_arch:_cross_target
-				"
+	for _build_arch in $_alpine_archs ; do
+		if [ "$_build_arch" = "$CARCH" ]; then
+			for _target_arch in $_alpine_archs; do
+				if [ "$_target_arch" != "$CARCH" ]; then
+					_cross_targets="$_cross_targets $_target_arch"
+					subpackages="
+						$subpackages
+						$pkgname-$_target_arch:_cross_target
+						"
+				fi
+			done
 		fi
 	done
 fi
