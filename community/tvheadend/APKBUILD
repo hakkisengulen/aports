@@ -37,8 +37,18 @@ options="!check" # no testsuites
 subpackages="$pkgname-doc $pkgname-openrc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/tvheadend/tvheadend/archive/$_commit.tar.gz
 	$pkgname.initd
+	version.patch
 	"
 builddir="$srcdir/$pkgname-$_commit"
+
+prepare() {
+	default_prepare
+
+	# Generate a git-describe(1) style version number,
+	# otherwise the resulting binary will think it is version 0.0.0~unknown
+	_tvhver=${pkgver//_git/-}~${_commit%"${_commit#?????????}"}
+	printf '%s\n' "$_tvhver" >"$builddir"/.tvh_version
+}
 
 build() {
 	./configure \
@@ -75,4 +85,5 @@ package() {
 sha512sums="
 b22491fffcdecc110f29f4c9ac40a80e600b14684df6499cc532994d1e5e64e6526fc937c2231db12b2653bf8aaa27b05d089f888f96b2ef60f03b948744c3ed  tvheadend-4.3_git20251215.tar.gz
 8b6463996b9635654cba4458e58cef2970e31c98c1469ccc694276e5542eec451a0859a972b6c056b53d97deb2cef55d701fb1ee3ca980b1606f9126a88ab64f  tvheadend.initd
+589f1561ce6e4daff79b87c073af6f64501915cdb8351491b3b6b62e62ee6f5e21f5c5442639c23d232f4b1811298de023550a06ffc343d5c809784d356911fe  version.patch
 "
