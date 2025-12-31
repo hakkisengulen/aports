@@ -1,0 +1,92 @@
+# Maintainer: SouthCraftX <southcraft2007@gmail.com>
+pkgname=veracrypt
+pkgver=1.26.24
+pkgrel=0
+pkgdesc="Disk encryption with strong security based on TrueCrypt (GUI version)"
+url="https://www.veracrypt.fr/"
+arch="x86_64"
+license="Apache-2.0 AND TrueCrypt-3.0"
+depends="fuse bash device-mapper" # mount.veracrypt requires bash
+makedepends="wxwidgets-dev fuse-dev pcsc-lite-dev yasm pkgconf libsecret-dev libsm-dev gtk+3.0-dev"
+subpackages="$pkgname-doc $pkgname-nogui"
+
+replaces="$pkgname-nogui"
+
+source="
+    https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_${pkgver}/VeraCrypt_${pkgver}_Source.zip
+"
+
+builddir="$srcdir"
+
+_build_gui="$builddir/src-gui"
+_build_nogui="$builddir/src-nogui"
+
+prepare() {
+	default_prepare
+	cp -r src "$_build_gui"
+	cp -r src "$_build_nogui"
+}
+
+build() {
+	cd "$_build_gui"
+	make \
+		PKG_CONFIG_PATH="/usr/lib/pkgconfig" \
+		TC_EXTRA_CFLAGS="$CFLAGS $CPPFLAGS" \
+		TC_EXTRA_CXXFLAGS="$CXXFLAGS $CPPFLAGS" \
+		TC_EXTRA_LFLAGS="$LDFLAGS"
+
+	cd "$_build_nogui"
+	make NOGUI=1 \
+		PKG_CONFIG_PATH="/usr/lib/pkgconfig" \
+		TC_EXTRA_CFLAGS="$CFLAGS $CPPFLAGS" \
+		TC_EXTRA_CXXFLAGS="$CXXFLAGS $CPPFLAGS" \
+		TC_EXTRA_LFLAGS="$LDFLAGS"
+}
+
+check() {
+	cd "$_build_nogui"
+	# We test cli version only because it doesn't require desktop environment
+	# Normally, it'll print `Self-tests of all algorithms passed`, we check the returned value instead.
+	./Main/veracrypt --text --test
+}
+
+package() {
+	cd "$_build_gui"
+
+	install -Dm755 Main/veracrypt "$pkgdir"/usr/bin/veracrypt
+	install -Dm755 Setup/Linux/mount.veracrypt "$pkgdir"/usr/sbin/mount.veracrypt
+
+	install -d "$pkgdir"/usr/share/veracrypt/languages
+	install -m644 "$builddir"/Translations/*.xml "$pkgdir"/usr/share/veracrypt/languages/
+
+	install -Dm644 Setup/Linux/veracrypt.desktop \
+		"$pkgdir"/usr/share/applications/veracrypt.desktop
+	install -Dm644 Resources/Icons/VeraCrypt-48x48.xpm \
+		"$pkgdir"/usr/share/pixmaps/veracrypt.xpm
+
+	cd "$builddir"
+	install -Dm644 License.txt "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+	install -Dm644 README.md "$pkgdir"/usr/share/doc/$pkgname/README.md
+
+	mkdir -p "$pkgdir"/usr/share/doc/$pkgname/html
+	cp -r doc/html/* "$pkgdir"/usr/share/doc/$pkgname/html/
+}
+
+nogui() {
+	pkgdesc="Disk encryption with strong security based on TrueCrypt (CLI only)"
+	depends="fuse bash device-mapper"
+
+	provides="veracrypt=$pkgver-r$pkgrel"
+	replaces="veracrypt"
+
+	cd "$_build_nogui"
+	install -Dm755 Main/veracrypt "$subpkgdir"/usr/bin/veracrypt
+	install -Dm755 Setup/Linux/mount.veracrypt "$subpkgdir"/usr/sbin/mount.veracrypt
+
+	install -Dm644 "$builddir"/License.txt -t "$subpkgdir"/usr/share/licenses/$pkgname/
+}
+
+
+sha512sums="
+8f5bd1949b379be3899b87c2f8ac1391511ef8fc67fb9ce89cb512f0bd4618372aa4e192e63bee1c5b001514e184d441d2b936960983ddd44fab08fcb0bee040  VeraCrypt_1.26.24_Source.zip
+"
