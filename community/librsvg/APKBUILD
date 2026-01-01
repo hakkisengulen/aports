@@ -2,7 +2,7 @@
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=librsvg
 pkgver=2.61.2
-pkgrel=0
+pkgrel=1
 pkgdesc="SAX-based renderer for SVG files into a GdkPixbuf"
 url="https://gitlab.gnome.org/GNOME/librsvg"
 arch="all"
@@ -56,8 +56,8 @@ prepare() {
 build() {
 	abuild-meson \
 		-Dintrospection=enabled \
-		-Dpixbuf=enabled \
-		-Dpixbuf-loader=enabled \
+		-Dpixbuf=disabled \
+		-Dpixbuf-loader=disabled \
 		-Dvala=enabled \
 		-Dtests="$(want_check && echo true || echo false)" \
 		-Davif=enabled \
