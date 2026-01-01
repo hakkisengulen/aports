@@ -2,7 +2,7 @@
 maintainer="omni <omni+alpine@hack.org>"
 pkgname=iaito
 pkgver=6.0.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Official QT frontend of radare2"
 url="https://www.radare.org/n/iaito.html"
 license="GPL-3.0-only"
