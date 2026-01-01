@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Horizon
+StartupWMClass=horizon-electron
+Comment=Continuation of the heavily modified F-Chat Rising client.
+Exec=fchat-horizon %U
+Icon=fchat-horizon
+Categories=Internet;Network;InstantMessaging;
+Path=/usr/bin
+

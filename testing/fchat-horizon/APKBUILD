@@ -1,0 +1,55 @@
+# Contributor: Levi Akatsuki <leviakatsuki@proton.me>
+# Maintainer: Levi Akatsuki <leviakatsuki@proton.me>
+pkgname=fchat-horizon
+pkgver=1.35.5
+pkgrel=0
+pkgdesc="Continuation of the heavily modified F-Chat Rising client. Uses system electron."
+url="https://horizn.moe/"
+arch="aarch64 x86_64" # same as electron
+license="GPL-3.0-or-later"
+depends="
+	electron
+	libnotify
+	libsecret
+	libayatana-appindicator
+	"
+subpackages="$pkgname-doc"
+options="!check" # there are no test suites available
+builddir="$srcdir"
+source="
+	$pkgname-$pkgver-x86_64.tar.gz::https://github.com/Fchat-Horizon/Horizon/releases/download/v$pkgver/F-Chat.Horizon-linux-x64.tar.gz
+	$pkgname-$pkgver-aarch64.tar.gz::https://github.com/Fchat-Horizon/Horizon/releases/download/v$pkgver/F-Chat.Horizon-linux-arm64.tar.gz
+	$pkgname.sh
+	$pkgname.desktop
+	$pkgname-v$pkgver.png::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/tags/v$pkgver/electron/build/icon.png
+	$pkgname-v$pkgver-LICENSE::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/tags/v$pkgver/LICENSE
+	"
+
+package() {
+
+	# Move misc resources to their correct place
+	install -Dm755 "$pkgname".sh "$pkgdir"/usr/bin/$pkgname
+	install -Dm644 "$pkgname".desktop -t "$pkgdir"/usr/share/applications
+	install -Dm644 "$pkgname-v$pkgver.png" "$pkgdir"/usr/share/pixmaps/$pkgname.png
+	install -Dm644 "$pkgname-v$pkgver-LICENSE" "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+
+	# it's arm64 on github instead of aarch64, oh well.
+	case $CARCH in
+		x86_64) _arch="x64";;
+		aarch64) _arch="arm64";;
+		*) _arch="$CARCH";;
+	esac
+
+	# We're using system electron, we only need the resources folder
+	install -dm0755 "$pkgdir"/usr/share/$pkgname-$_arch
+	cp -r "$srcdir/F-Chat.Horizon-linux-$_arch/resources" "$pkgdir"/usr/share/$pkgname
+}
+
+sha512sums="
+a606ec36eccac09cadcf620148460aec84da6beda0ea0b81ceff8bcdd6b48ca9bbe9c12dc36db3004b8c45d936d2f2b7e2938353d5fdc2e43cfc2ccd9116691b  fchat-horizon-1.35.5-x86_64.tar.gz
+4ac423d8a297d299097f03bcac582e4fa13cad08c3fb04bbaed5b3461c2a634dc2567e5c08ee9f7e6731af6e277eba38d69743392c559c6b0af1e10669297bf7  fchat-horizon-1.35.5-aarch64.tar.gz
+ca9c4a81714e503e38b717f61dca43b186773333c5f2eeb189f8957d6e19cb2bcab8e9bb156a9ae7e15370057b6b2be6fe8957fdb32edede8494030d20a5444e  fchat-horizon.sh
+b44221c2bd583751bf0ace221868fa87f2dc16bd581e96ef98d9862de02e394abbcef9e8b4fd29d532ca0c2ea60061dfd05db11a5fd8e5da1595a3f0486db4d2  fchat-horizon.desktop
+65769e8232d471221b11a0b8102f1e669b74f11ef2f23fac54448ab06e2387a80abaf9c94275d5797e264a295da6965f06aa1b08ef2f7f665e2dbd969c005370  fchat-horizon-v1.35.5.png
+9adaa8a68cb172e2f3f3c0c911320edb898c1958afbc94f74a2c1150dfde12f62906b5937e942f0ea8a65f712f144e8363baa3ad8aa94149448194a942eecaf7  fchat-horizon-v1.35.5-LICENSE
+"
