@@ -1,0 +1,23 @@
+From 9a67949b6bd029114f71ddcaca3605c6d451c45e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Krystian=20Chachu=C5=82a?= <krystian@krystianch.com>
+Date: Fri, 28 Nov 2025 15:49:31 +0100
+Subject: [PATCH] Upgrade gradle to 9.1.0 to support java 25
+
+---
+ gradle/wrapper/gradle-wrapper.properties | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+index e1adfb4938..5c82cb0324 100644
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,5 +1,5 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.10-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.1.0-bin.zip
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+-- 
+2.49.1
+

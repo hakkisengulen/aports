@@ -1,11 +1,12 @@
 # Contributor: Krassy Boykinov <kboykinov@teamcentrixx.com>
 # Maintainer: Krystian Chachuła <krystian@krystianch.com>
 pkgname=plantuml
-pkgver=1.2025.4
+pkgver=1.2025.10
 pkgrel=0
 pkgdesc="Draw UML diagrams, using a simple and human readable text description"
 url="https://plantuml.com/"
-arch="noarch"
+# armhf armv7 x86: no java-jre >= 17
+arch="noarch !armhf !armv7 !x86"
 license="GPL-3.0-or-later"
 depends="
 	busybox
@@ -21,6 +22,7 @@ makedepends="
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/plantuml/plantuml/archive/refs/tags/v$pkgver.tar.gz
 	plantuml.run
+	0001-Upgrade-gradle-to-9.1.0-to-support-java-25.patch
 	"
 
 # secfixes
@@ -36,7 +38,6 @@ build() {
 }
 
 check() {
-	# gradle test (will be seperate call with gradle v9)
 	./gradlew --no-daemon --parallel --stacktrace check
 }
 
@@ -48,6 +49,7 @@ package() {
 }
 
 sha512sums="
-56fba53211d182fa91bbc1ccce3db33921825d37b91df3bcc716b3ca38c775ef4f23400e261e01d0e3f1b6d5c80e50c21cd02a42ed7870a40416bf77d40e8151  plantuml-1.2025.4.tar.gz
+4467e86b9a99a2e0496c6442e34e871a2a89984fa45afbdd2ed500f2c3824624c600c7f17333df9398e192cb8949b34ffb9c2f59d8c54b44cabdc2d2c7c7468b  plantuml-1.2025.10.tar.gz
 4b2be5783dffd9aeb4e49c4c192f24e182cc55e39dae45a34f7cf42a0174c22aa0ada60230d6714e473f316ec230d0abec09cfdbeae27e3de0f26861a9814f8e  plantuml.run
+7fce2b56f70a28bb05534853c1f874ff224d1366d8799c195017bfe1503bd68c64d7da43f3702e32d2dde10d00f5aa40b1735e90951c219110af80466a95a87e  0001-Upgrade-gradle-to-9.1.0-to-support-java-25.patch
 "
