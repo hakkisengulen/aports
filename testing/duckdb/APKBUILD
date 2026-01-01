@@ -1,11 +1,11 @@
 maintainer="Leon White <badfunkstripe@gmail.com>>"
 pkgname=duckdb
-pkgver=1.4.0
+pkgver=1.4.3
 pkgrel=0
 # Run `git describe --tags --long` from source repo checked out at the $pkgver tag to get this 10-character hash
-_pkghash=b8a06e4a22
+_pkghash=d1dc88f950
 pkgdesc="High-performance analytical database system"
-url="https://duckdb.org"
+url="https://duckdb.org/"
 # No support for 32-bit or big-endian architectures
 # Other archs exit with Error: Unrecognized opcode: `pause'
 arch="x86_64 aarch64"
@@ -79,5 +79,5 @@ package() {
 }
 
 sha512sums="
-c6514268d136b7c1c768c4d5470b230345b68d5db0c78acd48329d8fa0b6faff146d1840ff5d207dacdc9930a60aed09495f3867bd0e11bc9c63bdbef7781478  duckdb-1.4.0.tar.gz
+058218e4551867dc231cae682e835fb76b2d02b655f889753fde6745b9895b81a7161c7eb3104c9f9e8a7a33fed460fc0028d0b94a1e36834100aa597b97a877  duckdb-1.4.3.tar.gz
 "
