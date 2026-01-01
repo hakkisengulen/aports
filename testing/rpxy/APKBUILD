@@ -1,0 +1,67 @@
+maintainer="Strange Person <_strangeperson@disroot.org>"
+pkgname=rpxy
+pkgver=0.10.4
+pkgrel=0
+_rustls_acme_commit="4fa73883684c09d45f74bcab4f885cfdf218357c"
+_rusty_http_cache_semantics_commit="e5069f9dbb9db846b29d6dafa4a0186c930cf906"
+_s2n_quic_commit="03e5658a994fb462d419b62a12ceb2bfead6258d"
+pkgdesc="A simple and ultrafast HTTP reverse proxy, written in Rust. Pronounced [ahr-pik-see]"
+url="https://rpxy.io/"
+arch="all"
+license="MIT"
+options="!check" # TODO no test suite
+makedepends="
+	clang21-dev
+	cmake
+	samurai
+	cargo-auditable
+"
+install="$pkgname.pre-install"
+subpackages="$pkgname-doc $pkgname-openrc"
+source="
+	$pkgname.initd
+	$pkgname.confd
+	$pkgname.toml
+	$pkgname-$pkgver.tar.gz::https://github.com/junkurihara/rust-rpxy/archive/refs/tags/$pkgver.tar.gz
+	$pkgname-$pkgver-rustls-acme.tar.gz::https://github.com/junkurihara/rustls-acme/archive/$_rustls_acme_commit.tar.gz
+	$pkgname-$pkgver-rusty-http-cache-semantics.tar.gz::https://github.com/junkurihara/rusty-http-cache-semantics/archive/$_rusty_http_cache_semantics_commit.tar.gz
+	$pkgname-$pkgver-s2n-quic.tar.gz::https://github.com/junkurihara/s2n-quic/archive/$_s2n_quic_commit.tar.gz
+	"
+builddir="$srcdir/rust-$pkgname-$pkgver"
+
+prepare() {
+	default_prepare
+
+	mv "$srcdir"/rustls-acme-$_rustls_acme_commit/* \
+		"$builddir"/submodules/rustls-acme
+	mv "$srcdir"/rusty-http-cache-semantics-$_rusty_http_cache_semantics_commit/* \
+		"$builddir"/submodules/rusty-http-cache-semantics
+	mv "$srcdir"/s2n-quic-$_s2n_quic_commit/* "$builddir"/submodules/s2n-quic
+
+	cargo fetch --target="$CHOST" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+package() {
+	install -m755 -D target/release/rpxy "$pkgdir"/usr/bin/rpxy
+
+	install -m755 -D "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
+	install -m644 -D "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
+	install -m644 -D "$srcdir"/$pkgname.toml -t "$pkgdir"/etc/$pkgname/
+
+	install -m644 -D "$builddir"/LICENSE \
+		 "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+985e77b686d00cc4c486a97ff6cb3bcb8ed47b4c73445a4aa7d5d6cb6957c9e9fc0ffd4fc5e49c10bbf416fedbf6370caf77488bb56e14b18a08833fd673e977  rpxy.initd
+a29c59eb1e6671a9858995643d8ed5adb68a0f607ce63fd0f2d4f3d01744d995267f503d4830fb39735347eed35e8dde1303ecffbcddc364e0c1db0206aaae83  rpxy.confd
+4f5226ffa235d4fa269f78e46ccede6e38184fa19c3a43ee78f98b8dbfca415fb612bf4be819f99ac1a15d99fc59402494d221bdd9fa2688b854f6b3a0202a91  rpxy.toml
+e8e3f803d617203006c5362dadcd6b892b5918ae29f6f04401da5cf63b62243a1434c4648da4dc595cb1152b9b0efa4081fcd14ca0e549ef60757b89ec4ed436  rpxy-0.10.4.tar.gz
+ad8d09ff8eb62dba575c6cc3f18dfd8c9c9d86988927439bae9a954ed56bc6ae6b1f3d77f63d4204d80c5752e9fc6b34fba177e020af0b09baaeed9af42360f9  rpxy-0.10.4-rustls-acme.tar.gz
+10af5c5eedf99d67f517c65cdc6bb9e04c3c7a9c735cd54923b40466152772e21a024b454e0734d8ccb667c6a8e20520dd25ed13a3971f4969598bf4b9062dd4  rpxy-0.10.4-rusty-http-cache-semantics.tar.gz
+f2d2a5a8a56f4ddf47f8666e4c35edb0216ef920af6bc507e3f91a186cf4ba951e91719b9d92947ef3ba15929f114d52e53cace4d99ffbf937e47c4b46b620fc  rpxy-0.10.4-s2n-quic.tar.gz
+"

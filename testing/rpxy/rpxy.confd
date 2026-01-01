@@ -1,0 +1,7 @@
+# Configuration for /etc/init.d/rpxy
+
+# config file to use
+cfgfile="/etc/rpxy/rpxy.toml"
+
+# uncomment the following line if you wish to see logs from rpxy
+# command_args="--config $cfgfile --log-dir=/var/log/rpxy"

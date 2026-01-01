@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+supervisor="supervise-daemon"
+
+name=$RC_SVCNAME
+description="Simple and ultrafast HTTP reverse proxy"
+
+command="/usr/bin/rpxy"
+: ${command_args:="--config $cfgfile"}
+command_user="rpxy:rpxy"
+capabilities="^cap_net_bind_service"
+
+depend() {
+	need net
+	after firewall
+}
+
+start_pre() {
+	checkpath -d -o $command_user /var/log/$RC_SVCNAME
+}
