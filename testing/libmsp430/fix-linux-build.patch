@@ -1,0 +1,77 @@
+diff --git a/DLL430_v3/src/DLL430_OldApiV3.cpp b/DLL430_v3/src/DLL430_OldApiV3.cpp
+index 3b08131..5898ca0 100644
+--- a/DLL430_v3/src/DLL430_OldApiV3.cpp
++++ b/DLL430_v3/src/DLL430_OldApiV3.cpp
+@@ -3864,7 +3864,7 @@ bool DLL430_OldApiV3::FET_FwUpdate(
+ #endif
+ 					UpdateLog.append("\n---------------------Firmware upate end--------------------------\n");
+ 
+-					std::ofstream(logfile.c_str(), std::ios::app | std::ios::out) << UpdateLog;
++					std::ofstream(logfile.c_str(), ios::app | ios::out) << UpdateLog;
+ 				}
+ 			}
+ 
+@@ -3906,7 +3906,7 @@ bool DLL430_OldApiV3::FET_FwUpdate(
+ #endif
+ 						UpdateLog.append("\n---------------------Firmware upate end--------------------------\n");
+ 
+-						std::ofstream(logfile.c_str(), std::ios::app | std::ios::out) << UpdateLog;
++						std::ofstream(logfile.c_str(), ios::app | ios::out) << UpdateLog;
+ 					}
+ 				}
+ 			}
+diff --git a/DLL430_v3/src/TI/DLL430/UpdateManagerFet.cpp b/DLL430_v3/src/TI/DLL430/UpdateManagerFet.cpp
+index aae9628..692369f 100644
+--- a/DLL430_v3/src/TI/DLL430/UpdateManagerFet.cpp
++++ b/DLL430_v3/src/TI/DLL430/UpdateManagerFet.cpp
+@@ -52,6 +52,7 @@
+ #include "WatchdogControl.h"
+ #include "DeviceHandleMSP430.h"
+ #include "HidUpdateManager.h"
++#include "MSP_FetFpgaHal.h"
+ 
+ #include "Record.h"
+ #include "MemoryContent.h"
+diff --git a/Makefile b/Makefile
+index a4cfbed..365fab7 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,4 +1,5 @@
+-CXXFLAGS := -fPIC -std=c++0x -fvisibility=hidden -fvisibility-inlines-hidden
++CXXFLAGS := -fPIC -std=c++0x -fvisibility=hidden -fvisibility-inlines-hidden \
++	-I/usr/include/hidapi
+ 
+ PCH_HEADER := ./DLL430_v3/src/TI/DLL430/pch.h
+ PCH_COMPILED := ./DLL430_v3/src/TI/DLL430/pch.h.gch
+@@ -66,7 +67,7 @@ ifeq ($(PLATFORM),Linux)
+ 	BSTATIC := -Wl,-Bstatic
+ 	BDYNAMIC := -Wl,-Bdynamic
+ 
+-	HIDOBJ := $(LIBTHIRD)/hid-libusb.o
++	HIDOBJ := -lhidapi-libusb
+ else
+ 	CXX:= clang++
+ 
+@@ -138,8 +139,11 @@ $(BSLLIB):
+ 
+ install:
+ 	cp $(OUTPUT) /usr/local/lib/
++	ldconfig
+ 
+ clean:
+ 	$(MAKE) -C ./ThirdParty/BSL430_DLL clean
+ 	@for i in $(OBJS); do rm -f $$i; done
+ 	@rm -f $(PCH_HEADER).?ch build.log
++	rm -f $(STATICOUTPUT).a
++	rm -f $(OUTPUT)
+diff --git a/ThirdParty/BSL430_DLL/Makefile b/ThirdParty/BSL430_DLL/Makefile
+index 1dc8684..41b8132 100644
+--- a/ThirdParty/BSL430_DLL/Makefile
++++ b/ThirdParty/BSL430_DLL/Makefile
+@@ -1,4 +1,5 @@
+-CXXFLAGS := -fPIC -std=c++0x -fvisibility=hidden -fvisibility-inlines-hidden
++CXXFLAGS := -fPIC -std=c++0x -fvisibility=hidden -fvisibility-inlines-hidden \
++	-I/usr/include/hidapi
+ 
+ PCH_HEADER := ./BSL430_DLL/pch.h
+ PCH_COMPILED := ./BSL430_DLL/pch.h.gch
