@@ -1,0 +1,44 @@
+# Contributor: Corvus <50867-corvus-ch@users.gitlab.alpinelinux.org>
+# Maintainer: Corvus <50867-corvus-ch@users.gitlab.alpinelinux.org>
+pkgname=js8call
+pkgver=2.3.1
+pkgrel=0
+pkgdesc="JS8Call is software using the JS8 Digital Mode providing weak signal keyboard to keyboard messaging to Amateur Radio Operators"
+url="http://js8call.com"
+arch="all !armhf" # qt6-qtmultimedia missing on armhf
+license="GPL-3.0-only"
+depends="
+	fftw
+	hamlib
+	qt6-qtmultimedia
+	qt6-qtserialport
+"
+makedepends="
+	boost1.84-dev
+	cmake
+	fftw-dev
+	gcc
+	hamlib-dev
+	qt6-qtmultimedia-dev
+	qt6-qtserialport-dev
+	samurai
+"
+subpackages="$pkgname-doc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/js8call/js8call/archive/refs/tags/v$pkgver.tar.gz
+	10-no-rigctl.patch
+"
+options="!check" # No tests
+
+build() {
+	cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX:PATH=/usr
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+sha512sums="
+b3e18d7092b28092aa91f831dea397b4acd6a644fdd3b862c0137aac6c0059a4c389c75287a0cab6b43bf9f4e654a9bc29355e36a99504afa178de52f726007f  js8call-2.3.1.tar.gz
+48f4119e68923f8e1bdd35d255677fcc2d5fbbb2cf24aeaf39a08c6d49d60cc058018b5ead4fa0bfbb44d268d3c192e14d8e96098a836a934b2ada52a001c64a  10-no-rigctl.patch
+"
