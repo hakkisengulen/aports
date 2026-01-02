@@ -2,7 +2,7 @@
 # Contributor: Fabricio Silva <hi@fabricio.dev>
 maintainer="Fabricio Silva <hi@fabricio.dev>"
 pkgname=mise
-pkgver=2025.8.20
+pkgver=2025.12.13
 pkgrel=0
 pkgdesc="Polyglot runtime and dev tool version manager"
 url="https://mise.jdx.dev/"
@@ -11,10 +11,13 @@ license="MIT"
 makedepends="
 	cargo
 	cargo-auditable
+	clang-libclang
+	cmake
 	direnv
 	openssl-dev
 	lua5.1-dev
 	bzip2-dev
+	samurai
 	zstd-dev
 	"
 subpackages="$pkgname-doc"
@@ -55,5 +58,5 @@ package() {
 }
 
 sha512sums="
-089ef50376ab3d71abbc8f9f531bf1ee49ab48b520d515f93d6ed221f1d6b804f035a2df829a4b275e11af6998077c2e8814c9448be271e05d6d43eb534b489d  mise-2025.8.20.tar.gz
+6fdaec06d6e3f94789a7c7c09462c51187b41742e435f73786780cbe31379a8c7354f9c69a611afd880dd86ce9d022d19f0f4e3f068f848b89970828a4244624  mise-2025.12.13.tar.gz
 "
