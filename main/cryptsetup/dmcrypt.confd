@@ -96,6 +96,14 @@ dmcrypt_retries=5
 #key='/full/path/to/homekey:gpg'
 #remdev='/dev/sda1'
 
+## /home with gpg protected by smartcard
+## NOTICE: make sure to place the coresponding exported gpg keys
+## to /etc/luks/trusted-keys/ so they are available to gpg-agent on
+## on system boot.
+#target=crypt-home
+#source='/dev/hda5'
+#key='/etc/luks/homekey.gpg:gpgsc'
+
 ## /tmp with regular keyfile
 #target=crypt-tmp
 #source='/dev/hda6'

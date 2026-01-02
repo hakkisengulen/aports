@@ -132,7 +132,7 @@ dm_crypt_execute() {
 		mode=${key##*:} && ( [ "${mode}" = "${key}" ] || [ -z "${mode}" ] ) && mode=reg
 		key=${key%:*}
 		case "${mode}" in
-		gpg|reg)
+		gpg|reg|gpgsc)
 			# handle key on removable device
 			if [ -n "${remdev}" ] ; then
 				# temp directory to mount removable device
@@ -205,6 +205,73 @@ dm_crypt_execute() {
 			ewarn "${source} will not be decrypted ..."
 			einfo "Reason: cannot find gpg application."
 			einfo "You have to install gnupg first."
+			einfo "If you have /usr on its own partition, try copying gpg to /bin ."
+		fi
+	elif [ "${mode}" = "gpgsc" ] ; then
+		: ${gpg_options:='--no-options --trust-model=always --quiet'}
+		# trust model is set to 'always' in case GPG keys are expired
+		# but still in use. if not, expired keys would be rejected by
+		# gpg and volume will not be opened.
+		if [ -z $RC_TMPDIR ]; then
+			eend 1 "OpenRC TMPDIR variable needed for GnuPG smart card files"
+			return
+		fi
+		mkdir -p $RC_TMPDIR
+		# gpg available ?
+		if command -v gpg >/dev/null ; then
+			local console _
+			read console _ </proc/consoles
+			# needed to make PIN prompt appear. otherwise pinentry complains.
+			GPG_TTY="/dev/$console"
+			export GPG_TTY
+			# create directory for temporary gpg and scdaemon file.
+			GNUPGHOME=$(mktemp -d $RC_TMPDIR/dmcrypt-gpgsc_XXXXXX)
+			ret=$?
+			if [ $ret -ne 0 ]; then
+				eend 1 "Could not create temporary directory for GnuPG SC files"
+				return
+			fi
+			chmod 700 $GNUPGHOME
+			export GNUPGHOME
+
+			cp -a /etc/luks/gpg-agent.conf $GNUPGHOME
+			# import the trusted keys into gpg
+			for trusted_key in /etc/luks/trusted-keys/*; do
+				gpg ${gpg_options} --import "$trusted_key" >/dev/null
+			done
+
+			# check if gpg trap is already set. only one is needed for now.
+			if [ -z "$GPG_KILL_TRAPPED" ]; then
+				# kill lingering gpg-agents + scdaemons used by root
+				# at the very end. otherwise the user would be
+				# bothered with multiple pin entries if the keys are
+				# used for multiple LUKS devices.
+				trap 'gpgconf --kill gpg-agent 1>/dev/null' EXIT HUP INT TERM
+				GPG_KILL_TRAPPED=1
+			fi
+			i=0
+			while [ ${i} -lt ${dmcrypt_retries} ] ; do
+				if ! gpg ${gpg_options} --batch --no-tty --card-status 1>/dev/null; then
+					echo "Please insert OpenPGP SmartCard... ${i}/${dmcrypt_retries}" >&2
+					sleep 1
+					: $(( i += 1 ))
+					continue
+				fi
+				# paranoid, don't store key in a variable, pipe it so it stays very little in ram unprotected.
+				# save stdin stdout stderr "values"
+				timeout ${dmcrypt_max_timeout} gpg ${gpg_options} -d ${key} 2>>$GNUPGHOME/gpg-stderr | \
+					cryptsetup --key-file - ${options} ${arg1} ${arg2} ${arg3}
+				ret=$?
+				# The timeout command exits 124 when it times out.
+				[ ${ret} -eq 0 -o ${ret} -eq 124 ] && break
+				: $(( i += 1 ))
+			done
+			unset GPG_TTY
+			eend ${ret} "failure running cryptsetup"
+		else
+			ewarn "${source} will not be decrypted with smart card ..."
+			einfo "Reason: cannot find gpg application."
+			einfo "You have to install gnupg first, including its scdaemon program."
 			einfo "If you have /usr on its own partition, try copying gpg to /bin ."
 		fi
 	else
