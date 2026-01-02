@@ -1,0 +1,9 @@
+#
+# LazyDNS config
+#
+
+LAZYDNS_CONFIG="/etc/lazydns/config.yaml"
+LAZYDNS_EXTRA_ARGS=""
+
+# Uncomment / edit to enable healthchecks
+#LAZYDNS_HEALTHCHECK_URI="127.0.0.1:8080/api/server/status"

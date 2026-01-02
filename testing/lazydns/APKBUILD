@@ -1,0 +1,52 @@
+# Contributor: Lazy Walker <lazywalkerz@gmail.com>
+# Maintainer: Lazy Walker <lazywalkerz@gmail.com>
+pkgname=lazydns
+pkgver=0.2.50
+pkgrel=0
+pkgdesc="A light and fast DNS server/forwarder implementation in Rust."
+url="https://github.com/lazywalker/lazydns"
+arch="all"
+license="GPL-3.0-or-later"
+install="$pkgname.pre-install"
+# cmake/ninja are build deps on x86/armhf/armv7/loongarch64/ppc64le/riscv64/s390x
+makedepends="cargo cargo-auditable cmake ninja"
+subpackages="$pkgname-doc $pkgname-openrc"
+source="https://github.com/lazywalker/lazydns/archive/v$pkgver/lazydns-$pkgver.tar.gz
+	lazydns.initd
+	lazydns.confd
+"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --frozen --profile full --all-features
+}
+
+check() {
+	cargo test --all-features --lib --bins --frozen -- --test-threads=1
+}
+
+package() {
+	install -Dm 0755 target/full/lazydns -t "$pkgdir"/usr/sbin/
+	install -Dm 0644 etc/lazydns/config.yaml -t "$pkgdir"/etc/lazydns/
+
+	install -Dm 0644 docs/man/lazydns.1.gz -t "$pkgdir"/usr/share/man/man1/
+	install -Dm 0644 docs/man/lazydns.5.gz -t "$pkgdir"/usr/share/man/man5/
+	install -Dm 0644 docs/man/lazydns.8.gz -t "$pkgdir"/usr/share/man/man8/
+
+	install -Dm755 "$srcdir"/lazydns.initd "$pkgdir"/etc/init.d/lazydns
+	install -Dm644 "$srcdir"/lazydns.confd "$pkgdir"/etc/conf.d/lazydns
+
+	install -d "$pkgdir"/var/log/lazydns
+}
+
+
+sha512sums="
+645f53f9124e7e54289527edf4bab754e06f53c1a568615af56cbbec59cc61c8f7b5a606fa8d93940447a5f10d64e7c8b345ba14e9083f4968b5d264a7b00b7e  lazydns-0.2.50.tar.gz
+6dca168e65a973bdb46e9f5d0beca78c892834b4cb6df13c19ae73eb9db3b1adfac386d76c0d74a4a9ce7900457a1b8f3ced6a65ae75e6330ddd8255f7b55efb  lazydns.initd
+f2f34b142cb3ee4724cce6e30ec7b6129d681bb0207d9bab86639a3ec8c15388d0cef8a99ae3902fcf6ea6902b2f86c48dc8613c6cb2b8a3e9a1ce6f329cc681  lazydns.confd
+"
