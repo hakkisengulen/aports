@@ -1,7 +1,7 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=sydbox
-pkgver=3.45.2
+pkgver=3.47.0
 pkgrel=0
 pkgdesc="Application kernel to sandbox applications on Linux"
 url="https://gitlab.exherbo.org/sydbox/sydbox"
@@ -26,8 +26,7 @@ subpackages="
 	$pkgname-vim::noarch
 	"
 source="https://gitlab.exherbo.org/sydbox/sydbox/-/archive/v$pkgver/sydbox-v$pkgver.tar.gz
-	lookup-fix_ELOOP_not_reported_with_MSS_LAST.patch
-	enable-mimalloc-32b.patch
+	enable-mimalloc-32b_patch
 	make-install-no-build.patch
 	no-systemd.patch
 	no-syd-tck_patch
@@ -66,6 +65,14 @@ prepare() {
 		# architectures will fail to fetch the required tick_counter crate
 		msg2 "Patching out syd-tck for $CARCH"
 		patch -Np1 < "$srcdir"/no-syd-tck_patch
+		;;
+	esac
+
+	case "$CARCH" in
+	arm*|x86)
+		# Revert to mimalloc, as hardened-malloc doesn't support 32-bit
+		msg2 "Replacing hardened-malloc with mimalloc for $CARCH"
+		patch -Np1 < "$srcdir"/enable-mimalloc-32b_patch
 		;;
 	esac
 
@@ -185,10 +192,9 @@ vim() {
 }
 
 sha512sums="
-148b12b10589278fe764e56e0b77d68b0fcd8c167595995d9316febbf54cd2f03de5ff94469421682f5da1ff27dd329bdb85010313311b09d6b7a79e48606af9  sydbox-v3.45.2.tar.gz
-c683e72ef6d05501b839f03e0afb459332e5be28f3381e4a64042ba38995879ea9268bf262e96644e21169917c930b9684382fe069dc9a08b0a842da728e7d7f  lookup-fix_ELOOP_not_reported_with_MSS_LAST.patch
-48e8726d308145ec555987392a3ef5cff3f91e5b0fa4a2eff5e9cbfd4da03e641ce72a440d6fb37212702749e90ad80218f89fe340a5c17ba94f2b01ba00303f  enable-mimalloc-32b.patch
-381e60b4ad8bebf533ffc63688ed22c3d106512b2e6bafb6524e333c12592b733e7cd807ec0abc8fe8d35c8e7949aa702b5aa6b97319e01f5c32468a4ab9a82d  make-install-no-build.patch
-71685a0ffbee97d62656efdbd801e2250d1f69c96a8569c73fae4d40c9611b37f99015cdd03a2008cdca67beb738b10e89fc03a0c2e979261a1465730087bd13  no-systemd.patch
-fcad201121513350fbfa30f60f981580b2d9598a24a35c16613bc67d2ecbdb2aee123e77bc3b5c960e0d5ce288594d978e03d794d2148372dbcb61669b9bd354  no-syd-tck_patch
+f8a37357a5afb37f7eac16c560aee14d7292e0b3e93b4a35f29c4499ee75193187c5da2e31791ae3d66ae572389a067d8ff3d6367dadd5ce6bf76596e45505a2  sydbox-v3.47.0.tar.gz
+5a129871f2a45fadc014ff28c6c341737a5c9ffc2161876328ac4ed991c2dfc9cca34b4304bf0ceeff1609fe6f23ada81654d5014de13f03feb4f1e8b7e75500  enable-mimalloc-32b_patch
+67d8fccf8c4e3e9d0c0302b2507a7c047aba3afb8c15a307b2c51d1fed02af5c9365ade1d90c1bf4b8b6e1f11f9e45efd20a6e0f7c6bc5e70cf8b5822f845ebd  make-install-no-build.patch
+bca8402b38f8c73657dde46e6cc6cd1e9ff20b2cda38c4a5651b8207e1fabd6293e27c2e7db3be454e05afc05e5d0d80528e37b3bf6c49f49731316b54b28358  no-systemd.patch
+4041e2678b966a31e8030be6441d4949b5d36864cb41a93d7939fb7207fb6105bea1cb598068e36dd7902963b66a8867082482b5f0b36c30c417bb02b4837d7d  no-syd-tck_patch
 "
