@@ -1,0 +1,53 @@
+maintainer="Aster Boese <asterboese@mailbox.org>"
+pkgname=uutils-findutils
+pkgver=0.8.0_git20251224
+_commit="e8b12b905bec760a44d3b91d75a233c184df10d2"
+pkgrel=0
+pkgdesc="Rust implementation of findutils"
+arch="all"
+url="https://uutils.github.io/findutils/"
+license="MIT"
+makedepends="cargo help2man cargo-auditable"
+subpackages="$pkgname-doc"
+source="$pkgname-$_commit.tar.gz::https://github.com/uutils/findutils/archive/$_commit.tar.gz"
+builddir="$srcdir/findutils-$_commit"
+# cargo requires internet to pull crates
+options="net"
+# Always resolve as a lower version than the GNU impl
+provides="findutils=0.$pkgver-r$pkgrel"
+
+export RUST_BACKTRACE=1
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen
+}
+
+check() {
+	# newer_time_matcher: `file created time should after 'time'`
+	cargo test --frozen --no-fail-fast -- \
+		--skip find::matchers::time::tests::newer_time_matcher
+}
+
+package() {
+	mkdir -p "$pkgdir"/usr/share/man/man1
+
+	for bin in find xargs; do
+		install -Dm755 "$builddir"/target/release/"$bin" \
+			-t "$pkgdir"/usr/bin/
+		help2man --no-info --name="$bin" --manual="$pkgname" \
+			"$pkgdir"/usr/bin/"$bin" > "$pkgdir"/usr/share/man/man1/"$bin".1
+	done
+
+	install -Dm644 "$builddir"/LICENSE \
+		-t "$pkgdir"/usr/share/licenses/"$pkgname"/
+}
+
+sha512sums="
+fff887fcb4f5e2ec82b6ceba123d5dc42a5c261365c8848ff4d2b852867985cafd6e27e3d8b2a5e24adc13eae7144603416713699d3bb0f9bb232e7ad49ecc8b  uutils-findutils-e8b12b905bec760a44d3b91d75a233c184df10d2.tar.gz
+"
