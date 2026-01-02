@@ -1,0 +1,22 @@
+pkgname=font-adobe-source-sans-3
+pkgver=3.052
+# hardcoded below, update manually
+pkgrel=0
+pkgdesc="Sans serif font family for user interface environments"
+url="https://adobe-fonts.github.io/source-sans/"
+arch="noarch"
+license="OFL-1.1"
+depends="font-util"
+options="!check"
+source="https://github.com/adobe-fonts/source-sans/archive/3.052R.tar.gz"
+builddir="$srcdir"
+
+package() {
+	for x in "$builddir"/source-*/OTF/*.otf; do
+		install -Dm644 "$x" -t "$pkgdir"/usr/share/fonts/OTF
+	done
+}
+
+sha512sums="
+8e5a67cfebf6b7cea6505dc2d8e7600909719ec88b4553d1926b644ee2494304e60c75fd6e4bdb0450846985f442a1f7b4c1c147d428edf960b37a3d216c0b62  3.052R.tar.gz
+"
