@@ -1,0 +1,39 @@
+# Contributor: kpcyrd <git@rxv.cc>
+# Maintainer: kpcyrd <git@rxv.cc>
+pkgname=cargo-cyclonedx
+pkgver=0.5.7
+pkgrel=0
+pkgdesc="Creates CycloneDX Software Bill of Materials (SBOM) from Rust (Cargo) projects"
+url="https://github.com/CycloneDX/cyclonedx-rust-cargo"
+# Doesn't compile on loongarch64 yet: https://github.com/CycloneDX/cyclonedx-rust-cargo/issues/814
+arch="all !loongarch64"
+license="Apache-2.0"
+makedepends="
+	cargo
+	cargo-auditable
+	"
+source="$pkgname-$pkgver.tar.gz::https://github.com/CycloneDX/cyclonedx-rust-cargo/archive/cargo-cyclonedx-$pkgver.tar.gz"
+builddir="$srcdir/cyclonedx-rust-cargo-$pkgname-$pkgver"
+options="net"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen -p "$pkgname"
+}
+
+check() {
+	cargo test --release --frozen -- --skip ui
+}
+
+package() {
+	install -Dm755 "$builddir/target/release/cargo-cyclonedx" -t "$pkgdir/usr/bin"
+}
+
+sha512sums="
+62cf69c7a51903be072f52fe17d2d4fd6f30e26fa9f75436aa3f56997458cc044733a9b54d3f3a68481d7d672a91da64e648ded0d7646535ad07a96cb2e9ca74  cargo-cyclonedx-0.5.7.tar.gz
+"
