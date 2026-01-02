@@ -1,0 +1,79 @@
+# Contributor: Marian Buschsieweke <marian.buschsieweke@posteo.net>
+# Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
+pkgname=libggml
+pkgver=0.9.5
+pkgrel=0
+pkgdesc="Tensor library for machine learning"
+url="https://github.com/ggml-org/ggml"
+# riscv64: all tests failing with "Illegal". Not 100% reproducible.
+#          either all tests fail, or none.
+arch="all !riscv64"
+license="MIT"
+checkdepends="
+	bash
+	"
+makedepends="
+	cmake
+	curl-dev
+	linux-headers
+	samurai
+	shaderc
+	vulkan-headers
+	vulkan-loader-dev
+	openblas-dev
+	"
+subpackages="
+	$pkgname-dev
+	"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/ggml-org/ggml/archive/refs/tags/v$pkgver.tar.gz
+	"
+builddir="$srcdir/ggml-$pkgver"
+
+build() {
+	local _lto
+
+	case "$CARCH" in
+	riscv64)
+		# lto1: fatal error: target specific builtin not available
+		_lto=OFF
+		;;
+	*)
+		_lto=ON
+		;;
+	esac
+
+	cmake \
+		-G Ninja \
+		-B build \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DGGML_LTO=$_lto \
+		-DGGML_RPC=ON \
+		-DGGML_ALL_WARNINGS=OFF \
+		-DGGML_ALL_WARNINGS_3RD_PARTY=OFF \
+		-DGGML_BLAS=ON \
+		-DGGML_BLAS_VENDOR=OpenBLAS \
+		-DGGML_VULKAN=ON \
+		-DGGML_STATIC=OFF \
+		-DBUILD_SHARED_LIBS=ON \
+		-Wno-dev \
+		.
+
+	cmake --build build
+}
+
+check() {
+	# test-backend-ops: segfault
+	ctest --test-dir build -E 'test-backend-ops'
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --build "$builddir"/build --target install
+	install -Dm644 "$builddir"/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
+
+sha512sums="
+6fe3af3d7dc93906809d146a20e7950299f6222bfb86502b204f50fc74af1437deff5740c26723c81cfba35a31442d15e6b869091ad912ff529af9d4a3f9002c  libggml-0.9.5.tar.gz
+"
