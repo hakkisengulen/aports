@@ -1,6 +1,6 @@
 # Contributor: Thomas Kienlen <kommander@laposte.net>
 # Contributor: Maxim Karasev <begs@disroot.org>
-# Maintainer: Thomas Kienlen <kommander@laposte.net>
+maintainer="Thomas Kienlen <kommander@laposte.net>"
 pkgname=freeciv
 pkgver=3.2.0
 pkgrel=0
