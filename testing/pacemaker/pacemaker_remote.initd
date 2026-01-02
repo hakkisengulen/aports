@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+
+name="pacemaker_remote"
+description="Pacemaker remote executor"
+pidfile="/run/$RC_SVCNAME.pid"
+start_stop_daemon_args="--make-pidfile"
+command="/usr/sbin/pacemaker-remoted"
+command_background="yes"
+
+depend() {
+    need net
+    after corosync
+}
