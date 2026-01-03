@@ -1,7 +1,7 @@
 # Contributor: tcely <tcely@users.noreply.github.com>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=botan3
-pkgver=3.5.0
+pkgver=3.10.0
 pkgrel=0
 pkgdesc="Crypto and TLS for C++11 (v3)"
 url="https://botan.randombit.net/"
@@ -69,5 +69,5 @@ py3() {
 }
 
 sha512sums="
-aabae51aff2b9a650ec4f2dccb5be9bffe2c0d87efa161e79141ac6e1b3e6365fd737e1ea856325659ea3b131d7362eb4a6144b2ef4774934b52036ad9f221f5  Botan-3.5.0.tar.xz
+9f930f554bbe97b7353c6c737bc3e1f34daa72ce5f6d22a84c07d81865d4358ea8ac6eb03aaaaf292341236ca89bdb7ece62f52dcf9bc77c2b09ab3ee044c37f  Botan-3.10.0.tar.xz
 "
