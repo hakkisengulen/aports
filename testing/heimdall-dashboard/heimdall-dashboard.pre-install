@@ -1,0 +1,4 @@
+#!/bin/sh
+
+addgroup -S heimdall 2>/dev/null || true
+adduser -S -D -H -h /var/www/heimdall-dashboard -s /sbin/nologin -G heimdall -g heimdall heimdall 2>/dev/null || true

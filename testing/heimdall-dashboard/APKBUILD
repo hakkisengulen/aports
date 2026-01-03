@@ -1,0 +1,85 @@
+# Contributor: Gyorgy Szing <gyorgy.szing@gmail.com>
+# Maintainer: Gyorgy Szing <gyorgy.szing@gmail.com>
+pkgname=heimdall-dashboard
+pkgver=2.7.6
+pkgrel=0
+pkgdesc="Heimdall Application Dashboard is a dashboard for all your web applications"
+url="https://github.com/linuxserver/Heimdall"
+arch="noarch"
+license="MIT"
+options="net !check" # no tests
+pkgusers="heimdall"
+pkggroups="heimdall"
+_php_ver=84
+depends="php$_php_ver \
+	php$_php_ver-cli \
+	php$_php_ver-ctype \
+	php$_php_ver-curl \
+	php$_php_ver-dom \
+	php$_php_ver-fileinfo \
+	php$_php_ver-mbstring \
+	php$_php_ver-openssl \
+	php$_php_ver-pdo \
+	php$_php_ver-pdo_sqlite \
+	php$_php_ver-session \
+	php$_php_ver-tokenizer \
+	php$_php_ver-xml \
+	php$_php_ver-sqlite3 \
+	php$_php_ver-zip"
+
+makedepends="curl tar unzip"
+install="$pkgname.pre-install $pkgname.post-install"
+
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/linuxserver/Heimdall/archive/refs/tags/v$pkgver.tar.gz
+	nginx-vhost.conf
+	nginx-subpath.loc
+	nginx-default.conf
+	fpm-heimdall.conf
+	README.alpine
+	"
+
+subpackages="$pkgname-doc $pkgname-nginx $pkgname-php-fpm:php_fpm"
+
+package() {
+	install -m 755 -d "$pkgdir/var/www/$pkgname"
+	tar -xzf "$srcdir/$pkgname-$pkgver.tar.gz" --strip-components=1 -C "$pkgdir/var/www/$pkgname"
+
+	install -Dm644 "$pkgdir/var/www/$pkgname/LICENSE" "$pkgdir/usr/share/$pkgname/LICENSE"
+
+	chown -R heimdall:heimdall "$pkgdir/var/www/$pkgname"
+}
+
+php_fpm() {
+	pkgdesc="$pkgdesc (Installs and applies configuration for php-fpm)"
+	depends="$pkgname php$_php_ver-fpm"
+
+	install -Dm644 "$srcdir/fpm-heimdall.conf" "$subpkgdir/etc/php$_php_ver/php-fpm.d/$pkgname.conf"
+}
+
+nginx() {
+	pkgdesc="$pkgdesc (Installs and applies vhost for nginx)"
+	depends="$pkgname nginx"
+
+	install -Dm644 "$srcdir/nginx-vhost.conf" "$subpkgdir/etc/nginx/http.d/$pkgname.conf"
+}
+
+doc() {
+	pkgdesc="$pkgdesc (Documentation and example config files)"
+	depends=""
+
+	install -Dm644 "$srcdir/README.alpine"       "$subpkgdir/usr/share/$pkgname/README.alpine"
+	install -Dm644 "$srcdir/nginx-vhost.conf"    "$subpkgdir/usr/share/$pkgname/nginx/nginx-vhost.conf"
+	install -Dm644 "$srcdir/nginx-default.conf"  "$subpkgdir/usr/share/$pkgname/nginx/nginx-default.conf"
+	install -Dm644 "$srcdir/nginx-subpath.loc"   "$subpkgdir/usr/share/$pkgname/nginx/nginx-subpath.loc"
+	install -Dm644 "$srcdir/fpm-heimdall.conf"   "$subpkgdir/usr/share/$pkgname/php-fpm/$pkgname.conf"
+}
+
+sha512sums="
+bd6f7620e000d9536a5b5476aa399fb8208a481ab8e9e6e20a7c3d3a7036e273172e0d35f2d2ec23d72fb13f317cdeea846b093bc4363a241220d19fde62adca  heimdall-dashboard-2.7.6.tar.gz
+ef5ab8b143de1119b24634691e8c19381547aa588b48c85d411dd4d3fa8a29642a7423f52ee49c4e1c7e045c18044bb7050a0b9ecc77148d7568d4ac097bad3c  nginx-vhost.conf
+40815eab4855a6b11f3ff51cac4675bd0f06c5b313250bb1ef36ad5488287255cd443ab4e393260108e6ddca2796028939dacf1fb3587ed966118af86a3071b0  nginx-subpath.loc
+69e312fbcfaab747d13283285e9b3b8514019ce8ee1de808102963f24d0ef9258982d50f593d198e4165ecb5931fdd637d98d5d710d3997d60fa6f86949f42ec  nginx-default.conf
+870a57531e6365c92b61925e0368ebb62a4d5730c8dff75e02a2e8337dabff8d3e28933d8be90cf67e5a47040f12ca512061055cd7a806d2add366af6d5b1b26  fpm-heimdall.conf
+7477a437ae438b38b51ffd7c6bf2c25640888d2bf7c8f2004fefb6259e5235259fc881c6c96e9eebe07e3cc8ce17787dba39295c9d1837f9f7cb090c8c71bfcb  README.alpine
+"

@@ -1,0 +1,26 @@
+ # Host Heimdall under /heimdall subath.
+ # Include this file from the .conf of the vhost where heimdall should be
+ # hosted.
+ # Please set APP_URL=http://<vhost>/heimdall in /var/www/heimdall-dashboard/.env.
+
+location /heimdall {
+    alias /var/www/heimdall-dashboard/public;
+    index index.php index.html;
+    try_files $uri $uri/ /heimdall/index.php?$query_string;
+}
+
+# PHP handling
+location ~ ^/heimdall/(.+\.php)$ {
+    alias /var/www/heimdall-dashboard/public;
+    include fastcgi_params;
+    fastcgi_pass unix:/run/php-fpm84/heimdall.sock;
+    fastcgi_index index.php;
+    fastcgi_param SCRIPT_FILENAME /var/www/heimdall-dashboard/public/$1;
+}
+
+# Webfonts (static assets)
+location /heimdall/webfonts {
+    alias /var/www/heimdall-dashboard/public/webfonts;
+    try_files $uri $uri/ =404;
+}
+
