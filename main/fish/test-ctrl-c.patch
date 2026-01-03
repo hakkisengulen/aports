@@ -1,0 +1,11 @@
+--- a/tests/pexpects/complete.py
++++ b/tests/pexpects/complete.py
+@@ -83,7 +83,7 @@ expect_re("foooo")
+ sendline("complete -e :; complete : -a '(echo (commandline -ct)-completed)'")
+ send(": abcd" + control("b") * 2 + "\t")
+ expect_str(": abcd-completed")
+-send(control("u"))
++send(control("c"))
+ # Another one.
+ sendline("mkdir -p foo/bar; touch foo/bar/baz.fish")
+ send("source foo/b/baz.fish")
