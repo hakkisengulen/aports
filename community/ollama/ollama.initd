@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+
+if [ -z "$OLLAMA_CONTEXT_LENGTH" ]; then OLLAMA_CONTEXT_LENGTH=2048; fi
+if [ -z "$OLLAMA_HOST" ]; then OLLAMA_HOST=127.0.0.1:11434; fi
+if [ -z "$OLLAMA_ORIGINS" ]; then OLLAMA_ORIGINS=*; fi
+if [ -z "$OLLAMA_DEBUG" ]; then OLLAMA_DEBUG=0; fi
+if [ -z "$GIN_MODE" ]; then GIN_MODE=release; fi
+if [ -z "$OLLAMA_VULKAN" ]; then OLLAMA_VULKAN=1; fi
+if [ -z "$OLLAMA_MODELS" ]; then OLLAMA_MODELS=/var/lib/ollama/models; fi
+if [ -z "$OLLAMA_MAX_LOADED_MODELS" ]; then OLLAMA_MAX_LOADED_MODELS=3; fi
+if [ -z "$OLLAMA_NUM_PARALLEL" ]; then OLLAMA_NUM_PARALLEL=4; fi
+if [ -z "$OLLAMA_MAX_QUEUE" ]; then OLLAMA_MAX_QUEUE=512; fi
+if [ -z "$OLLAMA_KV_CACHE_TYPE" ]; then OLLAMA_KV_CACHE_TYPE=-f16; fi
+if [ -z "$OLLAMA_KEEP_ALIVE" ]; then OLLAMA_KEEP_ALIVE=10m; fi
+if [ -z "$OLLAMA_TMPDIR" ]; then OLLAMA_TMPDIR=/tmp; fi
+if [ -n "$OLLAMA_LLM_LIBRARY" ]; then export OLLAMA_LLM_LIBRARY; fi
+
+export OLLAMA_CONTEXT_LENGTH OLLAMA_HOST OLLAMA_ORIGINS OLLAMA_DEBUG GIN_MODE OLLAMA_VULKAN OLLAMA_MODELS OLLAMA_MAX_LOADED_MODELS OLLAMA_NUM_PARALLEL OLLAMA_MAX_QUEUE OLLAMA_KV_CACHE_TYPE OLLAMA_KEEP_ALIVE OLLAMA_TMPDIR
+
+name=$RC_SVCNAME
+supervisor=supervise-daemon
+command=/usr/bin/ollama
+command_args="${OLLAMA_ARGS:-serve}"
+command_user="${OLLAMA_USER:-ollama}"
+output_logger="logger -t '${RC_SVCNAME}' -p daemon.info"
+error_logger="logger -t '${RC_SVCNAME}' -p daemon.error"
+
+depend() {
+	use logger dns net
+	after firewall
+}

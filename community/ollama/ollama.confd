@@ -1,0 +1,68 @@
+# Configuration for /etc/init.d/ollama
+
+# By default, Ollama uses a context window size of 2048 tokens.
+OLLAMA_CONTEXT_LENGTH=2048
+
+# hostname or address and port for ollama to listen on
+OLLAMA_HOST=0.0.0.0:11434
+
+# Ollama allows cross-origin requests from 127.0.0.1 and 0.0.0.0 by
+# default. For browser extensions, you’ll need to explicitly allow the
+# extension’s origin pattern. Set OLLAMA_ORIGINS to include
+# chrome-extension://*, moz-extension://*, and
+# safari-web-extension://* if you wish to allow all browser extensions
+# access, or specific extensions as needed:
+#
+# Allow all Chrome, Firefox, and Safari extensions
+# OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*,safari-web-extension://*
+# 
+# Allow specific domains
+# export OLLAMA_ORIGINS="https://myapp.com,https://staging.myapp.com"
+# 
+# Allow all origins (development only)
+OLLAMA_ORIGINS=*
+
+# Debug more ollama features by enabling more debug logging
+OLLAMA_DEBUG=1
+
+# Ollama uses gin to host its HTTP services. This sets the gin running mode.
+GIN_MODE=release
+
+# Enable vulkan GGML for Ollama.
+# NOTICE: the effective user running ollama must have permissions to
+# /dev/dri files. The 'video' group is usually used for this
+OLLAMA_VULKAN=1
+
+# Path to directory containing ollama models. Please allow for plenty
+# of space if you plan to use large models. Several gigabytes are likely needed.
+OLLAMA_MODELS=/var/lib/ollama
+
+# The maximum number of models that can be loaded concurrently
+# provided they fit in available memory. The default is 3 * the number
+# of GPUs or 3 for CPU inference.
+OLLAMA_MAX_LOADED_MODELS=3
+
+# Amount of parallel requests ollama should handle
+OLLAMA_NUM_PARALLEL=4
+
+# The maximum number of requests Ollama will queue when busy before
+# rejecting additional requests. The default is 512
+OLLAMA_MAX_QUEUE=512
+
+# The quantization type for the K/V cache. Default is f16
+OLLAMA_KV_CACHE_TYPE=f16
+
+# Keep models loaded for 10 minutes. Set to 0 if ollama should unload
+# immediately after use, or -1 for keeping indefinitely
+OLLAMA_KEEP_ALIVE=10m
+
+# If your system is configured with the “noexec” flag where Ollama
+# stores its temporary executable files, you can specify an alternate
+# location by setting OLLAMA_TMPDIR to a location writable by the user
+# ollama runs as.
+OLLAMA_TMPDIR=/tmp
+
+# You can set OLLAMA_LLM_LIBRARY to any of the available LLM libraries
+# to bypass autodetection, so for example, if you have a CUDA card,
+# but want to force the CPU LLM library with AVX2 vector support, use:
+# OLLAMA_LLM_LIBRARY="cpu-avx2"
