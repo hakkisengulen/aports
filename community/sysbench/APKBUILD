@@ -6,8 +6,7 @@ pkgrel=4
 pkgdesc="Scriptable database and system performance benchmark"
 url="https://github.com/akopytov/sysbench"
 # riscv64: blocked by luajit
-# loongarch64: tests fail
-arch="all !riscv64 !loongarch64"
+arch="all !riscv64"
 license="GPL-2.0-or-later"
 depends_dev="libaio-dev mariadb-dev ck-dev"
 makedepends="$depends_dev autoconf automake bash libtool luajit-dev python3"
