@@ -1,0 +1,9 @@
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: nng
+Version: @VERSION@
+Description: Lightweight Broker-Less Messaging Library
+URL: https://nng.nanomsg.org/
+Libs: -lnng
