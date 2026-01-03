@@ -2,8 +2,10 @@
 name="yggdrasil"
 description="An experiment in scalable routing as an encrypted IPv6 overlay network"
 supervisor=supervise-daemon
+capabilities="^cap_net_admin"
 command=/usr/bin/yggdrasil
 command_args="-useconffile $yggdrasil_config_file"
+command_user="yggdrasil:yggdrasil"
 output_logger="logger -t '${RC_SVCNAME}' -p daemon.info"
 error_logger="logger -t '${RC_SVCNAME}' -p daemon.error"
 
@@ -12,4 +14,9 @@ depend() {
 	need net
 	after firewall
 	before radvd
+}
+
+start_pre() {
+	mkdir -p "$yggdrasil_dir"
+	chown yggdrasil:yggdrasil "$yggdrasil_dir"
 }

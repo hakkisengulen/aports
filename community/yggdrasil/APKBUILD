@@ -1,7 +1,7 @@
 # Maintainer: Steven Guikal <void@fluix.one>
 pkgname=yggdrasil
 pkgver=0.5.12
-pkgrel=11
+pkgrel=12
 pkgdesc="An experiment in scalable routing as an encrypted IPv6 overlay network"
 url="https://yggdrasil-network.github.io/"
 arch="all"
@@ -12,6 +12,9 @@ source="
 	$pkgname-$pkgver.tar.gz::https://github.com/yggdrasil-network/yggdrasil-go/archive/v$pkgver.tar.gz
 	$pkgname.confd
 	$pkgname.initd
+	$pkgname.post-deinstall
+	$pkgname.post-install
+	$pkgname.pre-install
 	modules.conf
 	yggdrasil.nft
 	"
@@ -56,8 +59,11 @@ package() {
 
 sha512sums="
 da56d91d7e022cd204d3c0250df5d17bde81e1737a55c822dc844afbe9ca2db9cc9d1fba89bf57ff254d630350918c38700cfaf75c90c2b0e0a0aced033895c0  yggdrasil-0.5.12.tar.gz
-c506b12deb6611202fef61826b88fa8432c228189935176a85d860a3d97f6d2952ff1d05235482d762cad2dee64b48e8266f5c5ee68f6ce494d66067cb09b769  yggdrasil.confd
-2873979dbd5a0146dc2a151283388bfd04d456bf1182060214ab063d0121cd94129e17f476da6f0613f28b663fdd4c65f38473923cd8966b7b551483ad6d13ab  yggdrasil.initd
+a7c9817404aabdc40dbad97e0c4418ff2a8ae910bc8193e691b2583226a6789bb9dacc18cefb61bbe38ed3be4f70f73bb7255c17f32cc38d2f74d46e428a6d62  yggdrasil.confd
+8acf1376f7423fa4318454089a2359d96fac97b406f03b5c02840acc933a0dfe170c15e5628c14df1863fb1281081749ce410b281ac47e03fa242508644fc699  yggdrasil.initd
+5bd9ca9b00403873a199bb245d781a8aba2cc9df653ecebe44a7a9cb7dacbb3fd8d64612c566d285fd20d4fbb6347734a0ae12a39a5ef6c0d206e42e1789d129  yggdrasil.post-deinstall
+4322b0830885ed71069f1112f4083bc6c3c30fe126b1c3b6818b13aff40b0d2588eea62fdf39a64d8ee8bf26303ab4c32fd5367a91ba640297817f6fbe189cad  yggdrasil.post-install
+0ff41735361c4fae1b0ebb903403f95ff9fbff4b920d6316ba601ee6c71e4253eba07759daed5615ddb65f5565bee2ceaef8de5c3af8d309ff72d18afffd874b  yggdrasil.pre-install
 871b650ff982be061532b4c5fe4812f41e6e2c58fc69b24f8a745f9a43389da44e742a69b0467b3c3d9e2b031af0728e20f10fa4584695c4f5ac87768a1fd34e  modules.conf
 f6da0ba6d8d6e5ca626bd75b9e7285edceee8188df939cfe383afff6f560db056b1fe344bf76d73c7dcdc01f45c682f10798b1291d04699885a32636bf18dadc  yggdrasil.nft
 "

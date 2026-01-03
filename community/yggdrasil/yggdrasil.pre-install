@@ -1,0 +1,3 @@
+#!/bin/sh
+addgroup -S yggdrasil
+adduser -DHS -G yggdrasil -g yggdrasil -h /dev/null -s /sbin/nologin yggdrasil
