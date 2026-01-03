@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Scroll
+Name[en]=Scroll
+Comment=This session logs you into Scroll
+Comment[en]=This session logs in you into Scroll
+Exec=dbus-run-session /usr/bin/scroll
+TryExec=/usr/bin/scroll
+Icon=
+Type=Application
+DesktopNames=Scroll
+Keywords=launch;Scroll;desktop;session;
