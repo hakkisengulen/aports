@@ -1,12 +1,11 @@
 # Contributor: Jean-Louis Fuchs <safe.pen2857@rhizoome.ch>
 # Maintainer: Jean-Louis Fuchs <safe.pen2857@rhizoome.ch>
 pkgname=glaze
-pkgver=4.4.3
+pkgver=6.0.1
+_ut_ver=1.0.0
 pkgrel=0
 pkgdesc="An Extremely fast, In-Memory JSON and Interface Library for Modern C++"
 url="https://github.com/stephenberry/glaze"
-# this is a header-only C++ library
-options="!check"
 # only support little-endian
 # https://github.com/stephenberry/glaze?tab=readme-ov-file#compilersystem-support
 arch="noarch !s390x"
@@ -15,16 +14,32 @@ makedepends="
 	cmake
 	samurai
 	"
-source="https://github.com/stephenberry/glaze/archive/v$pkgver/glaze-$pkgver.tar.gz"
+checkdepends="eigen-dev openssl-dev asio-dev"
+source="https://github.com/stephenberry/glaze/archive/v$pkgver/glaze-$pkgver.tar.gz
+	https://github.com/openalgz/ut/archive/refs/tags/v$_ut_ver/ut-$_ut_ver.tar.gz
+	cmake.patch
+	"
+
+prepare() {
+	default_prepare
+
+	mv "$srcdir"/ut-$_ut_ver tests/ut
+}
 
 build() {
+	CXXFLAGS="$CXXFLAGS -U__STDCPP_FLOAT128_T__" \
 	cmake -B build -G Ninja \
 		-D CMAKE_INSTALL_PREFIX=/usr \
 		-D glaze_ENABLE_FUZZING=OFF \
 		-D glaze_DEVELOPER_MODE=OFF \
 		-D glaze_INSTALL_CMAKEDIR=/usr/lib/cmake/glaze \
-		-D CMAKE_BUILD_TYPE=None
+		-D CMAKE_BUILD_TYPE=None \
+		-D BUILD_TESTING="$(want_check && echo ON || echo OFF)"
 	cmake --build build
+}
+
+check() {
+	ctest --test-dir build
 }
 
 package() {
@@ -33,5 +48,7 @@ package() {
 }
 
 sha512sums="
-1ec8fd18ef716b4bc5fa1b3a9a7c7efc6da21a982a83cde20c65cbd12ba09e1e5d84e5d307ce0ef906e29bce302fde33dc2cca7aed2797e33452c8338ce3f372  glaze-4.4.3.tar.gz
+9b4782b2554049a6eb1c5b46118bb1aa90cbd31bdfbaab76072374027f73c20fa7918231ef0bb7e7d6cdaab1949b2273fa7d5d9e336d5f483876a559a4076722  glaze-6.0.1.tar.gz
+8120e08f489662c3776430764b9eb14ce299fff62a13f3dbed329f843b2c8aff2655ff0ada327e10b4c3e6c02d8d606d3493f94633781b607ce731adce94b0e4  ut-1.0.0.tar.gz
+abd24e883b4fb3aa256fbe430d7cf2b35d677ad2e77e5fdbef159a96f15fedb953a0d57d91f4247937eb6dfec951c9ccced3470310580eb11f38a68a9d018b22  cmake.patch
 "
