@@ -1,12 +1,12 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=fd
-pkgver=10.2.0
+pkgver=10.3.0
 pkgrel=3
 pkgdesc="Simple, fast, user-friendly alternative to find"
 url="https://github.com/sharkdp/fd"
 arch="all"
-license="MIT Apache-2.0"
+license="MIT AND Apache-2.0"
 makedepends="
 	cargo
 	cargo-auditable
@@ -21,9 +21,8 @@ subpackages="
 	$pkgname-zsh-completion
 	"
 source="https://github.com/sharkdp/fd/archive/v$pkgver/fd-$pkgver.tar.gz
-	5f3376925517baf95825ec0989f74044af05a2a7.patch
-	jemalloc-everywhere.patch
-"
+	0001-feat-build-enable-jemalloc-on-musl-and-riscv64.patch
+	"
 
 export CARGO_PROFILE_RELEASE_OPT_LEVEL="z"
 
@@ -63,7 +62,6 @@ package() {
 }
 
 sha512sums="
-db7a41d0dd448d73a88f7920b0d67d5d99864fef0a7d64a91523a55af9fd745e6520df8aee808f4131a07acd34730571d94a20e1e6aa1336c6f3caaab593d4ab  fd-10.2.0.tar.gz
-0f587bea603576cef1fc9b4fca869c89d84274eaaca5b9e14f58e8dcea087299519f1cf951b8f85929684bd9f62908cddda6b4a6060fb15b61dfa603186adc26  5f3376925517baf95825ec0989f74044af05a2a7.patch
-6e5f4d94a2d48cb0f279f74610a089b4b0b5e3d38afcb531310a0d704c60fe00a6efa3eadbd192e733735dd49bbea09114b66b5ceccef051f1bb3597b10bb0ab  jemalloc-everywhere.patch
+fa7d03cbc4abab02db8ed5cc7f3cb91ba87a6b4a609186edb40db80420a31a7ef671558e7a172008d8d31d9f7ef46ad9f58503129e1a253e36f1c2c15135595b  fd-10.3.0.tar.gz
+f3777db18d4efed712265bfac43c596cf6a25cf405d60801b1bbc9f37b8d40964045dd883eda21fa6fd0e403c2cdf22d170481481fa2ec7a7181f6afce827d81  0001-feat-build-enable-jemalloc-on-musl-and-riscv64.patch
 "
