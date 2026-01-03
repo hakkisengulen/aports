@@ -1,8 +1,8 @@
 # Contributor: Marc Vertes <mvertes@free.fr>
 # Maintainer: Mikael Jenkler <mikael@jenkler.com>
 pkgname=mongodb-tools
-pkgver=100.13.0
-pkgrel=1
+pkgver=100.14.0
+pkgrel=0
 pkgdesc="The MongoDB tools provide import, export, and diagnostic capabilities."
 url="https://github.com/mongodb/mongo-tools"
 arch="all"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-33235fabc7d13030749e9bf711297a80318b4249c83f29d9493a76f5728df249bba86516abd4c38245a4b8382889e752cde640117a9b1ac1c7246299f8a77e9f  mongodb-tools-100.13.0.tar.gz
+15413849d3c11762b8feafa239e204be6d56f910ac7f76aee681a710a5f9e101d5617385e9d29cec2196b6331242aac0171f2b14d0606c151170b41703db8edf  mongodb-tools-100.14.0.tar.gz
 "
