@@ -2,7 +2,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=php84-pecl-couchbase
 _extname=couchbase
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=0
 pkgdesc="PHP 8.4 extension for Couchbase - PECL"
 url="https://pecl.php.net/package/couchbase"
@@ -11,12 +11,14 @@ license="Apache-2.0"
 _phpv=84
 _php=php$_phpv
 depends="$_php-pecl-igbinary"
-makedepends="$_php-dev openssl-dev>3 linux-headers cmake samurai"
+_clang_ver=20
+makedepends="$_php-dev openssl-dev>3 linux-headers cmake samurai clang$_clang_ver"
 source="php-pecl-$_extname-$pkgver.tgz::https://pecl.php.net/get/$_extname-$pkgver.tgz"
 builddir="$srcdir/$_extname-$pkgver"
 
 build() {
 	phpize$_phpv
+	CC=clang-$_clang_ver CXX=clang++-$_clang_ver \
 	./configure --prefix=/usr --with-php-config=php-config$_phpv
 	make
 }
@@ -35,5 +37,5 @@ package() {
 }
 
 sha512sums="
-a6111ed865e63b39fae0e392386805b30f87d576deec0903459286ab5dd16eb3dbfb80e989b08c428cbe3aeea1ac6cd035734a2e011525375f9765f2355258e1  php-pecl-couchbase-4.3.0.tgz
+8322355cc12d315dd96912377a22b73cfd458069fd3165bb5ea1bd4bcd4e51f7db939410a6446d0f0da04eb23eb784ec9049649b321fedac46caf76d67ba2b60  php-pecl-couchbase-4.4.0.tgz
 "
