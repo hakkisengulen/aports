@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# inform user
+echo "brcmfmac module options added: unload/reload module for immediate effect, or restart."
+cat /etc/modprobe.d/rpi-brcmfmac.conf
+echo "Check https://wiki.alpinelinux.org/wiki/Raspberry_Pi#Wireless_drivers."
+
+exit 0
+

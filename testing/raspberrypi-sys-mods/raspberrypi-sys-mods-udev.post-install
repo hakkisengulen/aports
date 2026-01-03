@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# inform user
+echo "udev rules added: reload rules for immediate effect, or restart."
+
+exit 0
+
