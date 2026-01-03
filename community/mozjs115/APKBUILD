@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: Krassy Boykinov <kboykinov@teamcentrixx.com>
 pkgname=mozjs115
-pkgver=115.24.0
+pkgver=115.31.0
 pkgrel=0
 pkgdesc="Standalone Mozilla JavaScript engine (115 ESR)"
 url="https://spidermonkey.dev/"
@@ -33,7 +33,6 @@ checkdepends="icu-data-full"
 subpackages="$pkgname-dev"
 
 source="https://ftp.mozilla.org/pub/firefox/releases/${pkgver}esr/source/firefox-${pkgver}esr.source.tar.xz
-	https://dev.alpinelinux.org/archive/firefox/rust1.78-packed-to-portable_simd.patch
 	bmo-1935621-mach-python3.12.8.patch
 	disable-moz-stackwalk.patch
 	fix-musl-build.patch
@@ -145,8 +144,7 @@ package() {
 }
 
 sha512sums="
-5f50d73845ddb61d4acf09223549fd90f2e576a5b21a83fa0521705f637ecbdd6034ea889ceb9ff66d4b6d1224b66e983503bc5b86279f07c15984f7f23d9643  firefox-115.24.0esr.source.tar.xz
-e4795b88e572bb3b6f009dbacc7872b59db2f8facbe2b07f14dd4f45a77c22049783581869f18c6bb3f04d6edb3da59347278321cce2bfa629a4d35e136cda5c  rust1.78-packed-to-portable_simd.patch
+5a56764be6f3d1a4c9f2ee289ec2f220670ad3b99e9ab83a63e24f5fcd023611af7c9bdb81f9baef0d5fe003576d56cee01cf563f6686905363d4c925e4022e2  firefox-115.31.0esr.source.tar.xz
 5e0b884764fc0558109b6b26fdd049ca7d7fbfd9ef8eda336fa02da4f841922331f54cfabbf2dbab63d9240938a1648bf44416feff333041600c84a272bb955b  bmo-1935621-mach-python3.12.8.patch
 454ea3263cabce099accbdc47aaf83be26a19f8b5a4568c01a7ef0384601cf8315efd86cd917f9c8bf419c2c845db89a905f3ff9a8eb0c8e41042e93aa96a85c  disable-moz-stackwalk.patch
 bc91c2fb15eb22acb8acc36d086fb18fbf6f202b4511d138769b5ecaaed4a673349c55f808270c762616fafa42e3b01e74dc0af1dcbeea1289e043926e2750c8  fix-musl-build.patch
