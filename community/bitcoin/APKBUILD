@@ -1,7 +1,7 @@
 # Maintainer: Stuart Cardall <developer@it-offshore.co.uk>
 pkgname=bitcoin
 pkgver=30.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Decentralized P2P electronic cash system"
 url="https://www.bitcoincore.org/"
 # x86: segfault in check
@@ -10,8 +10,8 @@ license="MIT"
 makedepends="boost-dev capnproto-dev chrpath cmake db-dev doxygen graphviz libevent-dev
 	libqrencode-dev protobuf-dev qt6-qtbase-dev qt6-qttools-dev qt6-qtwayland samurai zeromq-dev"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-install"
-subpackages="$pkgname-qt $pkgname-cli $pkgname-tx $pkgname-tests $pkgname-bench
-	$pkgname-doc $pkgname-openrc"
+subpackages="$pkgname-daemon $pkgname-qt $pkgname-cli $pkgname-tx $pkgname-tests $pkgname-bench
+	$pkgname-doc $pkgname-openrc:openrc:noarch"
 source="https://bitcoincore.org/bin/bitcoin-core-$pkgver/bitcoin-$pkgver.tar.gz
 	ssize_t.patch
 	use-c-locale.patch
@@ -75,6 +75,20 @@ bench() {
 	pkgdesc="Bitcoin Benchmarking Tools"
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/libexec/bench_$pkgname "$subpkgdir"/usr/bin/
+}
+
+daemon() {
+	pkgdesc="Bitcoin daemon"
+
+	amove usr/bin/bitcoind
+	amove etc/bitcoin.conf
+}
+
+openrc() {
+	pkgdesc="Bitcoin daemon (OpenRC init scripts)"
+	install_if="$pkgname-daemon=$pkgver-r$pkgrel openrc"
+
+	amove etc/init.d
 }
 
 sha512sums="
