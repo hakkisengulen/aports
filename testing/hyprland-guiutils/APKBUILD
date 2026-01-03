@@ -1,0 +1,47 @@
+# Contributor: Zach DeCook <zachdecook@librem.one>
+maintainer="Zach DeCook <zachdecook@librem.one>"
+pkgname=hyprland-guiutils
+pkgver=0.2.1
+pkgrel=0
+pkgdesc="Hyprland GUI utilities"
+url="https://github.com/hyprwm/hyprland-guiutils"
+arch="all"
+license="BSD-3-Clause"
+source="
+	https://github.com/hyprwm/hyprland-guiutils/archive/v$pkgver/hyprland-guiutils-v$pkgver.tar.gz
+	"
+makedepends="
+	aquamarine-dev
+	cmake
+	hyprgraphics-dev
+	hyprlang-dev
+	hyprtoolkit-dev
+	hyprutils-dev
+	hyprwayland-scanner
+	libdrm-dev
+	libxkbcommon-dev
+	ninja
+	pixman-dev
+	"
+subpackages="
+	$pkgname-doc
+	"
+provides="hyprland-qtutils"
+options="!check"
+
+build() {
+	cmake -B build -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DCMAKE_BUILD_TYPE=None
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+8f3f8ebbb8daf07b11e4420d1b0056efbcd462e832d7ae63b5859f388480c07a9e300324cf26df5c7a8f21bebf2d8342748a32a50991a9432a2af6b5b2165adc  hyprland-guiutils-v0.2.1.tar.gz
+"
