@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+
+name=wrtag
+command="/usr/bin/wrtagweb"
+command_args="$WRTAG_OPTS"
+command_background=true
+pidfile="/var/run/${RC_SVCNAME}.pid"
+error_log="/var/log/wrtag.log"
+command_user="wrtag:wrtag"
+
+start_pre() {
+	checkpath -f --owner "$command_user" --mode 0644 \
+		/var/log/wrtag.log
+	checkpath -d --owner "$command_user" --mode 0755 \
+		/var/lib/wrtag/
+}
+
+depend() {
+        need net
+        after firewall
+}

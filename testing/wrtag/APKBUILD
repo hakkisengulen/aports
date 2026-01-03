@@ -1,0 +1,52 @@
+# Contributor: Alex McGrath <amk@amk.ie>
+# Maintainer: Alex McGrath <amk@amk.ie>
+pkgname=wrtag
+pkgver=0.19.0
+pkgrel=0
+pkgdesc="Fast automated music tagging and organisation based on MusicBrainz"
+url="https://github.com/sentriz/wrtag"
+arch="all"
+license="GPL-3.0-or-later"
+subpackages="$pkgname-openrc"
+makedepends="go"
+install="$pkgname.pre-install"
+source="wrtag-$pkgver.tar.gz::https://github.com/sentriz/wrtag/archive/refs/tags/v$pkgver.tar.gz
+	portable-relpath.patch
+	wrtag.initd
+	"
+options="net"
+
+export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
+export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
+export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
+builddir="$srcdir/wrtag-$pkgver"
+
+build() {
+	go build -o wrtag ./cmd/wrtag
+	go build -o wrtagweb ./cmd/wrtagweb
+}
+
+check() {
+	go test ./...
+}
+
+package() {
+	install -m755 -D "$srcdir"/$pkgname.initd \
+		"$pkgdir"/etc/init.d/$pkgname
+	install -Dm755 "$builddir"/"$pkgname" \
+		"$pkgdir"/usr/bin/"$pkgname"
+	install -Dm755 "$builddir"/"$pkgname"web \
+		"$pkgdir"/usr/bin/"$pkgname"web
+
+}
+
+cleanup_srcdir() {
+	go clean -modcache
+	default_cleanup_srcdir
+}
+
+sha512sums="
+b63097bfdde0c83b34dd218f8c98a421b5f50b90c5a3eea5a719a249c1f51d3353e73969b30080915831b2956aec4b69b190d9533ff85b1824eae45017c079e0  wrtag-0.19.0.tar.gz
+79ec75a9b485a537b9f292b0acb0c4a30e607f392678b2e13794407803ab4b8e87d0f8ee377e5dca0f6bf0f5bb7b10aae66691b5d039a80beb17051df3d7cbc7  portable-relpath.patch
+8245ac084418cf44537c21ea6d9f015c0f906ab2a29a467883ec29a955198c299f61ca5d920c09232754ea300cafc9d2f8da21144ba494fadec8ae4d88e04da5  wrtag.initd
+"
