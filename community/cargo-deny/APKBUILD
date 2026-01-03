@@ -1,11 +1,11 @@
 # Contributor: Matthias Ahouansou <matthias@ahouansou.cz>
 # Maintainer: Matthias Ahouansou <matthias@ahouansou.cz>
 pkgname=cargo-deny
-pkgver=0.18.6
+pkgver=0.18.9
 pkgrel=0
 pkgdesc="Cargo plugin for linting your dependencies"
 url="https://github.com/EmbarkStudios/cargo-deny"
-arch="all !s390x"
+arch="all"
 license="MIT OR Apache-2.0"
 makedepends="
 	cargo
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-5f019e293536cdb2af2112d38a90da7f7fb208fd6334bca72a54493f0f695199a908ac0ccb4c72311035221bcfd437b8bb36ecbb70f0ce71214c09b6fa767a29  cargo-deny-0.18.6.tar.gz
+6fdb81664931c65f34928666bbbe5eeeba3b00257fc071265d2f7e3f12a3d65e5695682a85772f0e75c5ff3d3154c6b4f59d6fbfe16bcdd711cabb4cfb36c4ab  cargo-deny-0.18.9.tar.gz
 "
