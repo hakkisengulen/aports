@@ -1,0 +1,140 @@
+# Contributor: Ryan Wiseman <ryanwisemanmusic@gmail.com>
+# Maintainer: Ryan Wiseman <ryanwisemanmusic@gmail.com>
+pkgname=juce
+pkgver=7.0.8
+pkgrel=0
+pkgdesc="Headless JUCE framework for audio applications"
+url="https://juce.com/"
+arch="all"
+license="GPL-3.0-or-later"
+depends="
+	alsa-lib
+	curl
+	freetype
+	gcompat
+	gtk+3.0
+	libdw
+"
+makedepends="
+	alsa-lib-dev
+	cmake
+	curl-dev
+	freetype-dev
+	gtk+3.0-dev
+	libx11-dev
+	libxcomposite-dev
+	libxcursor-dev
+	libxext-dev
+	libxinerama-dev
+	libxrandr-dev
+	mesa-dev
+	musl-dev
+	samurai
+"
+options="!check"
+subpackages="$pkgname-examples $pkgname-extras"
+source="juce-$pkgver.tar.gz::https://github.com/juce-framework/JUCE/archive/refs/tags/$pkgver.tar.gz
+	cmake.sh
+	execinfo-compat.sh
+	locale_compat.sh
+	locale_python_script.sh
+	juce_bineof.sh
+	juce_config.sh
+	juce_cmake_eof.sh
+	juce_pc_eof.sh
+	web-browser-and-curl.patch
+	errno-musl.patch
+	tuple-include.patch
+	language.patch
+"
+builddir="$srcdir/JUCE-$pkgver"
+
+prepare() {
+	# Handle CRLF line endings BEFORE applying patches
+	msg "Converting line endings in files to be patched..."
+	sed -i 's/\r$//' modules/juce_gui_basics/juce_gui_basics.h
+	sed -i 's/\r$//' modules/juce_core/juce_core.h
+	sed -i 's/\r$//' modules/juce_core/native/juce_SharedCode_posix.h
+	sed -i 's/\r$//' modules/juce_core/native/juce_SystemStats_linux.cpp
+	sed -i 's/\r$//' modules/juce_core/containers/juce_FixedSizeFunction_test.cpp
+	# Use default_prepare to apply patches
+	default_prepare
+	if [ ! -d "$builddir/modules" ]; then
+		error "modules directory missing in $builddir"
+		return 1
+	fi
+	# Run shell script helpers
+	. "$srcdir/execinfo-compat.sh"
+	. "$srcdir/locale_compat.sh"
+	create_locale_compat_header "$builddir"
+	. "$srcdir/locale_python_script.sh"
+	. "$srcdir/juce_config.sh"
+	create_juce_config_header "$builddir"
+	# Patch locale functions
+	local stats_file="$builddir/modules/juce_core/native/juce_SystemStats_linux.cpp"
+	patch_locale_functions "$stats_file"
+}
+
+build() {
+	. "$srcdir/cmake.sh"
+	create_cmake_file "$builddir"
+	cmake -B build \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_CXX_FLAGS="-fPIC -DNDEBUG" 2>&1 \
+		| grep -v "WARNING: juce-examples\*: No arch specific binaries found" \
+		| grep -v "WARNING: juce-extras\*: No arch specific binaries found" \
+		| grep -v "WARNING: juce-examples\*: Split function set arch=" \
+		| grep -v "WARNING: juce-extras\*: Split function set arch="
+	cmake --build build --parallel "$(nproc)" 2>&1 \
+		| grep -v "WARNING:.*No arch specific binaries found" || {
+			tail -50 "$builddir/build/CMakeFiles/CMakeError.log" 2>/dev/null || true
+			return 1
+		}
+	find "$builddir/build" -name "*.a" -exec ls -lh {} \;
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	find "$pkgdir/usr/lib" -name "libjuce*.a" -exec ls -lh {} \;
+	. "$srcdir/juce_pc_eof.sh"
+	create_pkg_config "$pkgdir" "$pkgver"
+	. "$srcdir/juce_cmake_eof.sh"
+	create_cmake_config "$pkgdir" "$pkgver"
+	. "$srcdir/juce_bineof.sh"
+	create_juce_config_binary "$pkgdir"
+}
+
+examples() {
+	pkgdesc="$pkgdesc (example code)"
+	if [ -d "$builddir/examples" ]; then
+		msg2 "=== Installing JUCE examples ==="
+		mkdir -p "$subpkgdir/usr/share/$pkgname"
+		cp -r "$builddir/examples" "$subpkgdir/usr/share/$pkgname/examples"
+	fi
+}
+
+extras() {
+	pkgdesc="$pkgdesc (additional utilities)"
+	if [ -d "$builddir/extras" ]; then
+		msg2 "=== Installing JUCE extras ==="
+		mkdir -p "$subpkgdir/usr/share/$pkgname"
+		cp -r "$builddir/extras" "$subpkgdir/usr/share/$pkgname/extras"
+	fi
+}
+
+sha512sums="
+271f241cfb76bc1ea1838d9ba552b893d1d8df413d24b051ffb31c6c9b7eff10d18c16d3e8b03c9a910470508e2177aa2d15eab208974171d5835b8b62fcabdf  juce-7.0.8.tar.gz
+82debe7fb5babb0da5edb952b83215f614da7b23f7c4a8b0f2b05e5ef7bf5af7d1ec4b4a0975e5642229bdcad193688fff5f306844a7c662a601a1d224204cb8  cmake.sh
+e2181d73965dafa4589a50a02cdc231ef9842dc135e9f028f56afb2a543100d62056cb377c17189f9ac31a0d08032860f0031ae6d8677e98601def2fe55c9b51  execinfo-compat.sh
+257140d7bc1c9e7626c3d888948eaf5b19d8daa4ca7d7d482f85aa59db386f446ed32048e7020b9b1f5ea6939700412918e444258064d56264d295aefb23e2cb  locale_compat.sh
+fbf3a7fb00ebeda52fea4539acd89b345e78d5153fcf459f2a63fae0fa4e3be1da8aa4d20e459428e7539760df71646eb4d15502af1398df4d032eb2ebdc0edb  locale_python_script.sh
+d3de4d222b5a7fffbb000bccf6b9857a8b1d10c8441407a8cc41e1f7d90f46a539850a740948da43ddc474638336e042550615da8bd3c5119cfa141a5e9fd508  juce_bineof.sh
+18a2ba03df49e37bcc345b7d3dafeda98a75669353ef689cd985e534c6b5336fd00bfabc0e48be1f905ed0a09b53708f58c485afb7a1e08714bce47e0b0bd95b  juce_config.sh
+44606d1de5b6529aff82aca575264f684e53e3e3e63f47ec91070f2b1fdb8fa8313215ad3c3caa2e7dbac256beda24de83a278cd3baa9779681c11e128354c57  juce_cmake_eof.sh
+fbe7999110babf4a16401c634032bd47a54f4e7fa09d36686334b49ff50542d3dfaab9d540084996368062ef6455d7e93df348237ae398570320d2f5598bc517  juce_pc_eof.sh
+ebc2cfeed5609c4041d86725c4d370259e8e091ff544d1b88b4b6aac04b9410de9dfc9c09c42038fc81bf957469e5f7a9cba1dfe591af3dcaafc06ef6991be4d  web-browser-and-curl.patch
+8e4e2d53b80f2f26a9df22b88b3dc5e6126e21e462e82867d4d4bcf472ebe61a61e73ffe7abfdcc9cac1b6958b9ea1d3ffab92b52e159644835929dd476c2e12  errno-musl.patch
+4166f4ea2e6a20d1b6f930873c3a558046abfb0fa9102f5470f79cf4c07c246fdff41b696aa01a6eee5d113e5b5db668dbcc3c31725041f2753853e7cb38f2b4  tuple-include.patch
+30659faef4c7e783936fb00e041d99959f08a8172fd4d66f0b9ff606141d31207e9975902a6e0207920b0771d9b0583be4d4df5008cdab1447af3851d38bf200  language.patch
+"
