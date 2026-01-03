@@ -1,0 +1,39 @@
+# zig compiler patch for musl based distros. authored by siarie
+diff --git a/build.zig b/build.zig
+index bf23051..983e0a0 100644
+--- a/build.zig
++++ b/build.zig
+@@ -90,9 +90,14 @@ pub fn build(b: *std.Build) !void {
+         .target = target,
+         .optimize = optimize,
+     });
+-    translate_c.defineCMacroRaw("TB_IMPL");
+     translate_c.defineCMacro("TB_OPT_ATTR_W", "32"); // Enable 24-bit color support + styling (32-bit)
+     const termbox2 = translate_c.addModule("termbox2");
++    termbox2.addCMacro("TB_IMPL", "1");
++    termbox2.addCMacro("TB_OPT_ATTR_W", "32"); // Enable 24-bit color support + styling (32-bit)
++    termbox2.addCSourceFile(.{
++        .file = termbox_dep.path("termbox2.h"),
++        .language = .c,
++    });
+     exe.root_module.addImport("termbox2", termbox2);
+
+     b.installArtifact(exe);
+diff --git a/src/main.zig b/src/main.zig
+index 8f6d434..998c725 100644
+--- a/src/main.zig
++++ b/src/main.zig
+@@ -1115,9 +1115,10 @@ fn configErrorHandler(type_name: []const u8, key: []const u8, value: []const u8,
+
+ fn ttyClearScreen() !void {
+     // Clear the TTY because termbox2 doesn't seem to do it properly
+-    const capability = termbox.global.caps[termbox.TB_CAP_CLEAR_SCREEN];
+-    const capability_slice = std.mem.span(capability);
+-    _ = try std.posix.write(termbox.global.ttyfd, capability_slice);
++    // const capability = termbox.global.caps[termbox.TB_CAP_CLEAR_SCREEN];
++    // const capability_slice = std.mem.span(capability);
++    // _ = try std.posix.write(termbox.global.ttyfd, capability_slice);
++    _ = termbox.tb_clear();
+ }
+
+ fn addOtherEnvironment(session: *Session, lang: Lang, display_server: DisplayServer, exec: ?[]const u8) !void {

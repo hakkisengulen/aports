@@ -1,0 +1,27 @@
+# Contributor: AnErrupTion <anerruption@disroot.org>
+# Maintainer: ichigo <konpaku444@proton.me>
+pkgname=ly
+pkgver=1.3.0
+pkgrel=0
+pkgdesc="A lightweight TUI (ncurses-like) display manager for Linux and BSD."
+url="https://codeberg.org/fairyglade/ly"
+arch="x86_64 aarch64" # blocked by zig
+license="WTFPL"
+makedepends="zig linux-pam-dev libxcb-dev linux-headers"
+source="$pkgname-$pkgver.tar.gz::https://codeberg.org/fairyglade/ly/archive/v$pkgver.tar.gz
+		fix.patch"
+builddir="$srcdir/$pkgname"
+subpackages="$pkgname-openrc"
+options="!check" # Current ly build.zig does not have a test code block
+
+build() {
+	zig build
+}
+
+package() {
+	zig build installexe -Dinit_system=openrc -Ddest_directory="$pkgdir"
+}
+sha512sums="
+2121898e94e9d9f9aa6c30026becc92f1f42cf080c762ae8a7fc4c210d22e953402021d9642cc268d30505ab770a369aa4d80148c47f5c1fa74820e7e650cea0  ly-1.3.0.tar.gz
+9bab957611ce429ea09133dc8afef3d61c5e6101ce56b2f5ca6adc1699283af8f87d275604b52c1393c70f7e6ac5353a9ea73933d89fcf5d52ab659a9807d578  fix.patch
+"
