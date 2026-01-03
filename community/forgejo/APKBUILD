@@ -1,6 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Contributor: 6543 <6543@obermui.de>
 # Contributor: techknowlogick <techknowlogick@gitea.io>
+# Contributor: Gusted <gusted@postmaster.xyz>
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=forgejo
 pkgver=13.0.3
@@ -12,7 +13,7 @@ arch="all"
 license="GPL-3.0-or-later"
 depends="git git-lfs gnupg"
 makedepends="go nodejs npm"
-checkdepends="bash openssh openssh-keygen sqlite tzdata"
+checkdepends="bash openssh openssh-keygen sqlite tzdata icu-data-full"
 install="$pkgname.pre-install"
 pkgusers="forgejo"
 pkggroups="www-data"
@@ -23,7 +24,7 @@ source="$pkgname-$pkgver.tar.gz::https://codeberg.org/forgejo/forgejo/archive/v$
 	generate-bindata-revert-compression-level.patch.noauto
 	"
 builddir="$srcdir/forgejo"
-options="!check net chmod-clean" # broken with GIT_CEILING
+options="net chmod-clean"
 
 # secfixes:
 #   7.0.4-r0:
@@ -39,9 +40,10 @@ export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
 export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 
-# Skip tests for archs that fail unrelated in CI
+# Skip tests for archs that fail unrelated in CI.
 case "$CARCH" in
-s390x|x86|armhf|armv7) options="$options !check" ;;
+x86_64) ;;
+*) options="$options !check" ;;
 esac
 
 prepare() {
@@ -77,17 +79,8 @@ check() {
 	install -d -m700 "$home"/.ssh
 	touch "$home"/.gitconfig
 
-	env GITEA_ROOT="$home" HOME="$home" GITEA_WORK_DIR="$(pwd)" timeout -s ABRT 20m make -j1 test-sqlite
-	## "make test" - modified (exclude broken tests)
-	## 'code.gitea.io/gitea/modules/migrations': github hase rate limits! 403 API
-	local tests=$(go list ./... | grep -v /vendor/ |
-		grep -v 'code.gitea.io/gitea/modules/migrations' |
-		grep -v 'code.gitea.io/gitea/modules/charset' |
-		grep -v 'code.gitea.io/gitea/models/migrations' |
-		grep -v 'code.gitea.io/gitea/services/migrations' |
-		grep -v 'code.gitea.io/gitea/integrations')
-	env GITEA_CONF="$PWD/tests/sqlite.ini" GITEA_ROOT="$home" HOME="$home" GO111MODULE=on go test -mod=vendor -tags='sqlite sqlite_unlock_notify' $tests
-
+	GITEA_WORK_DIR="$(pwd)" GITEA_ROOT="$home" HOME="$home" make test-sqlite
+	make test
 }
 
 package() {
